@@ -2200,13 +2200,13 @@ class ClavesEnCasa(unittest.TestCase):
         self.m.rc.bin = shutil.which("rclone")
         entorno = dict(os.environ, RCLONE_CONFIG=str(self.base / "vacio.conf"), XDG_CACHE_HOME=str(self.base / "cache"))
         (self.base / "vacio.conf").touch()
-        oscura = lambda c: subprocess.run(["rclone", "obscure", c], capture_output=True, text=True, env=entorno).stdout.strip()
+        oscura = lambda c: subprocess.run(["rclone", "obscure", "--", c], capture_output=True, text=True, env=entorno).stdout.strip()
 
         def rclone(orden, tipo, puerto, clave, ruta="", *mas):
             extra = ",shell_type=none" if tipo == "sftp" else ""
             return subprocess.run(["rclone", *orden, *mas, f":{tipo},host=127.0.0.1,port={puerto},user=nidus,pass={oscura(clave)}{extra}:{ruta}",
                                    "--retries=1", "--low-level-retries=1", "--contimeout=5s"], capture_output=True, text=True, env=entorno, timeout=40)
-        clave = self.m.cfg["ftp"]["clave"]
+        clave = self.m.cfg["ftp"]["clave"] = "-" + self.m.cfg["ftp"]["clave"]      # 1 de cada 64 empieza por guion: no es una opción
         with mock.patch.object(self.m.rc, "env", lambda: entorno):
             for tipo in ("sftp", "ftp"):
                 with socket.create_server(("127.0.0.1", 0)) as s:
@@ -2627,6 +2627,29 @@ class Empaquetado(unittest.TestCase):
 
 
 @unittest.skipIf(sistema.WIN or getattr(os, "geteuid", lambda: 1)() == 0, "en Windows se prueba con el .bat; como root no se deja")
+class ImagenDeLaBandeja(unittest.TestCase):
+    """pystray deja la imagen del icono en la carpeta temporal: al cerrar Nidus se va con él."""
+    def test_se_va_al_cerrar(self):
+        try:
+            from pystray._util.gtk import GtkIcon
+        except Exception:
+            self.skipTest("sin GTK")
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(tempfile, "tempdir", t):
+            class Icono:      # lo justo de pystray, con sus funciones de verdad y sin pantalla
+                visible, icon = True, nidus.icono("ok")
+                _update_fs_icon, _remove_fs_icon = GtkIcon._update_fs_icon, GtkIcon._remove_fs_icon
+            ic = Icono()
+            ic._update_fs_icon()
+            self.assertEqual(len(os.listdir(t)), 1)
+            nidus.quitar_icono(ic)
+            self.assertEqual((ic.visible, os.listdir(t)), (False, []))
+
+    def test_en_los_sistemas_que_no_la_dejan(self):
+        ic = types.SimpleNamespace(visible=True)
+        nidus.quitar_icono(ic)
+        self.assertFalse(ic.visible)
+
+
 class InstalarYQuitar(unittest.TestCase):
     """P16: instalar con una orden y quitar «como si nunca se hubiera instalado»."""
     def setUp(self):

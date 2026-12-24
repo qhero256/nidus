@@ -323,6 +323,12 @@ def bandeja(motor, app):
             return
 
 
+def quitar_icono(ic):
+    """Fuera de la bandeja (Windows lo dejaría muerto hasta pasar el ratón), y con él la imagen que pystray guarda en la carpeta temporal."""
+    ic.visible = False
+    getattr(ic, "_remove_fs_icon", lambda: None)()
+
+
 def _icono_bandeja(motor, salida, app):
     try:
         import pystray
@@ -381,7 +387,7 @@ def _icono_bandeja(motor, salida, app):
                     pass
             time.sleep(3)
     fin = threading.Event()
-    app.quitar_icono = lambda: setattr(ic, "visible", False)      # Windows dejaría el icono muerto hasta pasar el ratón
+    app.quitar_icono = lambda: quitar_icono(ic)
     threading.Thread(target=refrescar, daemon=True).start()
     try:
         ic.run()
