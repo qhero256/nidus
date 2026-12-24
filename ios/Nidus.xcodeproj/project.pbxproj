@@ -56,7 +56,7 @@
 		4E1D05000000000000000004 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ADMOB_APP = "";
+				ADMOB_APP = "ca-app-pub-3940256099942544~1458002511";
 				ADMOB_BANNER = "";
 				ADMOB_COMPLETO = "";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -72,7 +72,7 @@
 		4E1D05000000000000000005 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ADMOB_APP = "";
+				ADMOB_APP = "ca-app-pub-3940256099942544~1458002511";
 				ADMOB_BANNER = "";
 				ADMOB_COMPLETO = "";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;

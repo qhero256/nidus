@@ -33,6 +33,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import warnings
+import zlib
 from datetime import datetime
 from pathlib import Path
 from unittest import mock
@@ -83,6 +84,14 @@ def esperar(cond, segundos=30, paso=0.25):
             pass
         time.sleep(paso)
     return False
+
+
+def puerto_libre():
+    """Un puerto que el sistema no reparte a las conexiones que salen: en uno de esos podría colarse otra entre elegirlo y usarlo."""
+    while True:
+        p = 20000 + secrets.randbelow(10000)
+        with contextlib.suppress(OSError), socket.create_server(("0.0.0.0", p)):
+            return p
 
 
 class Puras(unittest.TestCase):
@@ -152,10 +161,33 @@ class Puras(unittest.TestCase):
         self.assertLess(ops.index(("archivar", "borrada")), ops.index(("carpeta", "docs")))
 
     def test_planificar_avalancha(self):
-        for raiz, tope, junta in (("p/", motor.MAX_CARPETAS, "p"), ("", motor.MAX_SUELTAS, "")):   # compararlo todo sale más caro
-            sucias = {f"{raiz}d{i}/s" for i in range(tope + 5)}
-            self.assertEqual(motor.planificar(sucias, set(), set(), [], lambda r: True), [("arbol", junta)])
-            self.assertEqual(len(motor.planificar(set(list(sucias)[:tope]), set(), set(), [], lambda r: True)), tope)
+        """Muchas carpetas a la vez se comparan de una sola vez solo si la carpeta común es pequeña. Con 41 cambiadas en un disco de
+        34.000 se comparaba el disco entero (más de una hora) y lo recién cambiado esperaba detrás."""
+        for raiz, junta in (("p/", "p"), ("", "")):
+            sucias, n = {f"{raiz}d{i}/s" for i in range(motor.MAX_CARPETAS + 5)}, motor.MAX_CARPETAS + 5
+            plan = lambda hay, s=sucias: motor.planificar(s, set(), set(), [], lambda r: True, lambda rel, tope: hay <= tope)  # noqa: E731
+            self.assertEqual(plan(n * motor.POR_CADA_UNA), [("arbol", junta)])
+            self.assertEqual(plan(n * motor.POR_CADA_UNA + 1), [("carpeta", r) for r in sorted(sucias)])
+            pocas = set(sorted(sucias)[:motor.MAX_CARPETAS])
+            self.assertEqual(len(plan(1, pocas)), len(pocas))
+
+    def test_contar_carpetas_deja_de_leer_en_cuanto_se_pasa(self):
+        with tempfile.TemporaryDirectory() as d:
+            for i in range(6):
+                os.makedirs(os.path.join(d, "a", f"s{i}", "dentro"))
+            os.makedirs(os.path.join(d, "a", "node_modules", "x", "y"))   # lo que no se copia no cuenta
+            t = motor.Trabajo({"id": "x", "origen": d})
+            t.excl = lambda rel: motor.excluido(rel, ["node_modules"])
+            self.assertTrue(t.caben("a", 12))
+            self.assertFalse(t.caben("a", 11))
+            self.assertTrue(t.caben("", 13))
+            leidas, de_verdad = [], os.scandir
+            with mock.patch.object(motor.os, "scandir", lambda r: leidas.append(r) or de_verdad(r)):
+                self.assertFalse(t.caben("a", 5))
+            self.assertEqual(len(leidas), 1)
+            self.assertTrue(t.caben("no-esta", 0))
+            t.c["solo"] = ["otra"]                                       # del origen, solo cuenta lo elegido
+            self.assertTrue(t.caben("", 0))
 
     def test_lo_editado_antes_de_mover_no_se_pierde(self):
         esta = lambda *r: lambda x: x in r  # noqa: E731
@@ -224,6 +256,30 @@ class Puras(unittest.TestCase):
     def test_el_nombre_del_archivo_no_decide_la_clase(self):
         for nombre in ("IMG_401.jpg", "videofiesta.mp4", "timeout.txt", "unauthorized reconnect.doc"):
             self.assertEqual(motor.clasificar(f"open /d/{nombre}: permission denied"), "error", nombre)
+
+    def test_lo_que_no_tiene_remedio_se_omite(self):
+        """P27: lo que no se puede copiar de ninguna manera no pide atención; lo que el usuario puede arreglar, sí."""
+        for error, clase in (("open /d/x: file name too long", "nombre"), ("googleapi: Error 400: Invalid characters in name", "nombre"),
+                             ("413 Request Entity Too Large", "grande"), ("Failed to copy: file is too large for this remote", "grande"),
+                             ("open /d/path too long, file too large.txt: permission denied", "permiso"), ("upload failed: internal error", "otro")):
+            self.assertEqual(motor.clase_archivo(error), clase, error)
+        ahora = time.time()
+
+        def p(clase, **k):
+            return {"ruta": "/x", "clase": clase, "estado": "", "intentos": 0, "hora": ahora, **k}
+        for x in (p("danada"), p("nombre"), p("grande"), p("otro", agotado=True), p("permiso", omitido=True), p("bloqueado", desde=ahora - 90000)):
+            self.assertTrue(motor.omitido(x), x)
+        for x in (p("permiso"), p("lectura"), p("otro", intentos=4), p("bloqueado", desde=ahora - 3600), p("danada", estado="copiando"),
+                  p("rescatado", omitido=True)):
+            self.assertFalse(motor.omitido(x), x)
+
+    def test_igual_en_la_nube(self):
+        ns = 1_600_000_000_123_456_789
+        for fecha, tam, igual in (("2020-09-13T12:26:40.123Z", 5, True), ("2020-09-13T12:26:40.123456789Z", 5, True), ("2020-09-13T12:26:40Z", 5, True),
+                                  ("2020-09-13T14:26:40.123456789+02:00", 5, True), ("2020-09-13T12:26:40.123Z", 6, False),
+                                  ("2020-09-13T12:26:40.523Z", 5, False), ("2020-09-13T12:26:41Z", 5, False), ("", 5, False)):
+            self.assertEqual(motor.igual_en_la_nube({"ModTime": fecha, "Size": tam}, (ns, 5)), igual, fecha)
+        self.assertFalse(motor.igual_en_la_nube({"ModTime": "2020-09-13T12:26:40Z", "Size": 5}, None), "si el disco no dice ni la fecha, no se sabe")
 
     def test_entrada_danada(self):
         for linea, ruta in (
@@ -631,8 +687,12 @@ class Identidad(unittest.TestCase):
 
     def test_firmar_retos_tiene_tope(self):
         """Firmar cuesta CPU y lo puede pedir cualquiera que llegue al túnel."""
-        with mock.patch.object(directorio, "firmar", return_value=b"x" * 64):
+        reloj = [100.0]   # el de verdad no vale: con el PC ocupado, las 30 tardan más de un segundo
+        with mock.patch.object(directorio, "firmar", return_value=b"x" * 64), \
+                mock.patch.object(p2p, "time", mock.Mock(wraps=time, monotonic=lambda: reloj[0])):
             r = [self.ana.identidad("ab" * 32)[0] for _ in range(30)]
+            reloj[0] += 1
+            self.assertEqual(self.ana.identidad("ab" * 32)[0], 200)
         self.assertEqual((r[:20], set(r[20:])), ([200] * 20, {429}))
 
     def test_aviso_y_numero_nuevo(self):
@@ -1391,6 +1451,47 @@ class CopiaVigilada(unittest.TestCase):
             with mock.patch.object(self.m, "_buscar_cambios") as buscar:
                 self.m._vuelta_revision()
             buscar.assert_called_once_with(t, 1.0)
+
+    def test_un_archivo_danado_no_obliga_a_empezar_de_cero(self):
+        """P13: con un solo archivo ilegible, «al día hasta» no avanzaba y cada arranque volvía a mirar todo lo del último día."""
+        t, dia = self.t, lambda: self.t.c["al_dia_hasta"]
+        malo = os.path.join(t.base_local, "malo.bin")
+        self.m.problemas[malo] = {"trabajo": t.c["id"], "ruta": malo, "clase": "lectura", "estado": "", "hora": time.time(), "intentos": 0, "firma": None}
+        t.vivo, t.c["al_dia_hasta"], t.montadas = True, 5.0, t.conectadas()
+        t.arboles, t.al_dia_pendiente = {"nueva"}, 1000.0                  # lo cambiado con Nidus cerrado, ya en la cola
+        with mock.patch.multiple(self.m, _op=mock.DEFAULT, _reiniciar_stats=mock.DEFAULT, _recoger_problemas=mock.DEFAULT, _empezar=mock.DEFAULT):
+            self.m._lote(t)
+        self.assertEqual((t.estado, dia()), ("problemas", 1000.0), "tras subirlo")
+        self.m._vigilar_discos()
+        self.assertGreater(dia(), 2000, "con todo subido, mientras vigila")
+        t.c["al_dia_hasta"] = 5.0
+        self.m.cerrar_sesion()
+        self.assertGreater(dia(), 2000, "al cerrar Nidus")
+        self.assertIn(malo, self.m.problemas, "y el archivo dañado no se olvida")
+
+    def test_con_cambios_sin_parar_no_se_repite_la_misma_busqueda(self):
+        """P13: con otros programas escribiendo siempre queda algo en la cola. «Al día hasta» no avanzaba y, cada vez que Linux perdía
+        avisos, se volvían a comparar las mismas 704 carpetas (unos 40 minutos)."""
+        t, dia = self.t, lambda: self.t.c["al_dia_hasta"]
+        falla = []
+
+        def op(t, *_):   # mientras se sube, cambia otra cosa
+            t.sucias.add("otra")
+            if falla:
+                raise motor.RcError(falla[0])
+        t.vivo, t.c["al_dia_hasta"], t.montadas = True, 5.0, t.conectadas()
+        with mock.patch.multiple(self.m, _op=op, _reiniciar_stats=mock.DEFAULT, _recoger_problemas=mock.DEFAULT, _empezar=mock.DEFAULT):
+            t.arboles, t.al_dia_pendiente = {"nueva"}, 1000.0
+            falla.append("algo raro")
+            self.m._lote(t)
+            self.assertEqual((dia(), t.al_dia_pendiente), (5.0, 1000.0), "si algo falla, no se da por subido")
+            falla.clear()
+            self.m._lote(t)
+            self.assertEqual((t.estado, dia(), t.al_dia_pendiente), ("pendiente", 1000.0, 0.0))
+            t.al_dia_pendiente = 0.0
+            with mock.patch.object(t, "tomar", side_effect=lambda de=t.tomar: (de(), setattr(t, "al_dia_pendiente", 2000.0))[0]):
+                self.m._lote(t)
+            self.assertEqual((dia(), t.al_dia_pendiente), (1000.0, 2000.0), "lo encontrado a mitad de un lote espera al siguiente")
 
     @unittest.skipUnless(sistema.SO == "Linux", "inotify")
     def test_avisos_perdidos_se_buscan_en_el_disco(self):
@@ -2200,6 +2301,206 @@ class IntegracionRclone(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("rclone"), "necesita rclone")
+class PcNuevo(unittest.TestCase):
+    """P24, con rclone de verdad: en un PC nuevo se trae la copia del otro y se sigue con ella sin volver a subirla."""
+
+    def setUp(self):
+        self.base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.base, True)
+        datos, self.nube, self.destino = self.base / "datos", self.base / "nube", self.base / "pc" / "Mis archivos"
+        datos.mkdir()
+        (self.nube / "Mi PC Linux" / "Datos PC" / "fotos").mkdir(parents=True)
+        (self.nube / "Mi PC Linux" / "Respaldo PC").mkdir()
+        (self.nube / "Mi PC Windows" / "Datos PC - Fotos").mkdir(parents=True)
+        (self.nube / "Mi PC Windows" / "Respaldo - Fotos").mkdir()
+        (self.nube / "Otra cosa").mkdir()
+        self.espejo = self.nube / "Mi PC Linux" / "Datos PC"
+        for i in range(12):
+            f = self.espejo / "fotos" / f"{i}.jpg"
+            f.write_text(f"foto {i}")
+            os.utime(f, (1_600_000_000 + i,) * 2)
+        (datos / "rclone.conf").write_text(f"[prueba]\ntype = alias\nremote = {self.nube}\n")
+        self.m = motor.Motor(datos=datos)
+        self.addCleanup(self.m.detener)
+        self.m.rc.iniciar(self.m._flags())
+        p = mock.patch.object(sistema, "notificar")
+        self.avisos = p.start()
+        self.addCleanup(p.stop)
+
+    def traer(self):
+        c = self.m.copias("prueba")[0]
+        self.m.traer(c["nube"], c["espejo"], c["historial"], str(self.destino))
+
+    def vueltas(self, listo):
+        def una():
+            self.m._traer_luego = 0
+            self.m._vuelta_revision()
+            return listo()
+        self.assertTrue(esperar(una, 30, 0.1), self.m.cfg.get("traer"))
+
+    def test_trae_todo_y_sigue_con_la_misma_copia(self):
+        self.assertEqual([(c["espejo"], c["historial"]) for c in self.m.copias("prueba")],
+                         [("Mi PC Linux/Datos PC", "Mi PC Linux/Respaldo PC"), ("Mi PC Windows/Datos PC - Fotos", "Mi PC Windows/Respaldo - Fotos")])
+        self.traer()
+        with self.assertRaises(ValueError):
+            self.traer()                                       # una cada vez
+        with self.assertRaises(ValueError):                    # a medias, lo que falta contaría como borrado
+            self.m.crear_trabajo(str(self.destino), "prueba", "Mi PC Linux/Datos PC", "Mi PC Linux/Respaldo PC")
+        self.vueltas(lambda: self.m.estado()["traer"]["estado"] == "listo")
+        self.assertEqual(self.avisos.call_count, 1)
+        self.assertEqual(len(list((self.destino / "fotos").iterdir())), 12)
+        antes = {f.name: f.stat().st_ino for f in (self.espejo / "fotos").iterdir()}
+        tr = self.m.cfg["traer"]
+        c = self.m.crear_trabajo(str(self.destino), tr["nube"], tr["espejo"], tr["historial"])
+        self.assertIsNone(self.m.estado()["traer"], "ya no hay nada que ofrecer")
+        t = self.m.trabajo(c["id"])
+        self.assertTrue(esperar(lambda: not t.arrancando, 20))
+        self.m._revisar(t)
+        self.assertEqual((t.estado, {f.name: f.stat().st_ino for f in (self.espejo / "fotos").iterdir()}), ("al_dia", antes), "no se vuelve a subir")
+        self.assertEqual(list((self.nube / "Mi PC Linux" / "Respaldo PC").iterdir()), [], "y nada pasa a eliminados")
+
+    def test_cancelar_desde_actividad_no_se_relanza(self):
+        self.traer()
+        self.m.cancelar_tarea(str(self.m._trayendo))
+        self.assertNotIn("traer", self.m.cfg)
+        with mock.patch.object(self.m, "restaurar") as otra:
+            self.m._vuelta_revision()
+        otra.assert_not_called()
+
+    def test_sigue_solo_tras_un_corte_y_tras_reiniciar(self):
+        real = self.m.rc.llamar
+
+        def cortado(cmd, **p):
+            return {"finished": True, "success": False, "error": "dial tcp: no such host"} if cmd == "job/status" else real(cmd, **p)
+        with mock.patch.object(self.m.rc, "llamar", cortado):
+            self.traer()
+            for _ in range(motor.INTENTOS_TRAER * 2 + 2):
+                self.m._traer_luego = 0
+                self.m._vuelta_revision()
+        self.assertEqual(self.m.cfg["traer"]["estado"], "trayendo", "sin internet no se rinde nunca")
+        otro = motor.Motor(datos=self.m.datos)                 # se apagó el PC: al abrir Nidus sigue solo
+        self.addCleanup(otro.detener)
+        otro.rc.iniciar(otro._flags())
+        self.m = otro
+        self.vueltas(lambda: otro.estado()["traer"]["estado"] == "listo")
+        self.assertEqual(len(list((self.destino / "fotos").iterdir())), 12)
+
+    def test_un_fallo_que_no_se_va_se_cuenta_y_el_disco_ausente_se_espera(self):
+        real = self.m.rc.llamar
+
+        def roto(cmd, **p):
+            return {"finished": True, "success": False, "error": "x.jpg: no space left on device"} if cmd == "job/status" else real(cmd, **p)
+        with mock.patch.object(self.m.rc, "llamar", roto):
+            self.traer()
+            self.vueltas(lambda: self.m.cfg["traer"]["estado"] == "incompleto")
+        self.assertIn("No queda sitio en el disco", self.m.cfg["traer"]["error"])
+        self.traer()                                           # «Volver a intentarlo»
+        self.vueltas(lambda: self.m.cfg["traer"]["estado"] == "listo")
+        self.traer()
+        self.m.dejar_de_traer()
+        self.assertIsNone(self.m.estado()["traer"])
+        self.assertTrue(self.destino.exists(), "lo que ya bajó se queda")
+        self.traer()
+        self.m._trayendo = None
+        parado = lambda j: real("job/status", jobid=j)["finished"]  # noqa: E731
+        self.assertTrue(esperar(lambda: all(map(parado, self.m.tareas)), 30, 0.1), "si rclone aún escribe, la carpeta no se deja borrar")
+        shutil.rmtree(self.destino.parent)
+        self.m._seguir_trayendo()
+        self.assertIn("No encuentro el disco", self.m.cfg["traer"]["error"])
+        self.assertFalse(self.destino.exists(), "sin el disco no se escribe en su sitio")
+
+    def test_una_tarea_larga_no_desaparece_al_acabar(self):
+        """Una restauración de más de seis horas se quitaba de «Actividad» nada más terminar."""
+        self.m.tareas[7] = {"id": 7, "etiqueta": "x", "inicio": time.time() - 9 * 3600, "estado": "ok", "error": "", "progreso": None}
+        self.assertEqual([t["id"] for t in self.m.estado_tareas()], [7])
+        self.m.tareas[7]["fin"] -= 7 * 3600
+        self.m.estado_tareas()
+        self.assertEqual(self.m.estado_tareas(), [])
+
+
+@unittest.skipUnless(shutil.which("rclone"), "necesita rclone")
+class Omitidos(unittest.TestCase):
+    """P27, con rclone de verdad: lo que ya está en la nube sin cambios sale de la lista; lo que no tiene remedio se omite con su razón."""
+
+    def setUp(self):
+        self.base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.base, True)
+        datos, self.origen, self.esp = self.base / "datos", self.base / "origen", self.base / "nube" / "Datos"
+        for d in (datos, self.origen / "f", self.esp / "f"):
+            d.mkdir(parents=True)
+        (datos / "rclone.conf").write_text(f"[prueba]\ntype = alias\nremote = {self.base / 'nube'}\n")
+        self.m = motor.Motor(datos=datos)
+        self.addCleanup(self.m.detener)
+        self.m.rc.iniciar(self.m._flags())
+        self.t = motor.Trabajo({"id": "t", "origen": str(self.origen), "nube": "prueba", "espejo": "Datos", "historial": "Respaldo", "solo": [],
+                                "excluir": [], "dispositivo": None})
+        self.m.trabajos.append(self.t)
+        p = mock.patch.object(sistema, "notificar")
+        self.avisos = p.start()
+        self.addCleanup(p.stop)
+
+    def falla(self, nombre, error, local="x", nube=None, fecha=0):
+        f = self.origen / "f" / nombre
+        if local is not None:
+            f.write_text(local)
+        if nube is not None:
+            (self.esp / "f" / nombre).write_text(nube)
+            os.utime(self.esp / "f" / nombre, ns=((f.stat().st_mtime_ns if local is not None else 10 ** 18) + fecha,) * 2)
+        self.m._apuntar(self.t, str(f), error)
+        return str(f)
+
+    def test_que_se_omite_y_que_no(self):
+        igual = self.falla("igual.txt", "input/output error", nube="x")
+        cambiado = self.falla("cambiado.txt", "input/output error", nube="y", fecha=-9 * 10 ** 9)
+        con = self.falla("con.txt", "entrada dañada: invalid argument", None, "la última copia")
+        sin = self.falla("sin.txt", "entrada dañada: invalid argument", None)
+        permiso = self.falla("permiso.txt", "open /x: permission denied")
+        self.m._mirar_en_la_nube()
+        self.assertEqual(set(self.m.problemas), {cambiado, con, sin, permiso}, "el que ya está en la nube sin cambios no es un problema")
+        e = self.m.estado()
+        self.assertEqual(e["omitidos"], [{"clase": "danada", "n": 2, "en_nube": 1, "sin_copia": 1}])
+        self.assertEqual({p["ruta"] for p in e["problemas"]}, {cambiado, permiso})
+        self.assertEqual((e["trabajos"][0]["problemas"], e["trabajos"][0]["omitidos"]), (2, 2))
+        self.assertEqual({(p["ruta"], p["en_nube"], p["error"]) for p in self.m.omitidos()}, {(con, True, "invalid argument"), (sin, False, "invalid argument")})
+        self.m._mirar_en_la_nube()
+        self.assertEqual(self.avisos.call_count, 1, "un solo aviso, y solo por lo que no tiene ninguna copia")
+
+        self.m._rescate_solo()                             # cambió, pero no se puede leer: se conserva la copia buena de la nube
+        self.m.descartar_problema(permiso)                 # «Omitir»
+        e = self.m.estado()
+        self.assertEqual((e["problemas"], e["trabajos"][0]["problemas"], sum(g["n"] for g in e["omitidos"])), ([], 0, 4))
+        self.t.estado = "al_dia"
+        self.assertEqual(self.m.estado()["general"], "al_dia", "sin nada que pueda hacer el usuario, no se le pide atención")
+        self.assertEqual((self.esp / "f" / "cambiado.txt").read_text(), "y")
+
+    def test_deja_de_insistir_y_si_cambia_vuelve_a_intentarlo(self):
+        ruta = self.falla("a.txt", "upload failed: internal error")
+        p, real = self.m.problemas[ruta], self.m.correr
+        for error, intentos in (("dial tcp: no such host", 0), ("upload failed: internal error", motor.REINTENTOS)):
+            with mock.patch.object(self.m, "correr", side_effect=motor.RcError(error)):
+                for _ in range(motor.REINTENTOS):
+                    self.m._copiar_uno(ruta, p)
+            self.assertEqual(p["intentos"], intentos, "sin internet no falla el archivo")
+        self.assertTrue(motor.omitido(p))
+        self.m._olvidar_reparadas(self.t)
+        self.assertTrue(motor.omitido(p), "cada revisión le da más intentos, pero no vuelve a pedir atención")
+        Path(ruta).write_text("otra versión")
+        self.m._apuntar(self.t, ruta, "upload failed: internal error")
+        self.assertFalse(motor.omitido(p), "es otro archivo: se intenta todo otra vez")
+        p["agotado"] = True
+        with mock.patch.object(self.m, "_copiar_uno") as copiar:
+            self.m._reintentar_problemas(False)            # «Reintentar todos» son los que piden atención
+            self.assertEqual(copiar.call_count, 0)
+            self.m._reintentar_problemas(False, clase="danada")
+            self.assertEqual(copiar.call_count, 0)
+            self.m._reintentar_problemas(False, clase="otro")
+            self.assertEqual(copiar.call_count, 1)
+        self.m.correr = real
+        self.m._copiar_uno(ruta, p)
+        self.assertEqual((self.m.problemas, (self.esp / "f" / "a.txt").read_text()), ({}, "otra versión"))
+
+
+@unittest.skipUnless(shutil.which("rclone"), "necesita rclone")
 class CorteDeInternet(unittest.TestCase):
     """P21, con rclone de verdad: se corta una subida a medias y, al volver internet, llega todo sin que nadie toque nada."""
 
@@ -2493,8 +2794,7 @@ class ClavesEnCasa(unittest.TestCase):
         clave = self.m.cfg["ftp"]["clave"] = "-" + self.m.cfg["ftp"]["clave"]      # 1 de cada 64 empieza por guion: no es una opción
         with mock.patch.object(self.m.rc, "env", lambda: entorno):
             for tipo in ("sftp", "ftp"):
-                with socket.create_server(("127.0.0.1", 0)) as s:
-                    puerto = min(s.getsockname()[1], 65000)
+                puerto = puerto_libre()
                 self.m.ftp(True, str(self.base / "disco"), puerto, True, tipo == "sftp")
                 self.assertTrue(self.m.estado_ftp()["direccion"].startswith(tipo + "://"))
                 r = rclone(["lsf", "-R", "--files-only"], tipo, puerto, clave)
@@ -2765,7 +3065,8 @@ class VentanaConNombresLargos(unittest.TestCase):
             except Exception:       # la página ya se cerró
                 return
             d.update(general="error", trabajos=[trabajo], problemas=[{"ruta": "/media/" + largo, "clase": c, "detalle": "", "estado": ""} for c in ("lectura", "permiso", "danada")],
-                     tareas=[{"id": "a", "etiqueta": "Descargar " + largo, "estado": "error", "progreso": None, "error": "Sin espacio: " + largo}])
+                     tareas=[{"id": "a", "etiqueta": "Descargar " + largo, "estado": "error", "progreso": None, "error": "Sin espacio: " + largo}],
+                     omitidos=[{"clase": c, "n": 105, "en_nube": 60, "sin_copia": 40} for c in ("danada", "nombre", "grande", "lectura", "bloqueado")])
             d["donacion"]["toca"] = False
             d["enviar"]["solicitudes"] = [{"sesion": "s", "de": largo, "contacto": False, "via": "red", "archivos": [{"nombre": largo + ".mp4", "tam": 5}]}]
             d["escritorio"]["sesion"] = {"nombre": largo, "control": True, "desde": ahora}
@@ -2776,6 +3077,7 @@ class VentanaConNombresLargos(unittest.TestCase):
                 pag = self.pagina(nav, estado, ancho)
                 if ancho == 360:       # el texto se quedaba en 15 px, al lado de los botones
                     self.assertGreater(pag.evaluate("document.querySelector('#trabajos .t-detalle').getBoundingClientRect().width"), 180)
+                self.assertEqual(pag.locator("#omitidos .item").count(), 5, "lo omitido dice su razón")
                 for sec, espera in (("inicio", "#problemas .item"), ("enviar", ".solicitud"), ("actividad", "#lista-tareas .pill")):
                     pag.evaluate("s => { location.hash = s }", sec)
                     pag.wait_for_selector(f".seccion.activa {espera}")
@@ -2906,6 +3208,20 @@ class VentanaConNombresLargos(unittest.TestCase):
 
 
 class Empaquetado(unittest.TestCase):
+    def test_las_capturas_publicas_son_oscuras(self):
+        """El dueño las quiere en modo oscuro: el primer píxel de cada PNG (el fondo de la ventana) sale tal cual tras el byte de filtro."""
+        fotos = sorted((Path(__file__).resolve().parent.parent / "docs" / "img").glob("*.png"))
+        self.assertGreaterEqual(len(fotos), 4)
+        for f in fotos:
+            b, i, datos = f.read_bytes(), 8, b""
+            while i < len(b):
+                n, tipo = int.from_bytes(b[i:i + 4], "big"), b[i + 4:i + 8]
+                if tipo == b"IHDR":
+                    self.assertEqual((b[i + 16], b[i + 17] in (2, 6)), (8, True), f.name)   # 8 bits, RGB o RGBA
+                datos += b[i + 8:i + 8 + n] if tipo == b"IDAT" else b""
+                i += n + 12
+            self.assertLess(max(zlib.decompressobj().decompress(datos, 4)[1:4]), 60, f.name)
+
     def test_sin_avisos_de_sintaxis(self):
         """Un «\\l» suelto solo avisa hoy, pero un Python más nuevo lo dará por error y Nidus no abriría."""
         raiz = Path(__file__).resolve().parent.parent
@@ -2931,6 +3247,18 @@ class Empaquetado(unittest.TestCase):
         licencias = (web / "licencias.txt").read_text(encoding="utf-8")
         for tercero in ("rclone", "dumbpipe", "pystray", "Pillow", "watchdog"):
             self.assertIn("## " + tercero, licencias)
+
+    def test_reportar_un_error(self):
+        """P23: «agregar un botón de reportar errores que lleve a https://qhero.net/contactanos/»."""
+        raiz, u = Path(__file__).resolve().parent.parent, "https://qhero.net/contactanos/"
+        for f, veces in {"web/index.html": 2, "web/app.js": 1, "android/src/net/qhero/nidus/Principal.java": 1, "ios/Nidus/Pantallas.swift": 1}.items():
+            s = (raiz / f).read_text(encoding="utf-8")
+            with self.subTest(f):
+                self.assertGreaterEqual(s.count("Reportar un error"), veces)
+                self.assertEqual(s.count(u), veces)      # la dirección, tal cual: sin añadirle nada de quien lo usa
+        for f in ("web/index.html", "web/app.js"):
+            for enlace in re.findall(r'<a [^>]*href="%s"[^>]*>' % re.escape(u), (raiz / f).read_text(encoding="utf-8")):
+                self.assertIn('target="_blank" rel="noopener noreferrer"', enlace)
 
     def test_carpetas_para_enviar(self):
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
@@ -3373,6 +3701,14 @@ class AppAndroid(unittest.TestCase):
                         self.assertRegex(c[n], rf"^ca-app-pub-\d{{16}}{signo}\d{{10}}$", f"{so}.{n}")
                     self.assertEqual("3940256099942544" in "".join(c.values()), donde is not d, so)
 
+    def test_la_app_de_iphone_abre_sin_codigos(self):
+        """Visto en el simulador: con el identificador de AdMob vacío, el SDK de Google cierra la app al abrirla. Sin códigos lleva el de ejemplo, y ningún anuncio."""
+        raiz = Path(__file__).resolve().parent.parent
+        ejemplo = json.loads((raiz / "herramientas" / "admob.json").read_text(encoding="utf-8"))["prueba"]["iphone"]["app"]
+        proyecto = (raiz / "ios/Nidus.xcodeproj/project.pbxproj").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'ADMOB_(\w+) = "(.*)";', proyecto), [("APP", ejemplo), ("BANNER", ""), ("COMPLETO", "")] * 2)
+        self.assertIn("for k in ('app','banner','completo') if d[k]", (raiz / ".github/workflows/apps.yml").read_text(encoding="utf-8"))
+
     def test_solo_se_firma_la_app_de_verdad(self):
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
         import apk
@@ -3565,11 +3901,12 @@ class IntegracionProblemas(unittest.TestCase):
         self.assertTrue(esperar(lambda: t.estado == "problemas", 20), (t.estado, t.detalle))
         self.assertIn("1 archivo necesita", t.detalle)
 
-        raro = os.fsencode(origen) + b"/ma\xf1ana"                           # un nombre antiguo que no es UTF-8
-        os.mkdir(raro)
-        with open(raro + b"/x", "w") as f:
-            f.write("ni se pierde")
-        self.assertTrue(esperar(lambda: any(p.is_file() and p.read_bytes() == b"ni se pierde" for p in esp.rglob("*")), 40), t.detalle)
+        if not sistema.MAC:                                                  # macOS no deja crear un nombre así
+            raro = os.fsencode(origen) + b"/ma\xf1ana"                           # un nombre antiguo que no es UTF-8
+            os.mkdir(raro)
+            with open(raro + b"/x", "w") as f:
+                f.write("ni se pierde")
+            self.assertTrue(esperar(lambda: any(p.is_file() and p.read_bytes() == b"ni se pierde" for p in esp.rglob("*")), 40), t.detalle)
 
         viva = t.observer
         for e in viva.emitters:                                              # uno de los hilos que vigilan muere en silencio
@@ -3674,6 +4011,50 @@ class CanalSeguro(unittest.TestCase):
             self.assertRaises(canal.ErrorCanal, s.recibir)
             s.cerrar()
             h.join(10)
+
+    def test_ningun_servidor_da_vales_de_sesion(self):
+        """En macOS, si el móvil se iba sin haberlos leído, la conexión se quedaba abierta y lo que enviaba a medias, sin borrar."""
+        cert, clave = canal.certificado()
+        self.assertEqual(canal.contexto_con(ssl.DER_cert_to_PEM_cert(cert), clave).num_tickets, 0)
+        self.assertEqual(canal._servidor()[0].num_tickets, 0)
+
+    def test_cerrar_no_quita_la_conexion_a_quien_esta_dentro(self):
+        """En macOS, cerrar la conexión desde otro hilo dejaba dormido a quien leía o escribía: la cierra el último en salir."""
+        class Red:
+            def __init__(self):
+                self.pasos, self.corte, self.dentro = [], threading.Event(), threading.Event()
+
+            def recv(self, _n):
+                self.dentro.set()
+                self.corte.wait(10)
+                time.sleep(0.05)
+                self.pasos.append("sale")
+                return b""
+
+            def sendall(self, _d):
+                self.recv(0)
+                raise BrokenPipeError
+
+            def shutdown(self, _como):
+                self.pasos.append("corta")
+                self.corte.set()
+
+            def close(self):
+                self.pasos.append("cierra")
+
+        for dentro in (lambda c: c._leer(1), lambda c: c.enviar({"t": "x"})):
+            red = Red()
+            c = canal.Canal(red, canal._cliente(), False)
+            c._tls = mock.Mock(**{"read.side_effect": ssl.SSLWantReadError, "write.side_effect": len})
+            h = threading.Thread(target=lambda c=c, f=dentro: self.assertRaises(OSError, f, c), daemon=True)
+            h.start()
+            self.assertTrue(red.dentro.wait(5))
+            c.cerrar()
+            h.join(5)
+            self.assertEqual([p for i, p in enumerate(red.pasos) if p not in red.pasos[:i]], ["corta", "sale", "cierra"])
+        red = Red()                             # sin nadie dentro, se cierra en el acto
+        canal.Canal(red, canal._cliente(), False).cerrar()
+        self.assertEqual(red.pasos, ["corta", "cierra"])
 
     def test_lo_que_venia_en_camino_no_vale_despues_de_cortar(self):
         c, s = self.par()
@@ -4089,7 +4470,7 @@ class ChatDirecto(DosNidus):
 
     def test_una_bajada_sin_camino_se_deja_a_medias(self):
         a, b, f, mid, recibidos = self._ofrecido(6_000_000)
-        antes, chat.REANUDAR = chat.REANUDAR, (0.01,) * 3
+        antes, chat.REANUDAR = chat.REANUDAR, (0.01,) * 6      # de sobra: si los dos llamaron a la vez, un corte anterior ya gastó alguno
         self.addCleanup(setattr, chat, "REANUDAR", antes)
         real, llamadas = self.beto.chat._trozo, []
 
@@ -4105,7 +4486,7 @@ class ChatDirecto(DosNidus):
         self.beto.chat.descargar(a, mid)
         self.assertTrue(esperar(lambda: self.beto.chat.errores_bajada.get(mid) == chat.CORTADA, 15, 0.02), self.beto.chat.errores_bajada)
         self.assertGreaterEqual(llamadas.count(chat.SIGUE), 2)
-        self.assertLessEqual(llamadas.count(chat.SIGUE), 3)
+        self.assertLessEqual(llamadas.count(chat.SIGUE), 6)
         self.assertGreater((recibidos / f".nidus-{mid}.parte").stat().st_size, 0)       # lo que ya bajó se queda para la próxima
 
     def test_parar_y_volver_a_pedir_no_mezcla(self):
@@ -4731,7 +5112,8 @@ class MovilVinculado(DosNidus):
         e = json.loads(d)
         self.assertEqual((e["movil"]["nombre"], e["destinos"][0]["id"]), ("Mi móvil", "pc"))
         completo = self.ana.estado()
-        self.assertEqual(set(completo) - set(e), {"carpeta"})      # la misma ventana no encuentra huecos; dónde está Nidus en el disco, solo en el PC
+        # la misma ventana no encuentra huecos: dónde está Nidus en el disco y traer los archivos de la nube son cosa del PC
+        self.assertEqual(set(completo) - set(e), {"carpeta", "traer"})
         # la nube, solo de las conectadas: «:local» daría el disco entero
         self.ana.motor.rc.llamar = lambda cmd, *a, **k: {"gdrive": {}} if cmd == "config/dump" else {"list": []}
         for n, si in (("gdrive", 200), (":local", 400), ("gdrive:x", 400), (":local,copy_links=true", 400), ("", 400)):

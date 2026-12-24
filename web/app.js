@@ -58,6 +58,7 @@ function segmentos(ruta) {
 const tituloTrabajo = t => t.solo && t.solo.length ? (t.solo.length <= 2 ? t.solo.join(' y ') : `${t.solo.slice(0, 2).join(', ')} y ${t.solo.length - 2} más`) : nombreDe(t.origen);
 
 const IC = {
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   check: '<path d="M20 6L9 17l-5-5"/>', subir: '<path d="M12 19V5M5 12l7-7 7 7"/>', bajar: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
   nube: '<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/>', pausa: '<path d="M9 5v14M15 5v14"/>',
   alerta: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
@@ -254,7 +255,7 @@ function pintar() {
   $('#ins-actividad').textContent = n || '';
   if (!enChat()) CH.st = E.chat;
   pintarInsigniaChat();
-  pintarHero(); pintarTrabajos(); pintarProblemas(); pintarEnviar(); pintarActividad(); pintarAjustes(); pintarEscritorio(); pintarMovil();
+  pintarHero(); pintarTraer(); pintarTrabajos(); pintarProblemas(); pintarOmitidos(); pintarEnviar(); pintarActividad(); pintarAjustes(); pintarEscritorio(); pintarMovil();
 }
 
 /* ---------- inicio */
@@ -270,8 +271,9 @@ function pintarHero() {
     sub = (ES_MOVIL ? 'Elígelo en el PC: discos, carpetas o archivos. ' : 'Elige discos, carpetas o archivos: ') + 'Nidus guardará una copia exacta en la nube y la mantendrá al día al instante.';
     acc = nubeMal ? `<button class="boton" data-accion="reconectar" data-nube="${esc(nubeMal)}">Reconectar «${esc(nubeMal)}»</button>` : '';
     acc += '<button class="boton primario" data-accion="proteger">Proteger ahora</button>';
+    if (!ES_MOVIL && !E.traer) { acc += `<button class="boton" data-accion="traer">${ico('nube')}Traer mis archivos de la nube</button>`; sub += ' ¿PC nuevo? Trae primero los que ya tenías en la nube.'; }
     if (nubeMal) sub += ` Antes, vuelve a conectar «${esc(nubeMal)}»: su sesión caducó.`;
-  } else if (g === 'al_dia') { tit = 'Todo está protegido'; sub = `Última comprobación ${hace(ult)} · ${ts.length} ${ts.length === 1 ? 'copia' : 'copias'}${ts.every(t => t.viva && t.viva[0] === 'activa') ? ' en vivo' : ''}`; }
+  } else if (g === 'al_dia') { const om = cuantosOmitidos(); tit = om ? 'Tu copia está al día' : 'Todo está protegido'; sub = `${om ? `Menos ${om === 1 ? 'un archivo que no se puede' : cifra(om) + ' archivos que no se pueden'} copiar: abajo tienes la razón. ` : ''}Última comprobación ${hace(ult)} · ${ts.length} ${ts.length === 1 ? 'copia' : 'copias'}${ts.every(t => t.viva && t.viva[0] === 'activa') ? ' en vivo' : ''}`; }
   else if (g === 'pausado') {
     tit = 'Copia en pausa';
     sub = E.pausa_hasta > 1e15 ? 'Hasta que la reanudes. Los cambios se subirán al reanudar.' : `Se reanuda sola ${enCuanto(E.pausa_hasta)}.`;
@@ -298,6 +300,23 @@ function pintarHero() {
   pon($('#hero'), `<div class="hero"><div class="circulo tono-${tono}">${ico(ic, anim)}</div><div><h1>${tit}</h1><p>${sub}</p></div><div class="acciones">${acc}</div></div>`);
 }
 
+/* PC nuevo: la copia que protegía el otro, en camino o ya aquí */
+function pintarTraer() {
+  const tr = E.traer;
+  if (!tr) return pon($('#traer'), '');
+  const p = (E.tareas.find(t => t.id === tr.tarea) || {}).progreso, x = pct(p), viva = tr.estado === 'trayendo';
+  const [ic, tit, sub] = viva ? ['bajar', 'Trayendo tus archivos de la nube…', tr.error ? `${esc(tr.error)} Nidus lo sigue intentando solo.` : p && p.total ? `${tam(p.bytes)} de ${tam(p.total)}${p.velocidad ? ' · ' + tam(p.velocidad) + '/s' : ''}${p.eta ? ' · quedan ' + dur(p.eta) : ''}` : 'Mirando qué hay en la nube…']
+    : tr.estado === 'listo' ? ['check', 'Tus archivos ya están aquí', 'Falta un paso: que Nidus los siga copiando desde este PC, en la misma carpeta de la nube. No se vuelve a subir nada.']
+      : ['alerta', 'Han llegado casi todos tus archivos', `Algunos no se pudieron traer: ${esc(tr.error)}`];
+  pon($('#traer'), `<div class="tarjeta"><div class="t-titulo">${ico(ic)} ${tit}</div><p class="suave">${sub}</p>
+    ${viva ? `<div class="barra ${x == null ? 'indef' : ''}"><i style="width:${x ?? 0}%"></i></div>` : ''}
+    <div class="t-destino">${ico('nube')} ${esc(tr.nube)} › ${esc(tr.espejo)}</div><div class="t-destino">${ico('carpeta')} ${esc(tr.destino)}</div>
+    ${viva ? '<p class="suave">Puedes usar el PC con normalidad. Si se apaga o se va internet, sigue solo.</p>' : ''}
+    <div class="fila-botones">${viva ? '<button class="boton chico" data-accion="traer-dejar">Cancelar</button>'
+      : `${tr.estado === 'listo' ? '' : '<button class="boton chico primario" data-accion="traer-otra-vez">Volver a intentarlo</button>'}
+         <button class="boton chico ${tr.estado === 'listo' ? 'primario' : ''}" data-accion="traer-seguir">Seguir con la copia en vivo</button><button class="boton chico" data-accion="traer-dejar">Ahora no</button>`}</div></div>`);
+}
+
 function pintarTrabajos() {
   if (!E.trabajos.length) return pon($('#trabajos'), `<div class="tarjeta vacio">${ico('carpeta')}<div>${ES_MOVIL ? 'Lo que protejas en el PC se verá aquí.' : 'Aún no proteges nada.'}</div></div>`);
   pon($('#trabajos'), E.trabajos.map(t => {
@@ -305,7 +324,7 @@ function pintarTrabajos() {
     const icono = t.solo.length && t.solo.every(s => /\.[^.]+$/.test(s)) ? 'archivo' : (/Datos PC$/.test(t.espejo) && !t.solo.length) || /^[A-Za-z]:\\?$/.test(t.origen) ? 'disco' : 'carpeta';
     const prog = p && /subiendo|revisando/.test(t.estado) ? `<div class="barra ${x == null ? 'indef' : ''}"><i style="width:${x ?? 0}%"></i></div>
       <div class="cifras"><span>${p.total ? `${tam(p.bytes)} / ${tam(p.total)}` : `${cifra(p.comprobados)} comparados`}</span>${p.velocidad ? `<span>${tam(p.velocidad)}/s</span>` : ''}${p.eta ? `<span>quedan ${dur(p.eta)}</span>` : ''}${p.archivos.length ? `<span>${esc(nombreDe(p.archivos[0]))}</span>` : ''}</div>` : '';
-    const detalle = t.detalle || (t.problemas ? `${t.problemas} archivo(s) necesitan atención (abajo)` : `Comprobada ${hace(t.ultimo_ok)}`);
+    const detalle = t.detalle || (t.omitidos && !t.problemas ? `Comprobada ${hace(t.ultimo_ok)} · ${cifra(t.omitidos)} omitido${t.omitidos > 1 ? 's' : ''} (abajo)` : t.problemas ? `${t.problemas} archivo(s) necesitan atención (abajo)` : `Comprobada ${hace(t.ultimo_ok)}`);
     const [viva, frase] = t.viva || ['', ''];   // el único sitio donde se dice cómo va la copia en vivo
     return `<div class="tarjeta trabajo"><div class="t-ico tono-${tono}">${ico(icono)}</div><div class="t-info">
       <div class="t-titulo">${esc(tituloTrabajo(t))}<span class="pill tono-${tono}">${etiqueta}</span></div>
@@ -325,12 +344,46 @@ const PROB = {
   danada: ['El disco no deja abrir este archivo', 'Su nombre sigue en la carpeta, pero el índice del disco está dañado ahí. Nidus lo aparta, conserva la copia de la nube y sigue con todo lo demás. Se arregla reparando el disco.'],
   otro: ['No se pudo copiar', 'Nidus lo reintentará solo.'], rescatado: ['Resuelto', ''],
 };
+/* Lo que no se puede copiar de ninguna manera: por qué, y qué haría falta */
+const OMITIDO = {
+  danada: ['El disco no deja abrirlos', 'Sus nombres siguen en la carpeta, pero esa parte del índice del disco está dañada y ningún programa puede abrirlos. Haría falta reparar o cambiar el disco.'],
+  lectura: ['El disco no deja leerlos', 'Están en una zona dañada. Nidus ya lo intentó y no insiste, para no dañar más el disco.'],
+  nombre: ['La nube no admite su nombre', 'Es demasiado largo o tiene algún carácter que esa nube no acepta. Cámbiale el nombre y se copiará solo.'],
+  grande: ['Pesan más de lo que admite la nube', 'Esa nube tiene un tamaño máximo por archivo. Guárdalos en otra nube o divídelos.'],
+  permiso: ['Tu usuario no puede leerlos', 'Pediste omitirlos. Si les das permiso de lectura, se copiarán solos.'],
+  bloqueado: ['Otro programa no los suelta', 'Llevan más de un día en uso. En cuanto ese programa los cierre, se copiarán solos.'],
+  cambiando: ['No paran de cambiar', 'Llevan más de un día escribiéndose sin pausa. En cuanto paren unos segundos, se copiarán solos.'],
+  otro: ['La nube los rechazó varias veces', 'Nidus lo intentó varias veces. Al ver los archivos sale el motivo exacto de cada uno.'],
+};
+const cuantosOmitidos = () => (E.omitidos || []).reduce((n, g) => n + g.n, 0);
+const enLaNube = g => !g.en_nube && !g.sin_copia ? '' : !g.sin_copia ? (g.n === 1 ? 'Su última copia está a salvo en la nube.' : `${g.en_nube < g.n ? cifra(g.en_nube) : 'Todos'} tienen su última copia a salvo en la nube.`)
+  : `${g.en_nube ? `${cifra(g.en_nube)} con copia en la nube y ` : ''}${cifra(g.sin_copia)} sin ninguna copia.`;
+function pintarOmitidos() {
+  const gs = E.omitidos || [];
+  pon($('#omitidos'), !gs.length ? '' : `<div class="tarjeta"><h3 style="margin:0 0 6px">${ico('info')} Omitidos (${cifra(cuantosOmitidos())})</h3>
+    <p class="suave">Nidus no puede copiarlos, así que los deja aparte y sigue con todo lo demás. No tienes que hacer nada: si un día se puede, los copia solo.</p>
+    <div class="lista">${gs.map(g => { const [razon, detalle] = OMITIDO[g.clase] || OMITIDO.otro, nube = enLaNube(g); return `<div class="item">${ico('archivo')}<div class="nombre" style="white-space:normal"><b>${razon} · ${cifra(g.n)}</b>
+      <small>${detalle}</small>${nube ? `<small class="${g.sin_copia ? 'sin-copia' : 'con-copia'}">${nube}</small>` : ''}</div>
+      <button class="boton chico" data-accion="omitidos" data-clase="${esc(g.clase)}">Ver archivos</button></div>`; }).join('')}</div></div>`);
+}
+async function verOmitidos(clase) {
+  const todos = (await api('omitidos')).lista.filter(p => p.clase === clase), [razon, detalle] = OMITIDO[clase] || OMITIDO.otro, MAX = 300;
+  todos.sort((a, b) => (a.en_nube === false ? 0 : 1) - (b.en_nube === false ? 0 : 1));   // primero, los que no tienen copia
+  const m = modal(`<h2>${razon}</h2><p class="suave">${detalle}</p><div class="lista rutas">${todos.slice(0, MAX).map(p => `<div class="item"><div class="nombre" style="white-space:normal"><b>${esc(nombreDe(p.ruta))}</b>
+      <small class="seleccionable">${esc(p.ruta)}</small>${p.en_nube == null ? '' : `<small class="${p.en_nube ? 'con-copia' : 'sin-copia'}">${p.en_nube ? 'Con copia en la nube' : 'Sin copia en la nube'}</small>`}${clase === 'otro' || clase === 'nombre' || clase === 'grande' ? `<small>${esc(p.error)}</small>` : ''}</div>
+      ${clase === 'lectura' && !ES_MOVIL ? `<button class="boton chico" data-accion="rescatar" data-r="${esc(p.ruta)}">Rescatar lo legible</button>` : clase === 'permiso' && !ES_MOVIL ? `<button class="boton chico" data-accion="admin" data-r="${esc(p.ruta)}">Copiar como administrador</button>` : ''}</div>`).join('')}</div>
+    ${todos.length > MAX ? `<p class="suave">Y ${cifra(todos.length - MAX)} más. El informe en PDF de «Inicio» los trae todos.</p>` : ''}
+    <div class="pie">${clase === 'lectura' ? '' : `<button class="boton" data-otra>${ico('refrescar')}Comprobar de nuevo</button>`}<button class="boton primario" data-cerrar>Cerrar</button></div>`);
+  const otra = $('[data-otra]', m);
+  $('[data-cerrar]', m).onclick = m.cerrar;
+  if (otra) otra.onclick = () => { m.cerrar(); api('problema/reintentar', { clase }).then(() => aviso('Comprobando…')).catch(e => aviso(e.message, 'error')); };
+}
 function pintarProblemas() {
   const ps = E.problemas;
   if (!ps.length) return pon($('#problemas'), '');
   pon($('#problemas'), `<div class="tarjeta"><div class="titulo-lista" style="margin:0 0 6px"><h3>${ico('alerta')} Archivos que necesitan atención (${ps.length})</h3>
     <button class="boton chico" data-accion="reintentar-todos">${ico('refrescar')}Reintentar todos</button></div>
-    <p class="suave">El resto de tus archivos ya está a salvo. Estos son los que Nidus no pudo copiar y cómo copiarlos.</p>
+    <p class="suave">El resto de tus archivos ya está a salvo. Con estos puedes ayudar tú; si no te importan, omítelos y Nidus no preguntará más.</p>
     <div class="lista">${ps.map(p => {
       const [motivo, ayuda] = PROB[p.clase] || PROB.otro, ocupado = !!p.estado;
       const acciones = ocupado ? '' : p.clase === 'lectura' ? `<button class="boton chico primario" data-accion="rescatar" data-r="${esc(p.ruta)}">${ico('escudo')}Rescatar lo legible</button>`
@@ -338,7 +391,7 @@ function pintarProblemas() {
         : p.clase === 'rescatado' ? '' : `<button class="boton chico" data-accion="reintentar" data-r="${esc(p.ruta)}">${p.clase === 'danada' ? 'Comprobar de nuevo' : 'Reintentar'}</button>`;
       return `<div class="item">${ico(p.clase === 'rescatado' ? 'check' : 'archivo')}<div class="nombre" style="white-space:normal"><b>${esc(nombreDe(p.ruta))}</b>
         <small class="seleccionable">${esc(p.ruta)}</small><small>${esc(p.detalle || motivo)}${!p.detalle && ayuda ? ' · ' + esc(ayuda) : ''}${ocupado ? ' …' : ''}</small></div>
-        ${acciones}<button class="boton chico icono" title="Quitar de la lista" data-accion="descartar" data-r="${esc(p.ruta)}">${ico('x')}</button></div>`;
+        ${acciones}<button class="boton chico icono" title="${p.clase === 'rescatado' ? 'Quitar de la lista' : 'Omitir'}" data-accion="descartar" data-r="${esc(p.ruta)}">${ico('x')}</button></div>`;
     }).join('')}</div></div>`);
 }
 
@@ -375,11 +428,15 @@ async function informe() {
   const filas = E.trabajos.map(t => `<tr><td><b>${esc(tituloTrabajo(t))}</b><br><small>${esc(t.origen)}${t.solo.length ? '<br>' + t.solo.map(esc).join(', ') : ''}</small></td>
     <td>${esc(t.nube)} › ${esc(t.espejo)}<br><small>Eliminados: ${esc(t.historial)}</small></td><td>${esc(meta(t.estado)[2])}<br><small>Comprobado ${hace(t.ultimo_ok)}</small></td></tr>`).join('');
   const nubes = NUBES.map(n => `<tr><td><b>${esc(n.nombre)}</b> · ${esc(tipoNube(n))}</td><td colspan="2">${n.espacio && n.espacio.total ? `${tam(n.espacio.usado)} usados de ${tam(n.espacio.total)} · ${tam(n.espacio.libre)} libres` : '—'}</td></tr>`).join('');
+  let omitidos = [];
+  try { omitidos = (await api('omitidos')).lista; } catch { /* sin la lista */ }
+  const omis = omitidos.map(p => `<li>${esc(p.ruta)} — ${(OMITIDO[p.clase] || OMITIDO.otro)[0]}${p.en_nube == null ? '' : p.en_nube ? ' · con copia en la nube' : ' · <b>sin copia en la nube</b>'}</li>`).join('');
   const probs = E.problemas.map(p => `<li>${esc(p.ruta)} — ${esc((PROB[p.clase] || PROB.otro)[0])}${p.detalle ? ' · ' + esc(p.detalle) : ''}</li>`).join('');
   $('#informe').innerHTML = `<h1>Informe de copia de seguridad</h1><p>${esc(E.equipo)} · ${esc(f)} · generado por Nidus</p>
     <h2>Lo que se protege</h2><table><tr><th>Qué</th><th>Dónde</th><th>Estado</th></tr>${filas || '<tr><td colspan="3">Nada todavía.</td></tr>'}</table>
     <h2>Nubes</h2><table>${nubes || '<tr><td>Sin nubes conectadas.</td></tr>'}</table>
-    <h2>Archivos que necesitan atención</h2>${probs ? `<ul>${probs}</ul>` : '<p>Ninguno: todo está copiado.</p>'}`;
+    <h2>Archivos que necesitan atención</h2>${probs ? `<ul>${probs}</ul>` : '<p>Ninguno.</p>'}
+    ${omis ? `<h2>Archivos omitidos: no se pueden copiar</h2><ul>${omis}</ul>` : ''}`;
   window.print();
 }
 
@@ -454,9 +511,45 @@ function elegirVarios(previos = [], titulo = 'Elige qué proteger', texto = 'Mar
   });
 }
 
-/* ---------- asistente «Proteger» */
-async function asistente() {
-  const st = { paso: 1, sel: [], nube: '', grupos: [], analisis: [], mio: false };
+/* ---------- PC nuevo: traer la copia del otro */
+async function traerDeLaNube() {
+  try { NUBES = (await api('nubes')).nubes; } catch (e) { return aviso(e.message, 'error'); }
+  if (!NUBES.length) {
+    if (!await conectarNube()) return;
+    NUBES = (await api('nubes')).nubes;
+  }
+  const m = modal('<div class="vacio">Buscando tus copias en la nube…</div>', true), fallos = [];
+  let hay = [];
+  const buscar = async () => {
+    fallos.length = 0;
+    hay = (await Promise.all(NUBES.map(n => api('nube/copias?' + q({ nube: n.nombre })).then(r => r.copias).catch(e => { fallos.push(`${n.nombre}: ${e.message}`); return []; })))).flat();
+    m.innerHTML = `<h2>¿Qué copia quieres traer?</h2><p class="suave">Estas son las copias completas que Nidus encuentra en tu nube. Traerlas no borra ni cambia nada allí.</p>
+      ${hay.length ? `<div class="lista caja-lista">${hay.map((c, i) => `<div class="item clic" data-m="copia" data-i="${i}">${ico('nube')}<div class="nombre"><b>${esc(c.espejo)}</b><small>${esc(c.nube)}</small></div></div>`).join('')}</div>` : '<div class="vacio">No encuentro ninguna copia hecha con Nidus.</div>'}
+      ${fallos.map(f => `<p class="nota">${esc(f)}</p>`).join('')}
+      <div class="fila-botones"><button class="boton" data-m="conectar">+ Conectar otra nube</button><button class="boton" data-m="otra">Está en otra carpeta…</button></div>
+      <div class="pie"><button class="boton" data-m="cerrar">Cancelar</button></div>`;
+  };
+  m.addEventListener('click', async e => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    if (b.dataset.m === 'cerrar') return m.cerrar();
+    if (b.dataset.m === 'otra') { m.cerrar(); return A['restaurar-otra'](); }
+    if (b.dataset.m === 'conectar') { if (await conectarNube()) { NUBES = (await api('nubes')).nubes; buscar(); } return; }
+    if (b.dataset.m !== 'copia') return;
+    const c = hay[b.dataset.i], en = await explorarModal({ titulo: '¿Dónde los dejamos en este PC?' });
+    if (!en) return;
+    // en un disco vacío, tal cual; en una carpeta con cosas, en una nueva, para no mezclarlas
+    const suyos = (await api('local?' + q({ ruta: en })).catch(() => ({ items: [] }))).items.filter(i => !/^(lost\+found|System Volume Information|\$RECYCLE\.BIN)$/.test(i.nombre));
+    const destino = suyos.length ? en.replace(/[\\/]$/, '') + (en.includes('\\') ? '\\' : '/') + 'Mis archivos' : en;
+    if (!await confirmar('Traer mis archivos', `Se copiará <b>${esc(c.nube)} › ${esc(c.espejo)}</b> en <b>${esc(destino)}</b>. No se borra nada de lo que ya tengas ahí. Puede tardar bastante: si el PC se apaga, sigue solo al encenderlo.`, 'Traer')) return;
+    try { await api('traer', { nube: c.nube, espejo: c.espejo, historial: c.historial, destino }); m.cerrar(); location.hash = 'inicio'; refrescar(); }
+    catch (er) { aviso(er.message, 'error'); }
+  });
+  buscar();
+}
+
+/* ---------- asistente «Proteger» (`ya`: lo que se trajo de la nube, para seguir con la misma copia) */
+async function asistente(ya) {
+  const st = { paso: ya ? 3 : 1, sel: [], nube: ya ? ya.nube : '', grupos: ya ? [{ origen: ya.destino, solo: [], espejo: ya.espejo, historial: ya.historial }] : [], analisis: [], mio: !!ya };
   const m = modal('<div class="vacio">Cargando…</div>', true);
   let raices = [], vivo = null, turno = 0;
   try { raices = (await api('local?ruta=')).items.filter(r => r.ruta !== '/'); NUBES = (await api('nubes')).nubes; }
@@ -478,7 +571,8 @@ async function asistente() {
     return `<div class="barra verde"><i style="width:${x}%"></i></div><div class="cifras">
       <span>En tu PC: <b>${tam(l.bytes)}</b> (${cifra(l.count)} archivos)</span><span>Ya en la nube: <b>${tam(n.bytes)}</b> (${cifra(n.count)})</span>
       <span>Falta subir: <b>≈ ${tam(falta)}</b></span></div>
-      ${n.bytes > 2 * l.bytes && n.count > 20 ? `<div class="nota">${ico('alerta')} En la nube hay bastante más que en tu PC. Lo que aquí falte pasará a «Eliminados y versiones». Si es un disco nuevo o vacío, descarga antes tu copia (Restaurar).</div>` : ''}
+      ${ya && n.count > l.count ? `<div class="nota">${ico('alerta')} Aquí faltan <b>${cifra(n.count - l.count)}</b> archivos que sí están en la nube. Si sigues, allí pasarán a «Eliminados y versiones» (no se borran).</div>`
+        : n.bytes > 2 * l.bytes && n.count > 20 ? `<div class="nota">${ico('alerta')} En la nube hay bastante más que en tu PC. Lo que aquí falte pasará a «Eliminados y versiones». Si es un disco nuevo o vacío, descarga antes tu copia (Restaurar).</div>` : ''}
       ${a.libre != null ? `<div class="${cabe ? 'suave' : 'nota'}" style="font-size:13px;margin-top:4px">${cabe ? `${ico('check')} Cabe: quedan ${tam(a.libre)} libres en la nube.` : `${ico('alerta')} No cabe: faltan ${tam(falta - a.libre)} de espacio. Libera espacio o combina varias nubes (Nubes → Combinar).`}</div>` : ''}`;
   }
 
@@ -512,8 +606,9 @@ async function asistente() {
           <details><summary>Cambiar las carpetas de la nube</summary><p></p>
             <label class="campo">Copia exacta<input data-espejo="${i}" value="${esc(g.espejo)}"></label>
             <label class="campo">Eliminados y versiones<input data-historial="${i}" value="${esc(g.historial)}"></label></details></div>`).join('')}
+        ${ya ? `<div class="nota">${ico('alerta')} <b>¿El PC de antes sigue usando Nidus?</b> Quita allí este respaldo primero: si no, los dos cambiarían la misma copia.</div>` : ''}
         <p class="suave">No hace falta esperar al cálculo. La primera copia trabaja despacio y con prioridad baja para que no notes nada. Los enlaces simbólicos no se copian: protege también la carpeta a la que llevan.</p>
-        <div class="pie"><button class="boton" data-m="atras">Atrás</button><button class="boton primario" data-m="crear" ${falta ? 'disabled' : ''}>${ico('check')}Proteger</button></div>`;
+        <div class="pie">${ya ? '<button class="boton" data-m="cerrar">Cancelar</button>' : '<button class="boton" data-m="atras">Atrás</button>'}<button class="boton primario" data-m="crear" ${falta ? 'disabled' : ''}>${ico('check')}Proteger</button></div>`;
     }
   }
   vivo = setInterval(() => { if (st.paso === 3) st.grupos.forEach((g, i) => { const d = $(`[data-analisis="${i}"]`, m); if (d) d.innerHTML = analisisHtml(i); }); }, 1500);
@@ -556,6 +651,7 @@ async function asistente() {
     pintarA();
   });
   pintarA();
+  if (ya) st.analisis = [await api('analizar', { origen: ya.destino, solo: [], nube: ya.nube, espejo: ya.espejo }).then(r => r.id).catch(() => null)];
 }
 
 /* ---------- nubes */
@@ -787,7 +883,7 @@ async function cargarRecuperar() {
   try { NUBES = (await api('nubes')).nubes; } catch (e) { fallo = e.message; }
   if (!ES_MOVIL) pon($('#lista-restaurar'), `<div class="lista">${(E ? E.trabajos : []).map(t => `<div class="item">${ico('nube')}<div class="nombre"><b>${esc(tituloTrabajo(t))}</b><small>${esc(t.nube)} › ${esc(t.espejo)}</small></div>
       <button class="boton chico primario" data-accion="restaurar" data-n="${esc(t.nube)}" data-r="${esc(t.espejo)}">Restaurar…</button></div>`).join('')}
-    </div><div class="fila-botones"><button class="boton" data-accion="restaurar-otra">${ico('nube')}Elegir otra carpeta de la nube…</button></div>`);
+    </div><div class="fila-botones"><button class="boton" data-accion="restaurar-otra">${ico('nube')}Elegir otra carpeta de la nube…</button>${E && E.traer ? '' : `<button class="boton" data-accion="traer">${ico('bajar')}Traer la copia de otro PC</button>`}</div>`);
   if (!EXP.nube && NUBES.length) EXP.nube = NUBES[0].nombre;
   if (EXP.nube) explorar(EXP.nube, EXP.ruta); else pon($('#explorador'), fallo ? `<div class="vacio">${esc(fallo)}</div>` : `<div class="vacio">Conecta una nube${ES_MOVIL ? ' en el PC' : ''} para explorarla.</div>`);
 }
@@ -1078,6 +1174,7 @@ function pintarAjustes() {
   if (sel) sel.onchange = () => api('ajustes', { revision_horas: +sel.value }).then(() => { if (AJ) AJ.revision_horas = +sel.value; aviso('Guardado', 'ok'); });
   const mo = E.motor;
   pon($('#motor-info'), `<h3>Acerca de</h3><div class="lista"><div class="item"><div class="nombre">Creado por Qhero<small><a href="https://qhero.net" target="_blank" rel="noopener noreferrer">qhero.net</a> · © 2026 Qhero · software libre (GPL-3.0)</small></div><div class="fila"><button class="boton chico" data-accion="legal">Aviso legal</button><button class="boton chico" data-accion="licencias">Licencias</button></div></div><div class="item"><div class="nombre">Nidus ${esc(E.version || '')}<small>Gratis y de código abierto. Cómo quitarlo del todo: en la Ayuda.</small></div></div>
+    <div class="item"><div class="nombre">¿Algo falla?<small>Cuéntalo en la página de contacto de Qhero. Nidus no envía nada por su cuenta.</small></div><a class="boton chico" href="https://qhero.net/contactanos/" target="_blank" rel="noopener noreferrer">Reportar un error</a></div>
     <div class="item"><div class="nombre">Motor: rclone ${esc(mo.version || '')}<small>${esc({ listo: 'Funcionando', descargando: 'Descargando…', iniciando: 'Iniciando…', error: mo.detalle, parado: 'Parado' }[mo.estado] || mo.estado)}</small></div></div>
     ${mo.config ? `<div class="item"><div class="nombre">Configuración de nubes<small class="seleccionable">${esc(mo.config)}</small></div></div>` : ''}</div>`);
 }
@@ -1149,6 +1246,14 @@ const A = {
   legal: () => verTexto('Aviso legal y privacidad', 'legal.txt'),
   licencias: () => verTexto('Licencias de terceros', 'licencias.txt'),
   proteger: () => asistente(),
+  traer: () => traerDeLaNube(),
+  'traer-seguir': () => asistente(E.traer),
+  'traer-otra-vez': async () => { const { nube, espejo, historial, destino } = E.traer; try { await api('traer', { nube, espejo, historial, destino }); refrescar(); } catch (e) { aviso(e.message, 'error'); } },
+  'traer-dejar': async () => {
+    const viva = E.traer.estado === 'trayendo';
+    if (await confirmar(viva ? 'Dejar de traer' : 'Ahora no', viva ? 'Lo que ya ha bajado se queda en este PC. Si vuelves a empezar en la misma carpeta, sigue donde quedó.' : 'Tus archivos se quedan en este PC, pero lo que cambies no se copiará a la nube hasta que los protejas.', viva ? 'Dejar de traer' : 'Entendido', viva))
+      api('traer/dejar', {}).then(refrescar).catch(e => aviso(e.message, 'error'));
+  },
   informe: () => informe(),
   reanudar: () => api('pausa', { minutos: 0 }).then(refrescar),
   pausar: () => elegirPausa(),
@@ -1165,6 +1270,7 @@ const A = {
       api('problema/rescatar', { ruta: b.dataset.r }).catch(e => aviso(e.message, 'error'));
   },
   admin: b => { aviso('Introduce tu contraseña en la ventana del sistema…'); api('problema/admin', { ruta: b.dataset.r }).catch(e => aviso(e.message, 'error')); },
+  omitidos: b => verOmitidos(b.dataset.clase).catch(e => aviso(e.message, 'error')),
   descartar: b => api('problema/descartar', { ruta: b.dataset.r }).then(refrescar),
   conectar: () => conectarNube(),
   combinar: () => combinar(),

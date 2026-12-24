@@ -56,9 +56,13 @@ folder and then «Nidus.apk». It installs on top and nothing is lost.
 - It is not on Google Play or the App Store yet. Until then, your own PC gives you the Android app when
   you link it, and on iPhone you use the web page, without notifications or «Share».
 
-## What has been tested (2026-12-22)
+## What has been tested (2026-12-24)
 
 In an Android 16 emulator: linking, the eight sections, downloading, uploading, sharing, notifications, the back button, the dark theme, the PC
 turned off, a change of address and unlinking from both sides. In another one with Android 10 (with an old built-in browser): the notice to
 update it, linking, rotating, sharing long texts, downloading a 250 MB file, the PC turned off, a change of address and a failure of the key store.
-**Not tested:** a real phone, Android 11 to 15 and iPhone.
+In emulators with Android 13, 15 and 16, with the app your PC gives you and with the store one: linking, going through the sections, receiving a file
+from the PC, donating only from its button, the test ads where they belong (store app only) and unlinking. In Android 11, the notice to update the built-in browser.
+In a simulated iPhone 17: linking, the sections, receiving a file from the PC (and retrying on its own a download that gets cut),
+donating only from its button, the test ads where they belong and unlinking.
+**Not tested:** a real phone, and Android 12 and 14.

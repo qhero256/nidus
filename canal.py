@@ -7,6 +7,7 @@
 - Clave del escritorio remoto: SPAKE2+ (RFC 9383) sobre edwards25519. La clave nunca viaja, y quien escuche o suplante
   a uno de los dos no se lleva nada con lo que probar claves en su casa: cada intento pasa por el otro equipo.
 """
+import contextlib
 import functools
 import hashlib
 import hmac
@@ -127,6 +128,8 @@ def contexto_con(cert_pem, clave_pem, lado=ssl.PROTOCOL_TLS_SERVER):
     c = ssl.SSLContext(lado)
     if lado == ssl.PROTOCOL_TLS_CLIENT:
         c.check_hostname, c.verify_mode = False, ssl.CERT_NONE
+    else:                   # sin reanudar sesiones: cada conexión se identifica entera. Y si el otro se va sin leer sus vales, macOS no se entera
+        c.num_tickets = 0
     f, ruta = tempfile.mkstemp(dir="/dev/shm" if sys.platform == "linux" and os.path.isdir("/dev/shm") else None)   # mkstemp: solo su dueño lo lee
     try:
         with os.fdopen(f, "w") as a:
@@ -142,7 +145,6 @@ def _servidor():
     cert, clave = certificado()
     c = contexto_con(ssl.DER_cert_to_PEM_cert(cert), clave)
     c.minimum_version = ssl.TLSVersion.TLSv1_3
-    c.num_tickets = 0   # sin reanudar sesiones: cada conexión se identifica entera
     return c, hashlib.sha256(cert).digest()
 
 
@@ -164,6 +166,7 @@ class Canal:
         self._ent, self._sal = ssl.MemoryBIO(), ssl.MemoryBIO()
         self._tls = ctx.wrap_bio(self._ent, self._sal, server_side=servidor)
         self._tls_libre, self._turno = threading.Lock(), threading.Lock()
+        self._cuenta, self._dentro = threading.Lock(), 0     # hilos que están leyendo o escribiendo en la red ahora mismo
         self._buf = bytearray()
         self.abierto, self.cortado = True, False      # cortado: lo cerró este lado, y lo que quedara por leer ya no vale
         self.clave = self.para = ""
@@ -172,7 +175,8 @@ class Canal:
         self.en_uso = lambda: None    # lo llama cada latido: por internet, mantiene vivo el túnel
 
     def _meter(self):
-        d = self.sock.recv(65536)
+        with self._en_la_red():
+            d = self.sock.recv(65536)
         if not d:
             raise ConnectionError("El otro equipo cerró la conexión.")
         with self._tls_libre:
@@ -186,7 +190,8 @@ class Canal:
             except ssl.SSLWantReadError:
                 falta = True
             if self._sal.pending:
-                self.sock.sendall(self._sal.read())
+                with self._en_la_red():
+                    self.sock.sendall(self._sal.read())
             if not falta:
                 return
             self._meter()
@@ -206,7 +211,8 @@ class Canal:
                     with self._tls_libre:
                         n = self._tls.write(trama[:262144])
                         cifrado = self._sal.read()
-                    self.sock.sendall(cifrado)
+                    with self._en_la_red():
+                        self.sock.sendall(cifrado)
                     trama = trama[n:]
             except (OSError, ValueError):
                 self._soltar()   # una trama a medias estropea todo lo que venga detrás (lo ya recibido aún se puede leer)
@@ -254,13 +260,36 @@ class Canal:
         self.cortado = True
         self._soltar()
 
+    @contextlib.contextmanager
+    def _en_la_red(self):
+        with self._cuenta:
+            self._dentro += 1
+        try:
+            yield
+        finally:
+            with self._cuenta:
+                self._dentro -= 1
+                ultimo = not self._dentro and not self.abierto
+            if ultimo:
+                self._cerrar_sock()
+
     def _soltar(self):
-        self.abierto = False
-        for f in (lambda: self.sock.shutdown(socket.SHUT_RDWR), self.sock.close):
-            try:
-                f()
-            except OSError:
-                pass
+        """Corta la conexión. Si otro hilo está dentro, la cierra él al salir: en macOS, cerrarla por debajo lo dejaba dormido."""
+        with self._cuenta:
+            self.abierto = False
+            nadie = not self._dentro
+        try:
+            self.sock.shutdown(socket.SHUT_RDWR)      # despierta a quien lea o escriba
+        except OSError:
+            pass
+        if nadie:
+            self._cerrar_sock()
+
+    def _cerrar_sock(self):
+        try:
+            self.sock.close()
+        except OSError:
+            pass
 
     def latir(self):
         """Un latido cada 30 s mientras siga abierto: así cada lado nota enseguida si el otro desapareció."""

@@ -33,6 +33,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import deque
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -56,16 +57,18 @@ VELOCIDADES = {  # subida limitada; las descargas (restaurar) van a toda velocid
 }
 ESPERA_CALMA = 8        # s sin cambios antes de subir un lote
 ESPERA_MAX = 60         # s máximos acumulando cambios
-MAX_CARPETAS = 40       # más carpetas tocadas que esto → una sincronización del ancestro común
-MAX_SUELTAS = 400       # lo mismo cuando no tienen ninguna carpeta común (sería comparar todo el respaldo)
+MAX_CARPETAS = 40       # con más carpetas tocadas que esto se mira si compensa una sola sincronización del ancestro común…
+POR_CADA_UNA = 10       # …y solo compensa si no tiene más de estas carpetas por cada una tocada (en Drive, medido: 3,6 s cada suelta)
 MAX_PROBLEMAS = 5000    # archivos con problemas que se recuerdan (cada uno se aparta con una regla de rclone)
 MAX_EVENTOS = 5000      # más eventos pendientes que esto → revisión completa
 ARRANQUE_ESPERA = 180   # s tras arrancar antes de la revisión completa (no competir con el arranque)
 PERIODICO_MIN = 60      # min entre revisiones si no se puede vigilar en vivo
 REINTENTOS = 5          # reintentos automáticos de un archivo con problemas (cada 10 min como mínimo)
+SIN_REMEDIO = "danada", "nombre", "grande"     # repetirlo daría lo mismo hasta que cambie el archivo, su nombre o el disco
 RESCATE_TROZO, RESCATE_FINO = 1024 * 1024, 64 * 1024
 RESCATE_MAX_MALO = 64 * 1024 * 1024   # si hay más ilegible que esto, el rescate se detiene (no castigar el disco)
 NO_PISAR = {"UpdateOlder": True}   # al restaurar, si tu archivo es más reciente, se conserva el tuyo
+INTENTOS_TRAER = 5      # al traer una copia entera, las veces que se repite sola si algún archivo falla
 CUPO = 1048576          # carpetas que Nidus pide a Linux poder vigilar a la vez
 SIN_RED = "Sin internet: la copia está en pausa. Nidus lo mira cada pocos segundos y sigue solo en cuanto vuelva."
 # Dónde contesta cada nube. Solo se abre y se cierra la conexión, sin enviar nada, para saber si hay internet.
@@ -73,6 +76,7 @@ SERVIDORES = {"drive": "www.googleapis.com", "onedrive": "graph.microsoft.com", 
               "mega": "g.api.mega.co.nz", "pcloud": "api.pcloud.com", "box": "api.box.com"}
 GRAVEDAD = ["al_dia", "pausado", "pendiente", "revisando", "subiendo", "preparando", "problemas",
             "sin_conexion", "desconectado", "error", "reconectar"]
+TERMINADO = "al_dia", "problemas"       # no queda nada por subir (lo que no se pudo leer está apuntado aparte y no se olvida al cerrar)
 
 
 class RcError(Exception):
@@ -217,11 +221,12 @@ def enviable(rel):
             rel = padre(rel)
 
 
-def planificar(sucias, arboles, borradas, movidas, existe):
+def planificar(sucias, arboles, borradas, movidas, existe, caben=lambda rel, tope: True):
     """Convierte los eventos acumulados en el mínimo de operaciones.
 
     sucias: carpetas con archivos cambiados · arboles: carpetas nuevas (recursivo)
     borradas: carpetas borradas · movidas: [(origen, destino, es_carpeta)] · existe(rel) -> bool
+    caben(rel, tope): ¿tiene esa carpeta, con todo lo de dentro, `tope` carpetas o menos?
     """
     sucias, arboles, borradas, ops = set(sucias), set(arboles), set(borradas), []
     for a, b, es_dir in movidas:
@@ -246,8 +251,8 @@ def planificar(sucias, arboles, borradas, movidas, existe):
     vivas = (arboles | borradas) - faltan          # borradas y recreadas → subir enteras
     arb = superiores([r for r in vivas if not dentro(r, archivar)])
     sus = {r for r in sucias if r not in faltan and not dentro(r, archivar) and not dentro(r, arb)}
-    # sin carpeta común, lo contrario de ir una a una es comparar el respaldo entero: compensa mucho más tarde
-    if len(sus) > (MAX_CARPETAS if comun(sus) else MAX_SUELTAS):
+    # la carpeta común puede ser casi todo el disco: compararla entera por unas pocas dejaría esperando horas a lo demás
+    if len(sus) > MAX_CARPETAS and caben(comun(sus), len(sus) * POR_CADA_UNA):
         arb, sus = superiores(arb + [comun(sus)]), set()
     return ops + [("arbol", r) for r in arb] + [("carpeta", r) for r in sorted(sus)]
 
@@ -337,9 +342,21 @@ def amable(msg):
             "motor": "El motor todavía se está iniciando. Espera unos segundos."}.get(clasificar(msg), msg[:300])
 
 
+def sin_sitio(msg):
+    m = en_comun(msg).lower()
+    return "no space left" in m or "not enough space" in m
+
+
+NOMBRE_MALO = re.compile(r"\b(?:file ?name|name|path)_? ?(?:is )?_?too_? ?long|(?:invalid|illegal) (?:characters?|(?:file ?)?name|byte sequence)|malformed_path|"
+                         r"item_name_(?:invalid|too_long)|volume label syntax is incorrect")
+MUY_GRANDE = re.compile(r"(?:file|entity|upload|object)(?: is)? too large|exceeds (?:the )?(?:maximum|max|limit)|max(?:imum)? (?:file|upload|object) size")
+
+
 def clase_archivo(err):
     """Por qué no se pudo copiar un archivo concreto."""
-    m = en_comun(err).lower()
+    m = en_comun(err)
+    ruta = RUTA_ERROR.search(m)
+    m = (m.replace(ruta.group(1), "") if ruta else m).lower()   # el nombre del archivo no es la razón
     if "entrada dañada" not in m and any(s in m for s in ("input/output error", "i/o error", "i/o device error", "cyclic redundancy", "data error",
                                                           "bad sector", "corrupted and unreadable")):
         return "lectura"
@@ -351,7 +368,25 @@ def clase_archivo(err):
         return "bloqueado"
     if any(s in m for s in ("being updated", "size changed", "modified", "changed while")):
         return "cambiando"
-    return "otro"
+    return "nombre" if NOMBRE_MALO.search(m) else "grande" if MUY_GRANDE.search(m) else "otro"
+
+
+def omitido(p):
+    """¿Ya se intentó todo (o lo decidió el usuario)? Se deja aparte con su razón, sin pedir nada. Si un día se puede, se copia solo."""
+    if p["clase"] == "rescatado" or p["estado"]:
+        return False
+    return bool(p.get("omitido") or p.get("agotado") or p["clase"] in SIN_REMEDIO
+                or (p["clase"] in ("bloqueado", "cambiando") and time.time() - p.get("desde", p["hora"]) > 86400))   # un día entero en uso
+
+
+def igual_en_la_nube(x, firma):
+    """¿La copia de la nube es este mismo archivo, sin cambios? Tamaño y fecha, como rclone (hay nubes que solo guardan segundos)."""
+    m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d+))?(Z|[+-]\d\d:\d\d)$", x.get("ModTime") or "")
+    if not m or not firma or x.get("Size") != firma[1]:
+        return False
+    seg = int(datetime.fromisoformat(m[1] + m[3].replace("Z", "+00:00")).timestamp())
+    nano = int((m[2] or "0").ljust(9, "0")[:9])
+    return firma[0] // 10 ** 9 == seg if not nano else abs(firma[0] - seg * 10 ** 9 - nano) < 10 ** 6
 
 
 def sin_enlace(ruta, raiz, real):
@@ -858,6 +893,23 @@ class Trabajo:
             out.append((self.base_local, False))   # archivos sueltos: su carpeta, sin entrar en subcarpetas
         return out
 
+    def caben(self, rel, tope):
+        """¿Tiene la carpeta `rel` como mucho `tope` carpetas dentro, a cualquier profundidad? Deja de leer el disco en cuanto se pasa."""
+        pila, vivas = [rel], set(self.entradas_vivas())
+        while pila:
+            r = pila.pop()
+            try:
+                with os.scandir(larga(self.local(r))) as it:
+                    dentro_de_r = [f"{r}/{e.name}" if r else e.name for e in it if e.is_dir(follow_symlinks=False)]
+            except OSError:
+                continue
+            dentro_de_r = [x for x in dentro_de_r if (r or not self.c["solo"] or x in vivas) and not self.excl(x)]
+            tope -= len(dentro_de_r)
+            if tope < 0:
+                return False
+            pila += dentro_de_r
+        return True
+
     def pendientes(self):
         return len(self.sucias) + len(self.arboles) + len(self.borradas) + len(self.movidas)
 
@@ -907,7 +959,7 @@ class Trabajo:
                 self._vaciar()
                 self.arboles.add("")
                 self.primer = self.ultimo = ahora
-            if self.estado in ("al_dia", "problemas"):
+            if self.estado in TERMINADO:
                 self.fijar("pendiente", "Cambios detectados, se subirán en unos segundos")
 
     def listo_para_lote(self, ahora):
@@ -963,6 +1015,7 @@ class Motor:
         self.inicio = time.time()
         self.espera_arranque = ARRANQUE_ESPERA
         self.tareas = {}
+        self._trayendo, self._traer_luego = None, 0.0
         self.oauth = {}
         self._oauth_proc = self._oauth_hilo = None
         self.espacio = {}
@@ -1440,7 +1493,7 @@ class Motor:
                     t.forzar = True
             else:
                 self._comprobar_cupo(t, ahora)
-                if t.vivo and not t.limite and t.estado == "al_dia" and not t.pendientes() and t.c.get("al_dia_hasta"):
+                if t.vivo and not t.limite and t.estado in TERMINADO and not t.pendientes() and t.c.get("al_dia_hasta"):
                     self._marcar_al_dia(t, ahora)   # se escribe como mucho cada 6 h
 
     def montar(self, tid):
@@ -1458,7 +1511,7 @@ class Motor:
         cambio = False
         for t in self.trabajos:
             # (si acaba de volver un disco, aún no se ha mirado qué cambió en él: que lo busque el próximo arranque)
-            if (t.vivo and not t.limite and not t.perdidos and t.estado == "al_dia" and not t.pendientes() and not t.ocupado
+            if (t.vivo and not t.limite and not t.perdidos and t.estado in TERMINADO and not t.pendientes() and not t.ocupado
                     and set(t.conectadas()) <= set(t.montadas)):
                 self._ausencias(t)   # el sistema puede haber desmontado ya alguno de sus discos
                 t.c["al_dia_hasta"] = time.time()
@@ -1845,11 +1898,12 @@ class Motor:
     def _apuntar(self, t, ruta, error):
         if ruta not in self.problemas and len(self.problemas) >= MAX_PROBLEMAS:
             return
-        p = self.problemas.setdefault(ruta, {"ruta": ruta, "intentos": 0, "estado": "", "detalle": ""})
-        p.update(self._fallo_de(ruta, error), trabajo=t.c["id"], detalle=p["detalle"] if p["estado"] else "")
-        if p["clase"] == "lectura":
-            self._avisar("lectura-" + ruta, "Nidus · archivo ilegible",
-                         f"No se pudo leer «{os.path.basename(ruta)}» (¿sector dañado?). Ábrelo en Nidus para rescatarlo.")
+        p = self.problemas.setdefault(ruta, {"ruta": ruta, "intentos": 0, "estado": "", "detalle": "", "desde": time.time()})
+        fallo = self._fallo_de(ruta, error)
+        if (fallo["clase"], fallo["firma"]) != (p.get("clase"), p.get("firma")):   # otra versión u otra razón: se vuelve a intentar todo
+            p.pop("agotado", None)
+            p.pop("en_nube", None)
+        p.update(fallo, trabajo=t.c["id"], detalle=p["detalle"] if p["estado"] else "")
 
     @staticmethod
     def _fallo_de(ruta, error):
@@ -1858,7 +1912,8 @@ class Motor:
         return {"error": error[:300], "clase": clase, "hora": time.time(), "firma": None if cerrado else firma(ruta)}
 
     def _con_problemas(self, t):
-        return sum(1 for p in list(self.problemas.values()) if p["trabajo"] == t.c["id"] and p["clase"] != "rescatado")
+        """Los que piden algo al usuario o aún se están intentando; los omitidos ya no."""
+        return sum(1 for p in list(self.problemas.values()) if p["trabajo"] == t.c["id"] and p["clase"] != "rescatado" and not omitido(p))
 
     def _cerrar(self, t):
         """Fin de un lote o de una revisión: «al día», o lo que quede por hacer o por atender."""
@@ -1919,6 +1974,7 @@ class Motor:
     def _lote(self, t):
         self._empezar(t)
         t.ocupado = True   # antes de tomar los cambios: si ahora empieza una revisión, sabrá que esto iba a la vez
+        hasta = t.al_dia_pendiente   # antes de tomarlos: lo que encontró esa búsqueda va entero en este lote
         lote, ops, fallidas, error, grupo = t.tomar(), None, [], None, "v-" + t.c["id"]
         try:
             if not self._origen_ok(t):
@@ -1926,7 +1982,7 @@ class Motor:
             vivas = set(t.entradas_vivas())
             vale = lambda r: not r or not t.c["solo"] or r.split("/")[0] in vivas  # noqa: E731
             lote = (*({r for r in c if vale(r)} for c in lote[:3]), [m for m in lote[3] if vale(m[0]) and vale(m[1])])
-            ops = planificar(*lote, existe=lambda r: existe_dir(t.local(r)))
+            ops = planificar(*lote, existe=lambda r: existe_dir(t.local(r)), caben=t.caben)
             t.fijar("subiendo", "Subiendo cambios…")
             self._reiniciar_stats(grupo)
             antes = t.conectadas()
@@ -1954,9 +2010,10 @@ class Motor:
                 t.pronto = t.pronto or time.time() + 3600
             t.ocupado = False
             self._cerrar(t)
-            if t.estado == "al_dia" and t.al_dia_pendiente:   # lo cambiado con Nidus cerrado ya está subido
-                self._marcar_al_dia(t, t.al_dia_pendiente, guardar=True)
-                t.al_dia_pendiente = 0.0
+            if hasta and not t.mal and not t.revisando:   # lo que encontró la búsqueda ya está subido, aunque haya llegado algo más
+                self._marcar_al_dia(t, hasta)
+                if t.al_dia_pendiente == hasta:
+                    t.al_dia_pendiente = 0.0
         except Exception as e:   # lo que quedó sin hacer vuelve a la cola: los cambios no se pierden
             t.devolver(lote if ops is None else lote_de(fallidas + ops))
             if isinstance(e, Cancelado):
@@ -2063,8 +2120,11 @@ class Motor:
 
     def _vuelta_revision(self):
         self._vigilar_discos()
+        if self.rc.estado == "listo" and any(x["estado"] == "en_curso" for x in list(self.tareas.values())):
+            self.estado_tareas()   # con la ventana cerrada nadie pregunta, y rclone olvida el resultado al cabo de una hora
         if self.pausado() or self.rc.estado != "listo":
             return
+        self._protegido(self._seguir_trayendo)
         ahora = time.time()
         for t in list(self.trabajos):
             if not t.c.get("activo", True) or ahora < t.reintento or t.estado == "desconectado" or t.revisando:
@@ -2088,15 +2148,50 @@ class Motor:
 
     def _reparar(self):
         self._reintentar_problemas(auto=True)
+        self._mirar_en_la_nube()
         self._rescate_solo()
 
     # ---------- archivos con problemas: buscar la manera de copiarlos
     def _trabajo_de(self, p):
         return next((t for t in self.trabajos if t.c["id"] == p["trabajo"]), None)
 
-    def _reintentar_problemas(self, auto, ruta=None):
+    def _mirar_en_la_nube(self):
+        """De lo que falla, ¿qué hay ya en la nube? Si es el mismo archivo sin cambios, no hay nada que copiar: deja la lista. De lo que
+        se omite, se apunta si queda alguna copia, y solo se avisa de lo que no la tiene."""
+        carpetas = {}
+        for r, p in list(self.problemas.items()):
+            t = self._trabajo_de(p)
+            if t and "en_nube" not in p and not p["estado"] and p["clase"] != "rescatado":
+                carpetas.setdefault((t, padre(t.rel(r))), []).append((r, p))
+        for (t, carpeta), suyos in list(carpetas.items())[:60]:
+            try:
+                hay = {x["Name"]: x for x in self.rc.llamar("operations/list", fs=self._remotos(t)[0], remote=carpeta, timeout=600,
+                                                            opt={"noMimeType": True}).get("list") or []}
+            except RcError as e:
+                if not no_encontrado(e):
+                    break   # sin nube: a la próxima
+                hay = {}
+            for r, p in suyos:
+                x = hay.get(posixpath.basename(t.rel(r)))
+                if x and not x.get("IsDir") and igual_en_la_nube(x, firma(r)):
+                    self.problemas.pop(r, None)
+                else:
+                    p["en_nube"] = bool(x)
+        solos = sum(1 for p in list(self.problemas.values()) if omitido(p) and p.get("en_nube") is False and not p.get("avisado") and not p.get("omitido"))
+        if solos:
+            for p in list(self.problemas.values()):
+                if omitido(p) and p.get("en_nube") is False:
+                    p["avisado"] = True
+            sistema.notificar("Nidus · archivos omitidos", f"{solos} archivo{'s no se pueden' if solos > 1 else ' no se puede'} copiar y no "
+                         f"tiene{'n' if solos > 1 else ''} copia en la nube. Abre Nidus para ver por qué.")
+        if carpetas or solos:
+            self.guardar()
+
+    def _reintentar_problemas(self, auto, ruta=None, clase=None):
         for r, p in list(self.problemas.items()):
             if (ruta and r != ruta) or p.get("estado") or p["clase"] == "rescatado":
+                continue
+            if not auto and not ruta and (not omitido(p) if clase else omitido(p)) or (clase and p["clase"] != clase):
                 continue
             if p["clase"] == "danada" or r in self.rc.danadas:   # solo se comprueba si el usuario lo pide
                 if auto:
@@ -2105,7 +2200,7 @@ class Motor:
                     p["hora"] = time.time()
                     continue
                 self.rc.danadas.pop(r, None)
-            if auto and (p["clase"] == "lectura" or p["intentos"] >= REINTENTOS or time.time() - p["hora"] < 300
+            if auto and (p["clase"] in ("lectura", *SIN_REMEDIO) or p.get("omitido") or p["intentos"] >= REINTENTOS or time.time() - p["hora"] < 300
                          or (not p["firma"] and not se_lee(r))):
                 continue   # ilegibles: que lo pida el usuario (no castigar el disco); sin permiso o en uso: en cuanto se pueda abrir
             self._copiar_uno(r, p)
@@ -2138,10 +2233,16 @@ class Motor:
             if isinstance(e, Cancelado):
                 p["estado"] = ""
                 return
+            if clasificar(str(e)) in GENERALES:   # falla la nube o internet, no el archivo: no cuenta como intento suyo
+                p.update(estado="", hora=time.time())
+                return
             p.update(self._fallo_de(ruta, str(e)), intentos=p["intentos"] + 1, estado="")
+            if p["intentos"] >= REINTENTOS and p["clase"] != "permiso":   # el permiso lo puede dar el usuario
+                p["agotado"] = True
 
-    def reintentar(self, ruta=None):
-        threading.Thread(target=self._reintentar_problemas, args=(False, ruta), daemon=True).start()
+    def reintentar(self, ruta=None, clase=None):
+        """Un archivo, todos los omitidos por una misma razón o, sin nada, los que piden atención."""
+        threading.Thread(target=self._reintentar_problemas, args=(False, ruta, clase), daemon=True).start()
 
     def _subir_flujo(self, p, abrir_lectura, etiqueta):
         """Sube un archivo leyéndolo con abrir_lectura() → (escribir_en, terminar). Antes guarda la versión de la nube."""
@@ -2195,14 +2296,15 @@ class Motor:
         tiene una copia no se toca: puede estar entera, y la rescatada llevaría ceros (ese caso lo decide el usuario)."""
         for ruta, p in list(self.problemas.items()):
             t = self._trabajo_de(p)
-            if p["clase"] != "lectura" or p.get("estado") or not t or not os.path.isfile(ruta):
+            if p["clase"] != "lectura" or p.get("estado") or omitido(p) or not t or not os.path.isfile(ruta):
                 continue
             hechos = self.cfg.setdefault("rescates", {})
             marca = str(os.stat(ruta).st_mtime_ns)
             if hechos.get(ruta) == marca:
+                p["agotado"] = True
                 continue
             if self.rc.llamar("operations/stat", fs=self._remotos(t)[0], remote=t.rel(ruta)).get("item"):
-                p["detalle"] = "El disco no deja leerlo, pero en la nube hay una copia anterior y se conserva."
+                p["agotado"] = p["en_nube"] = True
                 continue
             hechos[ruta] = marca
             while len(hechos) > 2000:
@@ -2246,7 +2348,17 @@ class Motor:
         threading.Thread(target=self._subir_flujo, args=(p, leer, "copiando"), daemon=True).start()
 
     def descartar_problema(self, ruta):
-        self.problemas.pop(ruta, None)
+        """El usuario no quiere que se le pregunte más por él: se omite para siempre (o, si ya está resuelto, deja la lista)."""
+        p = self.problemas.get(ruta)
+        if p and p["clase"] == "rescatado":
+            self.problemas.pop(ruta, None)
+        elif p:
+            p["omitido"] = True
+        self.guardar()
+
+    def omitidos(self):
+        return [{"ruta": p["ruta"], "clase": p["clase"], "en_nube": p.get("en_nube"), "error": p["error"].removeprefix("entrada dañada: ")}
+                for p in sorted(list(self.problemas.values()), key=lambda p: p["ruta"]) if omitido(p)]
 
     # ---------- elegir qué proteger y calcular antes de empezar
     def carpetas_existentes(self, nube):
@@ -2403,6 +2515,10 @@ class Motor:
             if t.c["nube"] == nube and (choque(espejo, solo, e, s) or choque(historial, solo, h, s) or dentro(espejo, [h])
                                         or dentro(h, [espejo]) or dentro(historial, [e]) or dentro(e, [historial])):
                 raise ValueError("Esas carpetas de la nube ya las usa otro respaldo.")
+        if ruta_l((self.cfg.get("traer") or {}).get("destino", "")) == ruta_l(origen):
+            if self.cfg["traer"]["estado"] == "trayendo":
+                raise ValueError("Todavía se están trayendo los archivos de la nube a esa carpeta. Espera a que acabe o cancélalo.")
+            del self.cfg["traer"]
         c = {"id": secrets.token_hex(4), "origen": origen, "solo": solo, "nube": nube, "espejo": espejo,
              "historial": historial, "activo": True, "creado": time.time(), "ultima_revision": 0,
              "dispositivo": sistema.dispositivo_de(origen),
@@ -2727,6 +2843,80 @@ class Motor:
         return self.transferir(f"Restaurar «{ruta or nube}» en {destino}", "sync/copy", srcFs=unir(nube + ":", ruta),
                                dstFs=destino, createEmptySrcDirs=True, _config=NO_PISAR)
 
+    # ---------- PC nuevo: traer lo que protegía el otro y seguir con la misma copia
+    def copias(self, nube):
+        """Las copias completas que hay en esa nube («Mi PC …/Datos PC»), cada una con su carpeta de eliminados."""
+        def carpetas(ruta):
+            r = self.rc.llamar("operations/list", fs=nube + ":", remote=ruta, timeout=60,
+                               opt={"dirsOnly": True, "noModTime": True, "noMimeType": True})
+            return sorted(x["Name"] for x in r.get("list") or [])
+        hay = []
+        try:
+            for pc in carpetas(""):
+                if not pc.startswith("Mi PC ") and pc != self.cfg["equipo"]:
+                    continue
+                dentro_de = carpetas(pc)
+                for c in dentro_de:
+                    if c == "Datos PC" or c.startswith("Datos PC - "):
+                        cola = c[len("Datos PC"):]
+                        eliminados = "Respaldo" + cola if "Respaldo" + cola in dentro_de and f"Respaldo PC{cola}" not in dentro_de else "Respaldo PC" + cola
+                        hay.append({"nube": nube, "espejo": f"{pc}/{c}", "historial": f"{pc}/{eliminados}"})
+        except RcError as e:
+            raise ValueError("No se pudo mirar qué hay en la nube: " + amable(str(e))) from None
+        return hay
+
+    def traer(self, nube, espejo, historial, destino):
+        """Trae esa copia entera a este PC. Puede durar días: se apunta para seguir sola pase lo que pase (`_seguir_trayendo`)."""
+        destino = os.path.abspath(destino)
+        if (self.cfg.get("traer") or {}).get("estado") == "trayendo":
+            raise ValueError("Ya se están trayendo archivos de la nube. Espera a que acabe o cancélalo.")
+        self._sin_claves(destino)
+        for t in self.trabajos:
+            if choque(ruta_l(destino), [], ruta_l(t.c["origen"]), t.c["solo"]) or (t.c["nube"] == nube and choque(espejo, [], t.c["espejo"], t.c["solo"])):
+                raise ValueError(f"Esa carpeta o esa copia ya se usa en «{t.c['origen']}». Para recuperar algo suyo, usa «Restaurar».")
+        os.makedirs(destino, exist_ok=True)
+        with self.lock:
+            self.cfg["traer"] = {"nube": nube, "espejo": espejo, "historial": historial, "destino": destino, "estado": "trayendo",
+                                 "error": "", "fallos": 0, "dispositivo": sistema.dispositivo_de(destino)}
+            self.guardar()
+        self._trayendo, self._traer_luego = None, 0.0
+        self._seguir_trayendo()
+
+    def _seguir_trayendo(self):
+        """Si Nidus se reinicia, el disco se va o la nube falla, sigue solo: lo que ya está aquí no se vuelve a bajar."""
+        tr = self.cfg.get("traer")
+        if not tr or tr["estado"] != "trayendo" or time.time() < self._traer_luego:
+            return
+        tarea = self.tareas.get(self._trayendo)
+        if tarea is None:
+            cual = sistema.identidad(tr["dispositivo"] or {})
+            if not os.path.isdir(tr["destino"]) or cual and sistema.identidad(sistema.dispositivo_de(tr["destino"])) != cual:
+                tr["error"] = "No encuentro el disco donde se estaban dejando. En cuanto vuelva, sigo."
+                return
+            tr["error"] = ""
+            self._trayendo = self.restaurar(tr["nube"], tr["espejo"], tr["destino"])
+        elif tarea["estado"] != "en_curso":
+            self._trayendo = None
+            if tarea["estado"] == "ok":
+                tr["estado"] = "listo"
+                sistema.notificar("Nidus · tus archivos ya están aquí", "Abre Nidus para seguir con la copia en vivo desde este PC.")
+            else:
+                tr["fallos"] += 1
+                tr["error"] = ("No queda sitio en el disco de este PC. Libera espacio o elige otro." if sin_sitio(tarea["error"])
+                               else amable(tarea["error"]))
+                self._traer_luego = time.time() + min(60 * tr["fallos"], 900)
+                if tr["fallos"] >= INTENTOS_TRAER and clasificar(tarea["error"]) not in ("sin_conexion", "ritmo", "reconectar", "motor"):
+                    tr["estado"] = "incompleto"
+            self.guardar()
+
+    def dejar_de_traer(self):
+        """Cancelar, o quitar el aviso cuando ya acabó. Lo que ya bajó se queda en el PC."""
+        with self.lock:
+            tr, jid, self._trayendo = self.cfg.pop("traer", None), self._trayendo, None
+            self.guardar()
+        if tr and jid and tr["estado"] == "trayendo":
+            self.cancelar_tarea(jid)
+
     def descargar(self, nube, ruta, es_dir, destino):
         nombre = posixpath.basename(ruta.rstrip("/")) or nube
         if es_dir:
@@ -2750,13 +2940,15 @@ class Motor:
                                srcRemote=nombre, dstFs=f"{nube}:{ruta}", dstRemote=nombre, _config=cfg)
 
     def cancelar_tarea(self, jid):
+        if int(jid) == self._trayendo:      # si no, a la vuelta siguiente se pondría otra vez a traer
+            return self.dejar_de_traer()
         self.rc.llamar("job/stop", jobid=int(jid))
 
     def estado_tareas(self):
         ahora = time.time()
         for jid, t in list(self.tareas.items()):
             if t["estado"] != "en_curso":
-                if ahora - t["inicio"] > 6 * 3600:
+                if ahora - t.setdefault("fin", ahora) > 6 * 3600:   # desde que acabó: una de siete horas se borraba sin que nadie la viera
                     self.tareas.pop(jid, None)
                 continue
             try:
@@ -2766,6 +2958,8 @@ class Motor:
                     t["estado"] = "ok" if s.get("success") else "error"
                     t["error"] = s.get("error", "")
             except RcError as e:
+                if self.rc.vivo() and "motor no disponible" in str(e):
+                    continue               # tardó en contestar: sigue trabajando
                 t["estado"], t["error"] = "error", str(e)[:300]
         return sorted(self.tareas.values(), key=lambda x: -x["inicio"])
 
@@ -2778,6 +2972,7 @@ class Motor:
                 self.ftp_proc.wait(5)   # que suelte el puerto, por si se vuelve a activar
             except subprocess.TimeoutExpired:
                 self.ftp_proc.kill()
+                self.ftp_proc.wait()
         self.ftp_proc, self.ftp_error = None, ""
         f = self.cfg["ftp"]
         if carpeta is not None:
@@ -2846,7 +3041,16 @@ class Motor:
         return "activa", "Copia en vivo activa"
 
     def estado(self):
-        problemas = list(self.problemas.values())   # copia: otros hilos los cambian mientras tanto
+        problemas, grupos, omite = [], {}, {}
+        for p in list(self.problemas.values()):   # copia: otros hilos los cambian mientras tanto
+            if not omitido(p):
+                problemas.append(p)
+                continue
+            g = grupos.setdefault(p["clase"], {"clase": p["clase"], "n": 0, "en_nube": 0, "sin_copia": 0})
+            g["n"] += 1
+            g["en_nube"] += p.get("en_nube") is True
+            g["sin_copia"] += p.get("en_nube") is False
+            omite[p["trabajo"]] = omite.get(p["trabajo"], 0) + 1
         trabajos = []
         for t in list(self.trabajos):
             estado = t.estado
@@ -2863,7 +3067,7 @@ class Motor:
                     pass
             trabajos.append({**t.c, "estado": estado, "detalle": t.detalle, "ultimo_ok": t.ultimo_ok, "vivo": t.vivo,
                              "viva": self.copia_viva(t, estado), "ampliar": t.limite and cupo_ampliable(), "nota": t.nota, "pendientes": t.pendientes(), "progreso": prog,
-                             "problemas": con_problemas})
+                             "problemas": con_problemas, "omitidos": omite.get(t.c["id"], 0)})
         peor = max((x["estado"] for x in trabajos), key=GRAVEDAD.index, default="sin_trabajos")
         if self.rc.estado in ("descargando", "iniciando", "error"):
             peor = "preparando" if self.rc.estado != "error" else "error"
@@ -2872,7 +3076,9 @@ class Motor:
             "motor": {"estado": self.rc.estado, "detalle": self.rc.detalle, "version": self.rc.version,
                       "config": str(self.rc.conf)},
             "problemas": [dict(p) for p in sorted(problemas, key=lambda p: -p["hora"])[:100]],
+            "omitidos": sorted(grupos.values(), key=lambda g: -g["n"]),
             "analisis": {k: {c: v for c, v in list(a.items()) if not c.startswith("_")} for k, a in list(self.analisis.items())},
             "oauth": {k: dict(v) for k, v in list(self.oauth.items())}, "nubes_estado": dict(self.nubes_estado),
             "velocidad": self.cfg["velocidad"], "equipo": self.cfg["equipo"],
+            "traer": {**{k: v for k, v in self.cfg["traer"].items() if k != "dispositivo"}, "tarea": self._trayendo} if self.cfg.get("traer") else None,
         }

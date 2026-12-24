@@ -37,7 +37,17 @@ struct Vincular: View {
     let aviso: String?
     let abrir: () -> Void
     @State private var nombre = Datos.nombre.isEmpty ? (UIDevice.current.userInterfaceIdiom == .pad ? "Mi iPad" : "Mi iPhone") : Datos.nombre
-    @State private var hallados = [Pc](), buscando = true, ocupado = false, error = ""
+    @State private var hallados = [Pc]()
+    @State private var buscando = true
+    @State private var ocupado = false
+    @State private var error = ""
+
+    init(direccion: String, codigo: String, aviso: String?, abrir: @escaping () -> Void) {
+        _direccion = State(initialValue: direccion)
+        _codigo = State(initialValue: codigo)
+        self.aviso = aviso
+        self.abrir = abrir
+    }
 
     var body: some View {
         Pantalla(titulo: "Vincula este móvil", explicacion: aviso ?? "En el PC, abre Nidus y entra en «Tu móvil». Pulsa «Vincular un móvil» y escribe aquí lo que sale. Los dos tenéis que estar en la misma wifi.") {
@@ -52,6 +62,7 @@ struct Vincular: View {
             Boton(ocupado ? "Vinculando…" : "Vincular", primario: true) { Task { await vincular() } }.disabled(ocupado).padding(.top, 6)
             if !error.isEmpty { Text(error).foregroundStyle(.red).accessibilityIdentifier("error") }
             if Datos.vinculado { Boton("Volver a «\(Datos.pc)»", abrir) }
+            Boton("Reportar un error") { UIApplication.shared.open(URL(string: "https://qhero.net/contactanos/")!) }
             Text("Hazlo en la wifi de tu casa o en una de confianza. © 2026 Qhero · qhero.net").font(.footnote).foregroundStyle(.secondary)
         }
         .task {         // se para sola al salir de esta pantalla
@@ -92,6 +103,8 @@ struct Vincular: View {
 struct SinPc: View {
     let abrir: () -> Void, otro: () -> Void
     @State private var nota = "Buscándolo en la red…"
+
+    init(abrir: @escaping () -> Void, otro: @escaping () -> Void) { self.abrir = abrir; self.otro = otro }
 
     var body: some View {
         Pantalla(titulo: "No llego a tu PC", explicacion: "Mira que «\(Datos.pc)» esté encendido, con Nidus abierto, y que los dos estéis en la misma wifi (o en tu VPN).") {

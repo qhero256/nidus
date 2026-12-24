@@ -54,9 +54,13 @@ carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.
 - Todavía no está en Google Play ni en el App Store. Mientras tanto, la app de Android te la da tu
   propio PC al vincular, y en iPhone se usa la página, sin avisos ni «Compartir».
 
-## Qué está probado (2026-12-22)
+## Qué está probado (2026-12-24)
 
 En un emulador con Android 16: vincular, las ocho secciones, bajar, subir, compartir, avisos, botón atrás, tema oscuro, PC apagado, cambio
 de dirección y desvincular por los dos lados. En otro con Android 10 (con un navegador interno antiguo): el aviso de actualizarlo, vincular,
 girar, compartir textos largos, bajar un archivo de 250 MB, PC apagado, cambio de dirección y un fallo del almacén de claves.
-**Sin probar:** un teléfono real, Android 11 a 15 y el iPhone.
+En emuladores con Android 13, 15 y 16, con la app que da el PC y con la de la tienda: vincular, recorrer las secciones, recibir un archivo del PC,
+donar solo desde su botón, los anuncios de prueba donde toca (solo la de la tienda) y desvincular. En Android 11, el aviso de actualizar el navegador interno.
+En un iPhone 17 simulado: vincular, las secciones, recibir un archivo del PC (y repetir solo una bajada que se corta), donar solo desde
+su botón, los anuncios de prueba donde toca y desvincular.
+**Sin probar:** un teléfono real y Android 12 y 14.

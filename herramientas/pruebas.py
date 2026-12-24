@@ -29,9 +29,15 @@ def trozos(clases):
     return [p for _, p in sorted(salen, key=lambda t: -t[0])]
 
 
+# Se sale como sale Nidus (os._exit): si no, un hilo que siga dentro de OpenSSL cierra Python de golpe al acabar (medido: 2 de 100; así, 0 de 100)
+CORRER = ("import os, sys, unittest\n"
+          "bien = unittest.main(module=None, argv=['pruebas', *sys.argv[1:]], exit=False).result.wasSuccessful()\n"
+          "sys.stdout.flush(); sys.stderr.flush(); os._exit(not bien)")
+
+
 def una(pruebas):
     with tempfile.TemporaryDirectory(prefix="nidus-pruebas-") as t:
-        return subprocess.run([sys.executable, "-X", "faulthandler", "-B", "-m", "unittest", *pruebas], cwd="tests", capture_output=True, text=True,
+        return subprocess.run([sys.executable, "-X", "faulthandler", "-B", "-c", CORRER, *pruebas], cwd="tests", capture_output=True, text=True,
                               env={**os.environ, "TMPDIR": t, "PYTHONDONTWRITEBYTECODE": "1"})
 
 

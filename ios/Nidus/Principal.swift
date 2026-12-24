@@ -13,7 +13,7 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
     private var web: WKWebView?, mirando: NSKeyValueObservation?, renovar: Timer?
     private var fallo = false, comprobando = false, delante = true
     private var cargada = "", caida = -100.0, dudosa = -100.0       // la dirección que se enseña; última vez que se cerró el navegador interno y que el PC pidió vincular
-    private var bajados = [ObjectIdentifier: URL]()
+    private var bajados = [ObjectIdentifier: URL](), repetida: URL?     // dónde se deja cada descarga; la que ya se pidió por segunda vez, o rechazó el PC
     private var pendiente: URL?                             // enlace que llegó antes de estar lista
 
     // MARK: vida
@@ -26,7 +26,6 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
             view.addSubview(v)
             NSLayoutConstraint.activate([v.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor), v.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)])
         }
-        view.keyboardLayoutGuide.usesBottomSafeArea = true
         NSLayoutConstraint.activate([franja.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor), raiz.topAnchor.constraint(equalTo: franja.bottomAnchor),
                                      raiz.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor)])
         anuncios = Anuncios(self, franja) { [weak self] in await self?.libre() }
@@ -239,6 +238,7 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
     /// En «Archivos → En mi iPhone → Nidus», sin pisar nada.
     func download(_ d: WKDownload, decideDestinationUsing r: URLResponse, suggestedFilename s: String, completionHandler: @escaping @MainActor @Sendable (URL?) -> Void) {
         guard (r as? HTTPURLResponse)?.statusCode == 200, let c = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            repetida = d.originalRequest?.url
             completionHandler(nil)
             return decir("Tu PC ya no tiene ese archivo preparado. Pídelo otra vez.")
         }
@@ -251,6 +251,7 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
             u = c.appendingPathComponent("\(base.isEmpty ? "archivo" : base) (\(i))" + (ext.isEmpty ? "" : ".\(ext)"))
         }
         bajados[ObjectIdentifier(d)] = u
+        repetida = nil
         completionHandler(u)
     }
 
@@ -259,7 +260,17 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
     }
 
     func download(_ d: WKDownload, didFailWithError e: Error, resumeData: Data?) {
-        guard let u = bajados.removeValue(forKey: ObjectIdentifier(d)) else { return }
+        guard let u = bajados.removeValue(forKey: ObjectIdentifier(d)) else {
+            // no llegó a empezar (p. ej. la conexión que iba a usar acababa de cerrarse): se pide otra vez, una sola
+            guard let p = d.originalRequest, repetida != p.url else {
+                repetida = nil
+                return decir("No se pudo empezar la descarga. Prueba otra vez.")       // si ya se ha dicho por qué, no sale otro aviso
+            }
+            repetida = p.url
+            return DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+                self?.web?.startDownload(using: p) { $0.delegate = self }
+            }
+        }
         try? FileManager.default.removeItem(at: u)
         decir("Se cortó la descarga de «\(u.lastPathComponent)». Deja la app abierta hasta que termine y prueba otra vez.")
     }

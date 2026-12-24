@@ -28,6 +28,7 @@
 	<key>NSLocalNetworkUsageDescription</key><string>Nidus busca tu PC en esta wifi y habla solo con él.</string>
 	<key>NSCameraUsageDescription</key><string>Para hacer una foto y enviársela a tu PC, solo cuando tú lo eliges.</string>
 	<key>NSMicrophoneUsageDescription</key><string>Para grabar un vídeo con sonido y enviárselo a tu PC, solo cuando tú lo eliges.</string>
+	<!-- Sin uno con esta forma, el programa de Google cierra la app al abrirla. Sin códigos propios vale el de ejemplo de Google: no se pide ningún anuncio. -->
 	<key>GADApplicationIdentifier</key><string>$(ADMOB_APP)</string>
 	<key>AdMobBanner</key><string>$(ADMOB_BANNER)</string>
 	<key>AdMobCompleto</key><string>$(ADMOB_COMPLETO)</string>

@@ -297,7 +297,9 @@ def texto_estado(e):
     if activos and activos[0].get("progreso") and activos[0]["progreso"]["total"]:
         p = activos[0]["progreso"]
         return f"Subiendo… {int(100 * p['bytes'] / max(p['total'], 1))} %"
-    textos = {"al_dia": f"Todo protegido · {hace(max((t['ultimo_ok'] for t in e['trabajos']), default=0))}",
+    omitidos = sum(g["n"] for g in e.get("omitidos", ()))
+    todo = "Todo protegido" if not omitidos else f"Al día, con {omitidos} archivo{'s' if omitidos > 1 else ''} omitido{'s' if omitidos > 1 else ''}"
+    textos = {"al_dia": f"{todo} · {hace(max((t['ultimo_ok'] for t in e['trabajos']), default=0))}",
               "pendiente": "Cambios detectados", "revisando": "Comprobando la copia…", "subiendo": "Subiendo cambios…",
               "preparando": "Preparando…", "reconectar": "Hay que reconectar una nube", "sin_conexion": "Sin internet: copia en pausa",
               "desconectado": "Disco desconectado", "problemas": "Algunos archivos necesitan atención", "error": "Necesita tu atención"}

@@ -25,6 +25,7 @@
     <a href="#ayuda" data-sec="ayuda" class="solo-pc"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Ayuda</a>
   </nav>
   <button class="apoyar" data-accion="apoyar"><svg class="ico" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>Apoyar a Qhero</button>
+  <a class="reportar" href="https://qhero.net/contactanos/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24"><path d="M8 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM12 9v10M8 12H3M21 12h-5M8 8L4.5 5.5M16 8l3.5-2.5M8 16l-3.5 2.5M16 16l3.5 2.5M9.5 5.5a2.6 2.6 0 0 1 5 0"/></svg>Reportar un error</a>
   <div class="mini" id="mini"></div>
   <div class="autor">© 2026 <a href="https://qhero.net" target="_blank" rel="noopener noreferrer">Qhero · qhero.net</a><br><a data-accion="legal">Aviso legal y privacidad</a></div>
 </aside>
@@ -32,9 +33,11 @@
 <main>
   <section id="inicio" class="seccion">
     <div id="hero"></div>
+    <div id="traer"></div>
     <div class="titulo-lista"><h2>Lo que estás protegiendo</h2><div class="fila-botones solo-pc" style="margin:0"><button class="boton" data-accion="informe" title="Guardar un informe en PDF"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Informe PDF</button><button class="boton primario" data-accion="proteger">+ Proteger discos, carpetas o archivos</button></div></div>
     <div id="trabajos"></div>
     <div id="problemas"></div>
+    <div id="omitidos"></div>
   </section>
 
   <section id="nubes" class="seccion">
@@ -122,10 +125,10 @@
     <div class="tarjeta faq">
       <details open><summary>¿Cómo funciona la copia?</summary><p>Nidus mantiene en la nube una <b>copia exacta</b> (espejo) de lo que eliges: un disco o partición entera, carpetas o archivos sueltos (puedes elegir varios a la vez). Cada vez que creas, cambias o borras algo, lo sube en segundos. Lo que borras y las versiones anteriores de lo que cambias no se pierden: van a la carpeta de <b>eliminados y versiones</b>, con la fecha en el nombre. Si borras esa carpeta en la nube, Nidus la vuelve a crear.</p></details>
       <details><summary>Ya había subido archivos antes. ¿Se repetirán?</summary><p>No. Antes de empezar, Nidus calcula cuánto hay en tu PC, cuánto ya está en la nube y cuánto falta, y te dice si cabe. Luego compara archivo por archivo y sube solo lo que falta o cambió.</p></details>
-      <details><summary>¿Qué pasa si un archivo no se puede copiar?</summary><p>Aparece en Inicio con el motivo y la solución. Si estaba cambiando o lo usaba otro programa, Nidus lo reintenta solo. Si el disco no puede leerlo (sector dañado), puedes <b>rescatar lo legible</b>: se lee una sola vez y lo ilegible se rellena con ceros. Si tu usuario no tiene permiso, puedes <b>copiarlo como administrador</b>. Los <b>enlaces simbólicos</b> no se copian ni salen en la lista: protege también la carpeta o el archivo al que llevan.</p></details>
+      <details><summary>¿Qué pasa si un archivo no se puede copiar?</summary><p>La copia sigue con todo lo demás. Si se puede arreglar, Nidus lo reintenta solo o te dice en Inicio qué hacer. Si no hay manera (el disco no lo deja abrir, la nube no admite su nombre o su tamaño…), lo pone en <b>Omitidos</b>, con la razón y si ya tenías una copia en la nube. No vuelve a preguntarte y, si un día se puede, lo copia solo. Si el disco no puede leerlo entero (sector dañado), rescata <b>lo legible</b>: se lee una sola vez y lo ilegible se rellena con ceros. Si tu usuario no tiene permiso, puedes <b>copiarlo como administrador</b>. Los <b>enlaces simbólicos</b> no se copian ni salen en la lista: protege también la carpeta o el archivo al que llevan.</p></details>
       <details><summary>¿Se nota en mi PC o en mi internet?</summary><p>No debería. Nidus trabaja con la prioridad más baja de disco y procesador, sube solo lo que cambia y limita su velocidad (puedes ajustarla). Si necesitas toda tu conexión, pausa la copia desde el icono junto al reloj.</p></details>
-      <details><summary>Mi disco tiene sectores dañados</summary><p>Nidus lee cada archivo una sola vez y no insiste si el disco falla: te avisa en Inicio de qué archivos no pudo leer y sigue con el resto. Si el disco se desconecta, no toca nada en la nube.</p></details>
-      <details><summary>¿Cómo recupero mis archivos en un PC nuevo?</summary><p>Instala Nidus, conecta la misma nube y ve a <b>Recuperar → Restaurar una copia completa</b>. Elige dónde dejarla y listo.</p></details>
+      <details><summary>Mi disco tiene sectores dañados</summary><p>Nidus lee cada archivo una sola vez y no insiste si el disco falla: aparta los que no pudo leer (en Inicio, <b>Omitidos</b>) y sigue con el resto. Si el disco se desconecta, no toca nada en la nube.</p></details>
+      <details><summary>¿Cómo recupero mis archivos en un PC nuevo?</summary><p>Instala Nidus y, en Inicio, pulsa <b>Traer mis archivos de la nube</b>. Elige la copia y dónde dejarla: si el PC se apaga a mitad, sigue solo. Al acabar, pulsa <b>Seguir con la copia en vivo</b> y Nidus continúa en la misma carpeta de la nube, sin volver a subirlo todo. Antes, quita el respaldo en el PC viejo si aún lo usas.</p></details>
       <details><summary>¿Puedo tener un informe de lo que está copiado?</summary><p>En Inicio, pulsa <b>Informe PDF</b> y elige «Guardar como PDF» (o «Imprimir en un archivo») en la ventana que aparece.</p></details>
       <details><summary>¿Qué es «Combinar nubes»?</summary><p>Une varias cuentas (por ejemplo dos Google Drive y un OneDrive) en una sola nube cuyo espacio es la suma de todas. Cada archivo nuevo va a la que tenga más espacio libre.</p></details>
       <details><summary>¿Cómo envío archivos a alguien en otro país?</summary><p>Los dos necesitáis Nidus con <b>Por internet (Nidus Conecta)</b> activado. Pásale tu <b>usuario completo</b> (algo como <code>@ana#ybndrfg8</code>), o pide el suyo, y añádelo como contacto: Nidus lo encuentra y comprueba con una firma que de verdad es su equipo. También vale el <b>enlace de contacto</b>. Si alguien ocupa tu código en el directorio, Nidus te avisa y te da uno nuevo, y tus contactos te siguen encontrando. Al enviar, a la otra persona le aparece un aviso para aceptar o rechazar. Los archivos van cifrados de PC a PC y no se guardan en ningún servidor; si no hay camino directo, pasan por uno de paso que no puede leerlos. Si estáis en la misma red, Nidus lo detecta y lo envía por la red local, que es más rápido.</p></details>
@@ -140,6 +143,8 @@
         <p><b>macOS:</b> doble clic en <code>Desinstalar.command</code>, en la carpeta de Nidus.</p>
         <p><b>Linux:</b> abre una terminal en la carpeta de Nidus y escribe <code>./Nidus.sh --desinstalar</code>.</p>
         <p><button class="boton chico" id="mi-carpeta" data-accion="abrir">Abrir la carpeta de Nidus</button></p></details>
+      <details><summary>Algo falla. ¿Cómo aviso?</summary><p>Pulsa <b>Reportar un error</b>, en el menú: se abre la página de contacto de Qhero en tu navegador. Cuenta qué hacías, qué pasó y qué sistema usas. Nidus no envía nada por su cuenta: solo llega lo que tú escribas. No pongas contraseñas ni claves.</p>
+        <p><a class="boton chico" href="https://qhero.net/contactanos/" target="_blank" rel="noopener noreferrer">Reportar un error</a></p></details>
       <details><summary>¿De quién es Nidus? ¿Es legal, es privado?</summary><p>Nidus es de <b>Qhero</b> (<a href="https://qhero.net" target="_blank" rel="noopener noreferrer">qhero.net</a>). Es gratis, de código abierto (GPL-3.0), no pide registrarse y no envía nada a Qhero. Lee el <a data-accion="legal">aviso legal y de privacidad</a> y las <a data-accion="licencias">licencias de terceros</a>.</p></details>
     </div>
   </section>

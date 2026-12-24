@@ -172,7 +172,7 @@ An honest list, so you know what to expect.
 - Use Google Drive, OneDrive, Dropbox, Box, pCloud, Yandex Disk, MEGA, Proton Drive, Koofr, Nextcloud, FTP, SFTP, a network folder, and dozens
   more through [rclone](https://rclone.org).
 - Join several clouds into one big one, or add an encrypted cloud where not even the provider can read your files.
-- Keep going when a file is damaged, in use or locked: it copies the rest and tells you which one failed.
+- Keep going when a file is damaged, in use or locked: it copies the rest, leaves out what truly can't be copied and tells you why.
 - Pause by itself when a disk is unplugged or the internet goes down, tell you, leave your cloud untouched, and continue when it comes back.
 
 **⚠️ It can, with limits:**
@@ -189,8 +189,9 @@ An honest list, so you know what to expect.
 - Recover files you lost before installing it.
 - Chat in groups, or make video calls.
 
-**🧪 Not tested on real devices yet:** macOS, Windows (tested with Wine, which imitates it), physical phones (tested in Android 10 and 16
-emulators), iPhone, and Bluetooth between two PCs. It is developed and tested on **Linux Mint 22.3**. If you try it, tell us in an *Issue*.
+**🧪 What has been tested:** it is developed and used on **Linux Mint 22.3**. With each version, every test, plus installing, opening and removing it,
+runs on **Ubuntu, Windows and macOS** on GitHub's servers. **Not tested yet:** physical phones (only emulators, with Android 10, 13, 15 and 16,
+and a simulated iPhone), Bluetooth between two PCs, and remote desktop on Windows and macOS. If you try it, tell us in an *Issue*.
 
 ## ❓ Questions
 
@@ -224,7 +225,8 @@ Nothing is lost. When you turn it on, Nidus looks for what changed and carries o
 <details>
 <summary><b>How do I recover everything on a new PC?</b></summary>
 
-Install Nidus on the new PC, connect the same cloud and open **Recuperar → Restaurar una copia completa**.
+Install Nidus on the new PC, connect the same cloud and press **Traer mis archivos de la nube** (bring my files from the cloud) in
+**Inicio**. When it finishes, the live copy carries on from there, without uploading everything again.
 </details>
 
 <details>

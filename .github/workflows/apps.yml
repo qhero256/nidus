@@ -118,7 +118,7 @@ jobs:
       - name: Compilar
         working-directory: ios
         run: |
-          codigos() { python3 -c "import json,sys; d=json.load(open('../herramientas/admob.json')); d=(d['prueba'] if sys.argv[1]=='prueba' else d)['iphone']; print(*(f'ADMOB_{k.upper()}={d[k]}' for k in ('app','banner','completo')))" "$1"; }
+          codigos() { python3 -c "import json,sys; d=json.load(open('../herramientas/admob.json')); d=(d['prueba'] if sys.argv[1]=='prueba' else d)['iphone']; print(*(f'ADMOB_{k.upper()}={d[k]}' for k in ('app','banner','completo') if d[k]))" "$1"; }
           version="CURRENT_PROJECT_VERSION=${{ github.run_number }}"
           set -o pipefail
           x() { xcodebuild -project Nidus.xcodeproj -scheme Nidus -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/paquetes" "$@" | grep -E "error:|warning: .*(Nidus|Pruebas)/|\*\* |Resolved|@ " ; }
@@ -126,13 +126,14 @@ jobs:
           x -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/sin" $version $(codigos real) build-for-testing
           x -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/con" $version $(codigos prueba) build-for-testing
       - name: Abrir Nidus en este equipo
-        run: python3 -B tests/apps.py pc
+        run: python3 -B tests/apps.py pc corta
       - name: Recorrer la app, sin códigos y con los anuncios de prueba de Google
         run: |
           mkdir -p "$RUNNER_TEMP/fotos"
           mal=0
           for caso in "sin 0 iPhone 17" "con 1 iPhone 17"; do
             read -r cual anuncios aparato <<< "$caso"
+            xcrun simctl uninstall booted net.qhero.nidus 2>/dev/null || true       # cada recorrido, desde cero aunque el anterior fallara
             read -r TEST_RUNNER_NIDUS_DIRECCION TEST_RUNNER_NIDUS_CODIGO <<< "$(python3 -B tests/apps.py codigo)"
             export TEST_RUNNER_NIDUS_DIRECCION TEST_RUNNER_NIDUS_CODIGO TEST_RUNNER_NIDUS_ANUNCIOS="$anuncios"
             python3 -B tests/apps.py archivo &
@@ -143,7 +144,7 @@ jobs:
           done
           exit $mal
       - if: always()
-        run: cp datos/errores.log "$RUNNER_TEMP/fotos/" || true
+        run: cp datos/errores.log datos/descargas.log "$RUNNER_TEMP/fotos/" || true
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

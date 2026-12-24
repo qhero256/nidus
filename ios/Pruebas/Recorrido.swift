@@ -39,9 +39,13 @@ final class Recorrido: XCTestCase {
         esta(app.buttons["Vincular"], "la pantalla de vincular")
         foto("01-abierta")
 
-        // una dirección de internet no se admite, aunque el código sea bueno
+        // una dirección de internet no se admite, ni en un enlace ni escrita, aunque el código sea bueno
         app.open(try XCTUnwrap(URL(string: "nidus://vincular?d=8.8.8.8:8767&c=\(codigo)")))
-        esta(app.buttons["Vincular"], "la pantalla de vincular")
+        let casilla = app.textFields["Dirección del PC"]
+        esta(casilla, "la pantalla de vincular")
+        XCTAssertFalse((casilla.value as? String ?? "").contains("8.8.8.8"), "la dirección del enlace no se acepta")
+        casilla.tap()
+        casilla.typeText("8.8.8.8:8767\n")          // si la app ya encontró sola el PC, se añade a su dirección: tampoco vale
         app.buttons["Vincular"].tap()
         esta(app.staticTexts["error"], "el aviso de dirección no válida")
         foto("02-direccion-mala")
@@ -78,11 +82,11 @@ final class Recorrido: XCTestCase {
 
         // el archivo que ofrece el PC (tests/apps.py archivo)
         ve("Enviar")
-        let bajar = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'descargar' OR label CONTAINS[c] 'guardar'")).firstMatch
+        let bajar = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'bajar'")).firstMatch
         esta(bajar, "el archivo que ofrece el PC", 60)
         foto("09-oferta")
         bajar.tap()
-        let hoja = app.otherElements["ActivityListView"].firstMatch
+        let hoja = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'ActivityListView', 'UIActivityContentView'} OR label CONTAINS[c] 'Guardar en Archivos'")).firstMatch
         esta(hoja, "la hoja de compartir con el archivo ya bajado", 30)
         foto("10-bajado")
         app.terminate()
@@ -98,7 +102,8 @@ final class Recorrido: XCTestCase {
             Thread.sleep(forTimeInterval: 4)
             foto("11-completo")
             print(app.debugDescription)
-            XCTAssertFalse(pagina.links["Ajustes"].isHittable, "anuncio a pantalla completa al volver a Inicio tras usarla de verdad")
+            let tapado = pagina.links["Ajustes"]
+            XCTAssertFalse(tapado.exists && tapado.isHittable, "anuncio a pantalla completa al volver a Inicio tras usarla de verdad")
             app.terminate()
             app.launch()
             esta(pagina, "la ventana del PC", 60)

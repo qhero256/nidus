@@ -512,6 +512,7 @@ public final class Principal extends Activity {
         l.addView(b);
         l.addView(error);
         if (datos.vinculado()) l.addView(boton("Volver a «" + datos.pc() + "»", false, this::abrir));
+        l.addView(boton("Reportar un error", false, () -> fuera(Uri.parse("https://qhero.net/contactanos/"))));
         TextView pie = texto("Hazlo en la wifi de tu casa o en una de confianza. © 2026 Qhero · qhero.net", 13);
         pie.setAlpha(.7f);
         l.addView(pie);

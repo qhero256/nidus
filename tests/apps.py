@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Prueba las apps de Android y de iPhone contra un Nidus de verdad (lo usa .github/workflows/apps.yml).
 
-    python3 tests/apps.py pc                     abre Nidus en este equipo, con el acceso desde el móvil encendido
+    python3 tests/apps.py pc                     abre Nidus en este equipo, con el acceso desde el móvil encendido; con «corta» detrás, la primera descarga falla al empezar
     python3 tests/apps.py codigo                 «dirección código» para vincular un móvil
-    python3 tests/apps.py archivo                le ofrece un archivo al último móvil vinculado (espera a que haya uno)
+    python3 tests/apps.py archivo                le ofrece un archivo al próximo móvil que se vincule
     python3 tests/apps.py android app.apk FOTOS  instala la app en el emulador y la recorre; con «anuncios» detrás, comprueba también los de prueba de Google
 """
 import json
@@ -40,8 +40,30 @@ def espera(que, dura=60, cada=1.0):
     raise SystemExit(f"✗ No llega: {que.__doc__ or que.__name__} ({error})")
 
 
-def pc():
-    subprocess.Popen([sys.executable, "-B", str(RAIZ / "nidus.py"), "--segundo-plano"], start_new_session=True,
+# Nidus de verdad, salvo que corta sin responder toda descarga del primer medio segundo: la app tiene que volver a pedirla sola
+CORTA = """
+import runpy, sys, time
+sys.path.insert(0, sys.argv[1])
+import movil
+bien, desde = movil.Peticion._descargar, []
+def descargar(self, token):
+    desde.append(time.monotonic())
+    corta = desde[-1] - desde[0] < .6
+    with open("datos/descargas.log", "a") as f:
+        print(f"{desde[-1] - desde[0]:.2f} s", "cortada" if corta else "servida", file=f)
+    if corta:
+        self.close_connection = True
+        return self.cortar()
+    return bien(self, token)
+movil.Peticion._descargar = descargar
+sys.argv = [sys.argv[1] + "/nidus.py", "--hijo", "--segundo-plano"]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+
+def pc(corta=""):
+    orden = ["-c", CORTA, str(RAIZ)] if corta else [str(RAIZ / "nidus.py"), "--segundo-plano"]
+    subprocess.Popen([sys.executable, "-B", *orden], cwd=RAIZ, start_new_session=True,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     espera(lambda: api("estado"), 180)
     api("movil/activar", activar=True)
@@ -54,11 +76,13 @@ def codigo():
     return c["direccion"], c["texto"]
 
 
-def archivo():
+def archivo(antes=None):
     f = Path(tempfile.gettempdir()) / "hola desde el PC.txt"
     f.write_text("Hola desde el PC\n" * 1000, encoding="utf-8")
-    ultimo = espera(lambda: api("estado")["movil"]["moviles"], 600)[-1]
-    api("movil/ofrecer", id=ultimo["id"], rutas=[str(f)])
+    moviles = lambda: [m["id"] for m in api("estado")["movil"]["moviles"]]  # noqa: E731
+    antes = moviles() if antes is None else antes
+    nuevo = espera(lambda: [m for m in moviles() if m not in antes], 600)[-1]
+    api("movil/ofrecer", id=nuevo, rutas=[str(f)])
 
 
 # ---------- el teléfono
@@ -166,11 +190,11 @@ def android(apk, fotos, anuncios):
         bien("AdActivity" in t.delante(), "anuncio a pantalla completa al volver a Inicio tras usarla de verdad")
         if any(n[0] == "Got it" for n in t.ver()):      # el aviso de Android la primera vez que algo ocupa toda la pantalla
             t.toca("Got it")
-        for _ in range(4):
+        for _ in range(10):         # se cierra con su ✕; «atrás» no siempre le vale a Google
             time.sleep(5)
             if "AdActivity" not in t.delante():
                 break
-            adb("shell", "input", "keyevent", "BACK")
+            t.toca("Close") if any(n[0] == "Close" for n in t.ver()) else adb("shell", "input", "keyevent", "BACK")
         t.busca("Actividad")
         t.foto("tras-el-anuncio")
         for sec in ("Actividad", "Chat", "Ajustes", "Actividad", "Chat", "Actividad", "Inicio"):
@@ -181,7 +205,7 @@ def android(apk, fotos, anuncios):
     adb("shell", "am", "start", "-W", "-n", "net.qhero.nidus/.Principal")
     t.busca("Actividad")
     bien("nidus/.Principal" in t.delante(), "al volver a la app no salta ningún anuncio")
-    archivo()
+    archivo(antes=())         # al que se acaba de vincular
     t.toca("Enviar.*")
     t.busca("hola desde el PC.txt.*")
     t.foto("oferta")
@@ -198,4 +222,4 @@ if __name__ == "__main__":
     elif que == "codigo":
         print(*codigo())
     else:
-        {"pc": pc, "archivo": archivo}[que]()
+        {"pc": pc, "archivo": archivo}[que](*resto)

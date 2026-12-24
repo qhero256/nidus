@@ -172,7 +172,7 @@ Una lista sincera, para que sepas qué esperar.
 - Usar Google Drive, OneDrive, Dropbox, Box, pCloud, Yandex Disk, MEGA, Proton Drive, Koofr, Nextcloud, FTP, SFTP, una carpeta de red y decenas
   de servicios más con [rclone](https://rclone.org).
 - Unir varias nubes en una grande, o añadir una nube cifrada en la que ni el proveedor puede leer tus archivos.
-- Seguir aunque un archivo esté dañado, en uso o bloqueado: copia el resto y te dice cuál falló.
+- Seguir aunque un archivo esté dañado, en uso o bloqueado: copia el resto, omite lo que no se puede copiar de ninguna manera y te dice la razón.
 - Pausarse solo si se desconecta un disco o se va internet, avisarte sin tocar tu nube, y seguir cuando vuelve.
 
 **⚠️ Puede, con límites:**
@@ -189,8 +189,9 @@ Una lista sincera, para que sepas qué esperar.
 - Recuperar archivos que perdiste antes de instalarlo.
 - Hacer grupos de chat ni videollamadas.
 
-**🧪 Todavía sin probar en equipos reales:** macOS, Windows (probado con Wine, que lo imita), teléfonos físicos (probado en emuladores con
-Android 10 y 16), iPhone, y Bluetooth entre dos PC. Se desarrolla y se prueba en **Linux Mint 22.3**. Si lo pruebas, cuéntalo en un *Issue*.
+**🧪 Qué está probado:** se desarrolla y se usa en **Linux Mint 22.3**. Con cada versión, todas las pruebas, y también instalarlo, abrirlo y quitarlo,
+se ejecutan en **Ubuntu, Windows y macOS** en los servidores de GitHub. **Todavía sin probar:** teléfonos físicos (solo emuladores, con Android 10, 13,
+15 y 16, y un iPhone simulado), Bluetooth entre dos PC, y el escritorio remoto en Windows y macOS. Si lo pruebas, cuéntalo en un *Issue*.
 
 ## ❓ Preguntas
 
@@ -224,7 +225,8 @@ No se pierde nada. Al encenderlo, Nidus busca lo que cambió y sigue.
 <details>
 <summary><b>¿Cómo recupero todo en un PC nuevo?</b></summary>
 
-Instala Nidus en el PC nuevo, conecta la misma nube y abre **Recuperar → Restaurar una copia completa**.
+Instala Nidus en el PC nuevo, conecta la misma nube y pulsa **Traer mis archivos de la nube** en **Inicio**. Al acabar, la copia en vivo
+sigue desde ahí, sin volver a subirlo todo.
 </details>
 
 <details>

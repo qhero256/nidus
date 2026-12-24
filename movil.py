@@ -428,7 +428,7 @@ class Movil:
         """Lo mismo que ve la ventana, sin claves ni nada que el móvil no pueda usar."""
         e = self.app.estado()
         esc = e["escritorio"]
-        return {**{k: e[k] for k in ("general", "trabajos", "pausa_hasta", "problemas", "nubes_estado", "velocidad", "equipo", "tareas", "enviar", "version", "chat")},
+        return {**{k: e[k] for k in ("general", "trabajos", "pausa_hasta", "problemas", "omitidos", "nubes_estado", "velocidad", "equipo", "tareas", "enviar", "version", "chat")},
                 "motor": {k: e["motor"][k] for k in ("estado", "detalle", "version")}, "donacion": {"toca": False}, "ftp": {"activo": False},
                 "autoarranque": False, "analisis": {}, "oauth": {},
                 "conecta": {"activo": e["conecta"]["activo"], "estado": e["conecta"]["estado"], "usuario": e["conecta"]["usuario"], "contactos": [], "compartidos": [], "descargas": [], "bloqueado": {}},
@@ -447,7 +447,7 @@ class Movil:
 
 
 # ---------------------------------------------------------------- lo que puede pedir un móvil
-PERMITIDAS = {("GET", r) for r in ("ping", "nubes", "chat/estado", "chat/mensajes", "chat/persona", "chat/imagen", "escritorio/flujo")} | {("POST", r) for r in (
+PERMITIDAS = {("GET", r) for r in ("ping", "nubes", "omitidos", "chat/estado", "chat/mensajes", "chat/persona", "chat/imagen", "escritorio/flujo")} | {("POST", r) for r in (
     "pausa", "velocidad", "trabajo/revisar", "problema/reintentar", "tarea/cancelar", "enviar/buscar", "enviar/responder", "enviar/preparar",
     "chat/iniciar", "chat/enviar", "chat/descargar", "chat/parar", "chat/visto", "chat/escribiendo", "chat/borrar", "chat/aceptar", "chat/bloquear", "chat/persona",
     "escritorio/orden", "escritorio/cerrar", "escritorio/cortar")}

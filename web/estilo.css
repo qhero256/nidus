@@ -52,6 +52,9 @@ nav a.activo { background: var(--marca-suave); color: var(--marca-oscura); }
   font: inherit; font-weight: 600; color: var(--rojo); background: var(--rojo-suave); border: 1px solid transparent; }
 .apoyar:hover { border-color: var(--rojo); }
 .apoyar .ico { fill: currentColor; stroke: none; width: 18px; height: 18px; }
+.reportar { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 10px; padding: 7px; border-radius: 10px; font-size: 13px; color: var(--suave); }
+.reportar:hover { background: var(--gris-suave); color: var(--texto); }
+.reportar .ico { width: 16px; height: 16px; }
 .mini { padding: 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--borde); font-size: 12.5px; color: var(--suave); }
 .mini b { color: var(--texto); display: flex; align-items: center; gap: 7px; font-size: 13px; }
 
@@ -172,6 +175,8 @@ label.campo > input, label.campo > select, label.campo > textarea { margin-top: 
 .item:hover { background: var(--fondo); }
 .item .nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .item .nombre small { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--suave); font-size: 12px; }
+.item .nombre small.con-copia { color: var(--marca); }
+.item .nombre small.sin-copia { color: var(--ambar); }
 .item.clic { cursor: pointer; }
 .item.elegido { background: var(--marca-suave); }
 .miga { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; font-size: 13px; margin-bottom: 8px; }
@@ -340,7 +345,7 @@ details p { margin: 8px 0 0; color: var(--suave); }
   body { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
   main { padding: 18px 14px 24px; grid-row: 1; }
   .lateral { grid-row: 2; flex-direction: row; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--borde); overflow-x: auto; }
-  .lateral .marca, .lateral .mini, .lateral .autor { display: none; }
+  .lateral .marca, .lateral .mini, .lateral .autor, .lateral .reportar { display: none; }      /* «Reportar un error» está también en Ajustes */
   .lateral nav { display: flex; flex: 1; justify-content: space-around; }
   nav a { flex-direction: column; gap: 2px; padding: 8px 9px; font-size: 0; position: relative; white-space: nowrap; }
   nav a.activo { font-size: 10.5px; padding: 5px 9px; max-width: 74px; }
@@ -372,8 +377,8 @@ details p { margin: 8px 0 0; color: var(--suave); }
 .con-visita { padding-top: 44px; }
 @media (max-width: 480px) {
   .con-visita { padding-top: 76px; }
-  #problemas .item, #compartir .item { flex-wrap: wrap; }
-  #problemas .item .nombre, #compartir .item .nombre { flex-basis: 75%; }
+  #problemas .item, #omitidos .item, #compartir .item { flex-wrap: wrap; }
+  #problemas .item .nombre, #omitidos .item .nombre, #compartir .item .nombre { flex-basis: 75%; }
 }
 #esc-barra[hidden] { display: none; }
 #esc-barra span { min-width: 0; }
