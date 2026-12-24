@@ -32,6 +32,7 @@ import stat
 import subprocess
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from collections import deque
@@ -61,7 +62,8 @@ VELOCIDADES = {  # subida limitada; las descargas (restaurar) van a toda velocid
 ESPERA_CALMA = 8        # s sin cambios antes de subir un lote
 ESPERA_MAX = 60         # s máximos acumulando cambios
 MAX_CARPETAS = 40       # con más carpetas tocadas que esto se mira si compensa una sola sincronización del ancestro común…
-POR_CADA_UNA = 10       # …y solo compensa si no tiene más de estas carpetas por cada una tocada (en Drive, medido: 3,6 s cada suelta)
+POR_CADA_UNA = 2        # …y solo compensa si no tiene más de estas carpetas por cada una tocada
+JUNTAS = 50             # carpetas sueltas en cada comparación: en Drive, medido, 5,6 s y 31 peticiones cada una; 50 juntas, 10,8 s y 64
 MAX_PROBLEMAS = 5000    # archivos con problemas que se recuerdan (cada uno se aparta con una regla de rclone)
 MAX_EVENTOS = 5000      # más eventos pendientes que esto → revisión completa
 ARRANQUE_ESPERA = 180   # s tras arrancar antes de la revisión completa (no competir con el arranque)
@@ -232,6 +234,15 @@ def enviable(rel):
             return rel
         except UnicodeEncodeError:
             rel = padre(rel)
+
+
+RAROS = re.compile(r"[*?\[\]{}\\\u201b\u2400-\u2426\uff00-\uffef]")
+
+
+def juntable(rel):
+    """¿Se puede nombrar esa carpeta en un filtro de rclone? Él cambia por dentro algunos signos (los de ancho completo, los de control…) y
+    el filtro no la encontraría: ésas, y las que llevan comodines, se comparan solas, por su ruta."""
+    return bool(rel) and rel.isprintable() and unicodedata.normalize("NFC", rel) == rel and not RAROS.search(rel)
 
 
 def planificar(sucias, arboles, borradas, movidas, existe, caben=lambda rel, tope: True):
@@ -1687,17 +1698,25 @@ class Motor:
         except RcError:   # el grupo aún no existe: nada que reiniciar
             pass
 
+    def _caminos_nuevos(self):
+        """rclone recuerda dónde está cada carpeta de la nube. Si alguien borra una desde la web, seguiría subiendo dentro de ella, en la
+        papelera: al empezar los vuelve a buscar. Con algo en marcha no, que hay nubes (Dropbox) que cortarían lo que están subiendo."""
+        if not self.rc.llamar("job/list").get("runningIds"):
+            self.rc.llamar("fscache/clear")
+
     def _cfg_rc(self, historial):
         v = VELOCIDADES.get(self.cfg["velocidad"], VELOCIDADES["equilibrada"])
         return {"BackupDir": historial, "Suffix": sufijo(), "SuffixKeepExtension": True,
                 "Transfers": v["transfers"], "Checkers": v["checkers"]}
 
-    def _filtro(self, origen, solo, rel, aparte=None):
-        """Lo que rclone no debe tocar al sincronizar la carpeta `rel` de un respaldo. `aparte`: rutas del disco que se saltan."""
+    def _filtro(self, origen, solo, rel, aparte=None, juntas=()):
+        """Lo que rclone no debe tocar al sincronizar la carpeta `rel` de un respaldo. `aparte`: rutas del disco que se saltan.
+        `juntas`: solo los archivos de esas carpetas, sin entrar en sus subcarpetas."""
         pre = self._dentro_de(origen, rel)
         aparte = self._apartados(origen, rel) if aparte is None else aparte
-        return {"FilterRule": reglas_filtro(patrones_en(self._excluir(), rel), self._anclados(origen, rel)
-                                            + [r[len(pre):].replace(os.sep, "/") for r in sorted(aparte)], solo if not rel else None),
+        reglas = reglas_filtro(patrones_en(self._excluir(), rel), self._anclados(origen, rel)
+                               + [r[len(pre):].replace(os.sep, "/") for r in sorted(aparte)], solo if not (rel or juntas) else None)
+        return {"FilterRule": reglas + ([*(f"+ /{escapar_glob(j)}/*" for j in juntas), "- **"] if juntas else []),
                 **({"IgnoreCase": True} if sistema.WIN else {})}
 
     @staticmethod
@@ -1711,6 +1730,10 @@ class Motor:
         malas = {r for r, p in list(self.problemas.items()) if r.startswith(pre) and sigue_mal(p)}
         malas |= {r for t in list(self.trabajos) if t.base_local == origen for r in map(t.local, t.fuera) if r.startswith(pre)}
         return malas | {r for r in (*list(self.rc.danadas), *fallan) if r.startswith(pre)}
+
+    @staticmethod
+    def _bajo(ruta, rutas):
+        return any((ruta + os.sep).startswith(r.rstrip(os.sep) + os.sep) for r in rutas)
 
     def _olvidar_reparadas(self, t):
         """Al empezar una revisión: lo que ya se puede abrir (o ya no está) deja de apartarse, y a lo demás se le dan más intentos."""
@@ -1739,9 +1762,10 @@ class Motor:
         self._recoger_problemas(t, grupo)
         self._reiniciar_stats(grupo)
 
-    def _devolver_copias(self, t, rel, suf, hondo=True):
+    def _devolver_copias(self, t, rel, suf, hondo=True, juntas=(), idas=()):
         """rclone manda la versión anterior al historial ANTES de subir la nueva. Lo que se quedó sin subir (un fallo, una pausa, la
-        nube llena) recupera su versión anterior: «Datos PC» nunca se queda sin un archivo. `suf`: la fecha de esa copia."""
+        nube llena) recupera su versión anterior: «Datos PC» nunca se queda sin un archivo. `suf`: la fecha de esa copia.
+        `juntas`: solo mira en esas carpetas. `idas`: las que han dejado de estar en el disco a mitad; recuperan todo lo suyo."""
         esp, hist = self._remotos(t)
         pre, carpetas = rel + "/" if rel else "", {}
 
@@ -1749,9 +1773,9 @@ class Motor:
             return self.rc.llamar("operations/list", timeout=600, fs=remoto, remote="", **mas).get("list") or []
         try:
             for x in listar(unir(hist, rel), opt={"recurse": hondo, "filesOnly": True, "noModTime": True, "noMimeType": True},
-                            _filter={"IncludeRule": [f"*{suf}*"]}):
+                            _filter={"IncludeRule": [f"/{escapar_glob(j)}/*{suf}*" for j in juntas] or [f"*{suf}*"]}):
                 bueno = "".join((pre + x["Path"]).rsplit(suf, 1))
-                if os.path.lexists(larga(ruta_de_rclone(t.local(bueno)))):   # lo borrado de verdad sí es del historial
+                if padre(bueno) in idas or os.path.lexists(larga(ruta_de_rclone(t.local(bueno)))):   # lo borrado de verdad sí es del historial
                     carpetas.setdefault(padre(bueno), []).append((pre + x["Path"], bueno))
             for carpeta, pares in carpetas.items():
                 try:
@@ -1766,23 +1790,33 @@ class Motor:
         except RcError:
             pass   # sin nube o sin historial: la versión anterior sigue guardada allí y el reintento sube la nueva
 
-    def _sincronizar(self, t, rel, grupo, cfg):
+    def _sincronizar(self, t, rel, grupo, cfg, juntas=()):
         try:
-            self._sincronizar_tal_cual(t, rel, grupo, cfg)
+            self._sincronizar_tal_cual(t, rel, grupo, cfg, juntas)
         except (RcError, Cancelado):
-            self._devolver_copias(t, rel, cfg["Suffix"], "MaxDepth" not in cfg)
+            self._devolver_copias(t, rel, cfg["Suffix"], "MaxDepth" not in cfg, juntas, [j for j in juntas if not existe_dir(t.local(j))])
             raise
+        # una carpeta que se va a mitad (la mueven, se suelta un disco) no se da por vaciada: de ella se encarga su propio aviso
+        idas = [j for j in juntas if not existe_dir(t.local(j))]
+        if idas:
+            self._devolver_copias(t, rel, cfg["Suffix"], True, idas, idas)
 
-    def _sincronizar_tal_cual(self, t, rel, grupo, cfg):
+    def _sincronizar_tal_cual(self, t, rel, grupo, cfg, juntas=()):
         """rclone sync de una carpeta. Un solo archivo que falle hace que rclone no mande al historial nada de lo borrado: se apuntan
-        los que fallan y se repite una vez sin ellos (el respaldo entero no se relee: lo hará la próxima revisión, en una hora)."""
+        los que fallan y se repite una vez sin ellos (el respaldo entero no se relee: lo hará la próxima revisión, en una hora).
+        `juntas`: solo los archivos de esas carpetas; si algo no cuadra, da error y quien llama las reparte."""
         esp, _ = self._remotos(t)
         origen, fallan, antes = t.local(rel), set(), set(self.rc.danadas) | set(self.problemas)
         if t.c["solo"] and not t.entradas_vivas():   # sin nada elegido delante, el filtro dejaría pasar la carpeta entera
             raise RcError("El disco no está conectado.")
+        sueltas = {self._dentro_de(origen, j) for j in juntas} or ({self._dentro_de(origen)} if "MaxDepth" in cfg else ())
         for intento in (1, 2):
             desde, aparte = time.time(), self._apartados(t.base_local, rel, fallan)
-            filtro = self._filtro(t.base_local, t.entradas_vivas(), rel, aparte)
+            if juntas:
+                if any(self._bajo(t.local(j), aparte) for j in juntas):   # apartarla dejaría fuera, sin decirlo, la carpeta entera
+                    raise RcError("juntas")   # no lo ve nadie: _lote las reparte
+                aparte = {r for r in aparte if os.path.dirname(r) + os.sep in sueltas}
+            filtro = self._filtro(t.base_local, t.entradas_vivas(), rel, aparte, juntas)
             try:
                 # una nube sin fechas (MEGA, WebDAV) solo compara el tamaño: antes, se sube lo que aquí es más nuevo que su copia
                 # (sin lo que lleve fecha del futuro, que se subiría siempre)
@@ -1797,11 +1831,11 @@ class Motor:
                 if self.rc.fallo_general[0] >= desde:   # la causa era la nube o la red, no un archivo
                     raise RcError(self.rc.fallo_general[1]) from None
                 fallan = self._apuntar_danadas(t, antes) | self._recoger_problemas(t, grupo, str(e), origen, desde)
-                self._devolver_copias(t, rel, cfg["Suffix"], "MaxDepth" not in cfg)
+                self._devolver_copias(t, rel, cfg["Suffix"], "MaxDepth" not in cfg, juntas)
                 self._reiniciar_stats(grupo)
-                if not fallan:
+                if not fallan or (juntas and intento == 2):
                     raise
-                if not rel or intento == 2:
+                if not (rel or juntas) or intento == 2:
                     if fallan - antes:   # con los de siempre no se insiste: ya van apartados
                         t.pronto = t.pronto or time.time() + 3600
                     return
@@ -1809,7 +1843,7 @@ class Motor:
                 pre = self._dentro_de(origen)
                 for r, p in list(self.problemas.items()):
                     if (r.startswith(pre) and r not in aparte and not p["estado"] and p["clase"] != "rescatado"
-                            and ("MaxDepth" not in cfg or os.path.dirname(r) + os.sep == pre)):
+                            and (not sueltas or os.path.dirname(r) + os.sep in sueltas)):
                         self.problemas.pop(r, None)
                 return
 
@@ -1850,23 +1884,25 @@ class Motor:
                     raise
                 self._limpio(t, grupo)
             return
+        rels = op[1:]   # varias carpetas sueltas van en una sola comparación, desde la raíz del respaldo
+        juntas, rel = (rels, "") if len(rels) > 1 else ((), rel)
         cfg = self._cfg_rc(unir(hist, rel))
-        conciliar = False
+        conciliar = []
         if tipo == "carpeta":
-            cfg["MaxDepth"] = 1
+            # juntas: las fechas de las carpetas se ponen en la revisión, y la cola es corta por lo mismo que en ella
+            cfg.update({"NoUpdateDirModTime": True, "MaxBacklog": 100} if juntas else {"MaxDepth": 1})
             with t.lock:
-                conciliar = rel in t.escaneadas
-            if conciliar:
-                self._conciliar(t, rel, grupo)
+                conciliar = [r for r in rels if r in t.escaneadas]
+            for r in conciliar:
+                self._conciliar(t, r, grupo)
         try:
-            self._sincronizar(t, rel, grupo, cfg)
+            self._sincronizar(t, rel, grupo, cfg, juntas)
         except RcError as e:
-            if not (no_encontrado(e) and not existe_dir(t.local(rel))):  # desapareció entretanto
+            if juntas or not (no_encontrado(e) and not existe_dir(t.local(rel))):  # desapareció entretanto
                 raise
             self._limpio(t, grupo)
-        if conciliar:
-            with t.lock:
-                t.escaneadas.discard(rel)
+        with t.lock:
+            t.escaneadas.difference_update(conciliar)
 
     def _conciliar(self, t, rel, grupo):
         """Para las carpetas que encontró el recorrido rápido, compara sus subcarpetas con la nube:
@@ -1877,7 +1913,7 @@ class Motor:
             return
         esp, _ = self._remotos(t)
         try:
-            remotas = {x["Name"] for x in self.rc.llamar("operations/list", fs=unir(esp, rel), remote="",
+            remotas = {x["Name"] for x in self.rc.llamar("operations/list", fs=esp, remote=rel,   # desde la raíz: rclone recuerda el camino
                                                           opt={"dirsOnly": True}, timeout=60).get("list", [])}
         except RcError as e:
             if not no_encontrado(e):
@@ -2042,6 +2078,20 @@ class Motor:
         if not (t.ocupado or t.revisando):
             t.avance = 0
 
+    def _tanda(self, t, ops, cuantas):
+        """Lo siguiente que toca: una operación, o hasta `cuantas` carpetas sueltas que se pueden comparar a la vez."""
+        if ops[0][0] != "carpeta":
+            return ops[:1]
+        aparte, tanda = self._apartados(t.base_local), []
+        for op in ops:   # detrás de una carpeta solo hay carpetas
+            if juntable(op[1]) and existe_dir(t.local(op[1])) and not self._bajo(t.local(op[1]), aparte):
+                tanda.append(op)
+                if len(tanda) == cuantas:
+                    break
+            elif op is ops[0]:
+                return [op]
+        return tanda
+
     def _lote(self, t):
         self._empezar(t)
         t.ocupado = True   # antes de tomar los cambios: si ahora empieza una revisión, sabrá que esto iba a la vez
@@ -2056,21 +2106,28 @@ class Motor:
             ops = planificar(*lote, existe=lambda r: existe_dir(t.local(r)), caben=t.caben)
             t.fijar("subiendo", "Subiendo cambios…")
             self._reiniciar_stats(grupo)
+            self._caminos_nuevos()
             antes = t.conectadas()
-            while ops:   # cada operación por separado: una que falla no frena las demás
+            cuantas = JUNTAS
+            while ops:   # cada operación por separado (y las carpetas sueltas, por grupos): una que falla no frena las demás
                 if not self._origen_ok(t):
                     return
+                tanda = self._tanda(t, ops, cuantas)
                 try:
-                    self._op(t, ops[0], grupo)
+                    self._op(t, ops[0] if len(tanda) == 1 else ("carpeta", *(rel for _, rel in tanda)), grupo)
+                    cuantas = min(JUNTAS, cuantas * 2)
                 except RcError as e:
                     clase = clasificar(str(e))
                     if clase in GENERALES:
                         raise
+                    self._limpio(t, grupo)
+                    if len(tanda) > 1:   # ¿cuál de ellas es? Se reparten hasta que la que falla se queda sola
+                        cuantas = len(tanda) // 2
+                        continue
                     if clase != "lectura":   # ilegible sin saber cuál: no se insiste, para no castigar el disco
                         fallidas.append(ops[0])
                         error = e
-                    self._limpio(t, grupo)
-                ops.pop(0)
+                ops = ops[1:] if len(tanda) == 1 else [op for op in ops if op not in tanda]
             self._recoger_problemas(t, grupo)
             if not self._sigue_ahi(t, antes):
                 return
@@ -2112,6 +2169,7 @@ class Motor:
         inicio, antes = time.time(), t.conectadas()
         try:
             self._reiniciar_stats(grupo)
+            self._caminos_nuevos()
             self.rc.llamar("operations/mkdir", fs=hist, remote="")  # si borraste el historial, vuelve
             self._olvidar_reparadas(t)
             # con una cola corta: rclone archiva la versión anterior al ponerlo en la cola, y una pausa las dejaría todas a medias

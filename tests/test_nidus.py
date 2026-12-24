@@ -1780,8 +1780,8 @@ class CopiaVigilada(unittest.TestCase):
         hechas = []
 
         def op(_t, o, _g):
-            hechas.append(o[1])
-            if o[1] == "A":
+            hechas.append("".join(o[1:]))
+            if "A" in o[1:]:
                 raise motor.RcError("nombre no admitido")
         self.m._op = op
         self.t.sucias = {"A", "B"}
@@ -1789,7 +1789,7 @@ class CopiaVigilada(unittest.TestCase):
             self.t.reintento = 0.0
             self.m._lote(self.t)
             self.assertEqual(self.t.sucias, {"A"} if vez < 2 else set())   # solo vuelve lo que falló
-        self.assertEqual(hechas, ["A", "B", "A", "A"])
+        self.assertEqual(hechas, ["AB", "A", "B", "A", "A"])   # las dos juntas y, como falla, cada una por su lado
         self.assertEqual(self.t.estado, "error")
         self.assertGreater(self.t.pronto, time.time())
         self.t.sucias, self.t.pronto = {"A", "B"}, 0.0
@@ -2084,6 +2084,176 @@ class NombreDeNube(unittest.TestCase):
                 motor.nombre_de_nube(mal)
         for bien in ("gd", "gdrive", "Mi_nube-2", "x" * 40):
             motor.nombre_de_nube(bien)
+
+
+class CarpetasJuntas(unittest.TestCase):
+    """P29: las carpetas sueltas de un lote se comparan juntas (de una en una, cada una costaba unas 30 peticiones a la nube) sin perder
+    ninguna garantía. Con rclone de verdad."""
+
+    def setUp(self):
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        self.pc, self.esp, self.hist = base / "pc", base / "nube" / "PC" / "Datos", base / "nube" / "PC" / "Respaldo"
+        for d in (base / "datos", self.pc, base / "nube"):
+            d.mkdir()
+        (base / "datos" / "rclone.conf").write_text(f"[n]\ntype = alias\nremote = {base / 'nube'}\n")
+        self.m = m = motor.Motor(datos=base / "datos")
+        self.addCleanup(m.detener)
+        m.rc.iniciar(m._flags())
+        for quien, que in ((sistema, "notificar"), (m, "_preparar")):
+            p = mock.patch.object(quien, que)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def empezar(self, carpetas):
+        """Cada carpeta, con lo que se edita, lo que se borra, lo que no cambia, algo que no se copia y una subcarpeta. Todo ya en la nube."""
+        for c in carpetas:
+            (self.pc / c / "dentro").mkdir(parents=True)
+            for n in ("edita.txt", "borra.txt", "igual.txt", "dentro/honda.txt"):
+                (self.pc / c / n).write_text("1 " + c, encoding="utf-8")
+        self.m.crear_trabajo(str(self.pc), "n", "PC/Datos", "PC/Respaldo")
+        self.t = self.m.trabajos[-1]
+        self.m._revisar(self.t)
+        self.assertEqual(self.t.estado, "al_dia", (self.t.detalle, self.m.problemas))
+        self.pedidas, llamar = [], self.m.rc.llamar
+
+        def anota(orden, **p):
+            if orden == "sync/sync":
+                self.pedidas.append(p)
+                self.al_pedir(p)
+            return llamar(orden, **p)
+        self.al_pedir = lambda p: None
+        self.m.rc.llamar = anota
+
+    def cambiar(self, c):
+        (self.pc / c / "edita.txt").write_text("22 " + c, encoding="utf-8")
+        (self.pc / c / "nuevo.txt").write_text("3 " + c, encoding="utf-8")
+        (self.pc / c / "no.tmp").write_text("x")
+        (self.pc / c / "borra.txt").unlink()
+        (self.pc / c / "dentro" / "honda.txt").write_text("sin avisar")     # nadie ha dicho que esta carpeta cambiara
+
+    def lote(self, carpetas):
+        self.t.sucias = set(carpetas)
+        self.m._lote(self.t)
+
+    def bien(self, c):
+        """Lo de esa carpeta está en la nube, lo anterior en el historial, y sus subcarpetas, sin tocar."""
+        self.assertEqual({f.name: f.read_text(encoding="utf-8") for f in (self.esp / c).iterdir() if f.is_file()},
+                         {"edita.txt": "22 " + c, "igual.txt": "1 " + c, "nuevo.txt": "3 " + c}, c)
+        self.assertEqual(sorted((f.name.split(" (2")[0], f.read_text(encoding="utf-8")) for f in (self.hist / c).iterdir() if f.is_file()),
+                         [("borra", "1 " + c), ("edita", "1 " + c)], c)
+        self.assertEqual((self.esp / c / "dentro" / "honda.txt").read_text(encoding="utf-8"), "1 " + c)
+
+    def sin_tocar(self, c):
+        self.assertEqual({f.name: f.read_text(encoding="utf-8") for f in (self.esp / c).iterdir() if f.is_file()},
+                         {n: "1 " + c for n in ("edita.txt", "borra.txt", "igual.txt")}, c)
+        self.assertFalse((self.hist / c).exists(), c)
+
+    def test_van_juntas_y_cada_una_queda_como_si_fuera_sola(self):
+        normales = ["a", "a/b", "A b", "Año nuevo/Álbum (1)", "+ más", "- menos", "# x; y", "1.$^&'!~=%@,", "日本語/😀", ".git/objects/0f", "a.b/a", "aXb/a"]
+        solas = ["con [corchetes]", "llaves {x}", "ancho／completo", "Cafe\u0301"]    # rclone las escribe a su manera en un filtro
+        self.empezar([*normales, *solas, "vecina", "a.b"])
+        for c in [*normales, *solas, "vecina"]:
+            self.cambiar(c)
+        shutil.rmtree(self.pc / "a.b" / "dentro")                                     # borrada y creada con Nidus cerrado
+        (self.pc / "a.b" / "traída").mkdir()
+        (self.pc / "a.b" / "traída" / "x.txt").write_text("x")
+        self.t.escaneadas = {"a.b"}
+        self.lote([*normales, *solas, "a.b"])
+        self.assertEqual(self.t.estado, "al_dia", (self.t.detalle, self.m.problemas))
+        for c in [*normales, *solas]:
+            if c != "a.b":
+                self.bien(c)
+        self.sin_tocar("vecina")
+        self.assertFalse((self.esp / "a.b" / "dentro").exists(), "lo borrado con Nidus cerrado va al historial")
+        self.assertTrue((self.esp / "a.b" / "traída" / "x.txt").exists())
+        self.assertFalse(self.t.escaneadas)
+        raiz = [p for p in self.pedidas if p["dstFs"] == "n:PC/Datos"]
+        self.assertEqual((len(raiz), len(self.pedidas)), (1, 1 + len(solas) + 1), "una para todas, las raras por su cuenta y la traída entera")
+
+    def test_una_que_falla_no_frena_a_las_demas(self):
+        carpetas = [f"d{i}" for i in range(9)]
+        self.empezar(carpetas)
+        for c in carpetas:
+            self.cambiar(c)
+        op, quien = self.m._op, []
+
+        def falla(t, o, grupo):
+            quien.append(o[1:])
+            if "d4" in o:
+                raise motor.RcError("algo raro")
+            return op(t, o, grupo)
+        with mock.patch.object(self.m, "_op", falla):
+            self.lote(carpetas)
+        for c in carpetas:
+            (self.sin_tocar if c == "d4" else self.bien)(c)
+        self.assertEqual((self.t.sucias, self.t.arboles, self.t.borradas), ({"d4"}, set(), set()), "la que falla vuelve a la cola")
+        self.assertLessEqual(len(quien), 9, quien)
+        self.lote(["d4"])
+        self.bien("d4")
+
+    @unittest.skipIf(sistema.WIN or not hasattr(os, "geteuid") or os.geteuid() == 0, "permisos de Unix")
+    def test_un_archivo_que_no_se_puede_leer_se_apunta_en_su_carpeta(self):
+        carpetas = ["a", "b", "c", "c/dentro/sub"]
+        self.empezar(carpetas)
+        for c in carpetas:
+            self.cambiar(c)
+        malo, cerrada = self.pc / "b" / "nuevo.txt", self.pc / "c" / "dentro"
+        malo.chmod(0)                       # hay otro con el mismo nombre en cada carpeta
+        cerrada.chmod(0o111)                # no se deja leer, pero a su subcarpeta se llega por la ruta
+        self.addCleanup(cerrada.chmod, 0o755)
+        self.lote([*carpetas, "c/dentro"])
+        self.assertEqual(set(self.m.problemas), {str(malo), str(cerrada)})
+        for c in ("a", "c", "c/dentro/sub"):
+            self.bien(c)
+        self.assertFalse((self.esp / "b" / "nuevo.txt").exists())
+        self.assertEqual((self.esp / "b" / "edita.txt").read_text(), "22 b", "lo demás de su carpeta se copia")
+        self.assertFalse((self.esp / "b" / "borra.txt").exists(), "y lo borrado va al historial")
+        self.assertTrue((self.esp / "c" / "dentro" / "honda.txt").exists(), "lo ilegible no cuenta como borrado")
+        malo.chmod(0o644)
+        self.lote(["a", "b"])
+        self.bien("b")
+        self.assertEqual(set(self.m.problemas), {str(cerrada)}, "al subirse deja de ser un problema")
+
+    def test_una_carpeta_que_se_va_a_mitad_no_se_da_por_vaciada(self):
+        carpetas = ["a", "b", "c/d"]
+        self.empezar(carpetas)
+        for c in ("a", "b"):
+            self.cambiar(c)
+        self.al_pedir = lambda p: os.rename(self.pc / "c", self.pc / "otra") if (self.pc / "c").exists() else None
+        self.lote(carpetas)
+        self.bien("a")
+        self.bien("b")
+        self.assertEqual(sorted(f.name for f in (self.esp / "c" / "d").iterdir()), ["borra.txt", "dentro", "edita.txt", "igual.txt"])
+        self.t.evento("moved", self.t.local("c"), self.t.local("otra"), True)
+        self.m._lote(self.t)                # y su aviso la mueve en la nube, entera
+        self.assertEqual(sorted(f.name for f in (self.esp / "otra" / "d").iterdir()), ["borra.txt", "dentro", "edita.txt", "igual.txt"])
+        self.assertFalse((self.esp / "c").exists())
+
+    def test_un_corte_devuelve_a_la_cola_todo_lo_que_faltaba(self):
+        carpetas = [f"d{i:02}" for i in range(motor.JUNTAS + 5)]
+        self.empezar(carpetas[:1])
+        van = []
+
+        def corta(t, o, grupo):
+            van.append(len(o) - 1)
+            if len(van) == 3:
+                raise motor.RcError("googleapi: Error 403: The user's Drive storage quota has been exceeded., storageQuotaExceeded")
+        for c in carpetas[1:]:
+            (self.pc / c).mkdir()
+        self.t.movidas = [("x", "y", False)]
+        with mock.patch.object(self.m, "_op", corta), mock.patch.object(motor, "MAX_CARPETAS", 1000):
+            self.lote(carpetas)
+        self.assertEqual(van, [3, motor.JUNTAS, 5], "primero lo movido, y las carpetas por grupos")
+        self.assertEqual(self.t.sucias, set(carpetas[-5:]))
+
+    def test_al_empezar_olvida_los_caminos_de_la_nube(self):
+        """Si se borra una carpeta en la web de la nube, rclone seguía subiendo dentro de ella, en la papelera."""
+        self.empezar(["a"])
+        for en_marcha, olvida in ([], 1), ([7], 0):
+            with mock.patch.object(self.m.rc, "llamar", return_value={"runningIds": en_marcha}) as llamar:
+                self.m._caminos_nuevos()
+            self.assertEqual([c.args[0] for c in llamar.call_args_list].count("fscache/clear"), olvida)
 
 
 class NubeSinFecha(unittest.TestCase):
@@ -5482,7 +5652,7 @@ class MovilVinculado(DosNidus):
             self.assertEqual((self.m.puerto, self.pide("GET", "/")[0].status), (puerto, 200))
 
     def pide(self, metodo, ruta, cuerpo=None, token=None, **cab):
-        h = http.client.HTTPSConnection("127.0.0.1", self.m.puerto, context=self.ctx, timeout=15)
+        h = http.client.HTTPSConnection("127.0.0.1", self.m.puerto, context=self.ctx, timeout=60)   # un Mac recién creado de GitHub tardó más de 15 s
         cabeceras = {"X-Nidus": "1", **({"Cookie": "__Host-nidus=" + token} if token else {}), **{k.replace("_", "-"): v for k, v in cab.items()}}
         try:
             h.request(metodo, ruta, json.dumps(cuerpo).encode() if isinstance(cuerpo, dict) else cuerpo, cabeceras)
