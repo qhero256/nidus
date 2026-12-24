@@ -2096,7 +2096,7 @@ class CarpetasJuntas(unittest.TestCase):
         self.pc, self.esp, self.hist = base / "pc", base / "nube" / "PC" / "Datos", base / "nube" / "PC" / "Respaldo"
         for d in (base / "datos", self.pc, base / "nube"):
             d.mkdir()
-        (base / "datos" / "rclone.conf").write_text(f"[n]\ntype = alias\nremote = {base / 'nube'}\n")
+        (base / "datos" / "rclone.conf").write_text(f"[nube]\ntype = alias\nremote = {base / 'nube'}\n")
         self.m = m = motor.Motor(datos=base / "datos")
         self.addCleanup(m.detener)
         m.rc.iniciar(m._flags())
@@ -2111,7 +2111,7 @@ class CarpetasJuntas(unittest.TestCase):
             (self.pc / c / "dentro").mkdir(parents=True)
             for n in ("edita.txt", "borra.txt", "igual.txt", "dentro/honda.txt"):
                 (self.pc / c / n).write_text("1 " + c, encoding="utf-8")
-        self.m.crear_trabajo(str(self.pc), "n", "PC/Datos", "PC/Respaldo")
+        self.m.crear_trabajo(str(self.pc), "nube", "PC/Datos", "PC/Respaldo")
         self.t = self.m.trabajos[-1]
         self.m._revisar(self.t)
         self.assertEqual(self.t.estado, "al_dia", (self.t.detalle, self.m.problemas))
@@ -2168,7 +2168,7 @@ class CarpetasJuntas(unittest.TestCase):
         self.assertFalse((self.esp / "a.b" / "dentro").exists(), "lo borrado con Nidus cerrado va al historial")
         self.assertTrue((self.esp / "a.b" / "traída" / "x.txt").exists())
         self.assertFalse(self.t.escaneadas)
-        raiz = [p for p in self.pedidas if p["dstFs"] == "n:PC/Datos"]
+        raiz = [p for p in self.pedidas if p["dstFs"] == "nube:PC/Datos"]
         self.assertEqual((len(raiz), len(self.pedidas)), (1, 1 + len(solas) + 1), "una para todas, las raras por su cuenta y la traída entera")
 
     def test_una_que_falla_no_frena_a_las_demas(self):
