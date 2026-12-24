@@ -12,7 +12,7 @@
   if (codigo) $('v-intro').textContent = 'Ponle un nombre para reconocerlo en el PC y pulsa «Vincular».';
   $('v-iphone').hidden = !iphone;
   $('v-app').hidden = !(android && document.documentElement.classList.contains('con-apk'));
-  $('v-abrir').href = 'nidus://vincular?' + new URLSearchParams({ d: location.host, c: codigo });
+  document.querySelectorAll('.v-abrir').forEach(a => { a.href = 'nidus://vincular?' + new URLSearchParams({ d: location.host, c: codigo }); });
 
   $('v-forma').addEventListener('submit', async e => {
     e.preventDefault();

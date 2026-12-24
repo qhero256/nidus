@@ -1,0 +1,22 @@
+{
+  "_": "Lo que las apps de Android y de iPhone tienen que hacer igual. banner y completo: cuándo toca un anuncio (tiempos en segundos). direccion: lo que se escribe y lo que se admite («» = no). sello: la prueba de que se sabe el código.",
+  "banner": [
+    ["inicio", false, 800, true], ["recuperar", false, 480, true], ["actividad", false, 800, true], ["ajustes", false, 800, true],
+    ["chat", false, 800, false], ["enviar", false, 800, false], ["escritorio", false, 800, false], ["ayuda", false, 800, false], ["", false, 800, false],
+    ["inicio", true, 800, false], ["inicio", false, 479, false]
+  ],
+  "completo": [
+    ["ajustes", "inicio", 180, 6, 600, 0, true], ["chat", "inicio", 5000, 40, 90000, 2, true],
+    ["", "inicio", 5000, 40, 90000, 0, false], ["inicio", "inicio", 5000, 40, 90000, 0, false], ["escritorio", "inicio", 5000, 40, 90000, 0, false],
+    ["inicio", "ajustes", 5000, 40, 90000, 0, false], ["ajustes", "chat", 5000, 40, 90000, 0, false], ["ajustes", "", 5000, 40, 90000, 0, false],
+    ["ajustes", "inicio", 179, 6, 600, 0, false], ["ajustes", "inicio", 180, 5, 600, 0, false], ["ajustes", "inicio", 180, 6, 599, 0, false],
+    ["ajustes", "inicio", 180, 6, 600, 3, false]
+  ],
+  "direccion": [
+    ["192.168.1.20", "192.168.1.20:8767"], [" https://192.168.1.20:8767/#v=abcd ", "192.168.1.20:8767"], ["10.0.0.7:9000", "10.0.0.7:9000"], ["172.16.0.1", "172.16.0.1:8767"],
+    ["172.31.255.9", "172.31.255.9:8767"], ["100.64.0.1", "100.64.0.1:8767"], ["100.127.3.4", "100.127.3.4:8767"], ["169.254.8.8", "169.254.8.8:8767"], ["Nidus-AB12.local", "nidus-ab12.local:8767"],
+    ["", ""], ["8.8.8.8", ""], ["172.15.0.1", ""], ["172.32.0.1", ""], ["100.63.0.1", ""], ["100.128.0.1", ""], ["192.169.1.1", ""], ["192.168.1.256", ""], ["qhero.net", ""],
+    ["malo.com/192.168.1.20", ""], ["192.168.1.20.malo.com", ""], ["192.168.1.20@malo.com", ""], ["malo.local.com", ""], ["-pc.local", ""], ["192.168.1.20:8767\nmalo.com", ""], ["[::1]:8767", ""]
+  ],
+  "sello": [["abcdefghjkmn", "movil", "abababababababababababababababababababababababababababababababab", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", "4bd89c2c8258dac123bf272d65d765cc04bf26d1571c12a661b49c83e01c5f42"], ["abcdefghjkmn", "pc", "abababababababababababababababababababababababababababababababab", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", "4bcc1937941a8f9c0e6a2f5b26e57e1f65fa71a5899c327ee4e2d6eb3b829ceb"]]
+}

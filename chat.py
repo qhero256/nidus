@@ -123,9 +123,10 @@ class Chat:
         self._cambia(f"UPDATE personas SET {', '.join(k + '=?' for k in v)} WHERE clave=?", *v.values(), clave)
 
     def _alta(self, clave, estado, **v):
-        self._cambia("INSERT OR IGNORE INTO personas(clave, estado, creada) VALUES(?,?,?)", clave, estado, time.time())
-        if v:
-            self._fijar(clave, **v)
+        with self.lock:       # de una vez: nadie ve a una persona a medio apuntar (aceptarla entonces la dejaba sin nombre)
+            self._cambia("INSERT OR IGNORE INTO personas(clave, estado, creada) VALUES(?,?,?)", clave, estado, time.time())
+            if v:
+                self._fijar(clave, **v)
 
     # ---------- arranque
     def iniciar(self):
@@ -501,7 +502,7 @@ class Chat:
         carpeta.mkdir(parents=True, exist_ok=True)
         parcial = carpeta / f".nidus-{mid}.parte"
         with self.lock:
-            if k in self.bajadas:
+            if k in self.bajadas or self._ya_bajado(clave, mid):      # otra pulsación pudo empezarla, y hasta acabarla
                 return
             hay = parcial.stat().st_size if parcial.exists() else 0
             if hay > r[0]["tam"]:
@@ -526,6 +527,10 @@ class Chat:
             except (OSError, ValueError):
                 self._cortada(k, b)
         threading.Thread(target=pedir, daemon=True).start()
+
+    def _ya_bajado(self, clave, mid):
+        r = self._q("SELECT ruta FROM mensajes WHERE clave=? AND id=? AND ruta!=''", clave, mid)
+        return bool(r) and os.path.isfile(r[0][0])
 
     def parar(self, clave, mid):
         b = self.bajadas.get((clave, mid))

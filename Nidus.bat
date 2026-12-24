@@ -9,6 +9,7 @@ if "%ORDEN%"=="--desinstalar" set "QUITAR=1"
 if "%ORDEN%"=="--uninstall" set "QUITAR=1"
 set "PY="
 set "INSTALADO="
+set "MIRADO="
 call :buscar
 if not defined PY where pythonw >nul 2>nul && set "PY=pythonw"
 if not defined PY goto instalar
@@ -32,8 +33,15 @@ rem En una sola linea: cuando acaba, este archivo ya no existe
 "%PYC%" -B "%~dp0nidus.py" %* & (if "%~2"=="" pause) & exit
 
 :instalar
-rem Sin Python, o con uno anterior al 3.10
+rem Sin Python, o con uno anterior al 3.10. Primero, el que Windows tenga apuntado aunque este en otra carpeta y fuera del PATH:
+rem el instalador de python.org de la misma version se lo llevaria de donde esta
 if defined INSTALADO goto fallo
+if not defined MIRADO (
+  set "MIRADO=1"
+  set "PY="
+  call :registro
+  if defined PY goto preparar
+)
 if defined QUITAR goto sin_python
 set "INSTALADO=1"
 echo Nidus necesita Python 3.10 o mas nuevo. Instalandolo solo esta vez, unos 32 MB...
@@ -57,5 +65,11 @@ exit /b 1
 rem El mas nuevo primero, y el que instala Nidus (3.14) antes que ninguno
 for %%V in (314 314-arm64 314-32 315 315-arm64 313 312 312-32 311 310) do (
   if not defined PY if exist "%LocalAppData%\Programs\Python\Python%%V\pythonw.exe" set "PY=%LocalAppData%\Programs\Python\Python%%V\pythonw.exe"
+)
+exit /b 0
+
+:registro
+for %%V in (3.14 3.14-arm64 3.14-32 3.15 3.15-arm64 3.13 3.12 3.12-32 3.11 3.10) do for %%R in (HKCU\Software HKLM\Software HKLM\Software\WOW6432Node) do (
+  if not defined PY for /f "tokens=2,*" %%A in ('reg query "%%R\Python\PythonCore\%%V\InstallPath" /v WindowedExecutablePath 2^>nul') do if exist "%%B" set "PY=%%B"
 )
 exit /b 0

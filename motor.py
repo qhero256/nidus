@@ -354,6 +354,18 @@ def clase_archivo(err):
     return "otro"
 
 
+def sin_enlace(ruta, raiz, real):
+    """macOS cuenta los cambios con la ruta de verdad (/private/tmp/x), aunque la carpeta elegida pase por un enlace (/tmp/x):
+    se pone como la eligió el usuario; si no, parecían de otro sitio y la copia en vivo no se enteraba de nada."""
+    if not ruta or real == raiz:
+        return ruta
+    try:
+        r = os.path.relpath(ruta, real)
+    except ValueError:      # Windows: una unidad de red o «subst» y su ruta de verdad están en discos distintos
+        return ruta
+    return ruta if r == ".." or r.startswith(".." + os.sep) else raiz if r == "." else os.path.join(raiz, r)
+
+
 def se_abre(ruta):
     """¿Se puede abrir (o ya no está) una entrada que antes fallaba?"""
     try:
@@ -852,14 +864,14 @@ class Trabajo:
     def fijar(self, estado, detalle=""):
         self.estado, self.detalle = estado, detalle
 
-    def aviso_disco(self, e):
+    def aviso_disco(self, e, ruta=lambda r: r):
         """Lo que cuenta watchdog. Al mover o traer una carpeta añade un aviso «sintético» por cada cosa de dentro: sobran, porque la
         carpeta ya se mueve o se sube entera, y con miles parecían una avalancha (todo a subir otra vez en vez de moverse en la nube)."""
         tipo = e.event_type
         if getattr(e, "is_synthetic", False) or tipo in ("opened", "closed_no_write") or (e.is_directory and tipo == "modified"):
             return
         self.nuevas |= e.is_directory and tipo in ("created", "moved")
-        self.evento(tipo, os.fsdecode(e.src_path), os.fsdecode(getattr(e, "dest_path", "") or ""), e.is_directory)
+        self.evento(tipo, ruta(os.fsdecode(e.src_path)), ruta(os.fsdecode(getattr(e, "dest_path", "") or "")), e.is_directory)
 
     def evento(self, tipo, src, dst, es_dir):
         """Registra un evento del disco. tipo: created, modified, closed, deleted, moved."""
@@ -1468,8 +1480,11 @@ class Motor:
         t.vigilando_desde, t.limite, t.nota = time.time(), False, ""   # lo cuenta copia_viva
 
         class Manejador(FileSystemEventHandler):
+            def __init__(self, raiz):
+                self.raiz, self.real = raiz, os.path.realpath(raiz)
+
             def on_any_event(self, e):
-                t.aviso_disco(e)
+                t.aviso_disco(e, lambda ruta: sin_enlace(ruta, self.raiz, self.real))
 
             def on_events_lost(self, _e):   # watchdog 7
                 t.perdidos = True
@@ -1478,7 +1493,7 @@ class Motor:
         obs = Observer()
         try:
             for raiz, recursivo in t.raices_vigilancia():
-                obs.schedule(Manejador(), raiz, recursive=recursivo)
+                obs.schedule(Manejador(raiz), raiz, recursive=recursivo)
             obs.start()   # en Linux recorre las carpetas una vez para registrar la vigilancia
             t.observer, t.vivo, t.limite, t.nota = obs, True, False, ""
         except OSError as e:
@@ -2790,12 +2805,15 @@ class Motor:
         self.ftp_proc = sistema.lanzar_motor(
             cmd, env=dict(self.rc.env(), RCLONE_PASS=f["clave"]), stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace")
-        for _ in range(80):     # hasta que atienda o se cierre: en un PC cargado tarda más de un segundo
+        for _ in range(300):     # hasta que atienda o se cierre: la primera vez hace sus claves, y en un PC cargado tarda
             time.sleep(.1)
             if self.ftp_proc.poll() is not None:
                 break
             with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", p), 1):
                 break
+        else:
+            self.ftp_proc.kill()
+            self.ftp_proc.wait()
         if self.ftp_proc.poll() is not None:
             with self.ftp_proc.stderr as s:
                 self.ftp_error = (s.read() or "")[-300:]

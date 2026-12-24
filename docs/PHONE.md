@@ -32,6 +32,15 @@ at once. A phone that is not used for 90 days is removed by itself.
 You need Android 10 or newer. When there is a new version, the app says so in **Ajustes**: download it, tap the notification, open the «Nidus»
 folder and then «Nidus.apk». It installs on top and nothing is lost.
 
+## The store apps (coming soon)
+
+- They do the same and they also use the Nidus on your PC. In exchange for being on Google Play and the App Store, they show **a few ads** (Google
+  AdMob): a strip at the top of Inicio, Recuperar, Actividad and Ajustes and, once in a while, a full-screen one when you go back to Inicio. Never in
+  the chat, in remote desktop or during a transfer.
+- Where the law requires it, they ask you first. You can change it in **Ajustes → Privacidad de los anuncios**. Google does not get your files, your messages or your keys.
+- The iPhone app has no «Share» and does not notify you while it is closed.
+- The Android app that your PC gives you has **no ads** and nothing from Google.
+
 ## If it does not connect
 
 - **Windows:** the first time, the firewall asks about Python. Allow **private networks**.
@@ -44,7 +53,7 @@ folder and then «Nidus.apk». It installs on top and nothing is lost.
 - It does not download whole folders from the cloud, only files.
 - It does not work away from home without a VPN. The chat between two PCs with Nidus does work over the internet.
 - The app does not read the QR code itself: use the phone's camera, or **Buscar** (search) and type the code.
-- It is not in the stores yet: the Google Play and App Store pages are **coming soon**. Until then, your own PC gives you the Android app when
+- It is not on Google Play or the App Store yet. Until then, your own PC gives you the Android app when
   you link it, and on iPhone you use the web page, without notifications or «Share».
 
 ## What has been tested (2026-12-22)

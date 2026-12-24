@@ -18,6 +18,9 @@ Additional terms, as section 7 of that license allows:
 - **Origin (7c).** A changed version must say clearly that it was changed, and must not pass itself off as the original.
 - **Name (7e).** The license covers the code. It does not give permission to use the names or icons of Nidus and Qhero as the brand of another
   product.
+- **Additional permission for the mobile apps.** The Android and iPhone apps may be linked with Google's libraries for showing ads and asking for
+  consent (the Google Mobile Ads SDK and the User Messaging Platform), and the result may be conveyed through Google Play and the App Store under the
+  terms of those stores. The rest of the code stays under the GPL.
 
 The programs by other authors that Nidus uses have their own licenses, and this notice does not change or limit them. They are listed in
 [web/licencias.txt](web/licencias.txt).
@@ -45,8 +48,9 @@ close the connection.
 
 ## 5. Privacy
 
-Nidus does not ask you to sign up, has no ads, does not measure what you do and sends nothing to Qhero. Qhero has no servers that your files or
-messages pass through, so it cannot see, keep, recover or delete them.
+Nidus does not ask you to sign up, does not measure what you do and sends nothing to Qhero. It has no ads on the PC; on the phone, only the Google
+Play and App Store apps have them (see «Ads in the store apps»). Qhero has no servers that your files or messages pass through, so it cannot see,
+keep, recover or delete them.
 
 **What is kept on your PC,** in the `datos` folder: your settings, your contacts, your keys and your chat conversations. Nidus does not encrypt
 them: anyone who can open your files on that PC can read them. rclone keeps the keys of your clouds in its own configuration file.
@@ -65,17 +69,31 @@ them: anyone who can open your files on that PC can read them. rclone keeps the 
 - To work, Nidus downloads programs from rclone.org, github.com, pypi.org and, on Windows, python.org. Those sites see your IP address, as with any
   download.
 
-## 6. Donations
+## 6. Ads in the store apps
+
+Nidus on the PC, the Android app that your own PC gives you and the web page for phones have no ads. The Google Play and App Store apps do: they are
+free and show ads from Google AdMob, a banner on some screens and, now and then, a full-screen one.
+
+- To show and measure them, Google receives from your phone its IP address (which can give away your approximate area), data about the device and the
+  app, which ads you see or tap and, on Android, the advertising identifier. Google explains it in
+  [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
+- Google receives nothing from Nidus: not your files, not your messages, and not the name, address or key of your PC.
+- Where the law requires it, the app asks you before requesting the first ad. You can change your choice in «Ajustes» (settings), «Este móvil» (this
+  phone).
+- On iPhone, the app does not ask for permission to track you and does not use Apple's advertising identifier. On Android you can delete yours in the
+  phone's settings, under «Google», «Ads».
+
+## 7. Donations
 
 Donations are voluntary. They do not buy anything, unlock features or give a right to support. PayPal, Binance or the network of the cryptocurrency
 handles the payment, under its own terms: Nidus does not see your payment details.
 
-## 7. Trademarks
+## 8. Trademarks
 
 Google Drive, OneDrive, Dropbox, MEGA, LocalSend, rclone, PayPal, Binance, Windows, macOS, Android and the other names belong to their owners. They
 are only mentioned to say what Nidus works with. Nidus is independent: none of them sponsors or endorses it.
 
-## 8. Changes and contact
+## 9. Changes and contact
 
 This notice may change with a new version; the one that comes with the version you use is the one that applies. If you think something in Nidus
 infringes your rights, say what it is and where, and it will be reviewed: [contact page of qhero.net](https://qhero.net/contactanos/) or

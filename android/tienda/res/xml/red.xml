@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La app de Google Play: los anuncios llegan de internet y necesitan las autoridades del sistema (nunca las que añada alguien al teléfono).
+     Tu PC sigue sin depender de ninguna: la app solo va a direcciones de tu red (Red.direccion), para las que ninguna autoridad da certificados,
+     y siempre comprueba su clave. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">local</domain>
+        <trust-anchors />
+    </domain-config>
+</network-security-config>

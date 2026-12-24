@@ -11,11 +11,13 @@ import configparser
 import html
 import json
 import os
+import re
 import shlex
 import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -62,7 +64,8 @@ def lista(carpeta):
         rutas = (Path(carpeta) / LISTA).read_text(encoding="utf-8").splitlines()
     except OSError:
         return []
-    return [r for r in rutas if r and not Path(r).is_absolute() and ".." not in Path(r).parts and Path(r).parts[0] not in DEL_USO]
+    # `anchor` y no `is_absolute`: para Windows «/etc/x» o «C:x» no son absolutas, pero sí se salen de la carpeta
+    return [r for r in rutas if r and not Path(r).anchor and ".." not in Path(r).parts and Path(r).parts[0] not in DEL_USO]
 
 
 # ---------------------------------------------------------------- cerrar
@@ -134,7 +137,7 @@ NO_SE_CIERRA = ("Nidus sigue abierto y no se pudo cerrar. Ciérralo desde su ico
 
 # ---------------------------------------------------------------- instalar y poner al día
 def instalar(destino):
-    destino = Path(os.path.abspath(os.path.expanduser(destino)))
+    destino = Path(os.path.expanduser(destino)).resolve()      # sin enlaces, como APP_DIR: así, al quitarlo, reconoce lo suyo
     nuevos = lista(APP_DIR)
     if not nuevos:
         decir("Esta carpeta no es una copia de Nidus lista para instalar.", "This folder is not a Nidus package.")
@@ -261,7 +264,7 @@ def _python_de_nidus():
             for i in range(winreg.QueryInfoKey(raiz)[0]):
                 clave = _CLAVE_APPS + "\\" + winreg.EnumKey(raiz, i)
                 orden = _valor(clave, "QuietUninstallString")
-                if version and orden and _valor(clave, "DisplayName").startswith(f"Python {version} ("):
+                if re.fullmatch(r"\d+\.\d+\.\d+", version) and orden and _valor(clave, "DisplayName").startswith(f"Python {version} ("):
                     return version, orden
     except OSError:
         pass
@@ -292,6 +295,40 @@ def _guardar_claves_cifradas():
     with os.fdopen(os.open(destino, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8", errors="surrogateescape") as f:
         solo.write(f) if solo else f.write(texto)
     return destino
+
+
+def _quitar_python(version, orden):
+    """Desinstala el Python que puso Nidus cuando este mismo haya terminado, y borra lo que su desinstalador deja: el registro
+    de lo que hizo (se le dice dónde), sus carpetas, ya vacías (`rmdir` a secas: si hay algo dentro, no se borran), y sus claves
+    del registro (solo si ese Python ya no está, y las de arriba solo si no tienen nada)."""
+    corta = ".".join(version.split(".")[:2])
+    suya, clave = "Python" + corta.replace(".", ""), r"HKCU\Software\Python"
+    vacias = " ".join(rf'"%NIDUS_PYTHON%\{suya}{cual}{r}"' for cual in ("", "-32", "-arm64") for r in (r"\Lib\site-packages", r"\Lib", ""))
+    temporal = Path(tempfile.gettempdir()) / f"nidus-python-{os.getpid()}"
+    subprocess.Popen(f'cmd.exe /d /c "ping -n 6 127.0.0.1 >nul & mkdir "%NIDUS_TMP%" & start "" /wait {orden} /log "%NIDUS_TMP%\\log.txt" & '
+                     f'rmdir /s /q "%NIDUS_TMP%" & (for %d in ({vacias} "%NIDUS_PYTHON%") do @rmdir %d 2>nul) & '
+                     rf'(for %v in ({corta} {corta}-32 {corta}-arm64) do @reg query {clave}\PythonCore\%v\InstallPath >nul 2>nul || '
+                     rf'reg delete {clave}\PythonCore\%v /f >nul 2>nul) & '
+                     rf'(for %k in ({clave}\PythonCore {clave}) do @reg query %k 2>nul | findstr HKEY >nul || reg delete %k /f >nul 2>nul)"',
+                     cwd=str(Path.home()),
+                     env={**os.environ, "NIDUS_TMP": str(temporal), "NIDUS_PYTHON": str(sistema.CUENTA.parent / "Programs" / "Python")},
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     creationflags=sistema.FLAGS_HIJO | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+
+
+def _olvidar_en_windows():
+    """Windows apunta por su cuenta los accesos directos y lo que arranca con el PC, y no lo borra al quitarlos."""
+    import winreg
+    aqui, otro = str(APP_DIR / "nidus.py").lower(), _valor(sistema._RUN_KEY, "Nidus")
+    for clave in (r"UFH\SHC", "RunNotification", r"Explorer\StartupApproved\Run"):
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, rf"Software\Microsoft\Windows\CurrentVersion\{clave}", 0,
+                                winreg.KEY_READ | winreg.KEY_SET_VALUE) as k:
+                for nombre, valor in [winreg.EnumValue(k, i)[:2] for i in range(winreg.QueryInfoKey(k)[1])]:
+                    if (nombre in ("Nidus", "StartupTNotiNidus") and not otro) or (isinstance(valor, list) and aqui in "\n".join(valor).lower()):
+                        winreg.DeleteValue(k, nombre)
+        except OSError:
+            pass
 
 
 def _borrar(ruta):
@@ -390,9 +427,8 @@ def desinstalar(sin_preguntar=False):
               f"Nidus no longer starts by itself and is out of your menu. This is a source folder, so it stays: delete it yourself if you want ({APP_DIR}).")
     else:
         quedan += _quitar_carpeta()
-    if python:      # cuando este Python haya terminado
-        subprocess.Popen(f'cmd.exe /c "ping -n 6 127.0.0.1 >nul & {python[1]}"', cwd=str(Path.home()),
-                         creationflags=sistema.FLAGS_HIJO | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+    if python:
+        _quitar_python(*python)
     if claves:
         decir(f"IMPORTANTE: tu nube cifrada solo se abre con su clave. Queda guardada en {claves}: consérvala en un lugar seguro.",
               f"IMPORTANT: your encrypted cloud can only be opened with its key. It was saved to {claves}: keep it somewhere safe.")
@@ -416,6 +452,7 @@ def _quitar_de_fuera():
             winreg.DeleteKey(winreg.HKEY_CURRENT_USER, _CLAVE_APPS + r"\Nidus")
         if _apunta_aqui(_menu_inicio()) and not _borrar(_menu_inicio()):
             yield _menu_inicio()
+        _olvidar_en_windows()
         if not (_valor(_CLAVE_APPS + r"\Nidus", "InstallLocation") or _valor(sistema._RUN_KEY, "Nidus")):
             yield from _quitar_de_la_cuenta()
         return

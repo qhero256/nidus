@@ -32,6 +32,7 @@ import unittest
 import urllib.error
 import urllib.parse
 import urllib.request
+import warnings
 from datetime import datetime
 from pathlib import Path
 from unittest import mock
@@ -56,6 +57,14 @@ NOTIFICAR_REAL = sistema.notificar
 sistema.notificar = lambda *a: None          # sin notificaciones durante los tests
 localsend.sistema.notificar = sistema.notificar
 RAPIDO = os.environ.get("NIDUS_RAPIDO") == "1"
+if sistema.MAC:      # de un disco a sí mismo, rclone clona al instante y sin límite de velocidad; a una nube de verdad, nunca
+    os.environ["RCLONE_LOCAL_NO_CLONE"] = "true"
+
+
+def cerrar_base(c):
+    """Con su candado: cerrar SQLite mientras otro hilo la usa tira el proceso entero (visto en Windows y en Linux)."""
+    with c.lock:
+        c.db.close()
 
 
 def libre():
@@ -1329,6 +1338,17 @@ class CopiaVigilada(unittest.TestCase):
         self.m.trabajos = [self.t]
         self.m.rc.llamar = lambda *_a, **_k: {}
 
+    def test_una_carpeta_a_la_que_se_llega_por_un_enlace(self):
+        """macOS da la ruta de verdad (/private/tmp/x) de lo elegido como /tmp/x: la copia en vivo no veía ningún cambio."""
+        real, enlace = str(self.base / "o"), str(self.base / "enlace")
+        for ruta, sale in ((real + "/A/f", enlace + "/A/f"), (real, enlace), (real + "tro/f", real + "tro/f"), (enlace + "/A", enlace + "/A"), ("", "")):
+            self.assertEqual(motor.sin_enlace(ruta.replace("/", os.sep), enlace, real), sale.replace("/", os.sep))
+        self.assertEqual(motor.sin_enlace(os.sep + "Users", os.path.join(enlace, "Disco"), os.sep), os.path.join(enlace, "Disco", "Users"))
+        t = motor.Trabajo({"id": "b", "origen": enlace, "nube": "n", "espejo": "e", "historial": "h"})
+        e = types.SimpleNamespace(event_type="created", src_path=os.path.join(real, "A", "g"), dest_path="", is_directory=False)
+        t.aviso_disco(e, lambda r: motor.sin_enlace(r, enlace, real))
+        self.assertEqual(t.sucias, {"A"})
+
     def test_no_copiar_se_aplica_al_momento(self):
         with mock.patch.object(self.m, "_relanzar"):
             self.m._preparar(self.t)
@@ -1375,10 +1395,10 @@ class CopiaVigilada(unittest.TestCase):
     @unittest.skipUnless(sistema.SO == "Linux", "inotify")
     def test_avisos_perdidos_se_buscan_en_el_disco(self):
         import struct
-        from watchdog.observers.inotify_c import Inotify
         import watchdog.events
-        antes = Inotify.__dict__["_parse_event_buffer"]
-        self.addCleanup(setattr, Inotify, "_parse_event_buffer", antes)
+        if not hasattr(watchdog.events, "EventsLostEvent"):       # la 7 ya no tiene esa clase
+            from watchdog.observers.inotify_c import Inotify
+            self.addCleanup(setattr, Inotify, "_parse_event_buffer", Inotify.__dict__["_parse_event_buffer"])
         t = self.t
         t.vivo, t.estado, t.c["al_dia_hasta"], t.montadas = True, "al_dia", 5.0, t.conectadas()
         motor.desbordes(self.m._perdidos)
@@ -1991,7 +2011,7 @@ class Panel(unittest.TestCase):
         cls.srv.shutdown()
         cls.srv.server_close()
         cls.srv.app.chat.detener()
-        cls.srv.app.chat.db.close()         # en Windows, un archivo abierto no se puede borrar
+        cerrar_base(cls.srv.app.chat)       # en Windows, un archivo abierto no se puede borrar
         shutil.rmtree(cls.datos)
 
     def pedir(self, metodo, ruta, cabeceras=None, cuerpo=None):
@@ -2528,6 +2548,14 @@ class DescargasComprobadas(unittest.TestCase):
         with self.servir(datos), self.assertRaisesRegex(RuntimeError, "no se ejecuta"):
             sistema.instalar_binario("motorcito", "v9", url, suma)
 
+    def test_en_windows_la_configuracion_vacia_va_en_mayusculas(self):
+        """2026-12-23, Windows de verdad: con «nul», rclone sale con error y Nidus (2.0.6 a 2.0.9) decía que no se ejecutaba."""
+        for win, conf in ((True, "NUL"), (False, os.devnull)):
+            with mock.patch.object(sistema, "WIN", win):
+                self.assertEqual(sistema.sin_config()["RCLONE_CONFIG"], conf)
+        if rclone := shutil.which("rclone"):
+            self.assertEqual(subprocess.run([rclone, "--version"], env=sistema.sin_config(), capture_output=True).returncode, 0)
+
     @unittest.skipIf(sistema.WIN, "usa un guion de sh como programa")
     def test_arranca(self):
         mock.patch.stopall()
@@ -2806,6 +2834,48 @@ class VentanaConNombresLargos(unittest.TestCase):
             }""", self.datos), ["dentro-de-rapida"])
             nav.close()
 
+    def test_la_app_de_la_tienda_y_la_directa(self):
+        """P17: la de las tiendas lleva anuncios (y dice cómo cambiar lo elegido), se actualiza allí y no se anuncia encima de algo a medias."""
+        extra, llave = {}, self.m.cfg["panel"]
+
+        def estado(ruta):
+            with contextlib.suppress(Exception):       # la página ya se cerró
+                d = ruta.fetch(headers={**ruta.request.headers, "x-nidus": llave}).json()
+                d.update(movil={"nombre": "Mi móvil", "pc": "pc-de-ana", "ofertas": [], "app": 9}, donacion={"toca": False})
+                d["enviar"]["solicitudes"], d["escritorio"]["sesion"] = extra.get("solicitudes", []), extra.get("sesion")
+                ruta.fulfill(json=d)
+        with sync_playwright() as pw:
+            nav = self.navegador(pw)
+            for agente, tienda in (("NidusApp/3 tienda", True), ("NidusApp/3", False)):
+                extra.clear()
+                pag = nav.new_page(viewport={"width": 390, "height": 800}, user_agent="Mozilla/5.0 (Linux; Android 16) " + agente)
+                pag.route("**/api/**", lambda r: r.continue_(headers={**r.request.headers, "x-nidus": llave}))
+                pag.route("**/api/estado", estado)
+                pag.route(re.compile(r"/$"), lambda r: r.fulfill(body=r.fetch().text().replace('<html lang="es"', '<html lang="es" class="movil"', 1), content_type="text/html"))
+                pag.goto(f"http://127.0.0.1:{self.srv.server_address[1]}/#ajustes")
+                pag.wait_for_selector("#este-movil .ajuste")
+                texto = pag.inner_text("#este-movil")
+                self.assertEqual("Esta app lleva anuncios de Google" in texto, tienda)
+                self.assertEqual(pag.locator("#este-movil a[href='nidus://privacidad']").count(), int(tienda))
+                self.assertEqual("Hay una versión nueva de la app" in texto, not tienda)
+                self.assertTrue(pag.evaluate("libre()"))
+                pag.evaluate("apoyar()")
+                self.assertEqual("no tiene publicidad" in pag.inner_text(".modal"), not tienda)
+                self.assertFalse(pag.evaluate("libre()"))
+                pag.evaluate("$$('.velo').forEach(v => v.remove())")
+                self.assertTrue(pag.evaluate("libre()"))
+                pag.evaluate("$('#ch-texto').value = 'a medio escribir'")
+                self.assertFalse(pag.evaluate("libre()"))
+                pag.evaluate("$('#ch-texto').value = ''")
+                for algo in ({"solicitudes": [{"sesion": "s", "de": "Leo", "contacto": False, "via": "red", "archivos": [{"nombre": "a.mp4", "tam": 5}]}]},
+                             {"sesion": {"nombre": "Leo", "control": True, "desde": time.time()}}):
+                    extra.clear()
+                    pag.wait_for_function("libre()")
+                    extra.update(algo)
+                    pag.wait_for_function("!libre()")
+                pag.close()
+            nav.close()
+
     def setUp(self):
         self.datos = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.datos)
@@ -2819,7 +2889,7 @@ class VentanaConNombresLargos(unittest.TestCase):
         self.srv.shutdown()
         self.srv.server_close()
         self.app.chat.detener()
-        self.app.chat.db.close()
+        cerrar_base(self.app.chat)
 
     def navegador(self, pw):
         try:
@@ -2836,6 +2906,14 @@ class VentanaConNombresLargos(unittest.TestCase):
 
 
 class Empaquetado(unittest.TestCase):
+    def test_sin_avisos_de_sintaxis(self):
+        """Un «\\l» suelto solo avisa hoy, pero un Python más nuevo lo dará por error y Nidus no abriría."""
+        raiz = Path(__file__).resolve().parent.parent
+        for f in (*raiz.glob("*.py"), *(raiz / "herramientas").glob("*.py"), *(raiz / "tests").glob("*.py")):
+            with self.subTest(f.name), warnings.catch_warnings():
+                warnings.simplefilter("error")
+                compile(f.read_bytes(), str(f), "exec", dont_inherit=True)
+
     def test_autor_y_aviso_legal_en_la_ventana(self):
         """P12: «que esta app es de Qhero de qhero.net y todo lo legal»."""
         web = Path(__file__).resolve().parent.parent / "web"
@@ -2925,15 +3003,20 @@ class InstalarYQuitar(unittest.TestCase):
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
         import empaquetar
         self.empaquetar = empaquetar
-        self.casa = Path(tempfile.mkdtemp())
+        self.casa = Path(tempfile.mkdtemp()).resolve()      # en Windows puede llegar como «RUNNER~1»
         self.addCleanup(shutil.rmtree, self.casa, True)
         (self.casa / "tmp").mkdir()
         (self.casa / "Documentos").mkdir()
         (self.casa / "Documentos" / "mio.txt").write_text("mío")
-        self.so = "Mac" if sistema.MAC else "Linux"
+        self.so = "Mac" if sistema.MAC else "Windows" if sistema.WIN else "Linux"
         self.destino = self.casa / ("Library/Application Support/Nidus" if sistema.MAC else ".local/share/nidus-app")
         self.env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY", "LC_ALL", "LC_MESSAGES")}
         self.env.update(HOME=str(self.casa), TMPDIR=str(self.casa / "tmp"), LANG="es_ES.UTF-8", PYTHONDONTWRITEBYTECODE="1")
+        if sistema.WIN:       # ni el menú Inicio ni el registro de quien pasa las pruebas: una casa y una clave de mentira
+            (self.casa / "tmp" / "Microsoft/Windows/Start Menu/Programs").mkdir(parents=True)
+            self.env.update(USERPROFILE=str(self.casa), APPDATA=str(self.casa / "tmp"), LOCALAPPDATA=str(self.casa / "tmp"),
+                            TEMP=str(self.casa / "tmp"), TMP=str(self.casa / "tmp"), PYTHONUTF8="1", NIDUS_CLAVE=rf"Software\Prueba-{self.casa.name}")
+            self.addCleanup(subprocess.run, ["reg", "delete", rf"HKCU\{self.env['NIDUS_CLAVE']}", "/f"], capture_output=True)
 
     def paquete(self, version, quitar=()):
         carpeta = Path(tempfile.mkdtemp(dir=self.casa / "tmp")) / f"Nidus-{self.so}"
@@ -2946,7 +3029,8 @@ class InstalarYQuitar(unittest.TestCase):
     def orden(self, carpeta, *args, entrada=""):
         """instalar.py de esa carpeta, sin pedir contraseñas ni tocar la ventana de quien pasa las pruebas."""
         codigo = ("import sys, pathlib; sys.path.insert(0, sys.argv[1]); import instalar; instalar.SYSCTL = pathlib.Path('/no/existe'); "
-                  "instalar._contesta = lambda: True; sys.exit(instalar.main(sys.argv[2:]))")
+                  "instalar._contesta = lambda: True; import os, sistema; "
+                  "instalar._CLAVE_APPS = sistema._RUN_KEY = os.environ.get('NIDUS_CLAVE'); sys.exit(instalar.main(sys.argv[2:]))")
         return subprocess.run([sys.executable, "-B", "-c", codigo, str(carpeta), *args], env=self.env, input=entrada, text=True,
                               capture_output=True, timeout=60, cwd=self.casa)
 
@@ -2959,11 +3043,11 @@ class InstalarYQuitar(unittest.TestCase):
         for rel in ("datos/config.json", "datos/rclone.conf", "lib/linux-py312/PIL/x.so", "bin/rclone", "__pycache__/motor.pyc"):
             (self.destino / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.destino / rel).write_text("[drive]\ntype = drive\n")
-        cuenta = self.casa / ("Library/Application Support/com.nidus.app" if sistema.MAC else ".local/share/nidus")
-        for rel in ("bin/rclone", "lib/linux-py312/x") + (() if sistema.MAC else ("storage/x", "hsts-storage.sqlite")):
+        self.cuenta = cuenta = self.casa / ("Library/Application Support/com.nidus.app" if sistema.MAC else "tmp/Nidus" if sistema.WIN else ".local/share/nidus")
+        for rel in ("bin/rclone", "lib/linux-py312/x") + (("storage/x", "hsts-storage.sqlite") if sistema.SO == "Linux" else ()):
             (cuenta / rel).parent.mkdir(parents=True, exist_ok=True)
             (cuenta / rel).write_text("x")
-        if sistema.MAC:
+        if sistema.SO != "Linux":
             return []
         entradas = [self.casa / ".config/autostart/nidus.desktop", self.casa / ".local/share/applications/nidus.desktop"]
         for e in entradas:
@@ -2976,7 +3060,7 @@ class InstalarYQuitar(unittest.TestCase):
         r = self.orden(self.paquete("2.0.1"), "--instalar", str(self.destino))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("2.0.1", r.stdout)
-        self.assertTrue(os.access(self.destino / ("Nidus.command" if sistema.MAC else "Nidus.sh"), os.R_OK))
+        self.assertTrue(os.access(self.destino / ("Nidus.command" if sistema.MAC else "Nidus.bat" if sistema.WIN else "Nidus.sh"), os.R_OK))
         self.usarlo()
         (self.destino / "web" / "de-antes.js").write_text("x")      # la versión anterior traía un archivo más
         with open(self.destino / "ARCHIVOS.txt", "a") as f:
@@ -2993,6 +3077,18 @@ class InstalarYQuitar(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual({k: v for k, v in self.arbol().items() if v is not None}, {k: v for k, v in antes.items() if v is not None})
         self.assertFalse(self.destino.exists())
+        self.assertFalse(self.cuenta.exists())
+
+    @unittest.skipIf(sistema.WIN, "los enlaces piden permiso de administrador")
+    def test_por_un_enlace_se_instala_en_la_carpeta_de_verdad(self):
+        """Al quitarlo, Nidus busca lo suyo por su ruta de verdad: si el acceso directo llevaba la del enlace, se quedaba."""
+        import instalar
+        (self.casa / "real").mkdir()
+        (self.casa / "enlace").symlink_to(self.casa / "real")
+        with mock.patch.object(instalar, "APP_DIR", self.paquete("2.0.1")), mock.patch.object(sistema, "MAC", True), \
+                mock.patch.object(instalar, "cerrar", return_value=True), mock.patch.object(instalar, "_app_mac") as app, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(instalar.instalar(str(self.casa / "enlace" / "Nidus")), 0)
+        app.assert_called_once_with((self.casa / "real" / "Nidus").resolve())
 
     def test_quitar_no_toca_lo_ajeno(self):
         self.orden(self.paquete("2.0.1"), "--instalar", str(self.destino))
@@ -3064,7 +3160,8 @@ class InstalarYQuitar(unittest.TestCase):
         self.assertIn(str(guardada), r.stdout)
         self.assertIn("password = CLAVE%s", guardada.read_text())
         self.assertNotIn("SECRETO", guardada.read_text())      # las demás nubes se vuelven a conectar: su permiso no se deja por ahí
-        self.assertEqual(guardada.stat().st_mode & 0o777, 0o600)
+        if not sistema.WIN:       # allí no hay esos permisos: la carpeta de cada cuenta ya es solo suya
+            self.assertEqual(guardada.stat().st_mode & 0o777, 0o600)
 
     def test_no_borra_nada_si_nidus_no_se_deja_cerrar(self):
         import instalar
@@ -3127,7 +3224,7 @@ class InstalarYQuitar(unittest.TestCase):
             self.assertTrue(instalar.cerrar(self.casa, espera=15))
         self.assertEqual(padre.wait(5), 0)
 
-    @unittest.skipUnless(shutil.which("curl"), "sin curl")
+    @unittest.skipIf(sistema.WIN or not shutil.which("curl"), "en Windows es install.ps1, y se prueba de verdad en tests/instalado.py")
     def test_la_orden_de_instalar_y_quitar(self):
         """install.sh de verdad, por tubería como en el README, con los archivos en este PC en vez de en GitHub."""
         guion = Path(__file__).resolve().parent.parent / "install.sh"
@@ -3160,6 +3257,37 @@ class InstalarYQuitar(unittest.TestCase):
         self.assertFalse(self.destino.exists())
         self.assertNotEqual(orden("--no-existe").returncode, 0)
 
+    def test_en_windows_se_lleva_su_python_sin_dejar_rastro(self):
+        """Su desinstalador deja veinte registros y las carpetas vacías (visto en Windows). Aquí, la orden; hacerlo, `tests/instalado.py`."""
+        import instalar
+        with mock.patch.object(instalar.subprocess, "Popen") as p:
+            instalar._quitar_python("3.14.11", r'"C:\cache\python.exe" /uninstall /quiet')
+        orden, env = p.call_args.args[0], p.call_args.kwargs["env"]
+        self.assertIn(r'start "" /wait "C:\cache\python.exe" /uninstall /quiet /log "%NIDUS_TMP%\log.txt"', orden)
+        self.assertIn(r'"%NIDUS_PYTHON%\Python314\Lib\site-packages"', orden)
+        self.assertEqual(orden.count("rmdir /s"), 1)          # entero solo se borra lo temporal; lo demás, si está vacío
+        self.assertIn('rmdir /s /q "%NIDUS_TMP%"', orden)
+        # del registro, solo un Python que ya no está, y lo de encima solo si se queda sin nada
+        self.assertIn(r"for %v in (3.14 3.14-32 3.14-arm64) do @reg query HKCU\Software\Python\PythonCore\%v\InstallPath >nul 2>nul || reg delete", orden)
+        self.assertIn(r"for %k in (HKCU\Software\Python\PythonCore HKCU\Software\Python) do @reg query %k 2>nul | findstr HKEY >nul || reg delete", orden)
+        self.assertIn(f"nidus-python-{os.getpid()}", env["NIDUS_TMP"])
+
+    def test_en_windows_olvida_solo_lo_suyo(self):
+        """Windows apunta los accesos directos y lo que arranca con el PC, y no lo borra (visto en Windows)."""
+        import instalar
+        mio, ajeno = [r"C:\menu\Nidus.lnk", r"C:\py\pythonw.exe", f'"{instalar.APP_DIR / "nidus.py"}"'.upper()], [r"C:\menu\Otro.lnk", "x"]
+        for otro in ("", "otro Nidus"):
+            claves = {"SHC": {"64": mio, "65": ajeno}, "RunNotification": {"StartupTNotiNidus": 1, "StartupTNotiOtro": 1}, "Run": {"Nidus": b"\2", "Otro": b"\2"}}
+            falso = mock.MagicMock()
+            falso.OpenKey.side_effect = lambda raiz, clave, *a: contextlib.nullcontext(claves[clave.rsplit("\\", 1)[1]])
+            falso.QueryInfoKey.side_effect = lambda k: (0, len(k))
+            falso.EnumValue.side_effect = lambda k, i: (*list(k.items())[i], 0)
+            falso.DeleteValue.side_effect = lambda k, n: k.pop(n)
+            with mock.patch.dict(sys.modules, winreg=falso), mock.patch.object(instalar, "_valor", return_value=otro):
+                instalar._olvidar_en_windows()
+            self.assertEqual({k: list(v) for k, v in claves.items()}, {
+                "SHC": ["65"], "RunNotification": ["StartupTNotiNidus"] * bool(otro) + ["StartupTNotiOtro"], "Run": ["Nidus"] * bool(otro) + ["Otro"]})
+
     def test_la_ventana_no_deja_nada_fuera(self):
         with mock.patch.dict(os.environ), mock.patch.dict(sys.modules, {"gi": None}):      # sin GTK: solo prepara el entorno
             self.assertFalse(nidus._ventana_gtk(nidus.URL))
@@ -3178,6 +3306,8 @@ class InstalarYQuitar(unittest.TestCase):
         for o in ("--desinstalar", "--uninstall", "--cerrar", "--instalar"):
             for t in (bat, (raiz / "Nidus.sh").read_text(encoding="utf-8"), (raiz / "Nidus.command").read_text(encoding="utf-8")):
                 self.assertIn(o, t)
+        # antes de instalar Python se mira el que Windows tenga apuntado (el instalador oficial se lo llevaría de su carpeta)
+        self.assertLess(bat.index("call :registro"), bat.index("instalar_python.ps1"))
 
 
 class Menu(unittest.TestCase):
@@ -3220,6 +3350,77 @@ class AppAndroid(unittest.TestCase):
         # la clave con la que se firma, nunca dentro del proyecto
         self.assertFalse(apk.LLAVES.resolve().is_relative_to(apk.RAIZ))
         self.assertEqual([f for f in apk.ANDROID.rglob("*") if f.suffix in (".p12", ".jks", ".keystore", ".clave")], [])
+
+
+    def test_la_app_que_da_el_pc_no_lleva_anuncios(self):
+        """P17: los anuncios solo van en las apps de las tiendas. Ni bibliotecas ni códigos ni permisos de publicidad en la otra."""
+        import zipfile
+        with zipfile.ZipFile(movil.APK) as z:
+            dentro = b"".join(z.read(n).replace(b"\0", b"") for n in z.namelist())
+        for rastro in (b"google/android", b"android.gms", b"android.libraries", b"android.ump", b"admob", b"ca-app-pub", b"AD_ID"):
+            self.assertFalse(rastro in dentro, rastro)
+        self.assertTrue(b"NidusApp/" in dentro)
+
+    def test_codigos_de_admob(self):
+        """Vacíos (sin anuncios) o con la forma de los de AdMob, los tres a la vez, y nunca los de prueba de Google en los de verdad."""
+        d = json.loads((Path(__file__).resolve().parent.parent / "herramientas" / "admob.json").read_text(encoding="utf-8"))
+        for donde in (d, d["prueba"]):
+            for so in ("android", "iphone"):
+                c = donde[so]
+                self.assertEqual(set(c), {"app", "banner", "completo"})
+                if any(c.values()) or donde is not d:
+                    for n, signo in (("app", "~"), ("banner", "/"), ("completo", "/")):
+                        self.assertRegex(c[n], rf"^ca-app-pub-\d{{16}}{signo}\d{{10}}$", f"{so}.{n}")
+                    self.assertEqual("3940256099942544" in "".join(c.values()), donde is not d, so)
+
+    def test_solo_se_firma_la_app_de_verdad(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+        import apk
+        carta = "package: name='net.qhero.nidus' versionCode='7' versionName='1.7' platformBuildVersionName='16'\nsdkVersion:'29'\n"
+        self.assertEqual(apk.pegas(carta, 7, b"ca-app-pub-1234567890123456/1234567890"), [])
+        for mala, version, dentro in ((carta, 8, b""), (carta.replace("net.qhero", "net.otro"), 7, b""), (carta + "application-debuggable\n", 7, b""),
+                                      (carta, 7, b"x ca-app-pub-3940256099942544/9214589741")):
+            self.assertEqual(len(apk.pegas(mala, version, dentro)), 1)
+
+    def test_limites_direcciones_y_sello(self):
+        """Los mismos casos que pasa la app de iPhone (tests/iphone.swift): cuándo toca un anuncio, a qué direcciones se conecta y la prueba del código."""
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+        import apk
+        android = sorted((apk.SDK / "platforms").glob("android-*/android.jar"))
+        if not (android and shutil.which("javac") and shutil.which("java")):
+            self.skipTest("hacen falta Java y el SDK de Android")
+        casos = json.loads((Path(__file__).resolve().parent / "apps.json").read_text(encoding="utf-8"))
+        for codigo, papel, huella, reto, sale in casos["sello"]:
+            self.assertEqual(movil._sello(movil._derivada(codigo), papel, huella, reto), sale)
+        filas = [["banner", *c] for c in casos["banner"]] + [["completo", *c] for c in casos["completo"]]
+        filas += [["direccion", *c] for c in casos["direccion"]] + [["sello", *c] for c in casos["sello"]]
+        prueba = """package net.qhero.nidus;
+            public class Casos { public static void main(String[] a) throws Exception {
+                java.lang.reflect.Method der = Red.class.getDeclaredMethod("derivada", String.class);
+                java.lang.reflect.Method sel = Red.class.getDeclaredMethod("sello", byte[].class, String.class, String.class, String.class);
+                der.setAccessible(true); sel.setAccessible(true);
+                for (String l : new String(System.in.readAllBytes(), "UTF-8").split("\\n")) {
+                    String[] c = l.split("\\t", -1); Object r;
+                    for (int i = 0; i < c.length; i++) c[i] = java.net.URLDecoder.decode(c[i], "UTF-8");
+                    if (c[0].equals("banner")) r = Ritmo.banner(c[1], Boolean.parseBoolean(c[2]), Integer.parseInt(c[3]));
+                    else if (c[0].equals("completo")) r = Ritmo.completo(c[1], c[2], Long.parseLong(c[3]) * 1000, Integer.parseInt(c[4]), Long.parseLong(c[5]) * 1000, Integer.parseInt(c[6]));
+                    else if (c[0].equals("direccion")) r = Red.direccion(c[1]);
+                    else r = sel.invoke(null, der.invoke(null, c[1]), c[2], c[3], c[4]);
+                    System.out.println(r);
+                } } }"""
+        texto = lambda v: str(v).lower() if isinstance(v, bool) else str(v)       # noqa: E731
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "Casos.java").write_text(prueba, encoding="utf-8")
+            comunes = apk.ANDROID / "src" / "net" / "qhero" / "nidus"
+            r = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-cp", str(android[-1]), "-d", t, str(Path(t) / "Casos.java"), str(comunes / "Red.java"),
+                                str(comunes / "Datos.java"), str(apk.ANDROID / "tienda" / "src" / "net" / "qhero" / "nidus" / "Ritmo.java")], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+            r = subprocess.run(["java", "-cp", t + os.pathsep + str(android[-1]), "net.qhero.nidus.Casos"], input="\n".join("\t".join(urllib.parse.quote(texto(v)) for v in f) for f in filas),
+                               capture_output=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        for f, sale in zip(filas, r.stdout.split("\n")):
+            self.assertEqual(sale, texto(f[-1]), f)
+        self.assertEqual(r.stdout.count("\n"), len(filas))
 
 
 @unittest.skipIf(RAPIDO or not shutil.which("rclone") or sistema.WIN or getattr(os, "geteuid", lambda: 1)() == 0,
@@ -3462,11 +3663,17 @@ class CanalSeguro(unittest.TestCase):
 
     def test_antes_de_saber_quien_es_no_ocupa_memoria(self):
         c, s = self.par()
-        c.enviar(b"x" * 100_000)                # ya presentados, lo que haga falta
+        # en otro hilo: en macOS no cabe entero en el búfer, y enviar espera a que alguien lo lea
+        enviar = lambda: threading.Thread(target=c.enviar, args=(b"x" * 100_000,), daemon=True)     # noqa: E731
+        enviar().start()                        # ya presentados, lo que haga falta
         self.assertEqual(len(s.recibir()), 100_000)
-        c.enviar(b"x" * 100_000)
-        s.clave = ""                            # como al saludar
-        self.assertRaises(canal.ErrorCanal, s.recibir)
+        with mock.patch.object(threading, "excepthook", lambda _a: None):      # el segundo se queda a medias: es lo que se prueba
+            h = enviar()
+            h.start()
+            s.clave = ""                        # como al saludar
+            self.assertRaises(canal.ErrorCanal, s.recibir)
+            s.cerrar()
+            h.join(10)
 
     def test_lo_que_venia_en_camino_no_vale_despues_de_cortar(self):
         c, s = self.par()
@@ -3674,7 +3881,7 @@ class DosNidus(unittest.TestCase):
         for a in (self.ana, self.beto):
             a.chat.detener()
             a.ls.detener()
-            a.chat.db.close()
+            cerrar_base(a.chat)
         localsend.PUERTO, sistema.notificar = self.puerto_viejo, self.viejo
         shutil.rmtree(self.dir, ignore_errors=True)
 
@@ -3735,6 +3942,17 @@ class ChatDirecto(DosNidus):
         self.assertEqual(c._admite("dd" * 32), "")
         self.assertEqual(c._q("SELECT COUNT(*) FROM personas WHERE estado='solicitud'")[0][0], chat.SOLICITUDES - 3)
 
+    def test_nadie_ve_a_una_persona_a_medio_apuntar(self):
+        """Aceptarla justo entonces la dejaba sin nombre (visto en Windows)."""
+        libre_, chat_ = [], self.beto.chat
+        def mira(*a, **v):
+            h = threading.Thread(target=lambda: libre_.append(chat_.lock.acquire(blocking=False)))
+            h.start()
+            h.join()
+        with mock.patch.object(chat_, "_fijar", side_effect=mira):
+            chat_._alta("cd" * 32, "solicitud", alias="Eva")
+        self.assertEqual(libre_, [False])
+
     def test_a_quien_aceptas_no_se_cambia_de_nombre(self):
         a, b = self._amigos()
         self.beto.chat.aceptar(a, True)
@@ -3782,8 +4000,8 @@ class ChatDirecto(DosNidus):
         self.beto.chat.aceptar(a, True)
         self.assertTrue(esperar(lambda: self._textos(self.ana, b)[0][1] == "entregado", 10, 0.05))
         self.beto.ls.detener()
-        self.ana.chat.canales[b].cerrar()
-        self.assertTrue(esperar(lambda: b not in self.ana.chat.canales, 10, 0.05))
+        # todos: si las dos llamadas se cruzaron, puede quedar otro canal abierto después de cerrar el primero
+        self.assertTrue(esperar(lambda: not [c.cerrar() for c in list(self.ana.chat.canales.values())], 10, 0.05))
         self.ana.chat.enviar(b, "¿Estás?")
         self.assertTrue(esperar(lambda: self.ana.chat.reintentos[b][1] >= 1, 20, 0.05))
         self.assertEqual(self._textos(self.ana, b)[1], ("¿Estás?", "pendiente"))
@@ -3938,7 +4156,7 @@ class ChatDirecto(DosNidus):
         with self.assertRaises(ValueError):
             c.iniciar_con("r:x")
         self.assertEqual([f.name for f in self.dir.glob("ocupada*")], ["ocupada.db"])
-        c.db.close()
+        cerrar_base(c)
 
     def test_sin_directorio_queda_bluetooth(self):
         self.ana.conecta.listo = lambda: True
@@ -4012,7 +4230,7 @@ class ChatDirecto(DosNidus):
         base.write_bytes(b"esto no es una base de datos" * 200)
         c = chat.Chat({"activo": True}, lambda: None, self.ana.ls, self.ana.conecta, canal.Puerta(lambda: b""), base)
         self.assertEqual(c.estado()["personas"], [])
-        c.db.close()
+        cerrar_base(c)
         self.assertTrue(list(self.dir.glob("rota.db.danada-*")))
 
     def test_equipos_hostiles_en_la_red(self):
@@ -4607,7 +4825,7 @@ class MovilVinculado(DosNidus):
         self.assertEqual([(o["nombre"], o["texto"]) for o in of], [("ña;nota.txt", ""), ("", "un texto")])
         self.assertEqual(json.loads(self.pide("GET", "/api/estado", token=otro)[1])["movil"]["ofertas"], [])
         self.assertEqual(self.pide("GET", "/descargar/" + of[0]["id"], token=t)[1], b"hola")
-        self.assertEqual([o["bajado"] for o in self.m.ofertas(yo)], [True, False])
+        self.assertTrue(esperar(lambda: [o["bajado"] for o in self.m.ofertas(yo)] == [True, False], 5, 0.02))      # se apunta tras el último byte
         av = json.loads(self.pide("GET", "/api/avisos", token=t)[1])
         self.assertEqual(av["archivos"], 1)                         # lo ya bajado no vuelve a avisar
         self.m.descartar(yo, of[1]["id"])

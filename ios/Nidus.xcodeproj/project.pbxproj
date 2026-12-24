@@ -1,0 +1,281 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		4E1D05000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4E1D05000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4E1D05000000000000000003 /* configuraciones */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (4E1D05000000000000000001, 4E1D05000000000000000002);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4E1D05000000000000000004 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADMOB_APP = "";
+				ADMOB_BANNER = "";
+				ADMOB_COMPLETO = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Nidus/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = net.qhero.nidus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		4E1D05000000000000000005 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADMOB_APP = "";
+				ADMOB_BANNER = "";
+				ADMOB_COMPLETO = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Nidus/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = net.qhero.nidus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		4E1D05000000000000000006 /* configuraciones */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (4E1D05000000000000000004, 4E1D05000000000000000005);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4E1D05000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = net.qhero.nidus.pruebas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Nidus;
+			};
+			name = Debug;
+		};
+		4E1D05000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = net.qhero.nidus.pruebas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Nidus;
+			};
+			name = Release;
+		};
+		4E1D05000000000000000009 /* configuraciones */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (4E1D05000000000000000007, 4E1D05000000000000000008);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4E1D0500000000000000000A /* Info.plist no se copia */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (Info.plist);
+			target = 4E1D0500000000000000000B;
+		};
+		4E1D0500000000000000000C /* Nidus */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (4E1D0500000000000000000A);
+			path = Nidus;
+			sourceTree = "<group>";
+		};
+		4E1D0500000000000000000D /* Pruebas */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Pruebas;
+			sourceTree = "<group>";
+		};
+		4E1D0500000000000000000E /* Nidus.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Nidus.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		4E1D0500000000000000000F /* Pruebas.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = Pruebas.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		4E1D05000000000000000010 /* Products */ = {
+			isa = PBXGroup;
+			children = (4E1D0500000000000000000E, 4E1D0500000000000000000F);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4E1D05000000000000000011 = {
+			isa = PBXGroup;
+			children = (4E1D0500000000000000000C, 4E1D0500000000000000000D, 4E1D05000000000000000010);
+			sourceTree = "<group>";
+		};
+		4E1D05000000000000000012 /* swift-package-manager-google-mobile-ads */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = { kind = exactVersion; version = 13.13.0; };
+		};
+		4E1D05000000000000000013 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E1D05000000000000000012;
+			productName = GoogleMobileAds;
+		};
+		4E1D05000000000000000014 /* GoogleMobileAds */ = {
+			isa = PBXBuildFile;
+			productRef = 4E1D05000000000000000013;
+		};
+		4E1D05000000000000000015 /* swift-package-manager-google-user-messaging-platform */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git";
+			requirement = { kind = exactVersion; version = 3.1.0; };
+		};
+		4E1D05000000000000000016 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E1D05000000000000000015;
+			productName = GoogleUserMessagingPlatform;
+		};
+		4E1D05000000000000000017 /* GoogleUserMessagingPlatform */ = {
+			isa = PBXBuildFile;
+			productRef = 4E1D05000000000000000016;
+		};
+		4E1D05000000000000000018 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E1D05000000000000000019 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (4E1D05000000000000000014, 4E1D05000000000000000017);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E1D0500000000000000001A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E1D0500000000000000001B = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E1D0500000000000000001C = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E1D0500000000000000001D = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E1D0500000000000000001E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4E1D0500000000000000001F;
+			proxyType = 1;
+			remoteGlobalIDString = 4E1D0500000000000000000B;
+			remoteInfo = Nidus;
+		};
+		4E1D05000000000000000020 = {
+			isa = PBXTargetDependency;
+			target = 4E1D0500000000000000000B;
+			targetProxy = 4E1D0500000000000000001E;
+		};
+		4E1D0500000000000000000B /* Nidus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E1D05000000000000000006;
+			buildPhases = (4E1D05000000000000000018, 4E1D05000000000000000019, 4E1D0500000000000000001A);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (4E1D0500000000000000000C);
+			name = Nidus;
+			packageProductDependencies = (4E1D05000000000000000013, 4E1D05000000000000000016);
+			productName = Nidus;
+			productReference = 4E1D0500000000000000000E;
+			productType = "com.apple.product-type.application";
+		};
+		4E1D05000000000000000021 /* Pruebas */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E1D05000000000000000009;
+			buildPhases = (4E1D0500000000000000001B, 4E1D0500000000000000001C, 4E1D0500000000000000001D);
+			buildRules = ();
+			dependencies = (4E1D05000000000000000020);
+			fileSystemSynchronizedGroups = (4E1D0500000000000000000D);
+			name = Pruebas;
+			packageProductDependencies = ();
+			productName = Pruebas;
+			productReference = 4E1D0500000000000000000F;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		4E1D0500000000000000001F /* proyecto */ = {
+			isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2620; LastUpgradeCheck = 2620; TargetAttributes = { 4E1D05000000000000000021 = { TestTargetID = 4E1D0500000000000000000B; }; }; };
+			buildConfigurationList = 4E1D05000000000000000003;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (es, Base);
+			mainGroup = 4E1D05000000000000000011;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (4E1D05000000000000000012, 4E1D05000000000000000015);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4E1D05000000000000000010;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (4E1D0500000000000000000B, 4E1D05000000000000000021);
+		};
+	};
+	rootObject = 4E1D0500000000000000001F;
+}

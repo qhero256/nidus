@@ -59,7 +59,8 @@ public final class Principal extends Activity {
     private static final long GALLETA = 3600;       // s: la llave solo vive en el navegador interno mientras se usa
     private final Handler reloj = new Handler(Looper.getMainLooper());
     private Datos datos;
-    private FrameLayout raiz;
+    private FrameLayout raiz;                       // la ventana del PC o una pantalla de la app; encima, la franja de los anuncios
+    private Anuncios anuncios;
     private WebView web;
     private ValueCallback<Uri[]> eligiendo;
     private boolean ocupado, fallo, conClaro, delante, comprobando;
@@ -72,16 +73,28 @@ public final class Principal extends Activity {
         super.onCreate(b);
         datos = new Datos(this);
         raiz = new FrameLayout(this);
-        raiz.setOnApplyWindowInsetsListener((v, i) -> {
+        FrameLayout franja = new FrameLayout(this);
+        franja.setVisibility(View.GONE);
+        LinearLayout todo = new LinearLayout(this);
+        todo.setOrientation(LinearLayout.VERTICAL);
+        todo.addView(franja, new LinearLayout.LayoutParams(-1, -2));
+        todo.addView(raiz, new LinearLayout.LayoutParams(-1, 0, 1));
+        anuncios = new Anuncios(this, franja, r -> {
+            if (web == null) r.accept("null");
+            else web.evaluateJavascript("typeof libre === 'function' ? libre() : null", r::accept);
+        });
+        todo.setOnApplyWindowInsetsListener((v, i) -> {
             if (Build.VERSION.SDK_INT >= 30) {
+                anuncios.teclado(i.isVisible(WindowInsets.Type.ime()));
                 Insets m = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 v.setPadding(m.left, m.top, m.right, m.bottom);
                 return WindowInsets.CONSUMED;
             }
+            anuncios.teclado(i.getSystemWindowInsetBottom() > dp(120));
             v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(), i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
             return i.consumeSystemWindowInsets();
         });
-        setContentView(raiz);
+        setContentView(todo);
         barras();
         if (b != null && datos.vinculado() || !atenderEnlace(getIntent())) empezar();       // al recrearse, el enlace ya se atendió
     }
@@ -95,6 +108,7 @@ public final class Principal extends Activity {
         super.onResume();
         getSystemService(NotificationManager.class).cancel(Avisos.AVISO);
         delante = true;
+        anuncios.delante(true);
         if (fallo) {
             abrir();
             return;
@@ -108,6 +122,7 @@ public final class Principal extends Activity {
 
     @Override protected void onPause() {
         delante = false;
+        anuncios.delante(false);
         if (web != null) web.onPause();
         reloj.removeCallbacks(renovar);
         super.onPause();
@@ -115,6 +130,7 @@ public final class Principal extends Activity {
 
     @Override protected void onDestroy() {
         quitarWeb();
+        anuncios.destruir();
         super.onDestroy();
     }
 
@@ -139,10 +155,10 @@ public final class Principal extends Activity {
     private void barras() {
         boolean claro = conClaro = claro();
         int fondo = claro ? 0xfff3f5f7 : 0xff0e1317;
-        raiz.setBackgroundColor(fondo);
+        ((View) raiz.getParent()).setBackgroundColor(fondo);
         getWindow().setStatusBarColor(fondo);
         getWindow().setNavigationBarColor(fondo);
-        raiz.setSystemUiVisibility(claro ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+        ((View) raiz.getParent()).setSystemUiVisibility(claro ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
     }
 
     /** nidus://vincular?d=equipo:puerto&c=código. Solo rellena la pantalla: vincular lo decide quien tiene el móvil en la mano. */
@@ -199,7 +215,7 @@ public final class Principal extends Activity {
             a.setAllowContentAccess(false);
             a.setGeolocationEnabled(false);
             a.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-            a.setUserAgentString(a.getUserAgentString() + " NidusApp/" + version());
+            a.setUserAgentString(a.getUserAgentString() + " NidusApp/" + version() + Anuncios.AGENTE);
             web.setWebViewClient(new Cliente());
             web.setWebChromeClient(new Selector());
             web.setDownloadListener((url, agente, cabecera, tipo, tam) -> {
@@ -248,6 +264,7 @@ public final class Principal extends Activity {
     private void quitarWeb() {
         reloj.removeCallbacks(renovar);
         if (web == null) return;
+        anuncios.seccion("");
         raiz.removeView(web);
         web.destroy();
         web = null;
@@ -270,7 +287,7 @@ public final class Principal extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             Uri u = r.getUrl();
             if (delPc(u)) return false;
-            if ("nidus".equals(u.getScheme())) reloj.post(Principal.this::desvinculado);       // el PC enseña la página de vincular
+            if ("nidus".equals(u.getScheme())) reloj.post("privacidad".equals(u.getHost()) ? anuncios::privacidad : Principal.this::desvinculado);      // si no, el PC enseña la página de vincular
             else if (r.isForMainFrame() && r.hasGesture()) fuera(u);
             return true;
         }
@@ -297,6 +314,16 @@ public final class Principal extends Activity {
 
         @Override public void onPageStarted(WebView v, String url, Bitmap icono) {
             if (!delPc(Uri.parse(url)) && !url.startsWith("about:") && !url.startsWith("chrome-error:")) v.stopLoading();
+        }
+
+        /** La sección que se mira va detrás de «#»: basta para los anuncios, sin abrirle a la página ninguna puerta a la app. */
+        @Override public void doUpdateVisitedHistory(WebView v, String url, boolean otraVez) {
+            Uri u = Uri.parse(url);
+            if (v == web && v.getParent() != null) anuncios.seccion(!delPc(u) ? "" : u.getFragment() == null || u.getFragment().isEmpty() ? "inicio" : u.getFragment());
+        }
+
+        @Override public void onPageFinished(WebView v, String url) {
+            if (v == web && v.getParent() != null && delPc(Uri.parse(url))) anuncios.cargada();
         }
 
         @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
@@ -546,6 +573,7 @@ public final class Principal extends Activity {
         l.addView(t);
         l.addView(texto(explicacion, 16));
         escrito = null;
+        anuncios.seccion("");
         ScrollView s = new ScrollView(this);
         s.setFillViewport(true);
         s.addView(l);

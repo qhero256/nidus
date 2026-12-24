@@ -1,0 +1,106 @@
+# Todas las pruebas en los tres sistemas, e instalar, abrir y quitar Nidus con las órdenes del README, mirando que no quede nada.
+name: Pruebas
+
+on:
+  push:
+    branches: [main, "prueba/**"]
+    paths: ["*.py", requirements.txt, web/**, tests/*.py, herramientas/**, herramientas_windows/**, install.*, Nidus.*, Desinstalar.*, .github/workflows/pruebas.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  bateria:
+    name: Pruebas en ${{ matrix.equipo }}
+    runs-on: ${{ matrix.equipo }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        equipo: [ubuntu-24.04, windows-2025, macos-26]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Lo que usa Nidus, con sus versiones y sumas
+        run: |
+          python -m pip install --quiet --require-hashes --only-binary=:all: -r requirements.txt
+          python -c "import motor, pathlib, types; print(pathlib.Path(motor.Rclone.descargar(types.SimpleNamespace())).resolve().parent)" | tail -1 >> "$GITHUB_PATH"
+      - if: runner.os == 'Linux'
+        run: |
+          python -m pip install --quiet playwright==1.60.0 && python -m playwright install --with-deps chromium > /dev/null
+          Xvfb :99 -screen 0 1280x800x24 > /dev/null 2>&1 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+      - run: rclone version | head -1 && python -B herramientas/pruebas.py
+
+  instalar:
+    name: Instalar y quitar en ${{ matrix.equipo }}${{ matrix.python && format(', Python {0}', matrix.python) || '' }}
+    runs-on: ${{ matrix.equipo }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - equipo: ubuntu-24.04
+          - equipo: macos-26
+          - equipo: windows-2025
+          - equipo: windows-2025
+            python: en otra carpeta      # apuntado en Windows, pero fuera del PATH: se usa ese
+          - equipo: windows-2025
+            python: ninguno              # Nidus instala el oficial, y al quitarse se lo lleva
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python == 'ninguno' && '3.13' || '3.14' }}      # el que hace la prueba; Nidus pone el 3.14
+      - name: Ofrecer los paquetes de esta copia
+        shell: bash
+        run: |
+          nohup python tests/instalado.py servir > "$RUNNER_TEMP/servir.log" 2>&1 &
+          for i in $(seq 60); do curl -fsS -o /dev/null http://127.0.0.1:8000/SHA256SUMS && break; sleep 1; done
+          python tests/instalado.py antes
+      - if: runner.os != 'Windows'
+        env:
+          NIDUS_ORIGEN: http://127.0.0.1:8000
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then Xvfb :99 -screen 0 1280x800x24 > /dev/null 2>&1 & export DISPLAY=:99; fi
+          curl -fsSL $NIDUS_ORIGEN/install.sh | sh
+          python tests/instalado.py abierto
+          curl -fsSL $NIDUS_ORIGEN/install.sh | sh        # repetirla lo pone al día con todo abierto
+          python tests/instalado.py abierto
+          curl -fsSL $NIDUS_ORIGEN/install.sh | sh -s -- --remove --yes
+          python tests/instalado.py despues
+      - if: runner.os == 'Windows'
+        shell: powershell
+        env:
+          NIDUS_ORIGEN: http://127.0.0.1:8000
+          CUAL: ${{ matrix.python }}
+        run: |
+          $python = (Get-Command python).Source
+          if ($env:CUAL -eq "ninguno") { "HKCU:\Software\Python", "HKLM:\Software\Python", "HKLM:\Software\WOW6432Node\Python" | ? { Test-Path $_ } | Remove-Item -Recurse }
+          if ($env:CUAL) { $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0" }
+          irm $env:NIDUS_ORIGEN/install.ps1 | iex
+          & $python tests\instalado.py abierto; if ($LASTEXITCODE) { exit 1 }
+          irm $env:NIDUS_ORIGEN/install.ps1 | iex
+          & $python tests\instalado.py abierto; if ($LASTEXITCODE) { exit 1 }
+          $suyo = Test-Path "$env:LOCALAPPDATA\Programs\Python\Python314\python.exe"
+          if ($suyo -ne ($env:CUAL -eq "ninguno")) { "Python puesto por Nidus: $suyo"; exit 1 }
+          & ([scriptblock]::Create((irm $env:NIDUS_ORIGEN/install.ps1))) -Remove -Yes
+          & $python tests\instalado.py despues; exit $LASTEXITCODE

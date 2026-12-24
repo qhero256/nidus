@@ -11,12 +11,16 @@ $sumas = @{
 $arq = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "-arm64" } elseif ([Environment]::Is64BitOperatingSystem) { "-amd64" } else { "" }
 $nombre = "python-$version$arq.exe"
 $destino = Join-Path $env:TEMP $nombre
+$registro = Join-Path $env:TEMP "nidus-python-$PID"
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
     Invoke-WebRequest -UseBasicParsing "https://www.python.org/ftp/python/$version/$nombre" -OutFile $destino
     if ((Get-FileHash $destino -Algorithm SHA256).Hash -ne $sumas[$arq]) { throw "lo descargado no es el instalador oficial (la suma no coincide)" }
     # Discreto: ni en el PATH, ni en el menu Inicio, ni como programa de los .py. Nidus.bat ya sabe donde esta
-    Start-Process $destino -ArgumentList "/quiet", "InstallAllUsers=0", "PrependPath=0", "Include_launcher=0", "AssociateFiles=0", "Shortcuts=0", "Include_test=0", "Include_doc=0" -Wait
+    # Su registro va a una carpeta que se borra: si no, deja unos veinte archivos en la carpeta temporal
+    New-Item -ItemType Directory -Force $registro | Out-Null
+    $p = Start-Process $destino -Wait -PassThru -ArgumentList "/quiet", "/log", "`"$registro\log.txt`"", "InstallAllUsers=0", "PrependPath=0", "Include_launcher=0", "AssociateFiles=0", "Shortcuts=0", "Include_test=0", "Include_doc=0"
+    if ($p.ExitCode -notin 0, 1641, 3010) { throw "su instalador termino con el codigo $($p.ExitCode)" }
     # Para que al desinstalar Nidus se pueda quitar tambien (instalar.py)
     $lib = Join-Path (Split-Path $PSScriptRoot) "lib"
     New-Item -ItemType Directory -Force $lib | Out-Null
@@ -24,5 +28,5 @@ try {
 } catch {
     Write-Host "No se pudo instalar Python: $($_.Exception.Message)"
 } finally {
-    Remove-Item $destino -ErrorAction SilentlyContinue
+    Remove-Item $destino, $registro -Recurse -Force -ErrorAction SilentlyContinue
 }

@@ -73,11 +73,16 @@ final class Red {
         }
     }
 
+    /** De tu red o de tu VPN, y nada más: para estos nombres ninguna autoridad puede dar un certificado (red.xml de android/tienda) y un
+     *  enlace con trampa no puede llevar la app a un equipo de internet. Tu PC tampoco contesta por otro nombre (movil.py, _permitido). */
+    private static final String N = "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)", LOCAL = "((10|127)\\." + N + "|192\\.168|169\\.254|172\\.(1[6-9]|2\\d|3[01])|100\\.(6[4-9]|[7-9]\\d|1[01]\\d|12[0-7]))\\."
+        + N + "\\." + N + "|[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.local";
+
     /** «https://192.168.1.5:8767/#v=…», «192.168.1.5» o «mipc.local» → «equipo:puerto», o "" si no lo es. */
     static String direccion(String s) {
         s = s.trim().toLowerCase(Locale.ROOT).replaceFirst("^https?://", "").replaceFirst("[/#?].*$", "");
         if (!s.contains(":")) s += ":" + PUERTO;
-        return s.matches("[a-z0-9]([a-z0-9.-]{0,250}[a-z0-9])?:[0-9]{1,5}") ? s : "";
+        return s.matches("(" + LOCAL + "):[0-9]{1,5}") ? s : "";
     }
 
     static String limpio(String s, int tope) {

@@ -1,0 +1,110 @@
+import SwiftUI
+
+/// Las pantallas propias de la app: vincular y las de cuando el PC no está. Lo demás es la ventana del PC.
+struct Pantalla<Dentro: View>: View {
+    let titulo: String, explicacion: String
+    @ViewBuilder let dentro: Dentro
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Image("Icono").resizable().frame(width: 72, height: 72).accessibilityHidden(true)
+                Text(titulo).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                Text(explicacion).foregroundStyle(.secondary)
+                dentro
+            }
+            .frame(maxWidth: 460, alignment: .leading).padding(24).frame(maxWidth: .infinity)
+        }
+        .background(Color("Fondo")).scrollDismissesKeyboard(.interactively).tint(Color("Verde"))
+    }
+}
+
+struct Boton: View {
+    let texto: String
+    var primario = false
+    let accion: () -> Void
+    init(_ texto: String, primario: Bool = false, _ accion: @escaping () -> Void) { self.texto = texto; self.primario = primario; self.accion = accion }
+
+    var body: some View {
+        let b = Button(action: accion) { Text(texto).fontWeight(.semibold).frame(maxWidth: .infinity, minHeight: 34) }
+        if primario { b.buttonStyle(.borderedProminent) } else { b.buttonStyle(.bordered) }
+    }
+}
+
+struct Vincular: View {
+    @State var direccion: String
+    @State var codigo: String
+    let aviso: String?
+    let abrir: () -> Void
+    @State private var nombre = Datos.nombre.isEmpty ? (UIDevice.current.userInterfaceIdiom == .pad ? "Mi iPad" : "Mi iPhone") : Datos.nombre
+    @State private var hallados = [Pc](), buscando = true, ocupado = false, error = ""
+
+    var body: some View {
+        Pantalla(titulo: "Vincula este móvil", explicacion: aviso ?? "En el PC, abre Nidus y entra en «Tu móvil». Pulsa «Vincular un móvil» y escribe aquí lo que sale. Los dos tenéis que estar en la misma wifi.") {
+            campo("Dirección del PC", "192.168.1.20:8767", $direccion).keyboardType(.URL)
+            if hallados.isEmpty {
+                Text(buscando ? "Buscando tu PC en esta wifi…" : "No aparece ninguno: escribe la dirección que se ve en el PC. Si iPhone pregunta por la red local, di que sí (Ajustes → Privacidad → Red local).")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            ForEach(hallados, id: \.self) { x in Boton("\(x.nombre.isEmpty ? "PC" : x.nombre) · \(x.direccion)") { direccion = x.direccion } }
+            campo("Código", "abcd-efgh-jkmn", $codigo).fontDesign(.monospaced)
+            campo("Nombre de este móvil", "Mi iPhone", $nombre)
+            Boton(ocupado ? "Vinculando…" : "Vincular", primario: true) { Task { await vincular() } }.disabled(ocupado).padding(.top, 6)
+            if !error.isEmpty { Text(error).foregroundStyle(.red).accessibilityIdentifier("error") }
+            if Datos.vinculado { Boton("Volver a «\(Datos.pc)»", abrir) }
+            Text("Hazlo en la wifi de tu casa o en una de confianza. © 2026 Qhero · qhero.net").font(.footnote).foregroundStyle(.secondary)
+        }
+        .task {         // se para sola al salir de esta pantalla
+            guard direccion.isEmpty else { return }
+            while !Task.isCancelled {
+                hallados = await Red.buscar(Datos.direccion, huella: nil, segundos: 2.5)
+                buscando = false
+                if hallados.count == 1, direccion.isEmpty { direccion = hallados[0].direccion }
+                try? await Task.sleep(for: .seconds(hallados.isEmpty ? 3 : 20))
+            }
+        }
+    }
+
+    private func campo(_ titulo: String, _ pista: String, _ valor: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(titulo).font(.footnote).accessibilityHidden(true)
+            TextField(pista, text: valor).textFieldStyle(.roundedBorder).autocorrectionDisabled().textInputAutocapitalization(.never).accessibilityLabel(titulo)
+        }
+    }
+
+    private func vincular() async {
+        let donde = Red.direccion(direccion), suyo = Red.limpio(nombre, 40)
+        guard !donde.isEmpty else { return error = "Escribe la dirección que se ve en el PC, por ejemplo 192.168.1.20:8767." }
+        ocupado = true
+        error = ""
+        do {
+            try await Red.vincular(donde, codigo: codigo, nombre: suyo.isEmpty ? "Mi iPhone" : suyo)
+            abrir()
+        } catch let e as Fallo {
+            error = e.mensaje
+        } catch {
+            self.error = "No llego a ese PC. Mira la dirección, que Nidus esté abierto y que los dos estéis en la misma wifi. En Windows, además, que el cortafuegos deje pasar a Nidus."
+        }
+        ocupado = false
+    }
+}
+
+struct SinPc: View {
+    let abrir: () -> Void, otro: () -> Void
+    @State private var nota = "Buscándolo en la red…"
+
+    var body: some View {
+        Pantalla(titulo: "No llego a tu PC", explicacion: "Mira que «\(Datos.pc)» esté encendido, con Nidus abierto, y que los dos estéis en la misma wifi (o en tu VPN).") {
+            Text(nota).foregroundStyle(.secondary)
+            Boton("Probar otra vez", primario: true, abrir)
+            Boton("Vincular con otro PC", otro)
+        }
+        .task {         // al volver la wifi o encenderse el PC, se abre sola
+            while !Task.isCancelled {
+                if await Red.reencontrar() { return Task.isCancelled ? () : abrir() }
+                nota = "No aparece en esta red. Sigo buscando…"
+                try? await Task.sleep(for: .seconds(5))
+            }
+        }
+    }
+}

@@ -251,8 +251,9 @@ _ARRANCAN = set()
 
 
 def sin_config():
-    """Solo por preguntarle la versión, rclone crea ~/.config/rclone si no se le dice que no."""
-    return dict(os.environ, RCLONE_CONFIG=os.devnull)
+    """Solo por preguntarle la versión, rclone crea ~/.config/rclone si no se le dice que no.
+    En Windows, «NUL» en mayúsculas: con el «nul» de `os.devnull`, rclone se cierra con un error y parecía que no arrancaba."""
+    return dict(os.environ, RCLONE_CONFIG="NUL" if WIN else os.devnull)
 
 
 def arranca(ruta):

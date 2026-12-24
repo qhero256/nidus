@@ -1,0 +1,151 @@
+# Compila las apps de Google Play y del App Store y las prueba contra un Nidus de verdad. La clave de firma no está aquí: la app de Android
+# sale sin firmar (la firma herramientas/apk.py --firmar) y la de iPhone se firma en un Mac con la cuenta de Apple.
+name: Apps
+
+on:
+  push:
+    branches: [main, "prueba/**"]
+    paths: [android/**, ios/**, web/**, "*.py", tests/apps.*, tests/iphone.swift, herramientas/admob.json, .github/workflows/apps.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Gradle, con su huella comprobada
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+          echo "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b  $RUNNER_TEMP/gradle.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-9.9.4/bin" >> "$GITHUB_PATH"
+      - name: Compilar
+        working-directory: android/tienda
+        run: |
+          gradle --no-daemon --warning-mode all lintVitalTiendaRelease assembleTiendaRelease bundleTiendaRelease
+          mkdir -p "$RUNNER_TEMP/salen" && cp build/outputs/apk/tienda/release/*.apk build/outputs/bundle/tiendaRelease/*.aab build/outputs/mapping/tiendaRelease/mapping.txt "$RUNNER_TEMP/salen"
+          gradle --no-daemon -Pprueba assembleTiendaRelease
+          cp build/outputs/apk/tienda/release/*.apk "$RUNNER_TEMP/anuncios-de-prueba.apk"
+          ls -l "$RUNNER_TEMP/salen" "$RUNNER_TEMP"/*.apk
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-sin-firmar
+          path: ${{ runner.temp }}/salen
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-de-prueba
+          path: ${{ runner.temp }}/anuncios-de-prueba.apk
+
+  emulador:
+    name: Android ${{ matrix.api }}
+    needs: android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 33, 35, 36]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-de-prueba
+          path: ${{ runner.temp }}
+      - name: Encender el teléfono
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"      # si no, avdmanager lo crea en ~/.config y emulator no lo ve
+          S="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$S/sdkmanager" --licenses > /dev/null || true
+          "$S/sdkmanager" "emulator" "platform-tools" "system-images;android-${{ matrix.api }};google_apis;x86_64" > /dev/null
+          echo no | "$S/avdmanager" create avd -n nidus -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd nidus -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > "$RUNNER_TEMP/emulador.log" 2>&1 &
+          sleep 20; kill -0 $! || { cat "$RUNNER_TEMP/emulador.log"; exit 1; }
+          timeout 400 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; settings put secure show_ime_with_hard_keyboard 0' || { tail -50 "$RUNNER_TEMP/emulador.log"; exit 1; }
+      - name: Abrir Nidus en este equipo
+        run: python3 -B tests/apps.py pc
+      - name: Recorrer la app, con los anuncios de prueba de Google
+        run: python3 -B tests/apps.py android "$RUNNER_TEMP/anuncios-de-prueba.apk" "$RUNNER_TEMP/fotos" anuncios
+      - name: Recorrer la app directa, sin anuncios
+        run: |
+          adb uninstall net.qhero.nidus
+          python3 -B tests/apps.py android android/nidus.apk "$RUNNER_TEMP/fotos/directa"
+      - if: always()
+        run: mkdir -p "$RUNNER_TEMP/fotos"; adb logcat -d > "$RUNNER_TEMP/fotos/logcat.txt"; cp "$RUNNER_TEMP/emulador.log" datos/errores.log "$RUNNER_TEMP/fotos/" || true
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fotos-android-${{ matrix.api }}
+          path: ${{ runner.temp }}/fotos
+
+  iphone:
+    name: iPhone
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: La lógica, con los mismos casos que Android
+        run: |
+          swiftc -swift-version 5 ios/Nidus/{Ritmo,Red,Datos}.swift tests/iphone.swift -o "$RUNNER_TEMP/logica"
+          "$RUNNER_TEMP/logica" tests/apps.json
+      - name: Compilar
+        working-directory: ios
+        run: |
+          codigos() { python3 -c "import json,sys; d=json.load(open('../herramientas/admob.json')); d=(d['prueba'] if sys.argv[1]=='prueba' else d)['iphone']; print(*(f'ADMOB_{k.upper()}={d[k]}' for k in ('app','banner','completo')))" "$1"; }
+          version="CURRENT_PROJECT_VERSION=${{ github.run_number }}"
+          set -o pipefail
+          x() { xcodebuild -project Nidus.xcodeproj -scheme Nidus -onlyUsePackageVersionsFromResolvedFile -clonedSourcePackagesDirPath "$RUNNER_TEMP/paquetes" "$@" | grep -E "error:|warning: .*(Nidus|Pruebas)/|\*\* |Resolved|@ " ; }
+          x -configuration Release -destination generic/platform=iOS -derivedDataPath "$RUNNER_TEMP/aparato" CODE_SIGNING_ALLOWED=NO $version $(codigos real) build
+          x -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/sin" $version $(codigos real) build-for-testing
+          x -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/con" $version $(codigos prueba) build-for-testing
+      - name: Abrir Nidus en este equipo
+        run: python3 -B tests/apps.py pc
+      - name: Recorrer la app, sin códigos y con los anuncios de prueba de Google
+        run: |
+          mkdir -p "$RUNNER_TEMP/fotos"
+          mal=0
+          for caso in "sin 0 iPhone 17" "con 1 iPhone 17"; do
+            read -r cual anuncios aparato <<< "$caso"
+            read -r TEST_RUNNER_NIDUS_DIRECCION TEST_RUNNER_NIDUS_CODIGO <<< "$(python3 -B tests/apps.py codigo)"
+            export TEST_RUNNER_NIDUS_DIRECCION TEST_RUNNER_NIDUS_CODIGO TEST_RUNNER_NIDUS_ANUNCIOS="$anuncios"
+            python3 -B tests/apps.py archivo &
+            xcodebuild -xctestrun "$(ls "$RUNNER_TEMP/$cual"/Build/Products/*.xctestrun)" -destination "platform=iOS Simulator,name=$aparato" -resultBundlePath "$RUNNER_TEMP/$cual.xcresult" test-without-building > "$RUNNER_TEMP/fotos/$cual.log" 2>&1 || mal=1
+            grep -E "error:|\*\* |passed|failed" "$RUNNER_TEMP/fotos/$cual.log" | head -30
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$cual.xcresult" --output-path "$RUNNER_TEMP/fotos/$cual" || true
+            wait
+          done
+          exit $mal
+      - if: always()
+        run: cp datos/errores.log "$RUNNER_TEMP/fotos/" || true
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fotos-iphone
+          path: ${{ runner.temp }}/fotos

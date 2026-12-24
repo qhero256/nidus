@@ -30,6 +30,15 @@ entrar al momento. Un teléfono que no se usa en 90 días se quita solo.
 Requisitos: Android 10 o posterior. Con una versión nueva, la app lo dice en **Ajustes**: descárgala, toca la notificación, entra en la
 carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.
 
+## Las apps de las tiendas (muy pronto)
+
+- Hacen lo mismo y también usan el Nidus de tu PC. A cambio de estar en Google Play y en el App Store, llevan **algún anuncio** (Google AdMob): una
+  franja arriba en Inicio, Recuperar, Actividad y Ajustes y, de vez en cuando, uno a pantalla completa al volver a Inicio. Nunca en el chat, en el
+  escritorio remoto ni durante un envío.
+- Donde la ley lo pide, primero te preguntan. Se cambia en **Ajustes → Privacidad de los anuncios**. Google no recibe tus archivos, tus mensajes ni tus claves.
+- La app de iPhone no tiene «Compartir» ni avisa cuando está cerrada.
+- La app de Android que te da tu PC **no lleva anuncios** ni nada de Google.
+
 ## Si no conecta
 
 - **Windows:** la primera vez, el cortafuegos pregunta por Python. Permite las **redes privadas**.
@@ -42,7 +51,7 @@ carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.
 - No baja carpetas enteras de la nube, solo archivos.
 - No funciona fuera de casa sin una VPN. El chat, en cambio, sí llega por internet entre dos PC con Nidus.
 - La app no lee el QR por dentro: se usa la cámara del teléfono, o «Buscar» y escribir el código.
-- En las tiendas todavía no está: las fichas de Google Play y App Store llegan **muy pronto**. Mientras tanto, la app de Android te la da tu
+- Todavía no está en Google Play ni en el App Store. Mientras tanto, la app de Android te la da tu
   propio PC al vincular, y en iPhone se usa la página, sin avisos ni «Compartir».
 
 ## Qué está probado (2026-12-22)

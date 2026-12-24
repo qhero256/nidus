@@ -197,8 +197,8 @@ Android 10 y 16), iPhone, y Bluetooth entre dos PC. Se desarrolla y se prueba en
 <details>
 <summary><b>¿Qhero ve mis archivos?</b></summary>
 
-No. Qhero no tiene servidores. Tus copias van directas de tu PC a tu propia nube, y lo que envías va directo al otro PC. Nidus no tiene cuentas,
-ni anuncios, ni estadísticas de uso.
+No. Qhero no tiene servidores. Tus copias van directas de tu PC a tu propia nube, y lo que envías va directo al otro PC. Nidus no tiene cuentas
+ni estadísticas de uso, y en el PC no lleva anuncios.
 </details>
 
 <details>
@@ -283,7 +283,7 @@ flowchart LR
 
 ## ❤️ Apoya el proyecto
 
-Nidus es gratis y no lleva anuncios. Si algún día salvó tus archivos, puedes ayudar con el botón **Apoyar a Qhero**, contándoselo a alguien o
+Nidus es gratis y en el PC no lleva anuncios (las apps de Google Play y App Store sí llevarán alguno). Si algún día salvó tus archivos, puedes ayudar con el botón **Apoyar a Qhero**, contándoselo a alguien o
 dejando una ⭐ aquí.
 
 ## 🙏 Créditos

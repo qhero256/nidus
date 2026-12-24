@@ -198,7 +198,7 @@ emulators), iPhone, and Bluetooth between two PCs. It is developed and tested on
 <summary><b>Does Qhero see my files?</b></summary>
 
 No. There are no Qhero servers. Your copies go straight from your PC to your own cloud, and what you send goes straight to the other PC. Nidus
-has no accounts, no ads and no usage statistics.
+has no accounts and no usage statistics, and no ads on the PC.
 </details>
 
 <details>
@@ -283,7 +283,7 @@ flowchart LR
 
 ## ❤️ Support the project
 
-Nidus is free and has no ads. If it saved your files one day, you can help from the **Apoyar a Qhero** button, or by telling someone about it and
+Nidus is free and has no ads on the PC (the Google Play and App Store apps will have a few). If it saved your files one day, you can help from the **Apoyar a Qhero** button, or by telling someone about it and
 leaving a ⭐ here.
 
 ## 🙏 Credits

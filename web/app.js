@@ -7,7 +7,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const q = o => new URLSearchParams(o).toString();
 
 const ES_MOVIL = document.documentElement.classList.contains('movil');   // la misma ventana, vista desde el móvil vinculado
-const VER_APP = +(navigator.userAgent.match(/NidusApp\/(\d+)/) || [])[1] || 0;      // 0 si no es la app de Android
+const VER_APP = +(navigator.userAgent.match(/NidusApp\/(\d+)/) || [])[1] || 0;      // 0 si no es la app
+const DE_TIENDA = /NidusApp\/\d+ tienda/.test(navigator.userAgent);     // la de Google Play o App Store: se actualiza allí y lleva anuncios
 let LLAVE = (!ES_MOVIL && sessionStorage.getItem('llave')) || '1';      // el móvil se identifica con su vínculo
 const cabeceras = () => ({ 'X-Nidus': LLAVE });
 /* La ventana llega con un pase de un uso detrás de «#» y lo cambia por la llave, que ninguna otra página ni usuario ve. */
@@ -226,6 +227,8 @@ function atras() {
 }
 
 const aMedias = () => !!($('.velo') || ES.v || $('#ch-texto').value.trim() || Object.values(CH.borradores).some(x => x.trim()));
+/* Lo pregunta la app de las tiendas antes de un anuncio a pantalla completa: solo si no hay nada abierto, escribiéndose, enviándose ni esperando respuesta. */
+const libre = () => !!E && !aMedias() && !$('#progreso-envio').innerHTML && !E.enviar.solicitudes.length && !E.escritorio.sesion;
 
 async function tick() {
   try {
@@ -1021,7 +1024,7 @@ const CRIPTO = [['Bitcoin (BTC)', '13Umy2A2GhnmQUPDZnHzjof5SxhGTRgyot'], ['Ether
   ['USDT (TRC20)', 'TNdAQhbHEwZWthxHDEyefYPLzMJKXkZrvN'], ['USDC (Solana)', '6ingErDkFdGAcr9nJgCXSQSEMdm2nnqqVWdUAGgZ57Va']];
 function apoyar() {
   const fila = (n, v) => `<div class="item"><div class="nombre">${esc(n)}<small class="seleccionable" style="white-space:normal;overflow-wrap:anywhere">${esc(v)}</small></div><button class="boton chico" data-copia="${esc(v)}">${ico('copiar')}Copiar</button></div>`;
-  const m = modal(`<h2>Apoya a Qhero</h2><p class="suave">Nidus es gratis y no tiene publicidad. Tu donación paga servidores, mejoras y horas de trabajo. Cada aporte, por pequeño que sea, cuenta.</p>
+  const m = modal(`<h2>Apoya a Qhero</h2><p class="suave">${DE_TIENDA ? 'Nidus es gratis' : 'Nidus es gratis y no tiene publicidad'}. Tu donación paga servidores, mejoras y horas de trabajo. Cada aporte, por pequeño que sea, cuenta.</p>
     <div class="donar"><div><h3>PayPal o tarjeta</h3><p class="suave">Con tu cuenta de PayPal o con tarjeta. Eliges el importe en la página de PayPal.</p>
         <a class="boton boton-paypal" href="${PAYPAL}" target="_blank" rel="noopener noreferrer">Donar con PayPal</a>
         <h3 style="margin-top:18px">Cripto</h3><p class="suave">Envía solo la moneda y la red que dice cada línea: si no, se pierde.</p><div class="lista">${CRIPTO.map(c => fila(...c)).join('')}</div></div>
@@ -1064,7 +1067,7 @@ async function cargarAjustes() {
 function pintarAjustes() {
   pon($('#velocidades'), Object.entries(VELS).map(([k, [t, d]]) => `<div class="opcion ${E.velocidad === k ? 'elegido' : ''}" data-accion="velocidad" data-v="${k}"><b>${t}</b><small>${d}</small></div>`).join(''));
   if (ES_MOVIL) pon($('#este-movil'), `<h3>${ico('movil')} Este móvil</h3><div class="ajuste"><div>${esc(E.movil.nombre)}<small>Vinculado con «${esc(E.movil.pc)}». Funciona en la misma wifi que el PC.</small></div>
-      <button class="boton chico peligro" data-accion="mov-salir">Desvincular</button></div>${VER_APP && E.movil.app > VER_APP ? `<div class="ajuste"><div>Hay una versión nueva de la app<small>Descárgala, toca la notificación, entra en la carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.</small></div><button class="boton chico primario" data-accion="mov-app">Descargar</button></div>` : ''}<div class="ajuste"><div>¿Dudas?<small>Lo esencial, sin tecnicismos.</small></div><a class="boton chico" href="#ayuda">Ver la ayuda</a></div>`);
+      <button class="boton chico peligro" data-accion="mov-salir">Desvincular</button></div>${DE_TIENDA ? `<div class="ajuste"><div>Privacidad de los anuncios<small>Esta app lleva anuncios de Google. No reciben nada de lo que haces en Nidus. Aquí cambias lo que elegiste.</small></div><a class="boton chico" href="nidus://privacidad">Cambiar</a></div>` : VER_APP && E.movil.app > VER_APP ? `<div class="ajuste"><div>Hay una versión nueva de la app<small>Descárgala, toca la notificación, entra en la carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.</small></div><button class="boton chico primario" data-accion="mov-app">Descargar</button></div>` : ''}<div class="ajuste"><div>¿Dudas?<small>Lo esencial, sin tecnicismos.</small></div><a class="boton chico" href="#ayuda">Ver la ayuda</a></div>`);
   const horas = AJ ? AJ.revision_horas : 24;
   if (!ES_MOVIL) pon($('#ajustes-generales'), `<h3>General</h3>
     <div class="ajuste"><div>Iniciar Nidus al encender el PC<small>Recomendado: así la copia nunca se detiene.</small></div><label class="interruptor"><input type="checkbox" data-accion="autoarranque" ${E.autoarranque ? 'checked' : ''}><span></span></label></div>
