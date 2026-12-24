@@ -1552,7 +1552,8 @@ class Motor:
                     and set(t.conectadas()) <= set(t.montadas)):
                 self._ausencias(t)   # el sistema puede haber desmontado ya alguno de sus discos
                 t.c["al_dia_hasta"] = time.time()
-                cambio = True
+            # con algo en marcha vale lo último que se dio por subido, que quizá aún no se había escrito
+            cambio |= t.c.get("al_dia_hasta", 0) != t.al_dia_guardado
         if cambio:
             self.guardar()
 

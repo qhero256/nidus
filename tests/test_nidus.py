@@ -1494,6 +1494,18 @@ class CopiaVigilada(unittest.TestCase):
                 self.m._lote(t)
             self.assertEqual((dia(), t.al_dia_pendiente), (1000.0, 2000.0), "lo encontrado a mitad de un lote espera al siguiente")
 
+    def test_cerrar_a_mitad_de_una_subida_guarda_lo_avanzado(self):
+        """P13: «al día hasta» se escribe cada 6 h; al cerrar con algo en la cola se perdía lo avanzado desde la última vez."""
+        t = self.t
+        t.vivo, t.estado, t.montadas = True, "subiendo", t.conectadas()
+        self.m._marcar_al_dia(t, 100000.0)
+        self.m._marcar_al_dia(t, 105000.0)
+        guardado = lambda: json.loads(self.m.cfg_path.read_text(encoding="utf-8"))["trabajos"][0]["al_dia_hasta"]
+        self.assertEqual(guardado(), 100000.0, "en marcha no se escribe cada vez (discos dañados)")
+        t.sucias.add("otra")
+        self.m.cerrar_sesion()
+        self.assertEqual(guardado(), 105000.0)
+
     @unittest.skipUnless(sistema.SO == "Linux", "inotify")
     def test_avisos_perdidos_se_buscan_en_el_disco(self):
         import struct
