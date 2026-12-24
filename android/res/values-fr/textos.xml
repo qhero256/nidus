@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe herramientas/frases_apps.py: no se toca a mano. -->
+<resources>
+    <string name="enviar">Envoyer à mon PC</string>
+    <string-array name="textos">
+        <item>Nidus n’est plus associé à votre PC</item>
+        <item>Ouvrez l’application pour l’associer à nouveau.</item>
+        <item>Vous avez 1 message non lu</item>
+        <item>Vous avez {0} messages non lus</item>
+        <item>Votre PC vous a envoyé quelque chose</item>
+        <item>Votre PC vous a envoyé {0} éléments</item>
+        <item>Quelqu’un veut vous envoyer des fichiers</item>
+        <item>{0} appareils veulent vous envoyer des fichiers</item>
+        <item>La copie de votre PC demande votre attention</item>
+        <item>Messages et nouvelles de votre PC</item>
+        <item>Associez d’abord ce mobile à votre PC.</item>
+        <item>Nidus ne peut pas envoyer cela.</item>
+        <item>1 fichier</item>
+        <item>{0} fichiers</item>
+        <item>Ce sont les premiers sur {0} : partagez le reste ensuite.</item>
+        <item>« {0} »</item>
+        <item>C’est trop long : seul le début est envoyé ({0} caractères sur {1}). Pour tout envoyer, partagez-le sous forme de fichier.</item>
+        <item>Envoyer à « {0} » ?</item>
+        <item>Envoyer</item>
+        <item>Envoi vers votre PC…</item>
+        <item>L’autre application n’a pas laissé lire cela. Enregistrez-le sur le téléphone et partagez-le de là.</item>
+        <item>Annuler</item>
+        <item>votre PC</item>
+        <item>Ce téléphone n’a pas pu ouvrir la clé enregistrée. Réessayez ou redémarrez-le.</item>
+        <item>Vérifiez que le code est celui qui s’affiche maintenant sur votre PC et touchez « Associer ».</item>
+        <item>Associer à un autre PC ?</item>
+        <item>Ce mobile est déjà associé à « {0} ». Il ne peut l’être qu’à un seul.</item>
+        <item>Changer</item>
+        <item>Laisser tel quel</item>
+        <item>Il manque une mise à jour</item>
+        <item>Le navigateur interne de ce téléphone est trop ancien pour Nidus. Mettez à jour « Android System WebView » (ou Chrome) dans le Play Store et revenez.</item>
+        <item>Ouvrir le Play Store</item>
+        <item>C’est fait</item>
+        <item>La fenêtre se ferme toute seule</item>
+        <item>Le téléphone manque de mémoire ou son navigateur interne échoue. Fermez d’autres applications, mettez à jour « Android System WebView » (ou Chrome) dans le Play Store et réessayez.</item>
+        <item>Réessayer</item>
+        <item>Ce mobile n’est plus associé à « {0} ».</item>
+        <item>Impossible de joindre votre PC</item>
+        <item>Vérifiez que « {0} » est allumé, avec Nidus ouvert, et que les deux sont sur le même wifi (ou sur votre VPN).</item>
+        <item>Recherche sur le réseau…</item>
+        <item>Associer à un autre PC</item>
+        <item>Il n’apparaît pas sur ce réseau. La recherche continue…</item>
+        <item>Le téléphone n’ouvre pas la clé</item>
+        <item>La clé avec laquelle ce mobile accède à « {0} » est enregistrée, mais le téléphone ne l’ouvre pas pour l’instant. Réessayez ou redémarrez-le. Si rien ne change, associez-le à nouveau.</item>
+        <item>Associer à nouveau</item>
+        <item>Associez ce mobile</item>
+        <item>Sur le PC, ouvrez Nidus et allez dans « Votre mobile ». Cliquez sur « Associer un mobile » et saisissez ici ce qui s’affiche. Les deux doivent être sur le même wifi.</item>
+        <item>Adresse du PC</item>
+        <item>Code</item>
+        <item>Nom de ce mobile</item>
+        <item>Mon Android</item>
+        <item>Associer</item>
+        <item>Saisissez l’adresse affichée sur le PC, par exemple 192.168.1.20:8767.</item>
+        <item>Association…</item>
+        <item>Impossible de joindre ce PC. Vérifiez l’adresse, que Nidus est ouvert et que les deux sont sur le même wifi. Sous Windows, vérifiez aussi que le pare-feu laisse passer Nidus.</item>
+        <item>Revenir à « {0} »</item>
+        <item>Signaler une erreur</item>
+        <item>Faites-le sur le wifi de votre domicile ou sur un réseau de confiance.</item>
+        <item>Recherche de votre PC sur ce wifi…</item>
+        <item>Aucun PC trouvé : saisissez l’adresse affichée sur le PC.</item>
+        <item>Chercher à nouveau</item>
+        <item>La clé de cet appareil n’est pas celle de votre PC.</item>
+        <item>Ce mobile n’est pas associé.</item>
+        <item>Votre PC n’a pas accepté la demande ({0}).</item>
+        <item>Le code comporte 12 lettres et chiffres. Il s’affiche sur le PC, dans « Votre mobile ».</item>
+        <item>Cet appareil n’a pas prouvé qu’il est votre PC. Ne continuez pas sur ce réseau.</item>
+        <item>Votre PC a répondu quelque chose que je ne comprends pas. Mettez Nidus à jour sur le PC.</item>
+        <item>Ce téléphone ne peut pas conserver la clé de façon sûre.</item>
+        <item>Envoi de {0}</item>
+        <item>Fichiers en cours d’envoi ou de réception</item>
+        <item>Préparation…</item>
+        <item>Téléchargement impossible</item>
+        <item>« {0} » : {1}</item>
+        <item>Le texte</item>
+        <item>Impossible de tout envoyer à votre PC</item>
+        <item>Envoyé à votre PC</item>
+        <item>{0} fichiers envoyés à votre PC</item>
+        <item>Android ne laisse pas lire ce fichier.</item>
+        <item>La connexion avec votre PC a été coupée. Vérifiez qu’il est allumé et sur le même wifi.</item>
+        <item>Ce fichier n’attend plus. Demandez-le à nouveau.</item>
+        <item>Android ne laisse pas enregistrer dans Téléchargements.</item>
+        <item>Android a arrêté le téléchargement.</item>
+        <item>Téléchargement de {0}</item>
+        <item>Enregistré dans Téléchargements/Nidus</item>
+        <item>L’autre application ne laisse pas le lire.</item>
+        <item>Android a arrêté l’envoi.</item>
+        <item>Ouverture impossible. Réessayez avec Internet.</item>
+        <item>Dans votre pays, il n’y a pas besoin de choisir. Dans les paramètres d’Android, « Google → Annonces », vous pouvez supprimer votre identifiant publicitaire.</item>
+    </string-array>
+</resources>

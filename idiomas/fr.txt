@@ -1,0 +1,1343 @@
+Vos fichiers, en lieu sûr
+Accueil
+Envoyer
+Envoyer et recevoir
+Chat
+Récupérer
+Cloud
+Votre mobile
+Bureau
+Clouds
+Activité
+Réglages
+Aide
+Soutenir Qhero
+Signaler une erreur
+© 2026 <1>Qhero · qhero.net</1>
+Mentions légales et confidentialité
+Ce que vous protégez
+Enregistrer un rapport en PDF
+Rapport PDF
++ Protéger des disques, dossiers ou fichiers
+Connectez Google Drive, OneDrive, Dropbox, MEGA, FTP… et plus de 70 services. Vous pouvez en combiner plusieurs pour additionner leur espace.
++ Connecter un cloud
+Combiner des clouds
+Cloud chiffré
+Faites revenir vos fichiers : sur ce PC ou sur un nouveau. Rien de ce que vous faites ici n’efface votre copie.
+Votre cloud
+Touchez un fichier pour le télécharger sur le mobile, ou envoyez des photos et des fichiers d’ici. Rien de ce que vous faites n’efface votre copie.
+Restaurer une copie complète
+Idéal pour un nouveau PC ou un nouveau disque.
+Explorer le cloud
+Cherchez un fichier précis, récupérez quelque chose que vous avez supprimé ou envoyez des fichiers (aussi vers des serveurs FTP).
+Vers un mobile ou un PC de votre réseau (compatible avec l’app LocalSend) ou vers n’importe quel PC du monde avec Nidus : chiffré de bout en bout et direct chaque fois que c’est possible.
+Envoyer à
+Chercher des appareils
++ Contact
+Glissez des fichiers ici
+ou <1>choisissez des fichiers</1> · <2>un dossier</2>
+Choisir des photos ou des fichiers
+Écrivez un message…
+Reçu
+Reçu sur le PC
+Réglages du chat
+Nouveau chat
+Envoyer un fichier
+Émoticônes
+Message
+Regardez et contrôlez un autre PC avec Nidus, ou laissez quelqu’un vous aider sur celui-ci.
+Regardez et contrôlez un autre PC avec Nidus.
+Chiffré de bout en bout et direct chaque fois que c’est possible.
+Utilisez Nidus depuis votre Android ou votre iPhone : le chat, vos fichiers, le cloud et ce PC, sur votre wifi et sans passer par aucun serveur.
+Restaurations, téléchargements et envois en cours.
+Nidus fonctionne tout seul. Ici, vous pouvez l’affiner si vous le souhaitez.
+Vitesse d’envoi
+Plus elle est lente, moins votre connexion s’en ressent. Les restaurations vont toujours à pleine vitesse.
+Ne pas copier
+Un par ligne. S’applique dans tous les dossiers. Exemples : <code>node_modules</code>, <code>*.tmp</code>, <code>Videos/Borradores</code> (seulement ce dossier dans Videos). Les clés de Nidus et de vos clouds (<code>rclone.conf</code>) ne sont jamais envoyées.
+Ce qui n’est pas copié, un par ligne
+Enregistrer
+L’essentiel, sans jargon.
+Comment fonctionne la copie ?
+Nidus garde dans le cloud une <b>copie exacte</b> (miroir) de ce que vous choisissez : un disque ou une partition entière, des dossiers ou des fichiers isolés (vous pouvez en choisir plusieurs à la fois). Chaque fois que vous créez, modifiez ou supprimez quelque chose, il l’envoie en quelques secondes. Ce que vous supprimez et les versions précédentes de ce que vous modifiez ne se perdent pas : cela va dans le dossier des <b>supprimés et versions</b>, avec la date dans le nom. Si vous supprimez ce dossier dans le cloud, Nidus le recrée.
+J’avais déjà envoyé des fichiers. Seront-ils envoyés deux fois ?
+Non. Avant de commencer, Nidus calcule ce qu’il y a sur votre PC, ce qui est déjà dans le cloud et ce qui manque, et vous dit si cela tient. Ensuite, il compare fichier par fichier et n’envoie que ce qui manque ou a changé.
+Que se passe-t-il si un fichier ne peut pas être copié ?
+La copie continue avec tout le reste. Si cela peut s’arranger, Nidus réessaie tout seul ou vous dit dans Accueil quoi faire. S’il n’y a aucun moyen (le disque ne le laisse pas ouvrir, le cloud n’accepte pas son nom ou sa taille…), il le met dans <b>Ignorés</b>, avec la raison et en indiquant si vous en aviez déjà une copie dans le cloud. Il ne vous demande plus rien et, si un jour c’est possible, il le copie tout seul. Si le disque ne peut pas le lire en entier (secteur endommagé), il sauve <b>ce qui est lisible</b> : il est lu une seule fois et la partie illisible est remplie de zéros. Si votre utilisateur n’a pas l’autorisation, vous pouvez <b>le copier en tant qu’administrateur</b>. Les <b>liens symboliques</b> ne sont pas copiés et n’apparaissent pas dans la liste : protégez aussi le dossier ou le fichier vers lequel ils mènent.
+Mon PC ou ma connexion s’en ressentent-ils ?
+Ils ne devraient pas. Nidus travaille avec la priorité la plus basse de disque et de processeur, n’envoie que ce qui change et limite sa vitesse (vous pouvez la régler). Si vous avez besoin de toute votre connexion, mettez la copie en pause depuis l’icône à côté de l’horloge.
+Mon disque a des secteurs endommagés
+Nidus lit chaque fichier une seule fois et n’insiste pas si le disque échoue : il met de côté ceux qu’il n’a pas pu lire (dans Accueil, <b>Ignorés</b>) et continue avec le reste. Si le disque se déconnecte, il ne touche à rien dans le cloud.
+Comment récupérer mes fichiers sur un nouveau PC ?
+Installez Nidus et, dans Accueil, cliquez sur <b>Récupérer mes fichiers du cloud</b>. Choisissez la copie et où la mettre : si le PC s’éteint à mi-chemin, elle reprend toute seule. À la fin, cliquez sur <b>Continuer avec la copie en direct</b> et Nidus poursuit dans le même dossier du cloud, sans tout renvoyer. Avant cela, retirez la sauvegarde sur l’ancien PC si vous l’utilisez encore.
+Puis-je avoir un rapport de ce qui est copié ?
+Dans Accueil, cliquez sur <b>Rapport PDF</b> et choisissez « Enregistrer au format PDF » (ou « Imprimer dans un fichier ») dans la fenêtre qui s’ouvre.
+Qu’est-ce que « Combiner des clouds » ?
+Cela réunit plusieurs comptes (par exemple deux Google Drive et un OneDrive) en un seul cloud dont l’espace est la somme de tous. Chaque nouveau fichier va vers celui qui a le plus d’espace libre.
+Comment envoyer des fichiers à quelqu’un dans un autre pays ?
+Vous avez tous les deux besoin de Nidus avec <b>Par internet (Nidus Conecta)</b> activé. Donnez-lui votre <b>nom d’utilisateur complet</b> (quelque chose comme <code>@ana#ybndrfg8</code>), ou demandez le sien, et ajoutez-le comme contact : Nidus le trouve et vérifie avec une signature que c’est vraiment son appareil. Le <b>lien de contact</b> marche aussi. Si quelqu’un occupe votre code dans l’annuaire, Nidus vous prévient et vous en donne un nouveau, et vos contacts continuent de vous trouver. Lors de l’envoi, l’autre personne voit un avis pour accepter ou refuser. Les fichiers vont chiffrés de PC à PC et ne sont gardés sur aucun serveur ; s’il n’y a pas de chemin direct, ils passent par un serveur relais qui ne peut pas les lire. Si vous êtes sur le même réseau, Nidus le détecte et envoie par le réseau local, qui est plus rapide.
+Comment fonctionne le chat ? Qu’est-ce que mon @nom ?
+Le chat va de votre PC à celui de l’autre personne, chiffré de bout en bout : sans compte, sans téléphone et sans aucun serveur qui garde les messages. Si l’autre personne n’est pas connectée, le message attend sur votre PC et part tout seul à son retour.
+Votre nom d’utilisateur a deux parties : <code>@ana</code> est le nom que vous choisissez et <code>#ybndrfg8</code> est un code tiré de la clé secrète de votre PC. <b>Ce qui vous identifie, c’est le code</b> : il peut y avoir beaucoup de « ana », mais personne d’autre ne peut avoir le vôtre. Il vaut donc mieux toujours donner le nom complet. Si quelqu’un n’écrit que le nom, Nidus lui montre le nom d’utilisateur entier et lui demande de le confirmer avec vous.
+Les personnes qui ne sont pas dans vos contacts vous arrivent comme <b>demande</b> : elles ne peuvent ni vous envoyer de fichiers ni savoir si vous avez lu tant que vous n’acceptez pas, et vous pouvez les bloquer. Pour être tout à fait sûr de la personne à qui vous parlez, ouvrez les options de la conversation et comparez ensemble le <b>code de sécurité</b>.
+Et si internet se coupe ?
+Nidus vous prévient et met la copie en pause. Il continue de noter ce que vous modifiez, regarde toutes les quelques secondes si internet est revenu et reprend alors tout seul là où il en était. Vous n’avez rien à faire.
+Et partager par lien ?
+Dans <b>Partager par lien</b>, vous choisissez un fichier et Nidus vous donne un lien <code>nidus:…</code>. Qui l’a peut le télécharger depuis son Nidus tant que le vôtre est allumé. Vous pouvez arrêter le partage quand vous voulez.
+Et avec le mobile ?
+Allez dans <b>Votre mobile</b>, activez-le et visez le code avec l’appareil photo du téléphone. Sur Android, vous pouvez installer l’app ; sur l’iPhone, on l’utilise depuis Safari. Vous aurez le chat, votre cloud, les envois et le bureau de ce PC. Cela marche sur le même wifi que le PC, avec Nidus ouvert. Hors de chez vous, seulement si les deux utilisent un VPN. Si vous perdez le mobile, retirez-le de la liste et il n’a plus accès sur-le-champ. Pour recevoir ponctuellement quelque chose de quelqu’un qui n’a pas Nidus, l’app gratuite <b>LocalSend</b> convient.
+Comment supprimer Nidus complètement ?
+Il part avec ses réglages, ses clés, le démarrage automatique et tout ce qu’il a mis sur ce PC. Restent vos fichiers, ce que vous avez reçu et ce qui est déjà dans le cloud.
+<b>Windows :</b> Paramètres → Applications → Nidus → Désinstaller. Si vous l’utilisez depuis un dossier décompressé, double-cliquez sur <code>Desinstalar.bat</code>.
+<b>macOS :</b> double-cliquez sur <code>Desinstalar.command</code>, dans le dossier de Nidus.
+<b>Linux :</b> ouvrez un terminal dans le dossier de Nidus et tapez <code>./Nidus.sh --desinstalar</code>.
+Ouvrir le dossier de Nidus
+Quelque chose ne marche pas. Comment le signaler ?
+Cliquez sur <b>Signaler une erreur</b>, dans le menu : la page de contact de Qhero s’ouvre dans votre navigateur. Dites ce que vous faisiez, ce qui s’est passé et quel système vous utilisez. Nidus n’envoie rien de lui-même : seul arrive ce que vous écrivez. Ne mettez ni mots de passe ni clés.
+À qui est Nidus ? Est-ce légal, est-ce privé ?
+Nidus est de <b>Qhero</b> (<1>qhero.net</1>). Il est gratuit, à code ouvert (GPL-3.0), ne demande pas d’inscription et n’envoie rien à Qhero. Lisez les <2>mentions légales et de confidentialité</2> et les <3>licences de tiers</3>.
+Je ne trouve pas votre PC. Vérifiez qu’il est allumé, avec Nidus ouvert et sur le même wifi.
+Nidus · Autorisation reçue
+Nidus · Pas de connexion
+C’est fait ! Autorisation reçue
+Revenez à Nidus : dans quelques secondes, vous y verrez votre cloud, prêt à être utilisé.
+Vous pouvez fermer cet onglet.
+Votre cloud ne s’est pas connecté
+Le plus souvent, l’autorisation n’a pas été donnée ou a été annulée en cours de route. Rien n’a changé : vos fichiers sont toujours en lieu sûr.
+Revenez à la fenêtre de Nidus.
+Cliquez sur « Réessayer ».
+Choisissez votre compte et cliquez sur « Autoriser ».
+Détail de l’erreur
+Nidus · associer ce mobile
+Associez ce mobile
+Sur le PC, ouvrez Nidus et allez dans <b>Votre mobile</b>. Cliquez sur « Associer un mobile » et écrivez ici le code affiché.
+Code
+Nom de ce mobile
+Associer
+Mieux avec l’app
+Elle avertit des messages, trouve votre PC même s’il change d’adresse et vérifie toute seule que personne ne s’est interposé.
+<1>Télécharger l’app</1><2>Je l’ai déjà : l’ouvrir</2>
+Ensuite, dans Safari, touchez <b>Partager → Sur l’écran d’accueil</b> pour avoir Nidus à côté de vos apps. Vous avez déjà l’app de Nidus ? <1>Ouvrez-la</1>.
+Faites-le seulement sur le wifi de chez vous ou sur un wifi de confiance. © 2026 Qhero · qhero.net
+Erreur
+il y a {0} min
+il y a {0} h
+il y a {0} j
+{0} min
+{0} h {1} min
+dans {0} min
+à {0}
+{0} sur {1}
+reste {0}
+{0} et {1} de plus
+Accepter
+Annuler
+Impossible de copier
+Copié
+Téléchargement sur le mobile…
+À jour
+Envoi
+Vérification
+Préparation
+Avec avis
+Sans internet
+Cloud plein
+Reconnecter
+Sans copies
+Quitter le bureau ?
+La connexion avec cet appareil est coupée.
+Quitter
+<b>Cette fenêtre n’a pas l’autorisation</b>Fermez-la et ouvrez Nidus depuis son icône : ainsi, personne d’autre sur ce PC ne peut le contrôler.
+<b>Nidus est fermé</b>Ouvrez-le de nouveau depuis le menu des applications.
+Vérifié
+Pas encore de copies
+Votre PC ne protège rien pour l’instant
+Commencez par protéger vos fichiers
+Choisissez sur le PC : disques, dossiers ou fichiers.
+Choisissez des disques, dossiers ou fichiers :
+Nidus en gardera une copie exacte dans le cloud et la tiendra à jour à l’instant.
+Reconnecter « {0} »
+Protéger maintenant
+Récupérer mes fichiers du cloud
+Nouveau PC ? Récupérez d’abord ceux que vous aviez déjà dans le cloud.
+Avant, reconnectez « {0} » : sa session a expiré.
+Votre copie est à jour
+Tout est protégé
+Sauf un fichier qui ne peut pas être copié : la raison est plus bas.
+Sauf {0} fichiers qui ne peuvent pas être copiés : la raison est plus bas.
+Dernière vérification {0}
+1 copie en direct
+1 copie
+{0} copies en direct
+{0} copies
+Copie en pause
+Jusqu’à ce que vous la repreniez. Les changements seront envoyés à la reprise.
+Elle reprend toute seule {0}.
+Reconnectez « {0} »
+Reconnectez votre cloud
+La session avec le cloud a expiré. Vos changements attendent en lieu sûr sur le PC.
+Vous n’avez rien à faire : dès qu’internet revient, Nidus reprend tout seul. Vos changements sont notés.
+Votre cloud est plein : copie en pause
+Rien ne se perd : ce qui est envoyé reste en lieu sûr et ce que vous modifiez est noté.
+Achetez plus d’espace, ou ajoutez un autre cloud depuis le PC, et Nidus reprend tout seul.
+Dès qu’il y a de la place, Nidus reprend tout seul.
+Obtenir plus d’espace
+Vérifier maintenant
+Je ne trouve pas un disque
+En attendant, rien n’est touché dans le cloud. J’essaie de le monter tout seul et, dès qu’il revient, je cherche ce qui a changé et je continue.
+Presque tout est protégé
+Certains fichiers n’ont pas pu être copiés. Voyez plus bas ce qui leur arrive et comment les copier.
+Quelque chose demande votre attention
+Réessayer maintenant
+Préparation de Nidus…
+Un instant.
+Première copie : comparaison et envoi de ce qui manque…
+Vérification de votre copie…
+Envoi de vos changements…
+{0} fichiers comparés avec le cloud
+Ils seront envoyés dans quelques secondes.
+Nidus vérifie que tout est dans le cloud.
+Mettre en pause
+Synchroniser
+Récupération de vos fichiers du cloud…
+{0} Nidus continue d’essayer tout seul.
+Je regarde ce qu’il y a dans le cloud…
+Vos fichiers sont déjà ici
+Il reste une étape : que Nidus continue de les copier depuis ce PC, dans le même dossier du cloud. Rien n’est renvoyé.
+Presque tous vos fichiers sont arrivés
+Certains n’ont pas pu être récupérés : {0}
+Vous pouvez utiliser le PC normalement. S’il s’éteint ou si internet se coupe, cela reprend tout seul.
+Continuer avec la copie en direct
+Pas maintenant
+Réessayer
+Ce que vous protégez sur le PC apparaîtra ici.
+Vous ne protégez encore rien.
+{0} comparés
+1 fichier demande votre attention (plus bas)
+{0} fichiers demandent votre attention (plus bas)
+Vérifiée {0}
+1 ignoré (plus bas)
+{0} ignorés (plus bas)
+Options
+1 élément
+{0} éléments
+{0} (demande votre mot de passe)
+Activer la copie en direct
+Surveiller tous les dossiers
+Monter le disque
+Illisible sur le disque (secteur endommagé ?)
+Nidus envoie tout seul ce qui peut être lu, en une seule lecture pour ne pas abîmer davantage le disque. Vous pouvez aussi le demander maintenant.
+Votre utilisateur n’a pas l’autorisation de le lire
+Vous pouvez le copier en tant qu’administrateur.
+Un autre programme l’utilise
+Nidus réessaiera tout seul. Si possible, fermez ce programme.
+Il changeait pendant la copie
+Nidus réessaiera tout seul et, s’il continue de changer, copiera l’état où il sera à ce moment-là.
+Le disque ne laisse pas ouvrir ce fichier
+Son nom est toujours dans le dossier, mais l’index du disque est endommagé à cet endroit. Nidus le met de côté, garde la copie du cloud et continue avec tout le reste. Cela s’arrange en réparant le disque.
+Nidus réessaiera tout seul.
+Résolu
+Le disque ne les laisse pas ouvrir
+Leurs noms sont toujours dans le dossier, mais cette partie de l’index du disque est endommagée et aucun programme ne peut les ouvrir. Il faudrait réparer ou changer le disque.
+Le disque ne les laisse pas lire
+Ils sont dans une zone endommagée. Nidus a déjà essayé et n’insiste pas, pour ne pas abîmer davantage le disque.
+Le cloud n’accepte pas leur nom
+Il est trop long ou contient un caractère que ce cloud n’accepte pas. Changez le nom et le fichier sera copié tout seul.
+Ils pèsent plus que ce que le cloud accepte
+Ce cloud a une taille maximale par fichier. Mettez-les dans un autre cloud ou divisez-les.
+Votre utilisateur ne peut pas les lire
+Vous avez demandé de les ignorer. Si vous leur donnez l’autorisation de lecture, ils seront copiés tout seuls.
+Un autre programme ne les lâche pas
+Ils sont utilisés depuis plus d’un jour. Dès que ce programme les fermera, ils seront copiés tout seuls.
+Ils n’arrêtent pas de changer
+On y écrit sans pause depuis plus d’un jour. Dès que cela s’arrêtera quelques secondes, ils seront copiés tout seuls.
+Le cloud les a refusés plusieurs fois
+Nidus a essayé plusieurs fois. En affichant les fichiers, vous verrez la raison exacte de chacun.
+Sa dernière copie est en lieu sûr dans le cloud.
+{0} ont leur dernière copie en lieu sûr dans le cloud.
+Tous ont leur dernière copie en lieu sûr dans le cloud.
+{0} avec copie dans le cloud et {1} sans aucune copie.
+{0} sans aucune copie.
+Ignorés ({0})
+Nidus ne peut pas les copier, alors il les met de côté et continue avec tout le reste. Vous n’avez rien à faire : si un jour c’est possible, il les copie tout seul.
+Voir les fichiers
+Fermer
+Avec copie dans le cloud
+Sans copie dans le cloud
+Sauver ce qui est lisible
+Copier en tant qu’administrateur
+Et {0} de plus. Le rapport PDF d’« Accueil » les contient tous.
+Vérifier de nouveau
+Vérification…
+Fichiers qui demandent votre attention ({0})
+Tout réessayer
+Le reste de vos fichiers est déjà en lieu sûr. Pour ceux-ci, vous pouvez aider ; s’ils ne comptent pas pour vous, ignorez-les et Nidus ne demandera plus.
+Réessayer
+Retirer de la liste
+Ignorer
+Restaurer sur ce PC…
+Voir la copie dans le cloud
+Voir les supprimés et versions
+Ouvrir le dossier
+Ne plus protéger
+Nidus arrêtera de copier « {0} ». <b>Ce qui est déjà dans le cloud n’est pas supprimé.</b>
+Mettre la copie en pause
+Les changements sont gardés et seront envoyés à la reprise.
+Supprimés : {0}
+Vérifié {0}
+{0} utilisés sur {1} · {2} libres
+· avec copie dans le cloud
+· <b>sans copie dans le cloud</b>
+Rapport de sauvegarde
+{0} · {1} · généré par Nidus
+Ce qui est protégé
+Quoi
+Où
+État
+Fichiers qui demandent votre attention
+Rien pour l’instant.
+Aucun cloud connecté.
+Aucun.
+Fichiers ignorés : ils ne peuvent pas être copiés
+Choisir ce dossier
+Chargement…
+Dossier vide
+Entrez d’abord dans un dossier.
+Choisissez quoi protéger
+Cochez des disques, dossiers ou fichiers (vous pouvez entrer dans les dossiers et cocher à plusieurs endroits).
+Terminé
+1 choisi
+{0} choisis
+Dossier · cliquez pour entrer
+Recherche de vos copies dans le cloud…
+Quelle copie voulez-vous récupérer ?
+Voici les copies complètes que Nidus trouve dans votre cloud. Les récupérer n’efface ni ne change rien là-bas.
++ Connecter un autre cloud
+Elle est dans un autre dossier…
+Je ne trouve aucune copie faite avec Nidus.
+Où les mettre sur ce PC ?
+Mes fichiers
+Récupérer mes fichiers
+<b>{0} › {1}</b> sera copié dans <b>{2}</b>. Rien de ce que vous y avez déjà n’est effacé. Cela peut être assez long : si le PC s’éteint, cela reprend tout seul en le rallumant.
+Récupérer
+Préparation du calcul…
+Comptage de ce qu’il y a sur votre PC et de ce qui est déjà dans le cloud… ({0} s)
+Calcul impossible : {0}. Vous pouvez protéger quand même : Nidus compare et n’envoie que ce qui manque.
+Sur votre PC : <b>{0}</b> ({1} fichiers)
+Déjà dans le cloud : <b>{0}</b> ({1})
+Reste à envoyer : <b>≈ {0}</b>
+Il manque ici <b>{0}</b> fichiers qui sont dans le cloud. Si vous continuez, ils y passeront dans « Supprimés et versions » (ils ne sont pas effacés).
+Il y a bien plus dans le cloud que sur votre PC. Ce qui manque ici passera dans « Supprimés et versions ». Si c’est un disque neuf ou vide, téléchargez d’abord votre copie (Restaurer).
+Cela tient : il reste {0} libres dans le cloud.
+Cela ne tient pas : il manque {0} d’espace. Libérez de l’espace ou combinez plusieurs clouds (Clouds → Combiner).
+Que voulez-vous protéger ?
+Un disque ou une partition entière, des dossiers ou des fichiers isolés. Vous pouvez en choisir plusieurs.
+Choisir des dossiers ou des fichiers…
+Suivant
+Dans quel cloud le garder ?
+Vous pouvez utiliser un cloud combiné pour additionner l’espace.
+Retour
+· il faut le reconnecter
+{0} libres
+Vous n’avez encore connecté aucun cloud.
+La session de « {0} » a expiré : reconnectez-le pour que Nidus puisse comparer et envoyer. <1>Reconnecter maintenant</1>
+Vérifiez et commencez
+Nidus compare avec ce qu’il y a déjà dans le cloud et n’envoie que ce qui manque : rien n’est en double et rien ne se perd.
+Inutile d’attendre la fin du calcul. La première copie travaille lentement et avec une priorité basse pour que vous ne remarquiez rien. Les liens symboliques ne sont pas copiés : protégez aussi le dossier vers lequel ils mènent.
+Protéger
+Dans « {0} », il y a déjà une copie dans {1}. De quel PC est-elle ?
+Si elle vient d’un autre PC et que vous continuez ici, les deux se mélangeraient.
+De celui-ci : continuer là où elle en était
+D’un autre : garder celui-ci à part
+Copie exacte : {0} › {1}
+Supprimés et versions : {0} › {1}
+Changer les dossiers du cloud
+Copie exacte
+Supprimés et versions
+<b>L’ancien PC utilise-t-il encore Nidus ?</b> Retirez-y d’abord cette sauvegarde : sinon, les deux modifieraient la même copie.
+C’est fait ! Nidus protège déjà vos fichiers.
+E-mail
+Mot de passe
+Utilisateur
+Code 2FA (si vous l’utilisez)
+Mot de passe d’application
+Nextcloud / WebDAV
+Adresse WebDAV (https://…/remote.php/dav/files/utilisateur)
+Serveur FTP
+Serveur
+Port
+Dossier réseau (SMB)
+Autre service
+Combiné :
+Chiffré, dans
+Créez un projet
+Donnez-lui n’importe quel nom. Utilisez le même compte Google que pour votre Drive.
+Activez « Google Drive API »
+Faites-le dans ce même projet.
+Configurez l’écran d’autorisation
+Cliquez sur « Commencer », donnez-lui un nom et votre e-mail, et choisissez l’audience <b>Externe</b>.
+Cliquez sur « Publier l’application »
+C’est dans « Audience ». Si vous la laissez en test, Google coupera la connexion tous les 7 jours.
+Créez un client
+De type <b>Application de bureau</b>. Copiez ci-dessous son ID et son secret.
+ID client
+Secret du client
+Au moment d’autoriser, Google dira qu’il n’a pas validé l’application : c’est la vôtre. Cliquez sur « Paramètres avancés » et continuez.
+« {0} » est connecté
+Vous pouvez déjà y garder la copie de vos fichiers.
+La copie reprend toute seule, là où elle en était.
+Une autre autorisation a été lancée.
+Pas de connexion
+Réessayer
+Votre navigateur s’est ouvert : connectez-vous et cliquez sur <b>Autoriser</b>. Cette fenêtre se mettra à jour toute seule.
+Il ne s’est pas ouvert ? <1>Ouvrir la page d’autorisation</1>
+On vous le demande chaque semaine ? Votre app Google est en test : <1>cliquez sur « Publier l’application »</1> et reconnectez.
+Votre propre clé pour « {0} »
+Google va désactiver la clé que partagent toutes les apps qui utilisent rclone, comme Nidus. Avec la vôtre, qui est gratuite, la copie ne s’arrête pas et va souvent plus vite. En attendant, tout continue comme avant.
+Enregistrer et autoriser
+En attente…
+Connecter un cloud
+Choisissez votre service. Vos mots de passe sont gardés uniquement sur ce PC, dans un fichier que seul votre utilisateur peut ouvrir.
+Nom pour le reconnaître
+Connecter
+Service
+Paramètres (un par ligne : clé=valeur)
+S’autorise dans le navigateur (Google, Microsoft…)
+Votre clé Google (vivement recommandée)
+Google va désactiver celle que partagent toutes les apps qui utilisent rclone. Vous pouvez laisser vide, mais la copie s’arrêterait ce jour-là.
+En cliquant sur « Connecter », votre navigateur s’ouvrira pour que vous vous connectiez et donniez l’autorisation. Nidus ne voit jamais votre mot de passe.
+Connexion…
+{0}Choisissez ce qui vous convient le mieux :
+« {0} » est plein
+Plus d’espace pour « {0} »
+La copie est en pause et rien ne se perd : ce qui est envoyé reste en lieu sûr et ce que vous modifiez est noté.
+Il y a de la place : vérifier maintenant
+Ajouter un autre cloud
+Nidus utilisera les deux comme un seul. Rien n’est renvoyé : ce que vous avez déjà reste où il est et ce qui est nouveau va vers celui qui a le plus de place.
+Connecter un autre cloud
+Acheter plus d’espace
+Sur le site de votre cloud. Nidus regarde toutes les dix minutes s’il y a de la place et reprend tout seul.
+Libérer de la place
+Videz la corbeille de votre cloud : ce qui est supprimé occupe encore de la place jusque-là. Vous pouvez aussi supprimer sur son site ce que vous ne voulez plus de « Respaldo PC », où se trouvent les versions précédentes.
+Utiliser « {0} »
+Voir les offres de {0}
+Réunion en cours…
+Vous avez maintenant plus d’espace
+{0}« {1} » et « {2} » fonctionnent maintenant comme un seul cloud{3}. Votre copie est répartie entre les deux : n’en retirez aucun.
+La copie reprend toute seule.
+Aucun cloud connecté pour l’instant.
+La session avec ce cloud a expiré. Cliquez sur « Reconnecter » pour l’autoriser de nouveau ; vos fichiers sont toujours là.
+Consultation impossible : {0}
+Ce service n’indique pas l’espace
+Mesure de l’espace…
+Google va désactiver la clé partagée qu’utilise ce cloud. Mettez la vôtre, gratuite, pour que la copie ne s’arrête pas.
+Explorer
+Retirer
+Plein
+Mettre ma clé
+Voir sa clé
+Connectez au moins deux clouds pour les combiner.
+Choisissez les clouds à réunir. Vous verrez un seul cloud avec la somme de leur espace ; chaque nouveau fichier ira vers celui qui a le plus de place libre.
+Nom du cloud combiné
+Combiner
+Clouds combinés
+Sans elle, personne ne peut lire votre copie, <b>vous non plus</b>. Si ce PC est perdu, c’est la seule chose qui l’ouvre. Gardez-la ailleurs : dans un gestionnaire de mots de passe ou sur papier.
+Copier
+Gardez cette clé
+Clé de la copie chiffrée
+Je l’ai gardée
+Connectez d’abord un cloud.
+Tout est chiffré sur ce PC avant l’envoi : ni le service ni quiconque entre dans votre compte ne peut lire les fichiers ou leurs noms. Elle occupe un dossier de votre cloud, et vous la choisissez ensuite comme destination d’une copie.
+Dans
+Nom
+J’ai déjà une copie chiffrée et je veux l’ouvrir ici
+Sa clé
+Seulement si vous l’avez créée avec rclone
+Second mot de passe
+Ce que vous avez déjà envoyé sans chiffrement reste tel quel. Pour le chiffrer, il faut faire une nouvelle copie dans ce cloud, qui renvoie tout, puis supprimer l’ancienne.
+Continuer
+Un instant…
+Copie chiffrée ouverte
+Choisir un autre dossier du cloud…
+Restaurer…
+Récupérer la copie d’un autre PC
+Connectez un cloud sur le PC pour l’explorer.
+Connectez un cloud pour l’explorer.
+Où mettre « {0} » ?
+Restaurer
+<b>{0} › {1}</b> sera copié dans <b>{2}</b>. Rien de ce que vous y avez déjà n’est effacé, et si vous avez une version plus récente d’un fichier, c’est la vôtre qui est gardée.
+Restauration en cours
+Copie de {0}
+Supprimés de {0}
+Télécharger la sélection…
+Envoyer ici…
+Restaurer ce dossier…
+Dossier
+Refuser
+Cet appareil a prouvé qu’il est votre contact
+Votre contact
+Le nom est écrit par l’expéditeur : n’acceptez que si vous attendiez ces fichiers
+Non vérifié
+Veut envoyer 1 fichier à votre PC
+Veut vous envoyer 1 fichier
+Veut envoyer {0} fichiers à votre PC
+Veut vous envoyer {0} fichiers
+par internet
+depuis votre réseau
+Retirer le contact
+Même réseau
+Internet
+Cet appareil n’utilise pas HTTPS : ce que vous lui envoyez peut être lu par une autre personne de votre réseau. Mettez son Nidus à jour ou activez le chiffrement dans son LocalSend.
+Non chiffré
+Recherche d’appareils… Ouvrez Nidus ou LocalSend sur l’autre appareil, ou ajoutez un contact avec son nom d’utilisateur.
+(votre contact)
+Télécharger
+Ouvrir
+Ce qu’on envoie à votre PC apparaîtra ici.
+Ce qu’on vous envoie apparaîtra ici.
+Votre PC vous a envoyé
+Téléchargé
+Connexion au réseau sécurisé…
+Téléchargement du composant sécurisé (3 Mo)…
+Votre appareil
+Nom que voient les autres
+Réseau local
+Par internet (Nidus Conecta)
+Direct de PC à PC, chiffré de bout en bout.
+Dossier de réception
+Changer
+Accepter sans demander
+Seulement depuis votre réseau local. Par internet, on demande toujours.
+Visible sur votre réseau ({0})
+Désactivé
+Votre nom d’utilisateur (donnez-le en entier à qui veut vous écrire ou vous envoyer quelque chose) :
+Choisir un nom
+Publié dans l’annuaire : on peut vous trouver.
+Publication dans l’annuaire…
+Quelqu’un a occupé votre code dans l’annuaire. Il ne peut pas se faire passer pour vous et vos contacts actuels ne sont pas touchés. <1>Me donner un nouveau code</1>
+Votre <b>lien de contact</b> : il marche toujours, personne ne peut le bloquer.
+Copier le lien
+Une autre personne utilise aussi le nom « {0} ». Ce n’est pas grave : donnez toujours votre nom d’utilisateur complet, avec son code.
+Numéro et code long (avancé)
+Votre numéro, pour qui a un Nidus plus ancien : <1>{0}</1>
+Copier le code
+Partager par lien
+On vous a donné un lien ?
+Télécharger
+Qui a le lien pourra le télécharger depuis son Nidus tant que le vôtre est allumé. Chaque lien est valable 7 jours.
+Choisir un fichier…
+Lien
+Arrêter
+Jusqu’au {0}
+Le fichier n’existe plus
+Activez « Par internet (Nidus Conecta) » pour partager des fichiers avec un lien.
+Partager un dossier par SFTP ou FTP
+Pour les appareils, téléviseurs ou apps de votre réseau. Pour vous connecter à un serveur, ajoutez-le dans <1>Clouds</1>.
+Utilisateur et mot de passe
+Adresse (chiffrée)
+Adresse (non chiffrée)
+Dossier (lecture seule)
+Connexion chiffrée (SFTP)
+Désactivez-la seulement pour un appareil qui ne la comprend pas, comme certains téléviseurs : par FTP, le mot de passe et les fichiers voyagent à la vue de votre réseau.
+Lecture seule
+Les autres peuvent télécharger, mais pas envoyer ni supprimer.
+Non choisi
+Choisir
+Erreur d’envoi
+Choisissez d’abord à qui l’envoyer.
+Enregistré dans « {0} »
+Connexion avec {0} et attente de son accord…
+En attente de l’accord de {0}…
+Envoi de « {0} » ({1} sur {2}) à {3}
+Envoyé à {0}
+Envoi…
+Laissez cet écran ouvert jusqu’à la fin.
+« {0} » ({1} sur {2})
+{0} fichiers
+…et {0} de plus
+Est-ce {0} ?
+Vous n’avez écrit que le nom, et n’importe qui peut utiliser un nom. En ce moment, « {0} » est <b>{1}</b> : demandez à cette personne si c’est bien son nom d’utilisateur complet.
+Oui, c’est son nom d’utilisateur
+Votre nom d’utilisateur
+Choisissez un nom court : lettres, chiffres, points ou tirets. Derrière vient toujours un code tiré de la clé de votre PC : c’est pourquoi personne ne peut se faire passer pour vous, même avec le même nom.
+Par exemple : ana
+Vous êtes maintenant {0}
+Ajouter un contact
+Écrivez son <b>nom d’utilisateur complet</b> ou collez son <b>lien de contact</b>. Nidus le trouve où qu’il soit et vérifie que c’est vraiment son appareil.
+Par exemple : {0}
+Nom d’utilisateur, numéro ou lien
+Par exemple : Ana
+Comment voulez-vous l’appeler (facultatif)
+Ajouter
+Recherche…
+{0} ajouté · identité vérifiée
+{0} ajouté · sera vérifié à sa prochaine connexion
+Terminé
+Non terminé : {0}
+Fait
+Connexion avec l’autre PC…
+Téléchargé
+Rien en cours. Vous verrez ici les restaurations, téléchargements et envois.
+Soutenez Qhero
+{0}. Votre don paie des serveurs, des améliorations et des heures de travail. Chaque contribution compte, même petite.
+PayPal ou carte
+Avec votre compte PayPal ou par carte. Vous choisissez le montant sur la page de PayPal.
+Donner avec PayPal
+Crypto
+Envoyez uniquement la monnaie et le réseau indiqués sur chaque ligne : sinon, c’est perdu.
+Sans frais entre comptes Binance. Scannez le code avec l’app ou copiez le Pay ID.
+Code QR de Binance Pay de Qhero (nickname qhero256)
+Ne plus afficher
+(le bouton « Soutenir » reste ici)
+Nidus est gratuit
+Nidus est gratuit et sans publicité
+Binance Pay ID
+Impossible d’ouvrir le texte. Il est dans le dossier de Nidus.
+Licences de tiers
+Discrète
+0,5 Mo/s · presque imperceptible
+Équilibrée
+2 Mo/s · recommandée
+Rapide
+8 Mo/s
+Sans limite
+Toute votre connexion
+Ce mobile
+Associé à « {0} ». Fonctionne sur le même wifi que le PC.
+Dissocier
+Des questions ?
+Voir l’aide
+Confidentialité des publicités
+Cette app contient des publicités de Google. Elles ne reçoivent rien de ce que vous faites dans Nidus. Ici, vous changez ce que vous avez choisi.
+Une nouvelle version de l’app est disponible
+Téléchargez-la, touchez la notification, entrez dans le dossier « Nidus » et ouvrez « Nidus.apk ». Elle s’installe par-dessus, sans rien perdre.
+Général
+Démarrer Nidus à l’allumage du PC
+Recommandé : ainsi, la copie ne s’arrête jamais.
+Nom de ce PC dans le cloud
+Dossier principal des nouvelles copies : « Mi PC » et votre système (p. ex. « Mi PC Linux »).
+Vérification complète
+En plus de la copie en direct, Nidus vérifie tout de temps en temps.
+Langue
+Celle de cette fenêtre, des avis et de votre mobile.
+Celle de votre système
+Toutes les 6 heures
+Toutes les 12 heures
+Une fois par jour
+Tous les 3 jours
+Une fois par semaine
+Enregistré
+À propos
+Créé par Qhero
+<1>qhero.net</1> · © 2026 Qhero · logiciel libre (GPL-3.0)
+Mentions légales
+Licences
+Gratuit et à code ouvert. Comment le supprimer complètement : dans l’Aide.
+Quelque chose ne marche pas ?
+Dites-le sur la page de contact de Qhero. Nidus n’envoie rien de lui-même.
+Moteur : rclone {0}
+En marche
+Téléchargement…
+Démarrage…
+Arrêté
+Configuration des clouds
+Très bientôt
+Accès depuis le mobile
+Désactivé, personne ne peut même essayer.
+Dans les boutiques d’apps : {0} · {1}
+Associez votre téléphone une seule fois. Les deux doivent être sur le même wifi.
+Associer un mobile
+Code QR pour associer le mobile
+Visez ce code avec <b>l’appareil photo du mobile</b> et ouvrez l’adresse.
+Le navigateur dira que la connexion n’est pas privée. C’est normal : le certificat est fait par ce PC. Touchez <b>Paramètres avancés → Continuer</b> (sur iPhone, <b>Afficher les détails → visiter ce site web</b>).
+Sans appareil photo : écrivez <1>https://{0}</1> dans le navigateur et ce code :
+Valable pour un seul mobile, jusqu’à {0}
+Autre code
+Faites-le sur le wifi de chez vous, pas sur un wifi public. Ne montrez ce code à personne.
+Sur Android, téléchargez l’app et ouvrez-la ; sur iPhone, touchez <b>Associer</b>.
+Touchez <b>Associer</b>.
+Mobiles associés
+Que peut faire un mobile associé ?
+Parler dans le chat, envoyer et recevoir des fichiers, voir et télécharger votre cloud, y envoyer des fichiers, voir l’état des copies, les mettre en pause, et entrer dans ce PC avec le mot de passe du bureau à distance. Il ne peut pas supprimer de copies, retirer de clouds, voir les clés ni parcourir vos disques.
+Si vous perdez un mobile, retirez-le : il n’a plus accès sur-le-champ. Ceux qui restent 90 jours sans servir sont retirés tout seuls.
+Lui envoyer…
+Retirer ce mobile
+App Android
+Navigateur
+Connecté
+vu {0}
+1 envoi à récupérer
+{0} envois à récupérer
+Il n’y en a pas encore.
+C’est fait : « {0} » le verra dans « Envoyer »
+Envoyer à « {0} »
+On le récupère sur le mobile, dans « Envoyer ». Il attend un jour ou jusqu’à ce que vous fermiez Nidus.
+Un texte ou un lien
+Choisir des fichiers…
+Envoyer le texte
+Choisissez les fichiers
+Cochez les fichiers à envoyer. Les dossiers ne peuvent pas être envoyés entiers.
+« {0} » n’aura plus accès à Nidus dès maintenant. Pour le réutiliser, il faudra l’associer de nouveau.
+Dissocier ce mobile
+Il n’aura plus accès à votre PC. Vous pourrez l’associer de nouveau quand vous voudrez.
+Arrêter la récupération
+Ce qui est déjà téléchargé reste sur ce PC. Si vous recommencez dans le même dossier, cela reprend là où c’était.
+Vos fichiers restent sur ce PC, mais ce que vous modifiez ne sera pas copié dans le cloud tant que vous ne les protégez pas.
+Compris
+Vérification en cours…
+Je regarde s’il y a de la place…
+Montage… si le système le demande, écrivez votre mot de passe.
+Disque monté : je continue dans quelques secondes
+Entrez votre mot de passe dans la fenêtre du système…
+Fait : la copie en direct s’active toute seule
+Nouvel essai…
+Nidus lira le fichier <b>une seule fois</b>, en sautant les zones endommagées (elles sont remplies de zéros), et enverra le résultat. La version qui était dans le cloud est gardée dans les supprimés et versions.
+Sauver
+Nidus oubliera « {0} ». Vos fichiers dans ce cloud ne sont pas supprimés.
+Elle est <b>chiffrée</b> : sans sa clé, personne ne pourra plus lire cette copie, <b>vous non plus</b>.
+Gardez-la d’abord hors de ce PC :
+Elle n’a pas été chiffrée depuis ce Nidus : vérifiez que vous avez la clé avant de continuer.
+Retirer le cloud
+J’ai la clé : retirer
+Connectez d’abord un cloud.
+Choisissez le dossier de « {0} » à restaurer
+Cochez d’abord ce que vous voulez télécharger.
+Où l’enregistrer ?
+Téléchargement en cours
+Envoyé dans le cloud
+Choisissez un fichier ou un dossier à envoyer
+Envoi en cours
+Recherche d’appareils sur votre réseau…
+Vous pourrez le rajouter avec son nom d’utilisateur.
+Message envoyé
+Nouveau code
+Votre nom d’utilisateur aura un autre code à l’instant. Vos contacts actuels continuent de vous trouver ; aux nouveaux, donnez le nouveau nom complet ou votre lien de contact.
+Me donner un nouveau code
+Votre nouveau nom d’utilisateur :
+Dossier pour ce que vous recevez
+Choisissez le fichier à partager
+Lien créé et copié
+Collez d’abord le lien.
+Dossier que vous voulez partager
+Connecté sur votre réseau
+Connecté par internet
+Connecté par Bluetooth
+Aujourd’hui
+Hier
+Partira dès que cette personne sera disponible
+Lu
+Distribué
+Activer
+Pour qu’on vous écrive depuis l’extérieur de votre réseau, activez « Par internet » sur le PC.
+Pour qu’on vous écrive depuis l’extérieur de votre réseau, activez « Par internet ».
+Changer votre nom
+Copier votre nom d’utilisateur
+Préparation de votre nom d’utilisateur…
+Le chat est désactivé.{0}
+Activez-le sur le PC.
+écrit…
+Veut vous parler
+Bloqué
+Vous :
+Message supprimé
+Pas encore de messages
+Parlez de PC à PC : sans compte et chiffré de bout en bout.
+Commencer un chat
+Choisissez une conversation.
+Hors connexion : vos messages partiront au retour
+Retour
+Plus d’options
+N’est pas dans vos contacts
+Voir ou contrôler son PC
+Voir les messages précédents
+Pas encore de messages. Dites bonjour !
+Parler avec {0} ?
+N’est pas dans vos contacts. Cette personne ne saura rien de vous, ni si vous avez lu, tant que vous n’acceptez pas, et elle ne peut pas vous envoyer de fichiers. Elle a choisi ce nom elle-même : si elle dit être quelqu’un que vous connaissez, vérifiez-le par un autre moyen.
+Supprimer
+Bloquer
+Vous ne recevez rien de cette personne.
+Débloquer
+{0} % · <1>Annuler</1>
+Il n’est plus à sa place : le téléchargement sera impossible.
+Enregistrer sur le mobile
+<1>Ouvrir</1> ·
+Voir dans le dossier
+Télécharger sur le PC
+Photo
+Ouvrez d’abord une conversation.
+Préparation de « {0} » · {1} %
+Ajouter un autre PC
+Choisissez le PC dans lequel vous voulez entrer. Nidus doit y être ouvert et le bureau à distance activé.
+L’autre personne a besoin de Nidus ouvert. Si elle n’est pas là, le message attend et part tout seul.
+Le nom d’utilisateur de ce PC
+Écrivez son nom d’utilisateur
+Parler
+Pour trouver quelqu’un par son nom d’utilisateur, activez « Par internet » sur le PC.
+Pour trouver quelqu’un par son nom d’utilisateur, activez « Par internet ».
+Sur votre réseau
+Appareil avec Nidus
+Vos contacts
+Par internet
+Par Bluetooth
+Jumelé avec cet appareil
+Je ne vois encore personne. Ouvrez Nidus sur l’autre appareil de votre réseau ou écrivez son nom d’utilisateur.
+Je ne vois encore personne. Ouvrez Nidus sur l’autre appareil de votre réseau.
+Vérifier que c’est {0}
+Comparez ce code par téléphone ou en personne. S’il est identique des deux côtés, personne ne s’est interposé ni ne se fait passer pour l’autre.
+Il est identique
+Se donne le nom « {0} ».
+Retirer la marque
+Comment voulez-vous l’appeler
+Nom (vous seul le voyez)
+Les messages sont gardés uniquement sur ce PC et sur celui de l’autre personne, dans un fichier que seul votre utilisateur peut lire.
+Chat activé
+Désactivé, personne ne peut vous écrire.
+Dire que j’ai lu
+Les autres voient quand vous lisez leurs messages.
+Recevoir des demandes
+Des inconnus peuvent demander à vous parler. C’est vous qui décidez.
+Bluetooth, s’il n’y a pas de réseau
+Avec des appareils jumelés et proches. C’est lent : pour du texte et de petits fichiers.
+Cet appareil ne peut pas utiliser le Bluetooth pour le chat.
+Choisissez le fichier à envoyer
+Supprimer pour les deux
+Supprimer seulement ici
+Vérifier son identité
+Changer le nom
+Vider la conversation
+Les messages de votre PC sont supprimés. L’autre personne garde les siens.
+Vider
+Retirer du chat
+La conversation et la personne sont supprimées de ce PC. Si elle vous réécrit, cela arrivera comme demande.
+Le chat sert pour des fichiers isolés. Pour un dossier entier, utilisez « Envoyer ».
+Touche Windows / Super
+Ctrl + Maj + Échap
+Suppr
+Impr. écran
+Couper maintenant
+<b>{0}</b> contrôle le PC depuis {1}
+<b>{0}</b> regarde le PC depuis {1}
+Votre PC. Cliquez pour le voir et le contrôler
+Votre PC. Pour y entrer, activez-y d’abord « Bureau à distance »
+Entrer dans un autre PC
++ Autre PC
+Nidus doit y être ouvert et le bureau à distance activé. Il vous faut le mot de passe affiché là-bas.
+Cliquez pour le chercher
+Ajoutez d’abord l’autre PC : choisissez-le s’il est sur votre réseau ou avec son nom d’utilisateur Nidus.
+Laisser entrer dans ce PC
+Bureau à distance activé
+Mot de passe pour entrer
+Votre propre mot de passe
+Mot de passe pour entrer (change après chaque visite)
+En utiliser un aléatoire
+Le changer
+Un autre
+Mettre le mien
+Autoriser la souris et le clavier
+Désactivé, on pourra seulement regarder.
+Entrer sans personne devant
+Pour vos propres PC. Les personnes de votre chat qui connaissent votre mot de passe entrent sans que personne n’accepte.
+Dernières connexions à ce PC
+avec souris et clavier
+en regardant seulement
+{0} Vous pourrez couper quand vous voudrez.
+Non
+Regarder seulement
+{0} veut contrôler ce PC
+{0} veut voir ce PC
+Cette personne pourra utiliser la souris et le clavier, ouvrir vos fichiers et voir tout ce que vous avez à l’écran.
+Cette personne verra tout ce que vous avez à l’écran.
+<b>N’est pas dans vos contacts.</b> Le nom a été choisi par cette personne. Si vous n’attendiez pas cette connexion, ou si quelqu’un vous a appelé pour vous la demander, dites non : c’est l’arnaque la plus courante.
+Autoriser le contrôle
+Votre mot de passe pour entrer
+Au moins 10 caractères. De préférence une phrase que vous n’utilisez nulle part ailleurs. Nidus ne la garde pas : seulement ce qu’il faut pour la vérifier.
+Mot de passe
+Répétez-le
+Les deux ne sont pas identiques.
+Écrivez un mot de passe.
+Mot de passe enregistré
+Le mot de passe se voit dans son Nidus, dans « Bureau à distance ». {0}
+Par exemple : k7m-p92-xqa
+Regarder seulement, sans rien toucher
+Entrer dans {0}
+Entrer dans le PC de {0}
+Votre PC l’utilise seulement pour prouver que vous le connaissez et ne le garde pas.
+Il ne sort pas de ce PC : on prouve seulement que vous le connaissez.
+Écran
+Qualité
+Plus fluide
+Plus nette
+Agrandir
+Clavier
+Touches spéciales
+Copier et coller
+Plein écran
+Déconnecter
+Recherche de {0}…
+Écran {0}
+Tous
+Écrire ou coller un texte là-bas
+Ramener ce qui est copié là-bas
+Y mettre ce que j’ai copié
+Envoyer un fichier à {0}
+Enregistré sur votre PC
+Il est dans le chat, prêt à télécharger
+Coller un texte dans {0}
+Texte
+Le mettre dans son presse-papiers
+Copié dans {0}
+Déconnecté
+En attente de l’accord sur l’autre PC…
+En regardant seulement
+C’est dans son presse-papiers : collez-le là-bas.
+Toute personne de votre chat qui connaît votre mot de passe pourra utiliser ce PC à toute heure, sans que personne n’accepte. À n’utiliser que pour vos propres appareils.
+Activer
+Mon navigateur
+Donnez-lui un nom pour le reconnaître sur le PC et touchez « Associer ».
+Impossible d’associer.
+Je n’arrive pas à joindre le PC. Vérifiez qu’il est allumé et que vous êtes tous les deux sur le même wifi.
+== PROGRAMA ==
+« {0} » est plein. La copie est en pause et attend : achetez plus d’espace, ajoutez un autre cloud ou libérez de la place, et Nidus reprend tout seul. Ce qui est déjà envoyé est en lieu sûr, et ce que vous modifiez est noté.
+Sans internet : la copie est en pause. Nidus regarde toutes les quelques secondes et reprend tout seul dès qu’il revient.
+Nom non valide : utilisez de 2 à 40 lettres, chiffres, - ou _.
+« {0} » laisserait de côté tous vos fichiers.
+« {0} » : un seul « * » suffit, il vaut pour n’importe quelle partie d’un nom.
+Téléchargement du moteur de copie (rclone, ~25 Mo)…
+Démarrage du moteur…
+rclone n’a pas démarré : {0}
+Préparation…
+Recherche des changements depuis la dernière fois (seulement sur votre disque)…
+Linux ne permet pas de surveiller plus de dossiers : les nouveaux sont vérifiés toutes les heures.
+Il faut reconnecter « {0} » (la session a expiré).
+Pas de connexion avec le cloud. Nouvel essai automatique.
+Redémarrage du moteur…
+Certains fichiers n’ont pas pu être lus sur le disque. Le reste est en lieu sûr.
+Le cloud demande d’aller plus lentement (limite de vitesse ou quotidienne). Nidus reprend tout seul dans quelques minutes.
+Erreur : {0}
+Copié avec l’autorisation d’administrateur.
+L’autorisation a été annulée.
+Un autre programme utilise le port 53682 (peut-être une autre autorisation de rclone en cours). Fermez-le et réessayez.
+L’autorisation n’a pas été donnée dans le navigateur.
+rclone s’est fermé sans dire pourquoi.
+Restaurer « {0} » dans {1}
+Télécharger « {0} »
+Envoyer « {0} »
+Copie en direct active
+moteur indisponible
+La session avec le cloud a expiré : reconnectez-le dans « Clouds ».
+Pas de connexion avec le cloud. Vérifiez votre internet.
+Le cloud demande d’aller plus lentement. Réessayez dans quelques minutes.
+Le cloud est plein : achetez plus d’espace, libérez de la place ou ajoutez un autre cloud.
+Le moteur est encore en train de démarrer. Attendez quelques secondes.
+moteur indisponible : il est encore en préparation
+Nidus · configuration endommagée
+En pause
+Nidus · sans internet
+La copie est en pause. Elle reprendra toute seule dès qu’internet reviendra.
+Internet est revenu : je continue la copie…
+Nidus · internet est revenu
+La copie reprend là où elle en était.
+Vitesse inconnue
+Ce dossier contient les clés de Nidus : il n’est ni copié ni partagé.
+Changements dans {0} dossier(s) depuis la dernière fois : envoi en cours…
+Un disque a changé pendant la copie : nouvelle vérification…
+Nidus · disque déconnecté
+Je ne trouve pas « {0} ». Rien n’est touché dans le cloud ; Nidus reprendra tout seul à son retour.
+Je ne trouve pas le disque ou le dossier. Rien n’est touché dans le cloud ; je reprendrai tout seul à son retour.
+Je ne sais pas de quel disque il s’agit : connectez-le ou ouvrez-le depuis votre gestionnaire de fichiers.
+Impossible de le monter. Le disque est-il connecté ?
+Utile (et possible) seulement sous Linux.
+{0} : non connecté ; sa copie dans le cloud n’est pas touchée.
+entrée endommagée : {0}
+Le disque n’est pas connecté.
+Nidus · il y a de la place dans le cloud
+La copie a repris toute seule et vos fichiers sont en cours d’envoi.
+Envoi des changements…
+Nidus a besoin de votre aide
+Reconnectez « {0} » depuis Nidus pour continuer à protéger vos fichiers.
+Première copie : comparaison avec le cloud et envoi de ce qui manque…
+Vérification que tout est dans le cloud…
+Préparation du moteur de copie…
+Nidus · fichiers ignorés
+Ce fichier n’est plus dans la liste.
+Ce fichier est déjà en cours de copie.
+Copié en entier : cette fois, le disque l’a bien lu.
+Sauvé. {0} Ko illisibles ont été remplis de zéros ; le reste est en lieu sûr.
+C’est un dossier : donnez-y l’autorisation de lecture à votre utilisateur et cliquez sur « Tout réessayer ».
+Donnez l’autorisation de lecture à votre utilisateur sur ce fichier et cliquez sur « Réessayer ».
+Disque {0}
+Choisissez au moins un dossier, un disque ou un fichier.
+Ce dossier n’existe pas.
+Le dossier miroir et celui des supprimés doivent être différents et ne pas être l’un dans l’autre.
+Cette sauvegarde n’existe pas.
+10 minutes sont passées sans réponse.
+Le moteur est encore en préparation. Attendez quelques secondes.
+L’ID client n’est pas correct : il se termine par « .apps.googleusercontent.com ».
+Le secret du client manque ou n’est pas correct : il commence d’ordinaire par « GOCSPX- ».
+Ce cloud n’est pas de Google.
+Écrivez les deux données : l’ID et le secret.
+Il y a déjà un cloud avec ce nom.
+Ce cloud n’existe plus.
+Reconnectez « {0} » : « {1} » s’appuie dessus.
+Ce cloud est utilisé par une sauvegarde. Retirez d’abord la sauvegarde.
+« {0} » s’appuie sur ce cloud. Retirez d’abord « {1} ».
+Ce cloud est chiffré : gardez d’abord sa clé. Sans elle, personne ne pourra lire cette copie.
+Choisissez le cloud où elle sera gardée.
+Dans « {0} », il y a déjà une copie chiffrée. Écrivez sa clé pour l’ouvrir.
+Dans « {0} », il n’y a aucune copie chiffrée à ouvrir.
+Ce cloud n’a pas été chiffré depuis ce Nidus : sa clé est chez la personne qui l’a créé.
+Choisissez au moins deux clouds.
+L’un de ces clouds n’existe plus.
+« {0} » et « {1} » utilisent le même espace : choisissez un autre cloud.
+« {0} » ne sait pas déplacer des fichiers à l’intérieur, et sans cela les versions ne peuvent pas être gardées. Choisissez un autre cloud.
+« {0} » ne garde pas la date des fichiers et Nidus pourrait manquer un changement. Choisissez un autre cloud.
+Des fichiers sont déjà en train d’arriver du cloud. Attendez la fin ou annulez.
+Je ne trouve pas le disque où ils étaient déposés. Dès qu’il revient, je continue.
+Choisissez d’abord le dossier que vous voulez partager.
+Le dossier à partager n’existe pas.
+Impossible de partager le dossier : {0}
+Activation de la copie en direct : Nidus enregistre vos dossiers. Cela peut prendre quelques minutes.
+Copie en direct non activée
+Copie en direct en pause : Nidus note les changements et les envoie à la reprise
+Copie en direct active, sauf dans les nouveaux dossiers
+ce n’est pas une configuration
+moteur indisponible : {0}
+Changements détectés, envoi dans quelques secondes
+La précédente a été récupérée.
+Lecture impossible, Nidus repart de zéro : vérifiez vos sauvegardes. L’endommagée reste dans datos/config.json.danado.
+Impossible de préparer le moteur de copie (rclone). La première fois, il faut internet pour le télécharger. Nouvel essai automatique toutes les 5 minutes. [{0}]
+À la place de votre disque, il y en a un autre. Rien n’est touché dans le cloud ; je reprendrai tout seul quand le disque habituel reviendra. Si c’est votre nouveau disque, retirez cette sauvegarde et recréez-la : ce qui est déjà envoyé n’est pas renvoyé.
+Le disque de ce dossier n’est pas monté. Rien n’est touché dans le cloud ; je reprendrai tout seul à son retour. Si vous l’avez mis sur un autre disque, retirez cette sauvegarde et recréez-la : ce qui est déjà envoyé n’est pas renvoyé.
+Sans surveillance en direct (il manque « watchdog ») : vérification toutes les heures.
+Linux ne permet pas de surveiller autant de dossiers à la fois : en attendant, vérification toutes les heures.
+Sans surveillance en direct ({0}) : vérification toutes les heures.
+L’autorisation n’a pas été accordée.
+La demande de mot de passe est restée sans réponse.
+Activation de la copie en direct…
+Nidus · cloud plein : copie en pause
+« {0} » n’a plus de place. Achetez plus d’espace, ajoutez un autre cloud ou libérez de la place, et Nidus reprend tout seul.
+Il y a de la place dans le cloud : je continue la copie…
+Je regarde s’il y a de la place dans le cloud…
+{0} fichiers ne peuvent pas être copiés et n’ont pas de copie dans le cloud. Ouvrez Nidus pour voir pourquoi.
+Un fichier ne peut pas être copié et n’a pas de copie dans le cloud. Ouvrez Nidus pour voir pourquoi.
+L’autorisation d’administrateur n’a pas été accordée.
+Impossible de voir ce qu’il y a dans le cloud : {0}
+« {0} » n’existe plus.
+« {0} » n’est pas dans {1}.
+« {0} » est un lien, et les liens ne sont pas copiés. Choisissez {1}.
+Une partie de votre choix est déjà protégée dans « {0} ». Retirez d’abord cette sauvegarde pour ne pas envoyer deux fois la même chose.
+Ces dossiers du cloud sont déjà utilisés par une autre sauvegarde.
+Les fichiers du cloud sont encore en train d’arriver dans ce dossier. Attendez la fin ou annulez.
+Ce service demande plus de données : utilisez « Autre service » ou `rclone config`.
+Connexion impossible : {0}
+Ce n’est pas la clé de la copie chiffrée.
+« {0} » ne peut pas être agrandi : il n’est pas dans un autre cloud.
+Impossible d’agrandir : une fois réunis, toute la copie n’était pas visible. Rien n’a été changé.
+« {0} » ajouté : je continue la copie…
+Dans « {0} », il y a déjà une copie dans « {1} ». Les deux se mélangeraient : choisissez un autre cloud.
+Ce dossier ou cette copie est déjà utilisé dans « {0} ». Pour en récupérer quelque chose, utilisez « Restaurer ».
+Le port {0} est utilisé par un autre programme. Choisissez-en un autre.
+Trop de zones illisibles : le sauvetage s’arrête pour ne pas abîmer davantage le disque
+Nidus · le disque de ce PC est plein
+Libérez un peu d’espace : en attendant, Nidus ne peut pas enregistrer ses réglages. La copie continue.
+Le disque est revenu : recherche des changements…
+erreur inconnue
+Quelque chose a échoué et Nidus réessaiera tout seul : {0}
+rclone rcat a échoué
+Impossible : {0}
+Nidus · vos fichiers sont déjà ici
+Ouvrez Nidus pour continuer avec la copie en direct depuis ce PC.
+Il n’y a plus de place sur le disque de ce PC. Dès qu’il y en aura, je reprends là où j’en étais.
+Le disque de ce PC est plein. Libérez de l’espace et recommencez : ce qui est déjà arrivé n’est pas retéléchargé.
+Un disque a changé : recherche des changements…
+Nidus · la copie ne se termine pas
+« {0} » n’a pas pu être vérifié en entier depuis {1} jours. Ouvrez Nidus pour voir la raison.
+J’ai arrêté de récupérer vos fichiers. Libérez de l’espace et je reprends tout seul, là où j’en étais.
+La surveillance en direct se coupe sans cesse : en attendant, vérification toutes les heures.
+Sauvetage… {0} %
+Rétablissement de la copie en direct…
+{0} fichiers demandent votre attention
+1 fichier demande votre attention
+Chemin non valide
+Ouvrez Nidus depuis son icône.
+Écrivez un nom pour le dossier de ce PC dans le cloud.
+un objet était attendu
+N’existe pas
+Demande non valide
+Quelque chose a échoué dans Nidus. C’est noté : réessayez.
+La session avec ce cloud a expiré : cliquez sur « Reconnecter ».
+Données incomplètes
+Entrez avec l’adresse affichée dans « Votre mobile », dans le Nidus de votre PC.
+Nidus · mobile associé
+« {0} » peut maintenant utiliser Nidus sur ce PC. Si ce n’est pas vous, retirez-le dans « Votre mobile ».
+Nidus · reçu
+Un fichier de {0} : {1}
+Message de {0}
+Trop long pour le code QR.
+Activez d’abord l’accès depuis le mobile.
+Il y a déjà {0} mobiles. Retirez-en un que vous n’utilisez pas.
+Ce PC n’est connecté à aucun réseau. Connectez-le au wifi ou au routeur et réessayez.
+Mobile
+Ce mobile n’est plus associé.
+Ce cloud n’est pas connecté sur le PC.
+Cela ne tient pas sur le disque du PC.
+Écrivez quelque chose.
+C’est trop long pour un message. Enregistrez-le dans un fichier et envoyez-le ainsi.
+D’autres fichiers sont en route. Réessayez dans un moment.
+Impossible d’ouvrir le port {0} : {1}.
+Ce code n’est plus valable. Demandez-en un autre dans Nidus, sur le PC.
+Ce code n’est pas correct. Vérifiez que c’est celui affiché en ce moment sur le PC.
+Trop de fichiers en attente. Téléchargez-en ou écartez-en un.
+Choisissez des fichiers isolés : les dossiers ne peuvent pas être envoyés entiers au mobile.
+Ce fichier n’est plus sur le PC.
+Le cloud ne l’a pas accepté : {0}
+Associez de nouveau ce mobile.
+Il n’y a rien ici.
+Il manque la taille du fichier.
+Ce fichier n’est plus prêt à être téléchargé. Demandez-le de nouveau.
+Impossible de lire le fichier. Réessayez.
+Ce fichier n’est plus dans le cloud.
+Entrez dans le dossier et choisissez les fichiers.
+réessayez.
+Votre PC
+Coupure. En touchant de nouveau « Télécharger », cela reprend là où c’était.
+Coupure. Nidus réessaie tout seul…
+Impossible d’ouvrir votre historique du chat (disque plein ou endommagé ?). Redémarrez Nidus ; en attendant, aucun message n’est reçu.
+Nidus · chat
+Ce Nidus ne reçoit pas de messages en ce moment.
+Ce Nidus ne reçoit que les messages de ses contacts.
+Sans nom
+Envoyés
+Arrivé incomplet ou endommagé. Touchez de nouveau « Télécharger ».
+Ce fichier n’est plus dans le chat.
+Sans aperçu.
+Ce fichier n’est pas sur le PC. Téléchargez-le d’abord.
+Acceptez d’abord cette personne.
+Trop long ({0} caractères au maximum) : envoyez-le comme fichier.
+Choisissez un fichier.
+Cette conversation n’existe plus.
+Cette personne n’est plus là.
+Une personne que vous ne connaissez pas veut vous parler. Voyez-le dans Chat.
+L’autre appareil envoie beaucoup de fichiers à la fois. Réessayez dans un moment.
+Il n’est plus disponible sur l’autre appareil.
+plus que ce qui était annoncé
+Impossible d’enregistrer (disque plein ?).
+Impossible d’enregistrer dans le dossier des téléchargements.
+Cela ne tient pas sur le disque de votre dossier de téléchargements.
+Ce contact n’existe plus.
+Trop de messages à la suite.
+Vous propose un fichier : {0}
+Cet appareil n’est plus disponible. Cliquez sur « Chercher ».
+{0} n’utilise pas Nidus : vous pouvez lui envoyer des messages et des fichiers depuis « Envoyer et recevoir ».
+Destination non valide.
+Pas de réponse. Nidus est-il ouvert là-bas ?
+le fichier a changé
+Impossible de joindre cette personne en ce moment : elle n’est pas sur votre réseau.
+Impossible de joindre cette personne en ce moment : elle n’est pas sur votre réseau et « Par internet » est désactivé (Envoyer et recevoir).
+Demandez-lui son lien de contact : lui, on ne peut pas le bloquer.
+Ce lien n’est pas un lien Nidus valide.
+Quelqu’un a téléchargé « {0} » avec votre lien.
+Le tunnel s’est fermé ; nouvel essai…
+Ce code n’est pas valide.
+Ce code est le vôtre.
+Activez d’abord « Par internet (Nidus Conecta) ».
+Cet appareil n’a pas un Nidus à jour.
+La signature de l’autre appareil n’est pas valide : possible usurpation.
+Ce code n’appartient pas à cet appareil : possible usurpation.
+Cet appareil n’est pas celui de votre contact (son identité a changé).
+Utilisez de 3 à 40 lettres, chiffres, points ou tirets (sans espaces ni accents).
+Je ne trouve pas sa fiche. Nidus est-il ouvert là-bas avec « Par internet » activé ?
+Sa fiche n’a pas de code valide.
+Sa fiche mène à un autre appareil : possible usurpation.
+Écrivez son nom d’utilisateur complet (@nom#code), son numéro à 12 chiffres ou son lien de contact.
+Je ne trouve pas cette personne. Nidus est-il ouvert chez elle avec « Par internet » activé ? Si oui, quelqu’un l’a peut-être bloquée. {0}
+Ce nom d’utilisateur ou ce numéro ne correspond pas à son propriétaire : il est bloqué ou falsifié. {0}
+Ce nom d’utilisateur ou ce numéro ne correspond pas à sa fiche : il est bloqué ou falsifié. {0}
+votre contact
+C’est vous.
+Contact
+Défi non valide
+Trop de demandes
+Impossible d’activer Nidus Conecta : {0}
+Avis : le format du code d’iroh a changé ; la vérification supplémentaire de l’identité se réduit à la signature. Mettez Nidus à jour.
+Pas de connexion à internet pour l’instant : nouvel essai automatique.
+Sa fiche est endommagée.
+Ce nom d’utilisateur ou ce numéro est bloqué ou endommagé dans l’annuaire. {0}
+L’identité de ce contact a changé : rien n’est envoyé.
+Ce lien n’est plus partagé
+Annulé
+Impossible d’ouvrir le tunnel avec ce code.
+Ce lien de contact n’est pas valide.
+Connexion impossible avec {0} (Nidus est-il ouvert là-bas ?).
+L’autre PC n’indique pas la taille du fichier : il n’est pas téléchargé.
+Il n’y a pas de place sur le disque pour ce fichier.
+Ce lien n’est plus partagé.
+L’autre PC a répondu {0}.
+Le téléchargement a été coupé ; réessayez.
+Annulé.
+Impossible d’enregistrer : {0}.
+Connexion impossible avec l’autre PC (Nidus y est-il ouvert et Conecta activé ?).
+point non valide
+Les données de cet appareil ne sont pas valides : possible usurpation.
+Ce nom d’utilisateur est mal écrit. Il est ainsi : @nom#code, avec 8 lettres ou chiffres dans le code.
+Le code de ce nom d’utilisateur est mal écrit : vérifiez-le avec cette personne.
+Texte z-base-32 non valide
+Enregistrement trop grand
+Réponse trop courte
+Signature non valide
+Enregistrement avec une date future : il n’est pas fiable
+Paquet mal formé : {0}
+Réponse non valide du relais : {0}
+Trop de fichiers avec le même nom
+La connexion a été coupée
+Corps trop grand
+Celui qui répond sur le réseau n’est pas {0} : son certificat ne correspond pas. Rien n’a été envoyé.
+Le port 53317 est occupé (l’app LocalSend est-elle ouverte sur cet appareil ?).
+Pas de découverte automatique sur le réseau : {0}
+Nidus · fichiers entrants
+Cette demande n’est plus en attente.
+Fichiers de {0} : {1}, dans {2}
+Session d’envoi non valide.
+Non autorisé
+Introuvable
+Sans fichiers
+réseau local
+Refusé
+Annulé
+Impossible de contacter {0} : {1}
+{0} a répondu avec l’erreur {1}.
+L’autre appareil a répondu {0}.
+Reçu plus que ce qui était annoncé
+Trop de demandes à la suite
+Occupé avec un autre envoi
+{0} veut vous envoyer {1} fichiers par internet.
+{0} veut vous envoyer {1} fichiers.
+{0} veut vous envoyer un fichier par internet.
+{0} veut vous envoyer un fichier.
+{0} demande un PIN : il faut le désactiver dans son LocalSend.
+{0} a refusé l’envoi.
+{0} est occupé avec un autre envoi.
+{0} reçoit trop de demandes.
+Le canal est fermé.
+La connexion a été coupée.
+Salutation non valide.
+L’autre appareil ne parle pas comme un Nidus.
+Ce Nidus n’offre pas cette fonction.
+L’autre appareil a fermé la connexion.
+Message trop grand.
+Celui qui répond n’est pas votre contact : son identité ne correspond pas. Rien n’a été envoyé.
+Signature non valide.
+Cet appareil n’a pas un Nidus avec chat : il faut le mettre à jour.
+Ce Nidus est occupé. Réessayez dans un moment.
+Trame non valide.
+Trop de salutations à la fois.
+Cet appareil ne laisse pas entrer.
+Mot de passe incorrect.
+L’autre appareil n’a pas accepté la connexion.
+Cet appareil n’a pas de Bluetooth disponible pour Nidus.
+Le Bluetooth ne répond pas (est-il activé ?) : {0}
+Cette session utilise Wayland, qui ne laisse pas une autre app voir l’écran. Fermez la session et, en entrant, choisissez « Xorg » ou « X11 ».
+Cet appareil n’a pas d’écran ouvert.
+Le composant qui capture l’écran (Pillow) ne convient pas à ce système.
+Il manque le composant qui capture l’écran (Pillow). Fermez Nidus et ouvrez-le avec son lanceur : il l’installe tout seul.
+Il manque la bibliothèque libXtst (paquet libxtst6).
+Le presse-papiers est occupé.
+Pour utiliser le presse-papiers, installez « xclip » sur ce PC.
+Le bureau à distance n’est pas activé sur ce PC.
+Ce PC ne peut pas partager son écran.
+Une autre personne est déjà connectée à ce PC.
+Trop d’essais. Réessayez dans {0} min.
+Il n’y a pas d’écran sur cet appareil.
+Le presse-papiers ne répond pas.
+Mettez au moins 10 caractères. Une phrase courte est facile à retenir et difficile à deviner.
+Ce mot de passe se devine tout de suite. Mélangez plus de lettres ou de chiffres.
+Bureau à distance
+{0} n’est plus connecté à ce PC.
+Cette demande n’est plus là.
+Quelqu’un est connecté à ce PC. Coupez la connexion avant de changer cela.
+Pour entrer sans personne devant, mettez d’abord votre propre mot de passe.
+Cette personne n’est pas dans votre chat.
+Écrivez le mot de passe affiché sur l’autre PC.
+Vous avez déjà quatre PC ouverts.
+Cette connexion n’est plus ouverte.
+Cette connexion est déjà affichée.
+Quelqu’un
+{0} contrôle ce PC. Vous pouvez couper dans Nidus.
+{0} regarde ce PC. Vous pouvez couper dans Nidus.
+{0} veut contrôler ce PC. Ouvrez Nidus pour décider.
+{0} veut voir ce PC. Ouvrez Nidus pour décider.
+Trop d’essais. Attendez un peu.
+La connexion n’a pas été acceptée.
+Ce PC a changé ses autorisations. Reconnectez-vous.
+Copié : vous pouvez le coller ici.
+Ce PC ne laisse pas capturer son écran en ce moment.
+ce qui a été téléchargé de {0} n’est pas le fichier officiel attendu (la somme ne correspond pas) ; rien n’a été installé
+il n’y a pas de version vérifiée de {0} pour cet appareil ({1} {2})
+Nidus est en train de se fermer.
+Copie en direct de vos dossiers dans le cloud
+Dossier personnel
+{0} a été téléchargé, mais ne s’exécute pas sur cet appareil
+Disque {0} :
+Tout le système
+Sauvegarde dans le cloud
+Nidus a besoin de Python 3.10 ou plus récent. Téléchargez-le sur https://www.python.org/downloads/
+pas encore
+il y a un instant
+Ouvrez Nidus pour protéger vos dossiers
+Envoi… {0} %
+Tout est protégé
+Changements détectés
+Vérification de la copie…
+Il faut reconnecter un cloud
+Sans internet : copie en pause
+Cloud plein : copie en pause
+Disque déconnecté
+Certains fichiers demandent votre attention
+Demande votre attention
+Préparation de Nidus (quelques petites dépendances)…
+Nidus fonctionne, mais ce Windows n’a pas de navigateur pour afficher sa fenêtre.
+Installez Edge, Chrome ou Firefox et rouvrez Nidus depuis son icône.
+À jour, avec un fichier ignoré
+À jour, avec {0} fichiers ignorés
+Ouvrir Nidus
+Envoyer des fichiers…
+Synchroniser maintenant
+Démarrer à l’allumage du PC
+Quitter Nidus
+Nidus se ferme tout seul
+Il continue d’essayer de s’ouvrir. La raison est dans datos/errores.log.
+Nidus ne peut pas s’ouvrir
+Il n’a pas l’autorisation d’enregistrer ses réglages dans {0}. Déplacez son dossier ailleurs (par exemple dans vos Documents) et ouvrez-le de là.
+Un autre programme utilise le port {0} de ce PC. Fermez-le et rouvrez Nidus.
+Avis : installation impossible ; Nidus fonctionnera sans icône dans la zone de notification ou sans copie en direct.
+Avis : renouvellement impossible ; Nidus continue avec celles qu’il avait.
+Nidus fonctionne sans icône dans la zone de notification. Fenêtre : {0}
+Couper {0}
+Reprendre la copie
+Mettre la copie en pause
+Reprendre
+30 minutes
+2 heures
+Jusqu’à demain à 8:00
+Jusqu’à ce que je la reprenne
+{0} est dans ce PC
+Nidus est toujours ouvert et n’a pas pu être fermé. Fermez-le depuis son icône (« Quitter Nidus ») et répétez la commande. Rien n’a été changé.
+Nidus {0} est dans {1}
+Son dossier, désormais vide, s’efface tout seul quand vous fermez cette fenêtre.
+Nidus va être supprimé de {0}, avec ses réglages, les clouds connectés, les contacts et l’historique du chat.
+Restent : tout ce que vous avez déjà envoyé dans le cloud, vos fichiers et ce que vous avez reçu d’autres appareils.
+Ce dossier n’est pas une copie de Nidus prête à installer.
+Choisissez un autre dossier pour installer Nidus.
+{0} existe déjà et ce n’est pas Nidus : on n’y touche pas.
+Lancez-le avec votre utilisateur, pas comme administrateur (root).
+Rien n’a été changé.
+Nidus ne démarre plus tout seul et n’est plus dans le menu. Ce dossier contient du code, donc il reste : supprimez-le vous-même si vous n’en voulez plus ({0}).
+IMPORTANT : votre cloud chiffré ne s’ouvre qu’avec sa clé. Elle est gardée dans {0} : conservez-la en lieu sûr.
+Ceci n’a pas pu être supprimé ; effacez-le à la main :
+C’est fait : Nidus n’est plus sur ce PC.
+Linux vous demandera le mot de passe pour retirer le réglage des dossiers surveillés.
+Avis : Nidus est installé, mais sans son raccourci ({0}).
+Supprimer Nidus ?
+Nidus a installé Python {0} sur ce PC. Le supprimer aussi ? (Non, si un autre programme l’utilise)
+il y a des fichiers qui ne sont pas de Nidus
+il est vide, mais un autre programme l’a ouvert

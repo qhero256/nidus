@@ -1,0 +1,1343 @@
+Ligtas ang mga file mo
+Home
+Magpadala
+Magpadala at tumanggap
+Chat
+I-recover
+Cloud
+Telepono mo
+Desktop
+Mga cloud
+Aktibidad
+Mga setting
+Tulong
+Suportahan si Qhero
+Mag-ulat ng error
+© 2026 <1>Qhero · qhero.net</1>
+Legal na abiso at privacy
+Ang pinoprotektahan mo
+Mag-save ng ulat sa PDF
+Ulat na PDF
++ Protektahan ang mga disk, folder o file
+Ikonekta ang Google Drive, OneDrive, Dropbox, MEGA, FTP… at mahigit 70 pang serbisyo. Puwede kang magsama ng ilan para pagsamahin ang espasyo nila.
++ Magkonekta ng cloud
+Pagsamahin ang mga cloud
+Naka-encrypt na cloud
+Ibalik ang mga file mo: sa PC na ito o sa bago. Walang gagawin dito na makakabura sa kopya mo.
+Ang cloud mo
+I-tap ang isang file para ma-download sa telepono, o mag-upload ng mga larawan at file mula rito. Walang gagawin mo na makakabura sa kopya mo.
+I-restore ang buong kopya
+Tamang-tama para sa bagong PC o bagong disk.
+Tingnan ang laman ng cloud
+Hanapin ang isang partikular na file, i-recover ang binura mo o mag-upload ng mga file (pati sa mga FTP server).
+Sa isang telepono o PC sa network mo (tugma sa LocalSend app) o sa kahit anong PC sa mundo na may Nidus: naka-encrypt end-to-end at direkta hangga’t maaari.
+Ipadala kay
+Maghanap ng mga device
++ Contact
+I-drag ang mga file dito
+o <1>pumili ng mga file</1> · <2>isang folder</2>
+Pumili ng mga larawan o file
+Sumulat ng mensahe…
+Natanggap
+Natanggap sa PC
+Mga setting ng chat
+Bagong chat
+Magpadala ng file
+Mga emoji
+Mensahe
+Tingnan at kontrolin ang ibang PC na may Nidus, o magpatulong sa PC na ito.
+Tingnan at kontrolin ang ibang PC na may Nidus.
+Naka-encrypt end-to-end at direkta hangga’t maaari.
+Gamitin ang Nidus mula sa Android o iPhone mo: ang chat, ang mga file mo, ang cloud at ang PC na ito, sa Wi-Fi mo at walang dinadaanang server.
+Mga kasalukuyang pag-restore, pag-download at pag-upload.
+Kusang gumagana ang Nidus. Dito mo ito maiaakma kung gusto mo.
+Bilis ng pag-upload
+Kapag mas mabagal, mas hindi ramdam sa internet mo. Laging buong bilis ang mga pag-restore.
+Huwag kopyahin
+Isa bawat linya. Para sa lahat ng folder. Mga halimbawa: <code>node_modules</code>, <code>*.tmp</code>, <code>Videos/Borradores</code> (ang folder na iyon lang sa loob ng Videos). Hindi kailanman ina-upload ang mga susi ng Nidus at ng mga cloud mo (<code>rclone.conf</code>).
+Ang mga hindi kokopyahin, isa bawat linya
+I-save
+Ang mahalaga, walang teknikal na salita.
+Paano gumagana ang pagkopya?
+Pinapanatili ng Nidus sa cloud ang isang <b>eksaktong kopya</b> (salamin) ng pinili mo: isang buong disk o partition, mga folder o hiwa-hiwalay na file (puwedeng ilan nang sabay). Tuwing may ginagawa, binabago o binubura ka, ina-upload nito sa loob ng ilang segundo. Hindi nawawala ang mga binura mo at ang mga dating bersyon ng binago mo: napupunta ang mga ito sa folder ng <b>mga binura at bersyon</b>, na may petsa sa pangalan. Kung buburahin mo ang folder na iyon sa cloud, gagawin ulit ito ng Nidus.
+Nakapag-upload na ako ng mga file dati. Mauulit ba ang mga iyon?
+Hindi. Bago magsimula, kinakalkula ng Nidus kung gaano karami ang nasa PC mo, gaano karami ang nasa cloud na at gaano karami ang kulang, at sinasabi nito kung kasya. Pagkatapos ay ikinukumpara nito ang bawat file at ina-upload lang ang kulang o nagbago.
+Paano kung hindi makopya ang isang file?
+Tuloy ang pagkopya sa lahat ng iba pa. Kung maaayos ito, kusang susubok ulit ang Nidus o sasabihin sa iyo sa Home kung ano ang gagawin. Kung wala talagang paraan (ayaw ipabukas ng disk, ayaw tanggapin ng cloud ang pangalan o laki nito…), inilalagay ito sa <b>Mga nilaktawan</b>, kasama ang dahilan at kung may kopya ka na sa cloud. Hindi ka na nito tatanungin ulit at, kung maging posible balang araw, kusa itong kokopyahin. Kung hindi mabasa ng disk ang kabuuan (sirang sector), sinasagip nito ang <b>nababasa pa</b>: isang beses lang itong binabasa at pinupunan ng zero ang hindi mabasa. Kung walang pahintulot ang user mo, puwede mo itong <b>kopyahin bilang administrator</b>. Hindi kinokopya at hindi lumalabas sa listahan ang mga <b>symbolic link</b>: protektahan din ang folder o file na itinuturo ng mga ito.
+Mararamdaman ba ito sa PC o internet ko?
+Hindi dapat. Gumagana ang Nidus sa pinakamababang priyoridad ng disk at processor, ina-upload lang ang nagbago at nililimitahan ang bilis nito (puwede mong baguhin). Kung kailangan mo ang buong koneksyon mo, i-pause ang pagkopya mula sa icon sa tabi ng orasan.
+May mga sirang sector ang disk ko
+Isang beses lang binabasa ng Nidus ang bawat file at hindi ito namimilit kapag pumalya ang disk: inihihiwalay nito ang mga hindi nabasa (sa Home, <b>Mga nilaktawan</b>) at itinutuloy ang iba. Kung madiskonekta ang disk, wala itong gagalawin sa cloud.
+Paano ko mababawi ang mga file ko sa bagong PC?
+I-install ang Nidus at, sa Home, pindutin ang <b>Kunin ang mga file ko mula sa cloud</b>. Piliin ang kopya at kung saan ito ilalagay: kung mamatay ang PC sa kalagitnaan, kusa itong magpapatuloy. Pagkatapos, pindutin ang <b>Ituloy ang live na kopya</b> at magpapatuloy ang Nidus sa parehong folder ng cloud, nang hindi ina-upload ulit ang lahat. Bago iyon, alisin ang backup sa lumang PC kung ginagamit mo pa ito.
+Puwede ba akong magkaroon ng ulat ng mga nakopya na?
+Sa Home, pindutin ang <b>Ulat na PDF</b> at piliin ang “I-save bilang PDF” (o “I-print sa file”) sa lalabas na window.
+Ano ang “Pagsamahin ang mga cloud”?
+Pinagsasama nito ang ilang account (halimbawa, dalawang Google Drive at isang OneDrive) sa iisang cloud na ang espasyo ay ang kabuuan ng lahat. Napupunta ang bawat bagong file sa may pinakamalaking libreng espasyo.
+Paano ako magpapadala ng mga file sa taong nasa ibang bansa?
+Kailangan ninyong dalawa ang Nidus na naka-on ang <b>Sa internet (Nidus Conecta)</b>. Ibigay sa kanya ang <b>buong username</b> mo (parang <code>@ana#ybndrfg8</code>), o hingin ang kanya, at idagdag bilang contact: hahanapin ito ng Nidus at susuriin sa pamamagitan ng lagda na device niya talaga iyon. Puwede rin ang <b>contact link</b>. Kung may umokupa sa code mo sa direktoryo, aabisuhan ka ng Nidus at bibigyan ka ng bago, at mahahanap ka pa rin ng mga contact mo. Kapag nagpadala ka, may lalabas na abiso sa kabilang tao para tanggapin o tanggihan. Naka-encrypt ang mga file mula PC papuntang PC at hindi iniimbak sa anumang server; kung walang direktang daan, dumadaan ang mga ito sa isang tagapasa na hindi makakabasa sa mga ito. Kung nasa iisang network kayo, malalaman iyon ng Nidus at ipapadala sa lokal na network, na mas mabilis.
+Paano gumagana ang chat? Ano ang @username ko?
+Mula sa PC mo papunta sa PC ng kabilang tao ang chat, naka-encrypt end-to-end: walang account, walang numero ng telepono at walang server na nag-iimbak ng mga mensahe. Kung hindi nakakonekta ang kabilang tao, maghihintay ang mensahe sa PC mo at kusang aalis pagbalik niya.
+May dalawang bahagi ang username mo: <code>@ana</code> ang pangalang pinili mo at <code>#ybndrfg8</code> ang code na galing sa lihim na susi ng PC mo. <b>Ang code ang nagpapakilala sa iyo</b>: puwedeng maraming “ana”, pero walang ibang puwedeng magkaroon ng code mo. Kaya mabuting ibigay lagi ang buong username. Kung pangalan lang ang isulat ng isang tao, ipapakita sa kanya ng Nidus ang buong username at ipapakumpirma ito sa iyo.
+Dumarating bilang <b>kahilingan</b> ang mga wala sa contacts mo: hindi sila makakapagpadala ng file at hindi nila malalaman kung nabasa mo hangga’t hindi mo tinatanggap, at puwede mo silang i-block. Para lubos na makatiyak kung sino ang kausap mo, buksan ang mga opsyon ng usapan at paghambingin ninyo ang <b>security code</b>.
+Paano kung mawala ang internet?
+Aabisuhan ka ng Nidus at ipo-pause ang pagkopya. Patuloy nitong itinatala ang mga binabago mo, tinitingnan bawat ilang segundo kung bumalik na ang internet, at saka kusang itutuloy kung saan ito huminto. Wala kang kailangang gawin.
+Paano naman ang pagbabahagi sa pamamagitan ng link?
+Sa <b>Magbahagi gamit ang link</b>, pumili ka ng file at bibigyan ka ng Nidus ng link na <code>nidus:…</code>. Mada-download ito ng sinumang may link mula sa Nidus niya habang bukas ang sa iyo. Puwede mong itigil ang pagbabahagi kahit kailan.
+Paano naman sa telepono?
+Pumunta sa <b>Telepono mo</b>, i-on ito at itutok ang camera ng telepono sa code. Sa Android puwede mong i-install ang app; sa iPhone, ginagamit ito sa Safari. Magagamit mo ang chat, ang cloud mo, ang mga pagpapadala at ang desktop ng PC na ito. Gumagana ito sa parehong Wi-Fi ng PC, habang bukas ang Nidus. Sa labas ng bahay, kung parehong gumagamit ng VPN lang. Kung mawala ang telepono mo, alisin ito sa listahan at agad itong mawawalan ng access. Para tumanggap ng paisa-isang file mula sa walang Nidus, puwede ang libreng app na <b>LocalSend</b>.
+Paano ko lubusang aalisin ang Nidus?
+Mawawala ito kasama ang mga setting, mga susi, awtomatikong pagsisimula at lahat ng inilagay nito sa PC na ito. Mananatili ang mga file mo, ang mga natanggap mo at ang nasa cloud na.
+<b>Windows:</b> Mga Setting → Mga App → Nidus → I-uninstall. Kung ginagamit mo ito mula sa na-unzip na folder, i-double click ang <code>Desinstalar.bat</code>.
+<b>macOS:</b> i-double click ang <code>Desinstalar.command</code> sa folder ng Nidus.
+<b>Linux:</b> magbukas ng terminal sa folder ng Nidus at i-type ang <code>./Nidus.sh --desinstalar</code>.
+Buksan ang folder ng Nidus
+May pumapalya. Paano ko ito iuulat?
+Pindutin ang <b>Mag-ulat ng error</b> sa menu: magbubukas sa browser mo ang contact page ni Qhero. Ikuwento kung ano ang ginagawa mo, ano ang nangyari at anong system ang gamit mo. Walang kusang ipinapadala ang Nidus: ang isinulat mo lang ang darating. Huwag maglagay ng mga password o susi.
+Kanino ang Nidus? Legal ba ito, pribado ba?
+Kay <b>Qhero</b> ang Nidus (<1>qhero.net</1>). Libre ito, open source (GPL-3.0), hindi humihingi ng pagpaparehistro at walang ipinapadala kay Qhero. Basahin ang <2>legal na abiso at privacy</2> at ang <3>mga lisensya ng third party</3>.
+Hindi ko mahanap ang PC mo. Tiyaking naka-on ito, bukas ang Nidus at nasa parehong Wi-Fi.
+Nidus · Natanggap ang pahintulot
+Nidus · Hindi nakakonekta
+Ayos! Natanggap ang pahintulot
+Bumalik sa Nidus: sa loob ng ilang segundo, makikita mo roon ang cloud mo, handa nang gamitin.
+Puwede mo nang isara ang tab na ito.
+Hindi nakakonekta ang cloud mo
+Kadalasan, hindi naibigay ang pahintulot o nakansela ito sa kalagitnaan. Walang nagbago: ligtas pa rin ang mga file mo.
+Bumalik sa window ng Nidus.
+Pindutin ang “Subukan ulit”.
+Piliin ang account mo at pindutin ang “Payagan”.
+Detalye ng error
+Nidus · i-link ang teleponong ito
+I-link ang teleponong ito
+Sa PC, buksan ang Nidus at pumunta sa <b>Telepono mo</b>. Pindutin ang “Mag-link ng telepono” at i-type dito ang lalabas na code.
+Code
+Pangalan ng teleponong ito
+I-link
+Mas mainam sa app
+Nag-aabiso ng mga mensahe, nahahanap ang PC mo kahit magbago ang address at kusang sinusuri na walang nakasingit sa gitna.
+<1>I-download ang app</1><2>Mayroon na ako: buksan</2>
+Pagkatapos, sa Safari, pindutin ang <b>Share → Add to Home Screen</b> para nasa tabi ng mga app mo ang Nidus. May Nidus app ka na? <1>Buksan ito</1>.
+Gawin lang ito sa Wi-Fi ng bahay mo o sa pinagkakatiwalaan mo. © 2026 Qhero · qhero.net
+Error
+{0} min ang nakalipas
+{0} oras ang nakalipas
+{0} araw ang nakalipas
+{0} min
+{0} oras {1} min
+sa loob ng {0} min
+nang {0}
+{0} ng {1}
+{0} pa
+{0} at {1} pa
+OK
+Kanselahin
+Hindi nakopya
+Nakopya
+Dina-download sa telepono…
+Napapanahon
+Nag-a-upload
+Sinusuri
+Naghahanda
+May mga abiso
+Walang internet
+Puno ang cloud
+Ikonekta ulit
+Walang kopya
+Lalabas sa desktop?
+Mapuputol ang koneksyon sa device na iyon.
+Lumabas
+<b>Walang pahintulot ang window na ito</b>Isara ito at buksan ang Nidus mula sa icon nito: sa gayon, walang ibang tao sa PC na ito ang makakakontrol dito.
+<b>Sarado ang Nidus</b>Buksan ulit ito mula sa menu ng mga application.
+Nasuri na
+Wala pang kopya
+Wala pang pinoprotektahan ang PC mo
+Magsimula sa pagprotekta sa mga file mo
+Piliin sa PC: mga disk, folder o file.
+Pumili ng mga disk, folder o file:
+Mag-iimbak ang Nidus ng eksaktong kopya sa cloud at agad itong ia-update.
+Ikonekta ulit ang “{0}”
+Protektahan ngayon
+Kunin ang mga file ko mula sa cloud
+Bagong PC? Kunin muna ang mga mayroon ka na sa cloud.
+Bago iyon, ikonekta ulit ang “{0}”: nag-expire na ang session nito.
+Napapanahon ang kopya mo
+Protektado ang lahat
+Maliban sa isang file na hindi makopya: nasa ibaba ang dahilan.
+Maliban sa {0} file na hindi makopya: nasa ibaba ang dahilan.
+Huling pagsusuri: {0}
+1 live na kopya
+1 kopya
+{0} live na kopya
+{0} kopya
+Naka-pause ang pagkopya
+Hanggang ituloy mo ito. Ia-upload ang mga pagbabago kapag itinuloy.
+Kusang magpapatuloy {0}.
+Ikonekta ulit ang “{0}”
+Ikonekta ulit ang cloud mo
+Nag-expire na ang session sa cloud. Ligtas na naghihintay sa PC ang mga pagbabago mo.
+Wala kang kailangang gawin: pagbalik ng internet, kusang magpapatuloy ang Nidus. Nakatala ang mga pagbabago mo.
+Puno ang cloud mo: naka-pause ang pagkopya
+Walang nawawala: ligtas pa rin ang na-upload na, at nakatala ang mga binabago mo.
+Bumili ng dagdag na espasyo, o magdagdag ng ibang cloud mula sa PC, at kusang magpapatuloy ang Nidus.
+Kapag nagkaroon ng espasyo, kusang magpapatuloy ang Nidus.
+Kumuha ng dagdag na espasyo
+Suriin ngayon
+May disk na hindi ko mahanap
+Samantala, walang ginagalaw sa cloud. Sinusubukan kong i-mount ito nang kusa at, pagbalik nito, hahanapin ko ang mga nagbago at magpapatuloy.
+Halos lahat ay protektado
+May ilang file na hindi nakopya. Tingnan sa ibaba kung ano ang problema at kung paano kokopyahin ang mga ito.
+May kailangang asikasuhin
+Subukan ulit ngayon
+Inihahanda ang Nidus…
+Sandali lang.
+Unang kopya: ikinukumpara at ina-upload ang kulang…
+Sinusuri ang kopya mo…
+Ina-upload ang mga pagbabago mo…
+{0} file ang naikumpara sa cloud
+Ia-upload sa loob ng ilang segundo.
+Sinusuri ng Nidus kung nasa cloud ang lahat.
+I-pause
+I-sync
+Kinukuha ang mga file mo mula sa cloud…
+{0} Patuloy itong kusang sinusubukan ng Nidus.
+Tinitingnan kung ano ang nasa cloud…
+Narito na ang mga file mo
+May isang hakbang pa: ang patuloy na pagkopya ng Nidus sa mga ito mula sa PC na ito, sa parehong folder ng cloud. Walang ia-upload ulit.
+Halos lahat ng file mo ay dumating na
+May ilang hindi nakuha: {0}
+Magagamit mo nang normal ang PC. Kung mamatay ito o mawala ang internet, kusa itong magpapatuloy.
+Ituloy ang live na kopya
+Hindi muna ngayon
+Subukan ulit
+Makikita rito ang mga pinoprotektahan mo sa PC.
+Wala ka pang pinoprotektahan.
+{0} ang naikumpara
+1 file ang kailangang asikasuhin (nasa ibaba)
+{0} file ang kailangang asikasuhin (nasa ibaba)
+Nasuri {0}
+1 nilaktawan (nasa ibaba)
+{0} nilaktawan (nasa ibaba)
+Mga opsyon
+1 item
+{0} item
+{0} (hihingin ang password mo)
+I-on ang live na kopya
+Bantayan ang lahat ng folder
+I-mount ang disk
+Hindi mabasa sa disk (sirang sector?)
+Ina-upload lang ng Nidus ang nababasa pa, sa isang beses na pagbasa para hindi na lalong masira ang disk. Puwede mo rin itong hilingin ngayon.
+Walang pahintulot ang user mo na basahin ito
+Puwede mo itong kopyahin bilang administrator.
+Ginagamit ito ng ibang program
+Kusang susubok ulit ang Nidus. Kung kaya mo, isara ang program na iyon.
+Nagbabago ito habang kinokopya
+Kusang susubok ulit ang Nidus at, kung patuloy itong nagbabago, kokopyahin ito ayon sa anyo nito sa sandaling iyon.
+Ayaw ipabukas ng disk ang file na ito
+Nasa folder pa ang pangalan nito, pero sira ang index ng disk doon. Inihihiwalay ito ng Nidus, pinapanatili ang kopya sa cloud at itinutuloy ang lahat ng iba pa. Maaayos ito kapag kinumpuni ang disk.
+Kusang susubok ulit ang Nidus.
+Nalutas na
+Ayaw ipabukas ng disk ang mga ito
+Nasa folder pa ang mga pangalan nila, pero sira ang bahaging iyon ng index ng disk at walang program ang makakabukas sa mga ito. Kailangang kumpunihin o palitan ang disk.
+Ayaw ipabasa ng disk ang mga ito
+Nasa sirang bahagi ang mga ito. Sinubukan na ng Nidus at hindi na ito namimilit, para hindi na lalong masira ang disk.
+Ayaw tanggapin ng cloud ang pangalan ng mga ito
+Masyadong mahaba o may karakter na ayaw tanggapin ng cloud na iyon. Palitan ang pangalan at kusa itong makokopya.
+Mas malaki kaysa sa tinatanggap ng cloud
+May pinakamalaking laki bawat file ang cloud na iyon. I-save ang mga ito sa ibang cloud o hatiin.
+Hindi mabasa ng user mo ang mga ito
+Hiniling mong laktawan ang mga ito. Kung bibigyan mo ng pahintulot na mabasa, kusa silang makokopya.
+Ayaw bitawan ng ibang program ang mga ito
+Mahigit isang araw na silang ginagamit. Kapag isinara na ng program na iyon, kusa silang makokopya.
+Tuloy-tuloy ang pagbabago ng mga ito
+Mahigit isang araw na silang walang tigil na sinusulatan. Kapag huminto nang ilang segundo, kusa silang makokopya.
+Ilang beses silang tinanggihan ng cloud
+Ilang beses na itong sinubukan ng Nidus. Kapag tiningnan mo ang mga file, lalabas ang eksaktong dahilan ng bawat isa.
+Ligtas sa cloud ang huling kopya nito.
+{0} ang may huling kopyang ligtas sa cloud.
+Ligtas sa cloud ang huling kopya ng lahat.
+{0} ang may kopya sa cloud at {1} ang walang anumang kopya.
+{0} ang walang anumang kopya.
+Mga nilaktawan ({0})
+Hindi makopya ng Nidus ang mga ito, kaya inihihiwalay at itinutuloy ang lahat ng iba pa. Wala kang kailangang gawin: kung maging posible balang araw, kusa itong kokopyahin.
+Tingnan ang mga file
+Isara
+May kopya sa cloud
+Walang kopya sa cloud
+Sagipin ang nababasa pa
+Kopyahin bilang administrator
+At {0} pa. Nasa ulat na PDF sa “Home” ang lahat.
+Suriin ulit
+Sinusuri…
+Mga file na kailangang asikasuhin ({0})
+Subukan ulit ang lahat
+Ligtas na ang iba mong file. Sa mga ito, ikaw ang makakatulong; kung hindi mahalaga sa iyo, laktawan ang mga ito at hindi na magtatanong ang Nidus.
+Subukan ulit
+Alisin sa listahan
+Laktawan
+I-restore sa PC na ito…
+Tingnan ang kopya sa cloud
+Tingnan ang mga binura at bersyon
+Buksan ang folder
+Itigil ang pagprotekta
+Ititigil ng Nidus ang pagkopya sa “{0}”. <b>Hindi buburahin ang nasa cloud na.</b>
+I-pause ang pagkopya
+Itatala ang mga pagbabago at ia-upload kapag itinuloy.
+Mga binura: {0}
+Nasuri {0}
+{0} ang gamit sa {1} · {2} ang libre
+· may kopya sa cloud
+· <b>walang kopya sa cloud</b>
+Ulat ng backup
+{0} · {1} · ginawa ng Nidus
+Ang pinoprotektahan
+Ano
+Saan
+Katayuan
+Mga file na kailangang asikasuhin
+Wala pa.
+Walang nakakonektang cloud.
+Wala.
+Mga nilaktawang file: hindi makopya
+Piliin ang folder na ito
+Naglo-load…
+Walang laman ang folder
+Pumasok muna sa isang folder.
+Piliin ang poprotektahan
+Lagyan ng tsek ang mga disk, folder o file (puwede kang pumasok sa mga folder at pumili sa ilan).
+Tapos na
+1 ang napili
+{0} ang napili
+Folder · pindutin para pumasok
+Hinahanap ang mga kopya mo sa cloud…
+Aling kopya ang gusto mong kunin?
+Ito ang mga buong kopyang nakita ng Nidus sa cloud mo. Walang mabubura o mababago roon kapag kinuha mo ang mga ito.
++ Magkonekta ng ibang cloud
+Nasa ibang folder…
+Wala akong makitang kopyang ginawa ng Nidus.
+Saan natin ilalagay sa PC na ito?
+Mga file ko
+Kunin ang mga file ko
+Kokopyahin ang <b>{0} › {1}</b> sa <b>{2}</b>. Walang mabubura sa mga nandoon na. Maaaring magtagal: kung mamatay ang PC, kusa itong magpapatuloy pagbukas.
+Kunin
+Inihahanda ang pagkalkula…
+Binibilang ang nasa PC mo at ang nasa cloud na… ({0} s)
+Hindi nakalkula: {0}. Puwede mo pa ring protektahan: ikukumpara ng Nidus at ia-upload lang ang kulang.
+Sa PC mo: <b>{0}</b> ({1} file)
+Nasa cloud na: <b>{0}</b> ({1})
+Kulang pang i-upload: <b>≈ {0}</b>
+May kulang dito na <b>{0}</b> file na nasa cloud. Kung magpapatuloy ka, mapupunta ang mga iyon doon sa “Mga binura at bersyon” (hindi binubura).
+Higit na marami ang nasa cloud kaysa sa PC mo. Mapupunta sa “Mga binura at bersyon” ang anumang kulang dito. Kung bago o walang laman ang disk, i-download muna ang kopya mo (I-restore).
+Kasya: {0} pa ang libre sa cloud.
+Hindi kasya: kulang ng {0} na espasyo. Magbakante ng espasyo o magsama ng ilang cloud (Mga cloud → Pagsamahin).
+Ano ang gusto mong protektahan?
+Isang buong disk o partition, mga folder o hiwa-hiwalay na file. Puwede kang pumili ng ilan.
+Pumili ng mga folder o file…
+Susunod
+Sa aling cloud natin ise-save?
+Puwede kang gumamit ng pinagsamang cloud para madagdagan ang espasyo.
+Bumalik
+· kailangang ikonekta ulit
+{0} ang libre
+Wala ka pang nakakonektang cloud.
+Nag-expire na ang session ng “{0}”: ikonekta ulit ito para makapagkumpara at makapag-upload ang Nidus. <1>Ikonekta ulit ngayon</1>
+Suriin at magsimula
+Ikinukumpara ng Nidus sa mga nasa cloud na at ina-upload lang ang kulang: walang nauulit at walang nawawala.
+Hindi kailangang hintayin ang pagkalkula. Dahan-dahan at mababa ang priyoridad ng unang kopya para wala kang maramdaman. Hindi kinokopya ang mga symbolic link: protektahan din ang folder na itinuturo ng mga ito.
+Protektahan
+Sa “{0}” ay may kopya na sa {1}. Aling PC ang may-ari nito?
+Kung sa ibang PC ito at magpapatuloy ka rito, maghahalo ang dalawa.
+Sa PC na ito: ituloy kung saan huminto
+Sa iba: ihiwalay ang kopya ng PC na ito
+Eksaktong kopya: {0} › {1}
+Mga binura at bersyon: {0} › {1}
+Palitan ang mga folder sa cloud
+Eksaktong kopya
+Mga binura at bersyon
+<b>Gumagamit pa ba ng Nidus ang dating PC?</b> Alisin muna roon ang backup na ito: kung hindi, pareho nilang babaguhin ang iisang kopya.
+Ayos! Pinoprotektahan na ng Nidus ang mga file mo.
+Email
+Password
+User
+2FA code (kung gumagamit ka)
+App password
+Nextcloud / WebDAV
+Address ng WebDAV (https://…/remote.php/dav/files/user)
+FTP server
+Server
+Port
+Network folder (SMB)
+Ibang serbisyo
+Pinagsama:
+Naka-encrypt, sa loob ng
+Gumawa ng project
+Bigyan ito ng kahit anong pangalan. Gamitin ang parehong Google account ng Drive mo.
+I-enable ang “Google Drive API”
+Gawin ito sa parehong project.
+I-set up ang screen ng mga pahintulot
+Pindutin ang “Magsimula”, ilagay ang pangalan at email mo, at piliin ang audience na <b>External</b>.
+Pindutin ang “I-publish ang app”
+Nasa “Audience” ito. Kung iiwan mo ito sa testing, puputulin ng Google ang koneksyon tuwing 7 araw.
+Gumawa ng client
+Uri: <b>Desktop app</b>. Kopyahin dito sa ibaba ang ID at secret nito.
+Client ID
+Client secret
+Kapag nagbigay ka ng pahintulot, sasabihin ng Google na hindi nito na-verify ang app: sa iyo iyon. Pindutin ang “Advanced” at magpatuloy.
+Nakakonekta ang “{0}”
+Puwede mo nang itago rito ang kopya ng mga file mo.
+Kusang nagpapatuloy ang pagkopya kung saan ito huminto.
+May nasimulang ibang awtorisasyon.
+Hindi nakakonekta
+Subukan ulit
+Nagbukas ang browser mo: mag-sign in at pindutin ang <b>Payagan</b>. Kusang mag-a-update ang window na ito.
+Hindi nagbukas? <1>Buksan ang page ng awtorisasyon</1>
+Linggo-linggo ka bang tinatanong? Nasa testing ang Google app mo: <1>pindutin ang “I-publish ang app”</1> at ikonekta ulit.
+Sariling susi para sa “{0}”
+Papatayin ng Google ang susing pinagsasaluhan ng lahat ng app na gumagamit ng rclone, gaya ng Nidus. Sa sarili mong susi, na libre, hindi mapuputol ang pagkopya at kadalasang mas mabilis pa. Habang ginagawa mo ito, walang nagbabago.
+I-save at pahintulutan
+Naghihintay…
+Magkonekta ng cloud
+Piliin ang serbisyo mo. Sa PC na ito lang naka-save ang mga password mo, sa isang file na user mo lang ang makakabukas.
+Pangalan para makilala ito
+Ikonekta
+Serbisyo
+Mga parameter (isa bawat linya: susi=halaga)
+Sa browser ibinibigay ang pahintulot (Google, Microsoft…)
+Sarili mong susi sa Google (lubos na inirerekomenda)
+Papatayin ng Google ang susing pinagsasaluhan ng lahat ng app na gumagamit ng rclone. Puwede mo itong iwang blangko, pero mapuputol ang pagkopya sa araw na iyon.
+Pagpindot sa “Ikonekta”, magbubukas ang browser mo para mag-sign in ka at magbigay ng pahintulot. Hindi kailanman nakikita ng Nidus ang password mo.
+Kumokonekta…
+{0}Piliin ang pinakamainam sa iyo:
+Puno ang “{0}”
+Dagdag na espasyo para sa “{0}”
+Naka-pause ang pagkopya at walang nawawala: ligtas pa rin ang na-upload na, at nakatala ang mga binabago mo.
+May espasyo na: suriin ngayon
+Magdagdag ng ibang cloud
+Gagamitin ng Nidus ang dalawa na parang iisa. Walang ia-upload ulit: mananatili sa kinalalagyan ang mayroon ka na at mapupunta ang mga bago sa may mas malaking espasyo.
+Magkonekta ng ibang cloud
+Bumili ng dagdag na espasyo
+Sa website ng cloud mo. Tinitingnan ng Nidus bawat sampung minuto kung may espasyo na at kusang nagpapatuloy.
+Magbakante ng espasyo
+Alisan ng laman ang basurahan ng cloud mo: hanggang doon, kumakain pa rin ng espasyo ang mga binura. Puwede mo ring burahin sa website nito ang ayaw mo na sa “Respaldo PC”, kung nasaan ang mga dating bersyon.
+Gamitin ang “{0}”
+Tingnan ang mga plan ng {0}
+Pinagsasama ang mga ito…
+May dagdag ka nang espasyo
+{0}Gumagana na ngayon ang “{1}” at “{2}” bilang iisang cloud{3}. Nahahati sa dalawa ang kopya mo: huwag alisin ang alinman.
+Kusang nagpapatuloy ang pagkopya.
+Wala pang nakakonektang cloud.
+Nag-expire na ang session sa cloud na ito. Pindutin ang “Ikonekta ulit” para pahintulutan ulit ito; nandoon pa ang mga file mo.
+Hindi natanong: {0}
+Hindi sinasabi ng serbisyong ito ang espasyo
+Sinusukat ang espasyo…
+Papatayin ng Google ang pinagsasaluhang susi na ginagamit ng cloud na ito. Ilagay ang sarili mo, nang libre, para hindi maputol ang pagkopya.
+Tingnan ang laman
+Alisin
+Puno
+Ilagay ang susi ko
+Tingnan ang susi nito
+Magkonekta ng kahit dalawang cloud para mapagsama.
+Piliin ang mga cloud na gusto mong pagsamahin. Iisang cloud ang makikita mo na may kabuuang espasyo nila; mapupunta ang bawat bagong file sa may pinakamalaking libreng espasyo.
+Pangalan ng pinagsamang cloud
+Pagsamahin
+Napagsama na ang mga cloud
+Kung wala ito, walang makakabasa sa kopya mo, <b>pati ikaw</b>. Kung mawala ang PC na ito, ito lang ang makakabukas doon. Itago ito sa labas ng PC: sa password manager o sa papel.
+Kopyahin
+Itago ang susing ito
+Susi ng naka-encrypt na kopya
+Naitago ko na
+Magkonekta muna ng cloud.
+Ini-encrypt ang lahat sa PC na ito bago i-upload: hindi mababasa ng serbisyo o ng sinumang makapasok sa account mo ang mga file o ang mga pangalan nito. Isang folder ng cloud mo ang gagamitin nito, at pagkatapos ay pipiliin mo ito bilang patutunguhan ng isang kopya.
+Sa loob ng
+Pangalan
+May naka-encrypt na akong kopya at gusto ko itong buksan dito
+Ang susi nito
+Kung ginawa mo ito gamit ang rclone lang
+Ikalawang password
+Mananatili sa dati ang na-upload mo nang walang encryption. Para ma-encrypt iyon, kailangang gumawa ng bagong kopya sa cloud na ito, na mag-a-upload ulit ng lahat, at burahin pagkatapos ang luma.
+Magpatuloy
+Sandali lang…
+Nabuksan ang naka-encrypt na kopya
+Pumili ng ibang folder sa cloud…
+I-restore…
+Kunin ang kopya ng ibang PC
+Magkonekta ng cloud sa PC para matingnan ang laman nito.
+Magkonekta ng cloud para matingnan ang laman nito.
+Saan natin ilalagay ang “{0}”?
+I-restore
+Kokopyahin ang <b>{0} › {1}</b> sa <b>{2}</b>. Walang mabubura sa mga nandoon na, at kung mas bago ang bersyon mo ng isang file, ang sa iyo ang mananatili.
+Nagre-restore na
+Kopya ng {0}
+Mga binura ng {0}
+I-download ang mga napili…
+Mag-upload dito…
+I-restore ang folder na ito…
+Folder
+Tanggihan
+Napatunayang contact mo siya
+Contact mo
+Ang nagpapadala ang nagsusulat ng pangalan: tanggapin lang kung inaasahan mo ang mga file na ito
+Hindi pa nasusuri
+Gustong magpadala ng 1 file sa PC mo
+Gustong magpadala sa iyo ng 1 file
+Gustong magpadala ng {0} file sa PC mo
+Gustong magpadala sa iyo ng {0} file
+sa internet
+mula sa network mo
+Alisin ang contact
+Parehong network
+Internet
+Hindi gumagamit ng HTTPS ang device na iyon: puwedeng mabasa ng ibang tao sa network mo ang ipapadala mo. I-update ang Nidus nito o i-on ang encryption sa LocalSend nito.
+Walang encryption
+Naghahanap ng mga device… Buksan ang Nidus o LocalSend sa kabilang device, o magdagdag ng contact gamit ang username niya.
+(contact mo)
+I-download
+Buksan
+Lalabas dito ang mga ipapadala sa PC mo.
+Lalabas dito ang mga ipapadala sa iyo.
+Ipinadala sa iyo ng PC mo
+Na-download
+Kumokonekta sa secure na network…
+Dina-download ang secure na component (3 MB)…
+Device mo
+Pangalang nakikita ng iba
+Lokal na network
+Sa internet (Nidus Conecta)
+Direkta mula PC papuntang PC, naka-encrypt end-to-end.
+Folder ng mga natanggap
+Palitan
+Tanggapin nang hindi nagtatanong
+Mula sa lokal na network mo lang. Laging nagtatanong kapag sa internet.
+Nakikita sa network mo ({0})
+Naka-off
+Username mo (ibigay nang buo sa gustong sumulat o magpadala sa iyo):
+Pumili ng pangalan
+Nakalathala sa direktoryo: mahahanap ka nila.
+Inilalathala sa direktoryo…
+May umokupa sa code mo sa direktoryo. Hindi siya makakapagpanggap na ikaw at hindi apektado ang mga kasalukuyan mong contact. <1>Bigyan ako ng bagong code</1>
+Ang <b>contact link</b> mo: laging gumagana, walang makaka-block dito.
+Kopyahin ang link
+May ibang gumagamit din ng pangalang “{0}”. Ayos lang: laging ibigay ang buong username mo, kasama ang code.
+Numero at mahabang code (advanced)
+Ang numero mo, para sa may lumang Nidus: <1>{0}</1>
+Kopyahin ang code
+Magbahagi gamit ang link
+May nagbigay ba sa iyo ng link?
+I-download
+Mada-download ito ng sinumang may link mula sa Nidus niya habang bukas ang sa iyo. May bisa ang bawat link nang 7 araw.
+Pumili ng file…
+Link
+Itigil
+Hanggang {0}
+Wala na ang file
+I-on ang “Sa internet (Nidus Conecta)” para makapagbahagi ng mga file gamit ang link.
+Magbahagi ng folder sa SFTP o FTP
+Para sa mga device, TV o app sa network mo. Para kumonekta sa isang server, idagdag ito sa <1>Mga cloud</1>.
+User at password
+Address (naka-encrypt)
+Address (walang encryption)
+Folder (basahin lang)
+Naka-encrypt na koneksyon (SFTP)
+Alisin lang ito para sa device na hindi nakakaintindi nito, gaya ng ilang TV: sa FTP, kita sa network mo ang password at mga file.
+Basahin lang
+Makakapag-download ang iba pero hindi makakapag-upload o makakapagbura.
+Walang napili
+Pumili
+Error sa pagpapadala
+Pumili muna kung kanino ipapadala.
+Na-save sa “{0}”
+Kumokonekta kay {0} at hinihintay siyang tumanggap…
+Hinihintay na tumanggap si {0}…
+Ipinapadala ang “{0}” ({1} ng {2}) kay {3}
+Naipadala kay {0}
+Ipinapadala…
+Iwang bukas ang screen na ito hanggang matapos.
+“{0}” ({1} ng {2})
+{0} file
+…at {0} pa
+Si {0} ba ito?
+Pangalan lang ang isinulat mo, at puwedeng gamitin ninuman ang mga pangalan. Sa ngayon, ang “{0}” ay si <b>{1}</b>: tanungin ang taong iyon kung iyan ang buong username niya.
+Oo, username niya iyan
+Username mo
+Pumili ng maikling pangalan: mga letra, numero, tuldok o gitling. Lagi itong sinusundan ng code na galing sa susi ng PC mo: kaya walang makakapagpanggap na ikaw, kahit gamitin ang parehong pangalan.
+Halimbawa: ana
+Ikaw na ngayon si {0}
+Magdagdag ng contact
+Isulat ang <b>buong username</b> niya o i-paste ang <b>contact link</b> niya. Hahanapin ito ng Nidus kahit nasaan at susuriin kung device niya talaga iyon.
+Halimbawa: {0}
+Username, numero o link
+Halimbawa: Ana
+Ano ang gusto mong itawag sa kanya (opsyonal)
+Idagdag
+Naghahanap…
+Naidagdag si {0} · nasuri ang pagkakakilanlan
+Naidagdag si {0} · susuriin kapag nakakonekta siya
+Tapos na
+Hindi natapos: {0}
+Tapos na
+Kumokonekta sa kabilang PC…
+Na-download
+Walang kasalukuyang gawain. Makikita mo rito ang mga pag-restore, pag-download at pag-upload.
+Suportahan si Qhero
+{0}. Pambayad ang donasyon mo sa mga server, pagpapahusay at oras ng trabaho. Mahalaga ang bawat ambag, gaano man kaliit.
+PayPal o card
+Gamit ang PayPal account mo o card. Ikaw ang pipili ng halaga sa page ng PayPal.
+Mag-donate gamit ang PayPal
+Crypto
+Ipadala lang ang coin at network na nakasulat sa bawat linya: kung hindi, mawawala ito.
+Walang bayad sa pagitan ng mga Binance account. I-scan ang code gamit ang app o kopyahin ang Pay ID.
+QR code ng Binance Pay ni Qhero (nickname qhero256)
+Huwag nang ipakita
+(mananatili rito ang button na “Suportahan”)
+Libre ang Nidus
+Libre ang Nidus at walang patalastas
+Binance Pay ID
+Hindi nabuksan ang teksto. Nasa folder ito ng Nidus.
+Mga lisensya ng third party
+Tahimik
+0.5 MB/s · halos hindi ramdam
+Balanse
+2 MB/s · inirerekomenda
+Mabilis
+8 MB/s
+Walang limitasyon
+Buong koneksyon mo
+Ang teleponong ito
+Naka-link sa “{0}”. Gumagana sa parehong Wi-Fi ng PC.
+I-unlink
+May tanong?
+Tingnan ang tulong
+Privacy ng mga ad
+May mga ad ng Google ang app na ito. Wala silang natatanggap sa anumang ginagawa mo sa Nidus. Dito mo mababago ang pinili mo.
+May bagong bersyon ng app
+I-download ito, i-tap ang notification, pumasok sa folder na “Nidus” at buksan ang “Nidus.apk”. Mai-install ito sa ibabaw ng dati, nang walang nawawala.
+Pangkalahatan
+Simulan ang Nidus pagbukas ng PC
+Inirerekomenda: sa gayon, hindi humihinto ang pagkopya.
+Pangalan ng PC na ito sa cloud
+Pangunahing folder para sa mga bagong kopya: “Mi PC” at ang system mo (hal. “Mi PC Linux”).
+Buong pagsusuri
+Bukod sa live na kopya, sinusuri ng Nidus ang lahat paminsan-minsan.
+Wika
+Ang wika ng window na ito, ng mga abiso at ng telepono mo.
+Ang wika ng system mo
+Tuwing 6 na oras
+Tuwing 12 oras
+Isang beses sa isang araw
+Tuwing 3 araw
+Isang beses sa isang linggo
+Na-save
+Tungkol dito
+Gawa ni Qhero
+<1>qhero.net</1> · © 2026 Qhero · malayang software (GPL-3.0)
+Legal na abiso
+Mga lisensya
+Libre at open source. Paano ito lubusang alisin: nasa Tulong.
+May pumapalya ba?
+Ikuwento ito sa contact page ni Qhero. Walang kusang ipinapadala ang Nidus.
+Engine: rclone {0}
+Gumagana
+Dina-download…
+Sinisimulan…
+Nakahinto
+Pag-set up ng mga cloud
+Malapit na
+Access mula sa telepono
+Kapag naka-off, wala man lang makakasubok.
+Sa mga app store: {0} · {1}
+I-link ang telepono mo nang isang beses. Kailangang nasa parehong Wi-Fi ang dalawa.
+Mag-link ng telepono
+QR code para i-link ang telepono
+Itutok ang <b>camera ng telepono</b> sa code na ito at buksan ang address.
+Magbababala ang browser na hindi pribado ang koneksyon. Normal iyon: ang PC na ito ang gumagawa ng certificate. Pindutin ang <b>Advanced → Magpatuloy</b> (sa iPhone, <b>Show Details → visit this website</b>).
+Walang camera: i-type ang <1>https://{0}</1> sa browser at ang code na ito:
+Para sa isang telepono lang, hanggang {0}
+Ibang code
+Gawin ito sa Wi-Fi ng bahay mo, hindi sa pampubliko. Huwag ipakita kaninuman ang code na ito.
+Sa Android, i-download ang app at buksan ito; sa iPhone, pindutin ang <b>I-link</b>.
+Pindutin ang <b>I-link</b>.
+Mga naka-link na telepono
+Ano ang magagawa ng naka-link na telepono?
+Makipag-chat, magpadala at tumanggap ng mga file, tingnan at i-download ang nasa cloud mo, mag-upload doon, tingnan ang katayuan ng mga kopya, i-pause ang mga ito, at pumasok sa PC na ito gamit ang susi ng remote desktop. Hindi ito makakabura ng mga kopya, makakaalis ng mga cloud, makakakita ng mga susi o makakatingin sa laman ng mga disk mo.
+Kung mawala ang isang telepono, alisin ito: agad itong mawawalan ng access. Kusang inaalis ang mga 90 araw nang hindi nagagamit.
+Magpadala rito…
+Alisin ang teleponong ito
+Android app
+Browser
+Nakakonekta
+huling nakita {0}
+1 padala ang hindi pa nakukuha
+{0} padala ang hindi pa nakukuha
+Wala pa ni isa.
+Ayos: makikita ito ng “{0}” sa “Magpadala”
+Magpadala sa “{0}”
+Kukunin ito sa telepono, sa “Magpadala”. Maghihintay ito nang isang araw o hanggang isara mo ang Nidus.
+Isang teksto o link
+Pumili ng mga file…
+Ipadala ang teksto
+Piliin ang mga file
+Lagyan ng tsek ang mga file na gusto mong ipadala. Hindi maipapadala nang buo ang mga folder.
+Mawawalan agad ng access sa Nidus ang “{0}”. Para magamit ulit, kailangan itong i-link muli.
+I-unlink ang teleponong ito
+Mawawalan ito ng access sa PC mo. Puwede mo itong i-link ulit kahit kailan.
+Itigil ang pagkuha
+Mananatili sa PC na ito ang na-download na. Kung magsisimula ka ulit sa parehong folder, itutuloy ito kung saan huminto.
+Mananatili sa PC na ito ang mga file mo, pero hindi makokopya sa cloud ang mga babaguhin mo hangga’t hindi mo pinoprotektahan ang mga ito.
+Naintindihan ko
+Sinusuri ngayon…
+Tinitingnan kung may espasyo na…
+Mina-mount… kung hingin ng system, i-type ang password mo.
+Na-mount ang disk: magpapatuloy ako sa loob ng ilang segundo
+Ilagay ang password mo sa window ng system…
+Ayos: kusa nang bumubukas ang live na kopya
+Sinusubukan ulit…
+Babasahin ng Nidus ang file nang <b>isang beses lang</b>, lalaktawan ang mga sirang bahagi (pupunan ng zero) at ia-upload ang resulta. Kung may bersyon na sa cloud, mapupunta iyon sa mga binura at bersyon.
+Sagipin
+Kakalimutan ng Nidus ang “{0}”. Hindi mabubura ang mga file mo sa cloud na iyon.
+<b>Naka-encrypt</b> ito: kung wala ang susi, wala nang makakabasa ulit sa kopyang iyon, <b>pati ikaw</b>.
+Itago muna ito sa labas ng PC na ito:
+Hindi ito na-encrypt mula sa Nidus na ito: tiyaking nasa iyo ang susi bago magpatuloy.
+Alisin ang cloud
+Nasa akin ang susi: alisin
+Magkonekta muna ng cloud.
+Piliin ang folder ng “{0}” na ire-restore
+Lagyan muna ng tsek ang gusto mong i-download.
+Saan natin ise-save?
+Nagda-download na
+Na-upload sa cloud
+Pumili ng file o folder na ia-upload
+Nag-a-upload na
+Naghahanap ng mga device sa network mo…
+Puwede mo siyang idagdag ulit gamit ang username niya.
+Naipadala ang mensahe
+Bagong code
+Agad na magkakaroon ng ibang code ang username mo. Mahahanap ka pa rin ng mga kasalukuyan mong contact; sa mga bago, ibigay ang bagong username o ang contact link mo.
+Bigyan ako ng bagong code
+Bago mong username:
+Folder para sa mga matatanggap mo
+Piliin ang file na ibabahagi
+Nagawa at nakopya ang link
+I-paste muna ang link.
+Folder na gusto mong ibahagi
+Nakakonekta sa network mo
+Nakakonekta sa internet
+Nakakonekta sa Bluetooth
+Ngayon
+Kahapon
+Aalis ito kapag puwede na ang taong iyon
+Nabasa na
+Naihatid na
+I-on
+Para masulatan ka mula sa labas ng network mo, i-on ang “Sa internet” sa PC.
+Para masulatan ka mula sa labas ng network mo, i-on ang “Sa internet”.
+Palitan ang pangalan mo
+Kopyahin ang username mo
+Inihahanda ang username mo…
+Naka-off ang chat.{0}
+I-on ito sa PC.
+sumusulat…
+Gusto kang kausapin
+Naka-block
+Ikaw:
+Binura ang mensahe
+Wala pang mensahe
+Makipag-usap mula PC papuntang PC: walang account at naka-encrypt end-to-end.
+Magsimula ng chat
+Pumili ng usapan.
+Walang koneksyon: aalis ang mga mensahe mo pagbalik nito
+Bumalik
+Higit pang opsyon
+Wala sa contacts mo
+Tingnan o kontrolin ang PC niya
+Tingnan ang mga naunang mensahe
+Wala pang mensahe. Bumati ka!
+Makikipag-usap ka ba kay {0}?
+Wala siya sa contacts mo. Wala siyang malalaman tungkol sa iyo o kung nabasa mo hangga’t hindi mo tinatanggap, at hindi siya makakapagpadala ng file. Siya ang pumili ng pangalan: kung sinasabi niyang kakilala mo siya, tiyakin ito sa ibang paraan.
+Burahin
+I-block
+Wala kang natatanggap mula sa taong ito.
+I-unblock
+{0}% · <1>Kanselahin</1>
+Wala na ito sa kinalalagyan nito: hindi niya ito mada-download.
+I-save sa telepono
+<1>Buksan</1> ·
+Tingnan sa folder
+I-download sa PC
+Larawan
+Magbukas muna ng usapan.
+Inihahanda ang “{0}” · {1}%
+Magdagdag ng ibang PC
+Piliin ang PC na gusto mong pasukin. Kailangang bukas ang Nidus nito at naka-on ang remote desktop.
+Kailangang bukas ang Nidus ng kabilang tao. Kung wala siya ngayon, maghihintay ang mensahe at kusang aalis.
+Ang username ng PC na iyon
+Isulat ang username niya
+Makipag-usap
+Para mahanap ang isang tao gamit ang username niya, i-on ang “Sa internet” sa PC.
+Para mahanap ang isang tao gamit ang username niya, i-on ang “Sa internet”.
+Sa network mo
+Device na may Nidus
+Mga contact mo
+Sa internet
+Sa Bluetooth
+Naka-pair sa device na ito
+Wala pa akong nakikita. Buksan ang Nidus sa kabilang device sa network mo o isulat ang username niya.
+Wala pa akong nakikita. Buksan ang Nidus sa kabilang device sa network mo.
+Tiyaking si {0} ito
+Paghambingin ninyo ang code na ito sa telepono o nang harapan. Kung pareho ang lumalabas sa inyong dalawa, walang nakasingit sa gitna at walang nagpapanggap na iba.
+Magkatugma
+“{0}” ang tawag niya sa sarili.
+Alisin ang marka
+Ano ang gusto mong itawag sa kanya
+Pangalan (ikaw lang ang nakakakita)
+Sa PC na ito at sa PC ng kabilang tao lang naka-save ang mga mensahe, sa file na user mo lang ang makakabasa.
+Naka-on ang chat
+Kapag naka-off, walang makakasulat sa iyo.
+Sabihing nabasa ko na
+Nakikita ng iba kung kailan mo binasa ang mga mensahe nila.
+Tumanggap ng mga kahilingan
+Puwedeng humiling na kausapin ka ang hindi mo kakilala. Ikaw ang magpapasya.
+Bluetooth, kung walang network
+Sa mga naka-pair at malapit na device. Mabagal ito: para sa teksto at maliliit na file.
+Hindi magagamit ng device na ito ang Bluetooth para sa chat.
+Piliin ang file na gusto mong ipadala
+Burahin para sa ating dalawa
+Dito lang burahin
+Tiyakin ang pagkakakilanlan niya
+Palitan ang pangalan
+Alisan ng laman ang usapan
+Mabubura ang mga mensahe sa PC mo. Mananatili ang sa kabilang tao.
+Alisan ng laman
+Alisin sa chat
+Mabubura sa PC na ito ang usapan at ang tao. Kung sumulat siya ulit, darating ito bilang kahilingan.
+Paisa-isang file ang naipapadala sa chat. Para sa buong folder, gamitin ang “Magpadala”.
+Windows / Super key
+Ctrl + Shift + Esc
+Del
+Print Screen
+Putulin ngayon
+Kinokontrol ni <b>{0}</b> ang PC mula pa {1}
+Tinitingnan ni <b>{0}</b> ang PC mula pa {1}
+PC mo. Pindutin para makita at makontrol ito
+PC mo. Para makapasok, i-on muna ang “Remote desktop” doon
+Pumasok sa ibang PC
++ Ibang PC
+Kailangang bukas ang Nidus nito at naka-on ang remote desktop. Kailangan mo ang susing makikita roon.
+Pindutin para hanapin ito
+Idagdag muna ang kabilang PC: piliin ito kung nasa network mo o gamit ang Nidus username nito.
+Payagang pumasok sa PC na ito
+Naka-on ang remote desktop
+Susi para makapasok
+Sarili mong susi
+Susi para makapasok (nagbabago pagkatapos ng bawat pagbisita)
+Gumamit ng random na susi
+Palitan ito
+Iba pa
+Ilagay ang sa akin
+Payagan ang mouse at keyboard
+Kapag naka-off, titingin lang sila.
+Pumasok kahit walang tao
+Para sa sarili mong mga PC. Makakapasok nang walang tumatanggap ang mga tao sa chat mo na nakakaalam ng susi mo.
+Mga huling koneksyon sa PC na ito
+may mouse at keyboard
+tumitingin lang
+{0} Puwede mo itong putulin kahit kailan.
+Hindi
+Tumingin lang
+Gustong kontrolin ni {0} ang PC na ito
+Gustong tingnan ni {0} ang PC na ito
+Magagamit niya ang mouse at keyboard, mabubuksan ang mga file mo at makikita ang lahat ng nasa screen mo.
+Makikita niya ang lahat ng nasa screen mo.
+<b>Wala siya sa contacts mo.</b> Siya ang pumili ng pangalan. Kung hindi mo inaasahan ang koneksyong ito, o may tumawag sa iyo para hingin ito, humindi ka: ito ang pinakakaraniwang scam.
+Payagan siyang kumontrol
+Susi mo para makapasok
+Kahit 10 karakter man lang. Mas mainam ang isang pangungusap na hindi mo ginagamit saanman. Hindi ito iniimbak ng Nidus: ang kailangan lang para masuri ito.
+Susi
+Ulitin ito
+Hindi magkapareho ang dalawa.
+Maglagay ng susi.
+Na-save ang susi
+Makikita ang susi sa Nidus niya, sa “Remote desktop”. {0}
+Halimbawa: k7m-p92-xqa
+Tumingin lang, walang gagalawin
+Pumasok sa {0}
+Pumasok sa PC ni {0}
+Ginagamit lang ito ng PC mo para patunayang alam mo ito at hindi ito iniimbak.
+Hindi ito lumalabas sa PC na ito: pinatutunayan lang na alam mo ito.
+Screen
+Kalidad
+Mas maayos ang galaw
+Mas malinaw
+I-zoom in
+Keyboard
+Mga espesyal na key
+Kopyahin at i-paste
+Buong screen
+Idiskonekta
+Hinahanap si {0}…
+Screen {0}
+Lahat
+Mag-type o mag-paste ng teksto roon
+Kunin ang nakopya roon
+Dalhin doon ang nakopya ko
+Magpadala ng file kay {0}
+Na-save sa PC mo
+Nasa chat niya ito para ma-download
+Mag-paste ng teksto kay {0}
+Teksto
+Ilagay sa clipboard niya
+Nakopya kay {0}
+Nadiskonekta
+Hinihintay na tanggapin sa kabilang PC…
+Tumitingin lang
+Nasa clipboard na niya: i-paste ito roon.
+Magagamit ng sinumang tao sa chat mo na nakakaalam ng susi mo ang PC na ito anumang oras, nang walang tumatanggap. Gamitin lang ito para sa sarili mong mga device.
+I-on
+Browser ko
+Bigyan ito ng pangalan para makilala sa PC at pindutin ang “I-link”.
+Hindi na-link.
+Hindi ko maabot ang PC. Tiyaking naka-on ito at nasa parehong Wi-Fi kayong dalawa.
+== PROGRAMA ==
+Puno ang “{0}”. Naka-pause at naghihintay ang pagkopya: bumili ng dagdag na espasyo, magdagdag ng ibang cloud o magbakante ng espasyo, at kusang magpapatuloy ang Nidus. Ligtas ang na-upload na, at nakatala ang mga binabago mo.
+Walang internet: naka-pause ang pagkopya. Tinitingnan ito ng Nidus bawat ilang segundo at kusang magpapatuloy pagbalik nito.
+Hindi puwedeng pangalan: gumamit ng 2 hanggang 40 letra, numero, - o _.
+Maiiwan sa labas ng “{0}” ang lahat ng file mo.
+“{0}”: sapat na ang isang “*”, na tumutugma sa kahit anong bahagi ng pangalan.
+Dina-download ang engine ng pagkopya (rclone, ~25 MB)…
+Sinisimulan ang engine…
+Hindi nagsimula ang rclone: {0}
+Naghahanda…
+Hinahanap ang mga nagbago mula noong huli (sa disk mo lang)…
+Ayaw ng Linux na magbantay ng dagdag na folder: sinusuri kada oras ang mga bago.
+Kailangang ikonekta ulit ang “{0}” (nag-expire na ang session).
+Walang koneksyon sa cloud. Kusang susubok ulit.
+Sinisimulan ulit ang engine…
+May ilang file na hindi nabasa sa disk. Ligtas ang iba.
+Hinihiling ng cloud na maghinay-hinay (limitasyon sa bilis o sa araw). Kusang magpapatuloy ang Nidus sa loob ng ilang minuto.
+Error: {0}
+Nakopya nang may pahintulot ng administrator.
+Nakansela ang awtorisasyon.
+Ginagamit ng ibang program ang port 53682 (maaaring ibang awtorisasyon ng rclone na hindi natapos). Isara ito at subukan ulit.
+Hindi naibigay ang pahintulot sa browser.
+Nagsara ang rclone nang hindi sinasabi kung bakit.
+I-restore ang “{0}” sa {1}
+I-download ang “{0}”
+I-upload ang “{0}”
+Naka-on ang live na kopya
+hindi available ang engine
+Nag-expire na ang session sa cloud: ikonekta ulit ito sa “Mga cloud”.
+Walang koneksyon sa cloud. Suriin ang internet mo.
+Hinihiling ng cloud na maghinay-hinay. Subukan pagkalipas ng ilang minuto.
+Puno ang cloud: bumili ng dagdag na espasyo, magbakante o magdagdag ng ibang cloud.
+Nagsisimula pa ang engine. Maghintay ng ilang segundo.
+hindi available ang engine: naghahanda pa ito
+Nidus · sirang configuration
+Naka-pause
+Nidus · walang internet
+Naka-pause ang pagkopya. Kusa itong magpapatuloy pagbalik ng internet.
+Bumalik na ang internet: itinutuloy ko ang pagkopya…
+Nidus · bumalik na ang internet
+Nagpapatuloy ang pagkopya kung saan ito huminto.
+Hindi alam na bilis
+Nasa folder na iyon ang mga susi ng Nidus: hindi ito kinokopya o ibinabahagi.
+Mga folder na nagbago mula noong huli: {0}; ina-upload…
+May disk na nagbago habang kumokopya: sinusuri ulit…
+Nidus · nadiskonekta ang disk
+Hindi ko mahanap ang “{0}”. Walang ginagalaw sa cloud; kusang magpapatuloy ang Nidus pagbalik nito.
+Hindi ko mahanap ang disk o folder. Walang ginagalaw sa cloud; kusa akong magpapatuloy pagbalik nito.
+Hindi ko alam kung aling disk ito: ikabit o buksan ito mula sa file manager mo.
+Hindi na-mount. Nakakabit ba ang disk?
+Sa Linux lang ito kailangan (at doon lang puwede).
+{0}: hindi nakakonekta; hindi ginagalaw ang kopya nito sa cloud.
+sirang entry: {0}
+Hindi nakakonekta ang disk.
+Nidus · may espasyo na sa cloud
+Kusang nagpatuloy ang pagkopya at ina-upload na ang mga file mo.
+Ina-upload ang mga pagbabago…
+Kailangan ng Nidus ang tulong mo
+Ikonekta ulit ang “{0}” mula sa Nidus para patuloy na maprotektahan ang mga file mo.
+Unang kopya: ikinukumpara sa cloud at ina-upload ang kulang…
+Sinusuri kung nasa cloud ang lahat…
+Inihahanda ang engine ng pagkopya…
+Nidus · mga nilaktawang file
+Wala na sa listahan ang file na iyon.
+Kinokopya na ang file na iyon.
+Nakopya nang buo: nabasa na ito nang maayos ng disk.
+Nasagip. Pinunan ng zero ang {0} KB na hindi mabasa; ligtas ang iba.
+Folder ito: bigyan ang user mo ng pahintulot na basahin ito at pindutin ang “Subukan ulit ang lahat”.
+Bigyan ang user mo ng pahintulot na basahin ang file na iyon at pindutin ang “Subukan ulit”.
+Disk {0}
+Pumili ng kahit isang folder, disk o file.
+Wala ang folder na iyon.
+Dapat magkaiba ang salaming folder at ang folder ng mga binura, at hindi nasa loob ng isa’t isa.
+Wala ang backup na iyon.
+Lumipas ang 10 minuto nang walang tugon.
+Naghahanda pa ang engine. Maghintay ng ilang segundo.
+Hindi tama ang client ID: nagtatapos ito sa “.apps.googleusercontent.com”.
+Kulang ang client secret, o hindi ito tama: kadalasang nagsisimula ito sa “GOCSPX-”.
+Hindi sa Google ang cloud na iyon.
+Ilagay ang dalawang datos: ang ID at ang secret.
+May cloud na sa pangalang iyon.
+Wala na ang cloud na iyon.
+Ikonekta ulit ang “{0}”: nakasandal dito ang “{1}”.
+Ginagamit ng isang backup ang cloud na iyon. Alisin muna ang backup.
+Nakasandal ang “{0}” sa cloud na iyon. Alisin muna ang “{1}”.
+Naka-encrypt ang cloud na iyon: itago muna ang susi nito. Kung wala ito, walang makakabasa sa kopyang iyon.
+Piliin ang cloud na paglalagyan.
+May naka-encrypt nang kopya sa “{0}”. Ilagay ang susi nito para mabuksan.
+Walang naka-encrypt na kopyang mabubuksan sa “{0}”.
+Hindi na-encrypt mula sa Nidus na ito ang cloud na iyon: nasa gumawa nito ang susi.
+Pumili ng kahit dalawang cloud.
+Wala na ang isa sa mga cloud na iyon.
+Iisang espasyo ang ginagamit ng “{0}” at “{1}”: pumili ng ibang cloud.
+Hindi kayang maglipat ng mga file ng “{0}” sa loob nito, at kung wala iyon ay hindi maiimbak ang mga bersyon. Pumili ng ibang cloud.
+Hindi iniimbak ng “{0}” ang petsa ng mga file at baka may pagbabagong hindi makita ng Nidus. Pumili ng ibang cloud.
+May kinukuha nang mga file mula sa cloud. Hintaying matapos o kanselahin.
+Hindi ko mahanap ang disk na pinaglalagyan ng mga file. Magpapatuloy ako pagbalik nito.
+Piliin muna ang folder na gusto mong ibahagi.
+Wala ang folder na ibabahagi.
+Hindi naibahagi ang folder: {0}
+Binubuksan ang live na kopya: itinatala ng Nidus ang mga folder mo. Maaaring abutin ito ng ilang minuto.
+Hindi pa naka-on ang live na kopya
+Naka-pause ang live na kopya: itinatala ng Nidus ang mga pagbabago at ia-upload kapag itinuloy
+Naka-on ang live na kopya, maliban sa mga bagong folder
+hindi ito isang configuration
+hindi available ang engine: {0}
+May nakitang mga pagbabago, ia-upload sa loob ng ilang segundo
+Naibalik ang dating configuration.
+Hindi ito nabasa at magsisimula ang Nidus sa wala: suriin ang mga backup mo. Naiwan ang sira sa datos/config.json.danado.
+Hindi naihanda ang engine ng pagkopya (rclone). Kung ito ang unang beses, kailangan ng internet para ma-download ito. Kusa itong sinusubukan ulit bawat 5 minuto. [{0}]
+May ibang disk sa kinalalagyan ng disk mo. Walang ginagalaw sa cloud; kusa akong magpapatuloy pagbalik ng dati. Kung bagong disk mo ito, alisin ang backup na ito at gawin ulit: hindi mauulit ang na-upload na.
+Hindi naka-mount ang disk ng folder na ito. Walang ginagalaw sa cloud; kusa akong magpapatuloy pagbalik nito. Kung inilipat mo ang folder sa ibang disk, alisin ang backup na ito at gawin ulit: hindi mauulit ang na-upload na.
+Walang live na pagbabantay (kulang ang “watchdog”): sinusuri kada oras.
+Ayaw ng Linux na magbantay ng ganito karaming folder nang sabay: samantala, sinusuri kada oras.
+Walang live na pagbabantay ({0}): sinusuri kada oras.
+Hindi ibinigay ang pahintulot.
+Hindi sinagot ang paghingi ng password.
+Binubuksan ang live na kopya…
+Nidus · puno ang cloud: naka-pause ang pagkopya
+Walang espasyo sa “{0}”. Bumili ng dagdag na espasyo, magdagdag ng ibang cloud o magbakante ng espasyo, at kusang magpapatuloy ang Nidus.
+May espasyo na sa cloud: itinutuloy ko ang pagkopya…
+Tinitingnan kung may espasyo na sa cloud…
+{0} file ang hindi makopya at walang kopya sa cloud. Buksan ang Nidus para makita kung bakit.
+May isang file na hindi makopya at walang kopya sa cloud. Buksan ang Nidus para makita kung bakit.
+Hindi ibinigay ang pahintulot ng administrator.
+Hindi natingnan kung ano ang nasa cloud: {0}
+Wala na ang “{0}”.
+Wala ang “{0}” sa {1}.
+Link ang “{0}”, at hindi kinokopya ang mga link. Piliin ang {1}.
+Protektado na sa “{0}” ang bahagi ng pinili mo. Alisin muna ang backup na iyon para hindi ma-upload nang dalawang beses ang pareho.
+Ginagamit na ng ibang backup ang mga folder na iyon sa cloud.
+Kinukuha pa ang mga file mula sa cloud papunta sa folder na iyon. Hintaying matapos o kanselahin.
+Kailangan ng serbisyong ito ng dagdag na datos: gamitin ang “Ibang serbisyo” o `rclone config`.
+Hindi nakakonekta: {0}
+Hindi iyon ang susi ng naka-encrypt na kopya.
+Hindi madaragdagan ang “{0}”: wala ito sa loob ng ibang cloud.
+Hindi nadagdagan: nang pagsamahin, hindi nakita ang buong kopya. Walang binago.
+Naidagdag ang “{0}”: itinutuloy ko ang pagkopya…
+Sa “{0}” ay may kopya na sa “{1}”. Maghahalo ang dalawa: pumili ng ibang cloud.
+Ginagamit na sa “{0}” ang folder o kopyang iyon. Para may ma-recover mula rito, gamitin ang “I-restore”.
+Ginagamit ng ibang program ang port {0}. Pumili ng iba.
+Napakaraming bahaging hindi mabasa: itinitigil ang pagsagip para hindi na lalong masira ang disk
+Nidus · puno ang disk ng PC na ito
+Magbakante ng kaunting espasyo: samantala, hindi mai-save ng Nidus ang mga setting nito. Tuloy ang pagkopya.
+Bumalik na ang disk: hinahanap ang mga nagbago…
+hindi alam na error
+May pumalya at kusang susubok ulit ang Nidus: {0}
+pumalya ang rclone rcat
+Hindi nagawa: {0}
+Nidus · narito na ang mga file mo
+Buksan ang Nidus para ituloy ang live na kopya mula sa PC na ito.
+Wala nang espasyo sa disk ng PC na ito. Kapag mayroon na, itutuloy ko kung saan ako huminto.
+Puno ang disk ng PC na ito. Magbakante ng espasyo at ulitin: hindi na ida-download ulit ang dumating na.
+May disk na nagbago: hinahanap ang mga nagbago…
+Nidus · hindi matapos ang pagkopya
+{1} araw nang hindi masuri nang buo ang “{0}”. Buksan ang Nidus para makita ang dahilan.
+Itinigil ko ang pagkuha sa mga file mo. Magbakante ng espasyo at kusa akong magpapatuloy kung saan ako huminto.
+Paulit-ulit na napuputol ang live na pagbabantay: samantala, sinusuri kada oras.
+Sinasagip… {0}%
+Ibinabalik ang live na kopya…
+{0} file ang kailangang asikasuhin
+1 file ang kailangang asikasuhin
+Hindi wastong path
+Buksan ang Nidus mula sa icon nito.
+Maglagay ng pangalan para sa folder ng PC na ito sa cloud.
+inaasahan ang isang object
+Wala ito
+Hindi wastong kahilingan
+May pumalya sa loob ng Nidus. Naitala na ito: subukan ulit.
+Nag-expire na ang session sa cloud na iyon: pindutin ang “Ikonekta ulit”.
+Kulang ang datos
+Pumasok gamit ang address na lumalabas sa “Telepono mo”, sa Nidus ng PC mo.
+Nidus · na-link ang telepono
+Magagamit na ng “{0}” ang Nidus sa PC na ito. Kung hindi ikaw ang gumawa nito, alisin ito sa “Telepono mo”.
+Nidus · natanggap
+Isang file mula sa {0}: {1}
+Mensahe mula sa {0}
+Masyadong mahaba para sa QR code.
+I-on muna ang access mula sa telepono.
+Mayroon nang {0} telepono. Alisin ang isa na hindi mo ginagamit.
+Hindi nakakonekta sa anumang network ang PC na ito. Ikonekta ito sa Wi-Fi o sa router at subukan ulit.
+Telepono
+Hindi na naka-link ang teleponong iyon.
+Hindi nakakonekta sa PC ang cloud na iyon.
+Hindi kasya sa disk ng PC.
+Magsulat ng kahit ano.
+Masyado itong mahaba para sa isang mensahe. I-save ito sa file at iyon ang ipadala.
+May ibang mga file na papunta na. Subukan maya-maya.
+Hindi nabuksan ang port {0}: {1}.
+Wala nang bisa ang code na iyon. Humingi ng iba sa Nidus, sa PC.
+Hindi tama ang code na iyon. Tiyaking ito ang nakikita ngayon sa PC.
+Napakaraming file na naghihintay. Mag-download o magtanggal ng ilan.
+Pumili ng paisa-isang file: hindi maipapadala nang buo sa telepono ang mga folder.
+Wala na sa PC ang file na iyon.
+Hindi ito tinanggap ng cloud: {0}
+I-link ulit ang teleponong ito.
+Wala rito.
+Kulang ang laki ng file.
+Hindi na handang ma-download ang file na iyon. Hilingin ulit ito.
+Hindi nabasa ang file. Subukan ulit.
+Wala na sa cloud ang file na iyon.
+Pumasok sa folder at piliin ang mga file.
+subukan ulit.
+PC mo
+Naputol. Kapag pinindot mo ulit ang “I-download”, itutuloy ito kung saan huminto.
+Naputol. Kusang sinusubukan ulit ng Nidus…
+Hindi mabuksan ang history ng chat mo (puno o sira ba ang disk?). I-restart ang Nidus; samantala, walang natatanggap na mensahe.
+Nidus · chat
+Hindi tumatanggap ng mensahe ngayon ang Nidus na iyon.
+Sa mga contact lang nito tumatanggap ng mensahe ang Nidus na iyon.
+Walang pangalan
+Mga naipadala
+Dumating na kulang o sira. Pindutin ulit ang “I-download”.
+Wala na sa chat ang file na iyon.
+Walang preview.
+Wala sa PC ang file na iyon. I-download muna ito.
+Tanggapin muna ang taong iyon.
+Masyadong mahaba (hanggang {0} karakter lang): ipadala ito bilang file.
+Pumili ng file.
+Wala na ang usapang iyon.
+Wala na ang taong iyon.
+May hindi mo kakilala na gustong kausapin ka. Tingnan ito sa Chat.
+Maraming file ang sabay-sabay na ipinapadala ng kabilang device. Subukan maya-maya.
+Wala na ito sa kabilang device.
+higit sa sinabi
+Hindi na-save (puno ba ang disk?).
+Hindi na-save sa folder ng mga download.
+Hindi kasya sa disk ng folder ng mga download mo.
+Wala na ang contact na iyon.
+Napakaraming sunod-sunod na mensahe.
+Nag-aalok sa iyo ng file: {0}
+Hindi na available ang device na iyon. Pindutin ang “Maghanap”.
+Hindi gumagamit ng Nidus si {0}: puwede mo siyang padalhan ng mga mensahe at file mula sa “Magpadala at tumanggap”.
+Hindi wastong patutunguhan.
+Hindi sumasagot. Bukas ba ang Nidus niya?
+nagbago ang file
+Sa ngayon, walang paraan para maabot ang taong iyon: wala siya sa network mo.
+Sa ngayon, walang paraan para maabot ang taong iyon: wala siya sa network mo at naka-off ang “Sa internet” (Magpadala at tumanggap).
+Hingin ang contact link niya: hindi iyon maba-block.
+Hindi wastong link ng Nidus ang link na iyon.
+May nag-download ng “{0}” gamit ang link mo.
+Nagsara ang tunnel; sinusubukan ulit…
+Hindi wasto ang code na iyon.
+Sa iyo ang code na iyon.
+I-on muna ang “Sa internet (Nidus Conecta)”.
+Hindi updated na Nidus ang device na iyon.
+Hindi wasto ang lagda ng kabilang device: posibleng may nagpapanggap.
+Hindi sa device na iyon ang code na iyon: posibleng may nagpapanggap.
+Hindi iyon ang device ng contact mo (nagbago ang pagkakakilanlan nito).
+Gumamit ng 3 hanggang 40 letra, numero, tuldok o gitling (walang espasyo o tuldik).
+Hindi ko mahanap ang tala niya. Bukas ba ang Nidus niya at naka-on ang “Sa internet”?
+Walang wastong code ang tala niya.
+Nakaturo sa ibang device ang tala niya: posibleng may nagpapanggap.
+Isulat ang buong username niya (@pangalan#code), ang numero niyang may 12 digit o ang contact link niya.
+Hindi ko mahanap ang taong iyon. Bukas ba ang Nidus niya at naka-on ang “Sa internet”? Kung oo, baka may nag-block dito. {0}
+Hindi tugma sa may-ari ang username o numerong iyon: naka-block o peke ito. {0}
+Hindi tugma sa tala ang username o numerong iyon: naka-block o peke ito. {0}
+contact mo
+Ikaw iyon.
+Contact
+Hindi wastong hamon
+Napakaraming kahilingan
+Hindi na-on ang Nidus Conecta: {0}
+Babala: nagbago ang format ng iroh code; lagda na lang ang natitira sa dagdag na pagsusuri ng pagkakakilanlan. I-update ang Nidus.
+Wala munang koneksyon sa internet: kusang susubok ulit.
+Sira ang tala niya.
+Naka-block o sira sa direktoryo ang username o numerong iyon. {0}
+Nagbago ang pagkakakilanlan ng contact na iyon: walang ipinapadala.
+Hindi na ibinabahagi ang link na iyon
+Nakansela
+Hindi nabuksan ang tunnel gamit ang code na iyon.
+Hindi wasto ang contact link na iyon.
+Hindi nakakonekta kay {0} (bukas ba ang Nidus niya?).
+Hindi sinasabi ng kabilang PC kung gaano kalaki ang file: hindi ito dina-download.
+Walang espasyo sa disk para sa file na iyon.
+Hindi na ibinabahagi ang link na iyon.
+Sumagot ang kabilang PC ng {0}.
+Naputol ang pag-download; subukan ulit.
+Nakansela.
+Hindi na-save: {0}.
+Hindi nakakonekta sa kabilang PC (bukas ba ang Nidus nito at naka-on ang Conecta?).
+hindi wastong point
+Hindi wasto ang datos ng device na iyon: posibleng may nagpapanggap.
+Mali ang pagkakasulat ng username na iyon. Ganito dapat: @pangalan#code, na may 8 letra o numero sa code.
+Mali ang pagkakasulat ng code ng username na iyon: suriin ito kasama ang taong iyon.
+Hindi wastong tekstong z-base-32
+Masyadong malaki ang record
+Maikli ang tugon
+Hindi wastong lagda
+Nasa hinaharap ang petsa ng record: hindi ito mapagkakatiwalaan
+Mali ang pagkakabuo ng packet: {0}
+Hindi wastong tugon ng relay: {0}
+Napakaraming file na magkakapareho ang pangalan
+Naputol ang koneksyon
+Masyadong malaki ang body
+Hindi si {0} ang sumasagot sa network: hindi tugma ang certificate nito. Walang ipinadala.
+May gumagamit na ng port 53317 (bukas ba ang LocalSend app sa device na ito?).
+Walang awtomatikong pagtuklas sa network: {0}
+Nidus · mga paparating na file
+Hindi na nakabinbin ang kahilingang iyon.
+Mga file mula sa {0}: {1}, sa {2}
+Hindi wastong session ng pagpapadala.
+Hindi pinapayagan
+Hindi nakita
+Walang file
+lokal na network
+Tinanggihan
+Nakansela
+Hindi nakontak si {0}: {1}
+Sumagot si {0} ng error {1}.
+Sumagot ang kabilang device ng {0}.
+Higit sa sinabi ang natanggap
+Napakaraming sunod-sunod na kahilingan
+Abala sa ibang pagpapadala
+Gusto kang padalhan ni {0} ng {1} file sa internet.
+Gusto kang padalhan ni {0} ng {1} file.
+Gusto kang padalhan ni {0} ng isang file sa internet.
+Gusto kang padalhan ni {0} ng isang file.
+Humihingi ng PIN si {0}: ipa-off ito sa LocalSend niya.
+Tinanggihan ni {0} ang ipinadala.
+Abala si {0} sa ibang pagpapadala.
+Napakaraming kahilingang natatanggap ni {0}.
+Sarado ang channel.
+Naputol ang koneksyon.
+Hindi wastong pagbati.
+Hindi nagsasalita bilang Nidus ang kabilang device.
+Walang ganoong feature ang Nidus na iyon.
+Isinara ng kabilang device ang koneksyon.
+Masyadong malaki ang mensahe.
+Hindi contact mo ang sumasagot: hindi tugma ang pagkakakilanlan nito. Walang ipinadala.
+Hindi wastong lagda.
+Walang Nidus na may chat ang device na iyon: ipa-update ito.
+Abala ang Nidus na iyon. Subukan maya-maya.
+Hindi wastong frame.
+Napakaraming sabay-sabay na pagbati.
+Hindi pinapayagan ng device na iyon ang pagpasok.
+Maling susi.
+Hindi tinanggap ng kabilang device ang koneksyon.
+Walang Bluetooth na magagamit ng Nidus ang device na ito.
+Hindi tumutugon ang Bluetooth (naka-on ba ito?): {0}
+Gumagamit ng Wayland ang session na ito, na ayaw ipakita ang screen sa ibang app. Mag-log out at, pagpasok ulit, piliin ang “Xorg” o “X11”.
+Walang bukas na screen ang device na ito.
+Hindi gumagana sa system na ito ang bahaging kumukuha ng screen (Pillow).
+Kulang ang bahaging kumukuha ng screen (Pillow). Isara ang Nidus at buksan ito gamit ang launcher nito: kusa itong mag-i-install.
+Kulang ang library na libXtst (package na libxtst6).
+Abala ang clipboard.
+Para magamit ang clipboard, i-install ang “xclip” sa PC na iyon.
+Hindi naka-on ang remote desktop ng PC na iyon.
+Hindi maibabahagi ng PC na iyon ang screen nito.
+May iba nang nakakonekta sa PC na iyon.
+Napakaraming pagsubok. Subukan pagkalipas ng {0} min.
+Walang screen sa device na ito.
+Hindi sumasagot ang clipboard.
+Maglagay ng kahit 10 karakter. Madaling tandaan at mahirap hulaan ang isang maikling pangungusap.
+Mabilis mahulaan ang susing iyan. Maghalo ng mas maraming letra o numero.
+Remote desktop
+Hindi na nakakonekta si {0} sa PC na ito.
+Wala na ang kahilingang iyon.
+May nakakonekta sa PC na ito. Putulin muna ang koneksyon bago baguhin ito.
+Para makapasok kahit walang tao, maglagay muna ng sariling susi.
+Wala sa chat mo ang taong iyon.
+Ilagay ang susing nakikita sa kabilang PC.
+Apat na ang bukas mong PC.
+Hindi na bukas ang koneksyong iyon.
+Tinitingnan na ang koneksyong iyon.
+Isang tao
+Kinokontrol ni {0} ang PC na ito. Puwede mo itong putulin sa Nidus.
+Tinitingnan ni {0} ang PC na ito. Puwede mo itong putulin sa Nidus.
+Gustong kontrolin ni {0} ang PC na ito. Buksan ang Nidus para magpasya.
+Gustong tingnan ni {0} ang PC na ito. Buksan ang Nidus para magpasya.
+Napakaraming pagsubok. Maghintay nang kaunti.
+Hindi tinanggap ang koneksyon.
+Nagbago ang mga pahintulot ng PC na iyon. Kumonekta ulit.
+Nakopya: puwede mo na itong i-paste rito.
+Ayaw ipakuha ng PC na iyon ang screen nito sa ngayon.
+hindi ang inaasahang opisyal na file ang na-download na {0} (hindi tugma ang checksum); hindi ito in-install
+walang na-verify na bersyon ng {0} para sa device na ito ({1} {2})
+Nagsasara ang Nidus.
+Live na kopya ng mga folder mo sa cloud
+Personal na folder
+Na-download ang {0}, pero hindi ito tumatakbo sa device na ito
+Disk {0}:
+Buong system
+Backup sa cloud
+Kailangan ng Nidus ang Python 3.10 o mas bago. I-download ito sa https://www.python.org/downloads/
+hindi pa
+ngayon-ngayon lang
+Buksan ang Nidus para protektahan ang mga folder mo
+Nag-a-upload… {0}%
+Protektado ang lahat
+May nakitang mga pagbabago
+Sinusuri ang kopya…
+May cloud na kailangang ikonekta ulit
+Walang internet: naka-pause ang pagkopya
+Puno ang cloud: naka-pause ang pagkopya
+Nadiskonekta ang disk
+May ilang file na kailangang asikasuhin
+May kailangan kang asikasuhin
+Inihahanda ang Nidus (ilang maliliit na dependency)…
+Gumagana ang Nidus, pero walang browser ang Windows na ito para ipakita ang window nito.
+I-install ang Edge, Chrome o Firefox at buksan ulit ang Nidus mula sa icon nito.
+Napapanahon, may isang file na nilaktawan
+Napapanahon, may {0} file na nilaktawan
+Buksan ang Nidus
+Magpadala ng mga file…
+I-sync ngayon
+Magsimula pagbukas ng PC
+Umalis sa Nidus
+Kusang nagsasara ang Nidus
+Patuloy itong sumusubok na bumukas. Nasa datos/errores.log ang dahilan.
+Hindi mabuksan ang Nidus
+Wala itong pahintulot na mag-save ng mga setting sa {0}. Ilipat ang folder nito sa ibang lugar (halimbawa, sa Documents mo) at buksan ito mula roon.
+Ginagamit ng ibang program ang port {0} ng PC na ito. Isara iyon at buksan ulit ang Nidus.
+Babala: hindi na-install ang mga ito; gagana ang Nidus nang walang icon sa system tray o walang live na kopya.
+Babala: hindi na-update ang mga ito; itutuloy ng Nidus ang mga dati.
+Gumagana ang Nidus nang walang icon sa system tray. Window: {0}
+Putulin si {0}
+Ituloy ang pagkopya
+I-pause ang pagkopya
+Ituloy
+30 minuto
+2 oras
+Hanggang bukas nang 8:00
+Hanggang ituloy ko
+Nasa PC na ito si {0}
+Bukas pa ang Nidus at hindi ito naisara. Isara ito mula sa icon nito (“Umalis sa Nidus”) at ulitin ang command. Walang binago.
+Nasa {1} ang Nidus {0}
+Kusang mabubura ang folder nito, na wala nang laman, pagsara ng window na ito.
+Aalisin ang Nidus sa {0}, kasama ang mga setting nito, mga nakakonektang cloud, mga contact at history ng chat.
+Mananatili: lahat ng na-upload mo na sa cloud, ang mga file mo at ang mga natanggap mo mula sa ibang device.
+Hindi kopya ng Nidus na handang i-install ang folder na ito.
+Pumili ng ibang folder para i-install ang Nidus.
+Mayroon nang {0} at hindi ito Nidus: hindi ito gagalawin.
+Patakbuhin ito gamit ang user mo, hindi bilang administrator (root).
+Walang binago.
+Hindi na kusang nagsisimula ang Nidus at wala na ito sa menu. Folder ito ng code, kaya mananatili: ikaw na ang magbura kung ayaw mo na nito ({0}).
+MAHALAGA: ang susi lang nito ang makakabukas sa naka-encrypt mong cloud. Naka-save ito sa {0}: itago ito sa ligtas na lugar.
+Hindi naalis ang mga ito; burahin nang mano-mano:
+Ayos: wala na ang Nidus sa PC na ito.
+Hihingin ng Linux ang password mo para alisin ang setting ng mga binabantayang folder.
+Babala: na-install ang Nidus, pero walang shortcut ({0}).
+Aalisin ang Nidus?
+Nag-install ang Nidus ng Python {0} sa PC na ito. Aalisin din ba ito? (Hindi, kung ginagamit ito ng ibang program)
+may mga file na hindi sa Nidus
+wala itong laman, pero bukas ito sa ibang program

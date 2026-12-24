@@ -336,7 +336,7 @@ class LocalSend:
             if textos:
                 for a in textos:
                     self.recibidos.appendleft({"de": de, "contacto": bool(contacto), "texto": a, "hora": time.time()})
-                sistema.notificar(f"Mensaje de {de}", textos[0][:200])
+                sistema.notificar(f"Mensaje de {de}", textos[0][:200], ajeno=True)
                 return 204, None
             if any(s["contacto"] or not contacto for s in self.sesiones.values()):     # a un contacto no lo hace esperar un desconocido
                 return 409, {"message": "Ocupado con otro envío"}
@@ -347,8 +347,8 @@ class LocalSend:
             self.sesiones[sid] = ses
         if internet or not self.cfg.get("auto"):
             n = len(ses["archivos"])
-            sistema.notificar("Nidus · archivos entrantes", f"{de} quiere enviarte {n} archivo{'s' if n > 1 else ''}"
-                              f"{' por internet' if internet else ''}. Ábrelo en Nidus para aceptar.")
+            sistema.notificar("Nidus · archivos entrantes", (f"{de} quiere enviarte {n} archivos por internet." if internet else f"{de} quiere enviarte {n} archivos.") if n > 1 else
+                              f"{de} quiere enviarte un archivo por internet." if internet else f"{de} quiere enviarte un archivo.")
             hasta = time.time() + ESPERA_RESPUESTA
             while not ses["evento"].wait(0.5) and time.time() < hasta and sigue():
                 pass
@@ -392,7 +392,7 @@ class LocalSend:
                                    "hora": time.time()})
         if all(x["hecho"] for x in ses["archivos"].values()):
             ses["estado"] = "terminado"
-            sistema.notificar("Nidus · recibido", f"{len(ses['archivos'])} archivo(s) de {ses['de']} en {base}")
+            sistema.notificar("Nidus · recibido", f"Archivos de {ses['de']}: {len(ses['archivos'])}, en {base}")
         return 200
 
     def cancelar_recepcion(self, sid):
@@ -435,10 +435,10 @@ class LocalSend:
             raise ValueError(f"No se pudo contactar con {d['alias']}: {e}") from None
         if estado == 204:
             return {"terminado": True, "ids": []}
-        errores = {401: "pide un PIN (desactívalo en su LocalSend)", 403: "ha rechazado el envío",
-                   409: "está ocupado con otro envío", 429: "está recibiendo demasiadas peticiones"}
         if estado != 200:
-            raise ValueError(f"{d['alias']} {errores.get(estado, f'respondió con error {estado}')}.")
+            q = d["alias"]
+            raise ValueError({401: f"{q} pide un PIN: que lo desactive en su LocalSend.", 403: f"{q} ha rechazado el envío.",
+                              409: f"{q} está ocupado con otro envío.", 429: f"{q} está recibiendo demasiadas peticiones."}.get(estado, f"{q} respondió con error {estado}."))
         r = json.loads(cuerpo)
         self.envios = {k: v for k, v in self.envios.items() if time.time() - v["inicio"] < 86400}
         self.envios[r["sessionId"]] = {"disp": d, "tokens": r.get("files", {}), "inicio": time.time()}

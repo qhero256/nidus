@@ -1,0 +1,44 @@
+# Firma la app de iPhone y la sube a App Store Connect (TestFlight), sin tener un Mac. Solo se lanza a mano, desde «main», y solo sirve a quien tenga
+# su propia cuenta de Apple: la clave va en los secretos del entorno «tienda» de GitHub, nunca en el código.
+name: iPhone a la tienda
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-tienda
+
+jobs:
+  subir:
+    name: Firmar y subir
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    environment: tienda
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compilar, firmar y subir
+        working-directory: ios
+        env:
+          CLAVE: ${{ secrets.APPLE_CLAVE }}
+          CLAVE_ID: ${{ secrets.APPLE_CLAVE_ID }}
+          EMISOR: ${{ secrets.APPLE_EMISOR }}
+          EQUIPO: ${{ secrets.APPLE_EQUIPO }}
+        run: |
+          set -euo pipefail
+          for x in CLAVE CLAVE_ID EMISOR EQUIPO; do [ -n "${!x}" ] || { echo "::error::Falta el secreto APPLE_$x en el entorno «tienda»"; exit 1; }; done
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/clave.p8"' EXIT
+          printf '%s\n' "$CLAVE" > "$RUNNER_TEMP/clave.p8"
+          quien=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/clave.p8" -authenticationKeyID "$CLAVE_ID" -authenticationKeyIssuerID "$EMISOR")
+          codigos=$(python3 -c "import json; d=json.load(open('../herramientas/admob.json'))['iphone']; print(*(f'ADMOB_{k.upper()}={d[k]}' for k in ('app','banner','completo') if d[k]))")
+          xcodebuild -project Nidus.xcodeproj -scheme Nidus -configuration Release -destination generic/platform=iOS -onlyUsePackageVersionsFromResolvedFile \
+            -archivePath "$RUNNER_TEMP/Nidus.xcarchive" DEVELOPMENT_TEAM="$EQUIPO" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" $codigos "${quien[@]}" archive | grep -E "error:|\*\* "
+          plutil -create xml1 "$RUNNER_TEMP/opciones.plist"
+          for x in "method app-store-connect" "destination upload" "signingStyle automatic" "teamID $EQUIPO"; do plutil -insert ${x% *} -string "${x#* }" "$RUNNER_TEMP/opciones.plist"; done
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Nidus.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/opciones.plist" -exportPath "$RUNNER_TEMP/salida" "${quien[@]}" | grep -E "error:|\*\* |[Uu]pload"

@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- La enseña rclone en el navegador al volver de Google, Microsoft…: es una plantilla suya (OK, Name, Description). Sale antes de guardar la sesión,
+     así que no dice «conectada»: eso lo dice la ventana de Nidus. Todo va dentro: nada de fuera, ni código. -->
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex">
+{{if .OK}}<title>Nidus · Permiso recibido</title>{{else}}<title>Nidus · No se ha conectado</title>{{end}}
+<style>
+:root { --fondo: #f3f5f7; --panel: #fff; --texto: #15202b; --suave: #5d6b78; --borde: #e2e7ec; --bien: #0e9f6e; --bien-suave: #e3f6ee; --mal: #c01f3b; --mal-suave: #fde8ec; }
+@media (prefers-color-scheme: dark) { :root { --fondo: #0e1317; --panel: #161d23; --texto: #e7edf2; --suave: #93a1ad; --borde: #253039; --bien: #24c48b; --bien-suave: #0f2c22; --mal: #ff5a74; --mal-suave: #3a1620; } }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: grid; place-items: center; padding: 24px; color: var(--texto); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(900px 480px at 50% -10%, var(--tono-suave), transparent 70%), var(--fondo); }
+.bien { --tono: var(--bien); --tono-suave: var(--bien-suave); }
+.mal { --tono: var(--mal); --tono-suave: var(--mal-suave); }
+main { width: 100%; max-width: 460px; padding: 36px 32px 28px; text-align: center; background: var(--panel); border: 1px solid var(--borde); border-radius: 24px;
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / .35); animation: entra .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+.marca { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; margin-bottom: 26px; }
+.marca svg { width: 28px; height: 28px; }
+.senal { width: 104px; height: 104px; margin: 0 auto 22px; display: block; }
+.senal circle { fill: var(--tono-suave); }
+.senal .aro { fill: none; stroke: var(--tono); stroke-width: 3.5; stroke-dasharray: 302; animation: traza .7s .1s ease-out both; }
+.senal path { fill: none; stroke: var(--tono); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; animation: traza .4s .55s ease-out both; }
+h1 { font-size: 25px; line-height: 1.25; margin-bottom: 10px; text-wrap: balance; }
+p { color: var(--suave); text-wrap: pretty; }
+ol { list-style: none; padding: 0; margin: 22px 0 4px; text-align: left; counter-reset: paso; display: grid; gap: 10px; }
+li { counter-increment: paso; display: flex; gap: 12px; align-items: center; padding: 11px 14px; border: 1px solid var(--borde); border-radius: 14px; }
+li::before { content: counter(paso); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--tono-suave); color: var(--tono); }
+details { margin-top: 18px; text-align: left; font-size: 13px; color: var(--suave); }
+summary { cursor: pointer; }
+code { display: block; margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--fondo); overflow-wrap: anywhere; font-size: 12px; }
+.pie { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--borde); font-size: 14px; }
+@keyframes entra { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes traza { from { stroke-dashoffset: 302; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body class="{{if .OK}}bien{{else}}mal{{end}}">
+<main>
+  <div class="marca"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0e9f6e"/><path d="M19.5 45h26a10 10 0 0 0 1.6-19.9A14.5 14.5 0 0 0 19.4 22 11.6 11.6 0 0 0 19.5 45z" fill="#fff"/><path d="M24.5 33.6l5.7 5.6L41 28" fill="none" stroke="#0c8a6c" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nidus</div>
+  <svg class="senal" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="48"/><circle class="aro" cx="52" cy="52" r="48"/>{{if .OK}}<path d="M32 54l14 14 27-30"/>{{else}}<path d="M37 37l30 30"/><path d="M67 37L37 67"/>{{end}}</svg>
+{{if .OK}}
+  <h1>¡Listo! Permiso recibido</h1>
+  <p>Vuelve a Nidus: en unos segundos verás ahí tu nube, preparada para usarla.</p>
+  <p class="pie">Ya puedes cerrar esta pestaña.</p>
+{{else}}
+  <h1>Tu nube no se ha conectado</h1>
+  <p>Lo normal es que no se diera el permiso o que se cancelara a medias. No ha cambiado nada: tus archivos siguen a salvo.</p>
+  <ol><li>Vuelve a la ventana de Nidus.</li><li>Pulsa «Intentar de nuevo».</li><li>Elige tu cuenta y pulsa «Permitir».</li></ol>
+  <details><summary>Detalle del error</summary><code>{{.Name}}: {{.Description}}</code></details>
+  <p class="pie">Ya puedes cerrar esta pestaña.</p>
+{{end}}
+</main>
+</body>
+</html>

@@ -34,6 +34,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import idiomas
 import sistema
 
 APP_DIR = Path(__file__).resolve().parent
@@ -47,7 +48,7 @@ URL = f"http://127.0.0.1:{PUERTO}/"
 COLORES = {"ok": (16, 163, 127), "activo": (37, 99, 235), "pausa": (120, 128, 140),
            "aviso": (234, 140, 22), "error": (225, 45, 70)}
 TONO = {"al_dia": "ok", "sin_trabajos": "pausa", "pausado": "pausa", "pendiente": "activo", "revisando": "activo",
-        "subiendo": "activo", "preparando": "activo", "problemas": "aviso", "sin_conexion": "aviso",
+        "subiendo": "activo", "preparando": "activo", "problemas": "aviso", "sin_conexion": "aviso", "llena": "aviso",
         "desconectado": "aviso", "error": "error", "reconectar": "error"}
 
 
@@ -60,7 +61,7 @@ def preparar():
             return
     elif all(importlib.util.find_spec(m) for m in ("PIL", "pystray", "watchdog")):
         return   # las trae el sistema
-    print("Preparando Nidus (unas dependencias pequeñas)…")
+    print(idiomas.t("Preparando Nidus (unas dependencias pequeñas)…"))
     nueva = LIB.with_name(LIB.name + ".nueva")   # aparte: si la descarga falla, lo que había sigue entero
     shutil.rmtree(nueva, ignore_errors=True)
     # versiones y sumas exactas, y solo paquetes ya hechos: nada de fuera ejecuta código al instalarse
@@ -74,8 +75,8 @@ def preparar():
             r = 1
     if r:
         shutil.rmtree(nueva, ignore_errors=True)
-        print("Aviso: no se pudieron instalar; Nidus funcionará sin icono en la bandeja o sin copia en vivo."
-              if not LIB.is_dir() else "Aviso: no se pudieron renovar; Nidus sigue con las que tenía.")
+        print(idiomas.t("Aviso: no se pudieron instalar; Nidus funcionará sin icono en la bandeja o sin copia en vivo."
+                        if not LIB.is_dir() else "Aviso: no se pudieron renovar; Nidus sigue con las que tenía."))
         return
     (nueva / marca.name).write_text(sello)
     destino = LIB
@@ -298,10 +299,11 @@ def texto_estado(e):
         p = activos[0]["progreso"]
         return f"Subiendo… {int(100 * p['bytes'] / max(p['total'], 1))} %"
     omitidos = sum(g["n"] for g in e.get("omitidos", ()))
-    todo = "Todo protegido" if not omitidos else f"Al día, con {omitidos} archivo{'s' if omitidos > 1 else ''} omitido{'s' if omitidos > 1 else ''}"
+    todo = "Todo protegido" if not omitidos else "Al día, con un archivo omitido" if omitidos == 1 else f"Al día, con {omitidos} archivos omitidos"
     textos = {"al_dia": f"{todo} · {hace(max((t['ultimo_ok'] for t in e['trabajos']), default=0))}",
               "pendiente": "Cambios detectados", "revisando": "Comprobando la copia…", "subiendo": "Subiendo cambios…",
               "preparando": "Preparando…", "reconectar": "Hay que reconectar una nube", "sin_conexion": "Sin internet: copia en pausa",
+              "llena": "Nube llena: copia en pausa",
               "desconectado": "Disco desconectado", "problemas": "Algunos archivos necesitan atención", "error": "Necesita tu atención"}
     return textos.get(g, g)
 
@@ -336,7 +338,7 @@ def _icono_bandeja(motor, salida, app):
         import pystray
         from pystray import Menu, MenuItem as Item
     except Exception:
-        print(f"Nidus funcionando sin icono de bandeja. Ventana: {URL}")
+        print(idiomas.t(f"Nidus funcionando sin icono de bandeja. Ventana: {URL}"))
         motor.parar_ev.wait()
         return
 
@@ -354,22 +356,25 @@ def _icono_bandeja(motor, salida, app):
         ic.visible = False
         ic.stop()
 
+    def opcion(texto, *a, **k):      # se pregunta cada vez: el idioma puede cambiar con Nidus abierto
+        return Item(lambda _: idiomas.t(texto() if callable(texto) else texto), *a, **k)
+
     menu = Menu(
-        Item(lambda _: texto_estado(estado()), None, enabled=False),
-        Item(lambda _: f"Cortar a {app.escritorio.sesion.nombre}" if app.escritorio.sesion else "", lambda *_: app.escritorio.cortar(),
+        opcion(lambda: texto_estado(estado()), None, enabled=False),
+        opcion(lambda: f"Cortar a {app.escritorio.sesion.nombre}" if app.escritorio.sesion else "", lambda *_: app.escritorio.cortar(),
              visible=lambda _: bool(app.escritorio.sesion)),
         Menu.SEPARATOR,
-        Item("Abrir Nidus", lambda *_: abrir_ventana(), default=True),
-        Item("Enviar archivos…", lambda *_: abrir_ventana("enviar")),
-        Item("Sincronizar ahora", lambda *_: motor.revisar_ya(), enabled=lambda _: bool(motor.trabajos)),
-        Item(lambda _: "Reanudar copia" if motor.pausado() else "Pausar copia", Menu(
-            Item("Reanudar", pausar(0), visible=lambda _: motor.pausado()),
-            Item("30 minutos", pausar(30)), Item("2 horas", pausar(120)), Item("Hasta mañana a las 8:00", pausar(hasta_manana)),
-            Item("Hasta que la reanude", pausar(-1)))),
+        opcion("Abrir Nidus", lambda *_: abrir_ventana(), default=True),
+        opcion("Enviar archivos…", lambda *_: abrir_ventana("enviar")),
+        opcion("Sincronizar ahora", lambda *_: motor.revisar_ya(), enabled=lambda _: bool(motor.trabajos)),
+        opcion(lambda: "Reanudar copia" if motor.pausado() else "Pausar copia", Menu(
+            opcion("Reanudar", pausar(0), visible=lambda _: motor.pausado()),
+            opcion("30 minutos", pausar(30)), opcion("2 horas", pausar(120)), opcion("Hasta mañana a las 8:00", pausar(hasta_manana)),
+            opcion("Hasta que la reanude", pausar(-1)))),
         Menu.SEPARATOR,
-        Item("Iniciar al encender el PC", lambda *_: sistema.fijar_autoarranque(not sistema.autoarranque_activo()),
+        opcion("Iniciar al encender el PC", lambda *_: sistema.fijar_autoarranque(not sistema.autoarranque_activo()),
              checked=lambda _: sistema.autoarranque_activo()),
-        Item("Salir de Nidus", salir),
+        opcion("Salir de Nidus", salir),
     )
     ic = pystray.Icon("nidus", icono("pausa"), "Nidus", menu)
 
@@ -379,7 +384,7 @@ def _icono_bandeja(motor, salida, app):
             e = estado()
             tono = TONO.get(e["general"], "activo") if not e.get("pausa_hasta") else "pausa"
             dentro = app.escritorio.sesion
-            txt = f"{dentro.nombre} está en este PC" if dentro else texto_estado(e)
+            txt = idiomas.t(f"{dentro.nombre} está en este PC" if dentro else texto_estado(e))
             if (tono, txt) != ultimo:
                 ultimo = (tono, txt)
                 try:
@@ -450,7 +455,7 @@ def esperar(segundos, dormir):
 
 # ---------------------------------------------------------------- arranque
 def avisar(titulo, texto):
-    print(f"{titulo}. {texto}", file=sys.stderr)
+    print(f"{idiomas.t(titulo)}. {idiomas.t(texto)}", file=sys.stderr)
     sistema.notificar(titulo, texto)
 
 
@@ -469,6 +474,7 @@ def se_puede_escribir():
 
 def main():
     args = sys.argv[1:]
+    idiomas.poner(idiomas.elegido(APP_DIR))
     if {"--instalar", "--cerrar", "--desinstalar", "--uninstall"} & set(args):
         import instalar
         return instalar.main(args)

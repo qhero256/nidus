@@ -6,14 +6,14 @@ typealias DecisionRespuesta = @MainActor @Sendable (WKNavigationResponsePolicy) 
 typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
 
 /// La franja de los anuncios arriba y, debajo, la ventana del PC o una pantalla de la app.
-@MainActor final class Principal: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
+@MainActor final class Principal: UIViewController, WKNavigationDelegate, WKUIDelegate {
     private static let galleta = 3600.0                     // segundos que vive la llave en el navegador interno; se renueva a la mitad
     private let franja = UIView(), raiz = UIView()
     private var anuncios: Anuncios!
     private var web: WKWebView?, mirando: NSKeyValueObservation?, renovar: Timer?
     private var fallo = false, comprobando = false, delante = true
     private var cargada = "", caida = -100.0, dudosa = -100.0       // la dirección que se enseña; última vez que se cerró el navegador interno y que el PC pidió vincular
-    private var bajados = [ObjectIdentifier: URL](), repetida: URL?     // dónde se deja cada descarga; la que ya se pidió por segunda vez, o rechazó el PC
+    private var bajando = Set<URL>()                        // un toque de más no baja el archivo dos veces
     private var pendiente: URL?                             // enlace que llegó antes de estar lista
 
     // MARK: vida
@@ -68,12 +68,12 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
         guard isViewLoaded else { return pendiente = u }
         let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems ?? []
         guard u.scheme == "nidus", let d = q.first(where: { $0.name == "d" })?.value else { return web == nil && children.isEmpty ? empezar() : () }
-        let donde = Red.direccion(d), c = Red.limpio(q.first { $0.name == "c" }?.value ?? "", 20), aviso = "Comprueba que el código es el que se ve ahora en tu PC y pulsa «Vincular»."
+        let donde = Red.direccion(d), c = Red.limpio(q.first { $0.name == "c" }?.value ?? "", 20), aviso = t("Comprueba que el código es el que se ve ahora en tu PC y pulsa «Vincular».")
         guard Datos.vinculado else { return pantallaVincular(donde, c, aviso) }
         if web == nil, children.isEmpty { empezar() }
-        let a = UIAlertController(title: "¿Vincular con otro PC?", message: "Este móvil ya está vinculado con «\(Datos.pc)». Solo puede estarlo con uno.", preferredStyle: .alert)
-        a.addAction(UIAlertAction(title: "Dejarlo como está", style: .cancel))
-        a.addAction(UIAlertAction(title: "Cambiar", style: .default) { _ in self.pantallaVincular(donde, c, aviso) })
+        let a = UIAlertController(title: t("¿Vincular con otro PC?"), message: t("Este móvil ya está vinculado con «{0}». Solo puede estarlo con uno.", Datos.pc), preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: t("Dejarlo como está"), style: .cancel))
+        a.addAction(UIAlertAction(title: t("Cambiar"), style: .default) { _ in self.pantallaVincular(donde, c, aviso) })
         presentar(a)
     }
 
@@ -87,7 +87,7 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
 
     private func decir(_ s: String) {
         let a = UIAlertController(title: nil, message: s, preferredStyle: .alert)
-        a.addAction(UIAlertAction(title: "Vale", style: .default))
+        a.addAction(UIAlertAction(title: t("Vale"), style: .default))
         presentar(a)
     }
 
@@ -175,7 +175,10 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
 
     func webView(_ v: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping Decision) {
         guard let u = a.request.url else { return decisionHandler(.cancel) }
-        if delPc(u) { return decisionHandler(a.shouldPerformDownload ? .download : .allow) }
+        if delPc(u) {
+            decisionHandler(a.shouldPerformDownload ? .cancel : .allow)
+            return a.shouldPerformDownload ? bajar(u) : ()
+        }
         if u.scheme == "about" || u.scheme == "blob" { return decisionHandler(.allow) }
         decisionHandler(.cancel)
         if u.scheme == "nidus" {
@@ -195,7 +198,9 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
             decisionHandler(.cancel)
             return sinPc()
         }
-        decisionHandler(!r.canShowMIMEType || h?.value(forHTTPHeaderField: "Content-Disposition")?.hasPrefix("attachment") == true ? .download : .allow)
+        let archivo = !r.canShowMIMEType || h?.value(forHTTPHeaderField: "Content-Disposition")?.hasPrefix("attachment") == true
+        decisionHandler(archivo ? .cancel : .allow)
+        if archivo, let u = r.response.url, delPc(u) { bajar(u) }
     }
 
     /// Ninguna autoridad vale: solo la clave de tu PC.
@@ -227,21 +232,29 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
         quitarWeb()
         if ahora - antes > 10 { return delante ? abrir() : { fallo = true }() }
         fallo = true
-        poner(Pantalla(titulo: "La ventana se cierra sola", explicacion: "Al teléfono le falta memoria. Cierra otras apps y prueba otra vez.") { Boton("Probar otra vez", primario: true) { self.abrir() } })
+        poner(Pantalla(titulo: t("La ventana se cierra sola"), explicacion: t("Al teléfono le falta memoria. Cierra otras apps y prueba otra vez.")) { Boton(t("Probar otra vez"), primario: true) { self.abrir() } })
     }
 
     // MARK: descargas
-    func webView(_ v: WKWebView, navigationAction: WKNavigationAction, didBecome d: WKDownload) { d.delegate = self }
-    func webView(_ v: WKWebView, navigationResponse: WKNavigationResponse, didBecome d: WKDownload) { d.delegate = self }
-    func download(_ d: WKDownload, didReceive r: URLAuthenticationChallenge, completionHandler: @escaping DecisionClave) { clave(r, completionHandler) }
+    /// Las baja la app y no el navegador interno: a veces él ni llegaba a pedirlas, y no avisaba.
+    private func bajar(_ u: URL) {
+        guard !bajando.contains(u), let llave = try? Datos.llave() else { return }
+        bajando.insert(u)
+        Task {
+            defer { bajando.remove(u) }
+            do {
+                let (f, nombre) = try await Red.bajar(u, huella: Datos.huella, llave: llave)
+                presentar(UIActivityViewController(activityItems: [try guardar(f, nombre)], applicationActivities: nil))
+            } catch let e as Fallo { decir(e.mensaje) } catch let e as URLError {
+                decir(e.code == .cannotWriteToFile || e.code == .cannotCreateFile ? t("No se pudo guardar el archivo. Mira si queda espacio en este aparato.") : t("Se cortó la descarga. Deja la app abierta hasta que termine y prueba otra vez."))
+            } catch { decir(t("No se pudo guardar el archivo. Mira si queda espacio en este aparato.")) }
+        }
+    }
 
     /// En «Archivos → En mi iPhone → Nidus», sin pisar nada.
-    func download(_ d: WKDownload, decideDestinationUsing r: URLResponse, suggestedFilename s: String, completionHandler: @escaping @MainActor @Sendable (URL?) -> Void) {
-        guard (r as? HTTPURLResponse)?.statusCode == 200, let c = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
-            repetida = d.originalRequest?.url
-            completionHandler(nil)
-            return decir("Tu PC ya no tiene ese archivo preparado. Pídelo otra vez.")
-        }
+    private func guardar(_ f: URL, _ s: String) throws -> URL {
+        defer { try? FileManager.default.removeItem(at: f) }
+        let c = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
         var n = Red.limpio(s.replacingOccurrences(of: "[/:\\\\]", with: "_", options: .regularExpression), 150)
         while n.hasPrefix(".") { n.removeFirst() }
         let base = (n as NSString).deletingPathExtension, ext = (n as NSString).pathExtension
@@ -250,29 +263,8 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
             i += 1
             u = c.appendingPathComponent("\(base.isEmpty ? "archivo" : base) (\(i))" + (ext.isEmpty ? "" : ".\(ext)"))
         }
-        bajados[ObjectIdentifier(d)] = u
-        repetida = nil
-        completionHandler(u)
-    }
-
-    func downloadDidFinish(_ d: WKDownload) {
-        if let u = bajados.removeValue(forKey: ObjectIdentifier(d)) { presentar(UIActivityViewController(activityItems: [u], applicationActivities: nil)) }
-    }
-
-    func download(_ d: WKDownload, didFailWithError e: Error, resumeData: Data?) {
-        guard let u = bajados.removeValue(forKey: ObjectIdentifier(d)) else {
-            // no llegó a empezar (p. ej. la conexión que iba a usar acababa de cerrarse): se pide otra vez, una sola
-            guard let p = d.originalRequest, repetida != p.url else {
-                repetida = nil
-                return decir("No se pudo empezar la descarga. Prueba otra vez.")       // si ya se ha dicho por qué, no sale otro aviso
-            }
-            repetida = p.url
-            return DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
-                self?.web?.startDownload(using: p) { $0.delegate = self }
-            }
-        }
-        try? FileManager.default.removeItem(at: u)
-        decir("Se cortó la descarga de «\(u.lastPathComponent)». Deja la app abierta hasta que termine y prueba otra vez.")
+        try FileManager.default.moveItem(at: f, to: u)
+        return u
     }
 
     // MARK: cuando el PC no está
@@ -297,7 +289,7 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
         Datos.olvidar()
         quitarWeb()
         WKWebsiteDataStore.default().removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) { }
-        pantallaVincular(Datos.direccion, "", "Este móvil ya no está vinculado con «\(pc)».")
+        pantallaVincular(Datos.direccion, "", t("Este móvil ya no está vinculado con «{0}».", pc))
     }
 
     private func sinPc() {
@@ -310,9 +302,9 @@ typealias DecisionClave = @MainActor @Sendable (URLSession.AuthChallengeDisposit
     private func sinLlave() {
         fallo = true
         quitarWeb()
-        poner(Pantalla(titulo: "El iPhone no abre la llave", explicacion: "La llave con la que este móvil entra en «\(Datos.pc)» está guardada, pero el iPhone no la abre ahora. Desbloquéalo y prueba otra vez.") {
-            Boton("Probar otra vez", primario: true) { self.abrir() }
-            Boton("Vincular de nuevo") { self.pantallaVincular(Datos.direccion) }
+        poner(Pantalla(titulo: t("El iPhone no abre la llave"), explicacion: t("La llave con la que este móvil entra en «{0}» está guardada, pero el iPhone no la abre ahora. Desbloquéalo y prueba otra vez.", Datos.pc)) {
+            Boton(t("Probar otra vez"), primario: true) { self.abrir() }
+            Boton(t("Vincular de nuevo")) { self.pantallaVincular(Datos.direccion) }
         })
     }
 

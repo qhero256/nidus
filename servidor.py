@@ -17,6 +17,7 @@ import canal
 import chat
 import directorio
 import escritorio
+import idiomas
 import sistema
 from localsend import leer_cuerpo, vaciar
 from motor import RcError, clasificar
@@ -138,6 +139,9 @@ class App:
             self.motor.fijar_excluir(b["excluir"])
         if "revision_horas" in b:
             c["revision_horas"] = max(1, min(168, int(b["revision_horas"])))
+        if b.get("idioma") in ("auto", *idiomas.IDIOMAS):
+            c["idioma"] = b["idioma"]
+            idiomas.poner(c["idioma"])
         self.motor.guardar()
 
 
@@ -166,7 +170,7 @@ RUTAS = {
     ("GET", "nubes"): lambda a, q, b: {"nubes": a.motor.nubes()},
     ("GET", "tipos"): lambda a, q, b: {"tipos": a.motor.tipos()},
     ("GET", "nube/ls"): lambda a, q, b: {"items": a.motor.listar_nube(g(q, "nube"), g(q, "ruta"))},
-    ("GET", "ajustes"): lambda a, q, b: {k: a.motor.cfg[k] for k in ("equipo", "excluir", "revision_horas", "velocidad")},
+    ("GET", "ajustes"): lambda a, q, b: {k: a.motor.cfg[k] for k in ("equipo", "excluir", "revision_horas", "velocidad", "idioma")} | {"idiomas": idiomas.IDIOMAS},
     ("POST", "seleccion/plan"): lambda a, q, b: {"grupos": a.motor.planificar_seleccion(b["items"], b.get("nube"), bool(b.get("aparte")))},
     ("POST", "analizar"): lambda a, q, b: {"id": a.motor.analizar(b["origen"], b.get("solo") or [], b["nube"], b["espejo"])},
     ("POST", "analizar/cancelar"): lambda a, q, b: a.motor.cancelar_analisis(b["id"]),
@@ -174,6 +178,7 @@ RUTAS = {
                                                                      b.get("historial", ""), b.get("solo") or []),
     ("POST", "trabajo/quitar"): lambda a, q, b: a.motor.quitar_trabajo(b["id"]),
     ("POST", "trabajo/revisar"): lambda a, q, b: a.motor.revisar_ya(b.get("id")),
+    ("POST", "trabajo/seguir"): lambda a, q, b: a.motor.seguir_ya(b.get("id")),
     ("POST", "trabajo/montar"): lambda a, q, b: a.motor.montar(b["id"]),
     ("GET", "omitidos"): lambda a, q, b: {"lista": a.motor.omitidos()},
     ("POST", "problema/reintentar"): lambda a, q, b: a.motor.reintentar(b.get("ruta"), b.get("clase")),
@@ -193,6 +198,7 @@ RUTAS = {
     ("POST", "nube/cifrar"): lambda a, q, b: a.motor.cifrar(b["nombre"], b["base"], str(b.get("clave") or ""), str(b.get("sal") or "")),
     ("POST", "nube/ver-clave"): lambda a, q, b: {"clave": a.motor.clave_de(b["nombre"])},
     ("POST", "nube/combinar"): lambda a, q, b: a.motor.combinar(b["nombre"], b["partes"]),
+    ("POST", "nube/ampliar"): lambda a, q, b: a.motor.ampliar(b["nombre"], b["otra"]),
     ("POST", "nube/espacio"): lambda a, q, b: a.motor.medir_espacio(b["nombre"]),
     ("POST", "restaurar"): lambda a, q, b: {"id": a.motor.restaurar(b["nube"], b.get("ruta", ""), b["destino"])},
     ("GET", "nube/copias"): lambda a, q, b: {"copias": a.motor.copias(g(q, "nube"))},
@@ -285,7 +291,7 @@ class Panel(BaseHTTPRequestHandler):
                 or bool(ficha) and (self.command, self.path) in SIN_LLAVE)
 
     def _json(self, datos, codigo=200):
-        cuerpo = json.dumps(datos, ensure_ascii=False).encode("utf-8", "replace")     # un nombre raro no deja la ventana sin datos
+        cuerpo = json.dumps(idiomas.salida(datos), ensure_ascii=False).encode("utf-8", "replace")     # un nombre raro no deja la ventana sin datos
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(cuerpo)))
@@ -327,7 +333,7 @@ class Panel(BaseHTTPRequestHandler):
         f = (WEB / (u.path.lstrip("/") or "index.html")).resolve()
         if f.parent != WEB or not f.is_file():
             return self.send_error(404)
-        datos = f.read_bytes()
+        datos = idiomas.pagina(f.name) if f.suffix in (".html", ".js") else f.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", TIPOS.get(f.suffix, "application/octet-stream"))
         self.send_header("Content-Length", str(len(datos)))

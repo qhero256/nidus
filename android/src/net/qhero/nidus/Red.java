@@ -1,5 +1,7 @@
 package net.qhero.nidus;
 
+import static net.qhero.nidus.Textos.t;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -98,7 +100,7 @@ final class Red {
             @Override public void checkServerTrusted(X509Certificate[] c, String t) throws CertificateException {
                 String h = huella(c[0]), buena = huella != null ? huella : vista[0];
                 if (buena == null) vista[0] = h;
-                else if (!h.equals(buena)) throw new CertificateException("La clave de ese equipo no es la de tu PC.");
+                else if (!h.equals(buena)) throw new CertificateException(t("La clave de ese equipo no es la de tu PC."));
             }
         };
         HttpsURLConnection c = (HttpsURLConnection) new URL("https://" + direccion + ruta).openConnection();
@@ -120,7 +122,7 @@ final class Red {
 
     static HttpsURLConnection abrir(Datos d, String ruta) throws IOException {
         String token = d.token();
-        if (token.isEmpty() || d.huella().isEmpty()) throw new Fallo(401, "Este móvil no está vinculado.");
+        if (token.isEmpty() || d.huella().isEmpty()) throw new Fallo(401, t("Este móvil no está vinculado."));
         HttpsURLConnection c = abrir(d.direccion(), ruta, d.huella(), null);
         c.setRequestProperty("Cookie", "__Host-nidus=" + token);
         return c;
@@ -140,7 +142,7 @@ final class Red {
         } catch (JSONException e) {
             j = new JSONObject();
         }
-        if (codigo != 200) throw new Fallo(codigo, limpio(j.optString("error", "Tu PC no ha aceptado la petición (" + codigo + ")."), 300));
+        if (codigo != 200) throw new Fallo(codigo, limpio(j.optString("error", t("Tu PC no ha aceptado la petición ({0}).", codigo)), 300));
         return j;
     }
 
@@ -181,7 +183,7 @@ final class Red {
      */
     static void vincular(Datos d, String direccion, String codigo, String nombre) throws IOException {
         codigo = codigo.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
-        if (codigo.length() != 12) throw new Fallo(0, "El código tiene 12 letras y números. Lo ves en el PC, en «Tu móvil».");
+        if (codigo.length() != 12) throw new Fallo(0, t("El código tiene 12 letras y números. Lo ves en el PC, en «Tu móvil»."));
         String[] vista = new String[1];
         HttpsURLConnection c = abrir(direccion, "/vincular", null, vista);
         try {
@@ -199,16 +201,16 @@ final class Red {
             JSONObject r = leer(c);
             byte[] espero = sello(k, "pc", huella, reto).getBytes(StandardCharsets.US_ASCII);
             if (!MessageDigest.isEqual(espero, r.optString("prueba").getBytes(StandardCharsets.UTF_8)))
-                throw new Fallo(0, "Ese equipo no ha demostrado ser tu PC. No sigas en esta red.");
+                throw new Fallo(0, t("Ese equipo no ha demostrado ser tu PC. No sigas en esta red."));
             String token = "";
             List<String> galletas = c.getHeaderFields().get("Set-Cookie");
             for (String g : galletas == null ? Collections.<String>emptyList() : galletas)
                 if (g.startsWith("__Host-nidus=")) token = g.substring(13).replaceFirst(";.*$", "");
-            if (!token.matches("[A-Za-z0-9_-]{20,200}")) throw new Fallo(0, "Tu PC ha respondido algo que no entiendo. Actualiza Nidus en el PC.");
+            if (!token.matches("[A-Za-z0-9_-]{20,200}")) throw new Fallo(0, t("Tu PC ha respondido algo que no entiendo. Actualiza Nidus en el PC."));
             String pc = limpio(r.optString("pc"), 40);
             d.vincular(direccion, huella, pc.isEmpty() ? "tu PC" : pc, nombre, token);
         } catch (GeneralSecurityException | JSONException | RuntimeException e) {       // RuntimeException: el almacén de claves no contesta
-            throw new IOException("Este teléfono no puede guardar la llave de forma segura.", e);
+            throw new IOException(t("Este teléfono no puede guardar la llave de forma segura."), e);
         } finally {
             c.disconnect();
         }

@@ -1,0 +1,94 @@
+O Nidus não está mais vinculado ao seu PC
+Abra o app para vinculá-lo de novo.
+Você tem 1 mensagem não lida
+Você tem {0} mensagens não lidas
+Seu PC enviou algo para você
+Seu PC enviou {0} itens para você
+Alguém quer enviar arquivos para você
+{0} aparelhos querem enviar arquivos para você
+A cópia do seu PC precisa da sua atenção
+Mensagens e novidades do seu PC
+Primeiro vincule este celular ao seu PC.
+O Nidus não pode enviar isso.
+1 arquivo
+São os primeiros de {0}: compartilhe o resto depois.
+“{0}”
+É muito longo: só o começo é enviado ({0} caracteres de {1}). Para mandar tudo, compartilhe como arquivo.
+Enviar para “{0}”?
+Enviando para o seu PC…
+O outro app não deixou ler isso. Salve no celular e compartilhe de lá.
+seu PC
+Este celular não conseguiu abrir a chave guardada. Tente de novo ou reinicie o aparelho.
+Confira se o código é o que aparece agora no seu PC e toque em “Vincular”.
+Vincular a outro PC?
+Este celular já está vinculado a “{0}”. Só pode estar vinculado a um.
+Deixar como está
+Falta uma atualização
+O navegador interno deste celular é antigo demais para o Nidus. Atualize o “Android System WebView” (ou o Chrome) na Play Store e volte.
+Abrir a Play Store
+Pronto
+A janela fecha sozinha
+O celular está com pouca memória ou o navegador interno dele falha. Feche outros apps, atualize o “Android System WebView” (ou o Chrome) na Play Store e tente de novo.
+Tentar de novo
+Este celular não está mais vinculado a “{0}”.
+Não consigo chegar ao seu PC
+Veja se “{0}” está ligado, com o Nidus aberto, e se os dois estão no mesmo Wi-Fi (ou na sua VPN).
+Procurando na rede…
+Vincular a outro PC
+Não aparece nesta rede. Continuo procurando…
+O celular não abre a chave
+A chave com que este celular entra em “{0}” está guardada, mas o celular não a abre agora. Tente de novo ou reinicie o aparelho. Se continuar igual, vincule de novo.
+Vincular de novo
+No PC, abra o Nidus e entre em “Seu celular”. Clique em “Vincular um celular” e escreva aqui o que aparecer. Os dois precisam estar no mesmo Wi-Fi.
+Endereço do PC
+Meu Android
+Escreva o endereço que aparece no PC, por exemplo 192.168.1.20:8767.
+Vinculando…
+Não consigo chegar a esse PC. Confira o endereço, se o Nidus está aberto e se os dois estão no mesmo Wi-Fi. No Windows, veja também se o firewall deixa o Nidus passar.
+Voltar para “{0}”
+Faça isso no Wi-Fi da sua casa ou em um de confiança.
+Procurando seu PC neste Wi-Fi…
+Nenhum apareceu: escreva o endereço que aparece no PC.
+Procurar de novo
+A chave desse aparelho não é a do seu PC.
+Este celular não está vinculado.
+Seu PC não aceitou o pedido ({0}).
+O código tem 12 letras e números. Você o vê no PC, em “Seu celular”.
+Esse aparelho não provou ser o seu PC. Não continue nesta rede.
+Seu PC respondeu algo que não entendo. Atualize o Nidus no PC.
+Este celular não consegue guardar a chave com segurança.
+Enviando {0}
+Arquivos sendo enviados ou recebidos
+Não foi possível baixar
+“{0}”: {1}
+O texto
+Não foi possível enviar tudo para o seu PC
+Enviado para o seu PC
+{0} arquivos enviados para o seu PC
+O Android não deixa ler esse arquivo.
+A conexão com o seu PC caiu. Veja se ele está ligado e no mesmo Wi-Fi.
+Esse arquivo não está mais esperando. Peça de novo.
+O Android não deixa salvar em Downloads.
+O Android parou o download.
+Baixando {0}
+Salvo em Downloads/Nidus
+O outro app não deixa ler.
+O Android parou o envio.
+Não foi possível abrir. Tente de novo com internet.
+No seu país não é preciso escolher. Nas configurações do Android, em “Google → Anúncios”, você pode excluir seu ID de publicidade.
+No seu país não é preciso escolher. Este app não pede permissão para rastrear você: a Apple não dá ao Google seu identificador de publicidade.
+Este aparelho não consegue guardar a chave com segurança.
+Meu iPad
+Meu iPhone
+Nenhum apareceu: escreva o endereço que aparece no PC. Se o iPhone perguntar sobre a rede local, diga que sim (Ajustes → Privacidade e Segurança → Rede Local).
+OK
+O celular está com pouca memória. Feche outros apps e tente de novo.
+Não foi possível salvar o arquivo. Veja se há espaço neste aparelho.
+O download foi interrompido. Deixe o app aberto até terminar e tente de novo.
+O iPhone não abre a chave
+A chave com que este celular entra em “{0}” está guardada, mas o iPhone não a abre agora. Desbloqueie-o e tente de novo.
+Esse endereço não é válido.
+Enviar para o meu PC
+O Nidus procura seu PC neste Wi-Fi e fala só com ele.
+Para tirar uma foto e enviá-la ao seu PC, só quando você escolher.
+Para gravar um vídeo com som e enviá-lo ao seu PC, só quando você escolher.

@@ -7,6 +7,7 @@
     python3 tests/apps.py android app.apk FOTOS  instala la app en el emulador y la recorre; con «anuncios» detrás, comprueba también los de prueba de Google
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -17,6 +18,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "herramientas"))
+
+
+def suyo(texto):
+    """Un texto propio de la app, como sale en el emulador, que está en inglés. La ventana del PC, en español."""
+    import frases_apps
+    return re.escape(frases_apps.diccionario("en")[texto])
 
 
 # ---------- el PC
@@ -63,7 +71,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 
 def pc(corta=""):
     orden = ["-c", CORTA, str(RAIZ)] if corta else [str(RAIZ / "nidus.py"), "--segundo-plano"]
-    subprocess.Popen([sys.executable, "-B", *orden], cwd=RAIZ, start_new_session=True,
+    subprocess.Popen([sys.executable, "-B", *orden], cwd=RAIZ, start_new_session=True, env={**os.environ, "NIDUS_IDIOMA": "es"},
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     espera(lambda: api("estado"), 180)
     api("movil/activar", activar=True)
@@ -152,13 +160,13 @@ def android(apk, fotos, anuncios):
         adb("shell", "pm", "grant", "net.qhero.nidus", "android.permission.POST_NOTIFICATIONS")
     donde, clave = codigo()
     adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", f"'nidus://vincular?d={donde}&c={clave}'", "net.qhero.nidus")
-    if t.busca("Vincular|Falta una actualización")[0] != "Vincular":      # el WebView de fábrica de ese Android es demasiado viejo
+    if t.busca(suyo("Vincular") + "|" + suyo("Falta una actualización"))[0] != suyo("Vincular"):      # el WebView de fábrica de ese Android es demasiado viejo
         t.foto("falta-actualizar")
-        bien(sdk < 33 and t.busca("Abrir Play Store") and t.busca("Ya está"), "avisa de que hay que actualizar el navegador del teléfono, y no sigue")
+        bien(sdk < 33 and t.busca(suyo("Abrir Play Store")) and t.busca(suyo("Ya está")), "avisa de que hay que actualizar el navegador del teléfono, y no sigue")
         return
-    t.busca("Vincular")
+    t.busca(suyo("Vincular"))
     t.foto("vincular")
-    t.toca("Vincular")
+    t.toca(suyo("Vincular"))
     t.busca("Actividad", 60)
     t.foto("inicio")
     moviles = api("estado")["movil"]["moviles"]
@@ -210,7 +218,7 @@ def android(apk, fotos, anuncios):
     t.busca("hola desde el PC.txt.*")
     t.foto("oferta")
     api("movil/quitar", id=api("estado")["movil"]["moviles"][-1]["id"])
-    t.busca("Vincular", 60)
+    t.busca(suyo("Vincular"), 60)
     t.foto("quitado-en-el-pc")
     bien(not re.search(r"FATAL EXCEPTION.*\n.*Process: net\.qhero\.nidus", adb("logcat", "-d", "-s", "AndroidRuntime")), "ningún cierre inesperado")
 

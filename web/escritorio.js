@@ -13,7 +13,7 @@ function pintarEscritorio() {
   const barra = $('#esc-barra');
   const enseña = !!e.sesion && !ES.v;     // con el visor abierto taparía su barra
   barra.hidden = !enseña; document.body.classList.toggle('con-visita', enseña);
-  if (enseña) pon(barra, `${ico('pc')}<span><b>${esc(e.sesion.nombre)}</b> está ${e.sesion.control ? 'manejando' : 'viendo'} ${ES_MOVIL ? 'tu' : 'este'} PC desde las ${reloj(e.sesion.desde)}</span><button class="boton chico" data-accion="esc-cortar">Cortar ahora</button>`);
+  if (enseña) pon(barra, `${ico('pc')}<span>${e.sesion.control ? `<b>${esc(e.sesion.nombre)}</b> está manejando el PC desde las ${reloj(e.sesion.desde)}` : `<b>${esc(e.sesion.nombre)}</b> está viendo el PC desde las ${reloj(e.sesion.desde)}`}</span><button class="boton chico" data-accion="esc-cortar">Cortar ahora</button>`);
   if (e.pendiente && e.pendiente.id !== ES.preguntado) { ES.preguntado = e.pendiente.id; preguntarEntrada(e.pendiente); }
   if (seccion() !== 'escritorio') return;
 
@@ -22,16 +22,16 @@ function pintarEscritorio() {
     <small>${e.impide ? esc(e.impide) : e.activo ? 'Tu PC. Pulsa para verlo y manejarlo' : 'Tu PC. Para entrar, enciende antes «Escritorio remoto» en él'}</small></div></div></div>`;
   pon($('#esc-entrar'), `${suyo}<div class="titulo-lista"><h3>Entrar en otro PC</h3><button class="boton chico" data-accion="esc-otro">+ Otro PC</button></div>
     <p class="suave">Tiene que tener Nidus abierto y el escritorio remoto encendido. Necesitas la clave que se ve allí.</p>
-    ${gente.length ? `<div class="lista">${gente.map(p => `<div class="item clic" data-accion="esc-conectar" data-c="${p.clave}">${cara(p)}<div class="nombre">${esc(p.nombre)}<small>${p.en_linea ? 'Conectado ' + (VIAS[p.via] || '') : 'Pulsa para buscarlo'}</small></div>${ico('pc')}</div>`).join('')}</div>`
+    ${gente.length ? `<div class="lista">${gente.map(p => `<div class="item clic" data-accion="esc-conectar" data-c="${p.clave}">${cara(p)}<div class="nombre">${esc(p.nombre)}<small>${p.en_linea ? VIAS[p.via] || 'Conectado' : 'Pulsa para buscarlo'}</small></div>${ico('pc')}</div>`).join('')}</div>`
       : `<div class="vacio">${ico('pc')}<p>Añade primero el otro PC: elígelo si está en tu red o con su usuario de Nidus.</p></div>`}`);
   pon($('#esc-dejar'), `<h3>Dejar entrar en este PC</h3>${e.impide ? `<p class="nota">${esc(e.impide)}</p>` : `
     ${x('activo', 'Escritorio remoto encendido', 'Apagado, nadie puede ni intentarlo.')}
-    ${!e.activo ? '' : `<div class="esc-clave">${e.fija ? `<small class="suave">Se entra con</small><b class="propia">tu clave propia</b>` : `<small class="suave">Clave para entrar (cambia tras cada visita)</small><b class="seleccionable">${esc(e.clave)}</b>`}
+    ${!e.activo ? '' : `<div class="esc-clave">${e.fija ? `<small class="suave">Clave para entrar</small><b class="propia">Tu clave propia</b>` : `<small class="suave">Clave para entrar (cambia tras cada visita)</small><b class="seleccionable">${esc(e.clave)}</b>`}
         <div class="fila-botones">${e.fija ? '<button class="boton chico" data-accion="esc-aleatoria">Usar una aleatoria</button><button class="boton chico" data-accion="esc-propia">Cambiarla</button>'
           : '<button class="boton chico" data-accion="esc-copiar">Copiar</button><button class="boton chico" data-accion="esc-otra">Otra</button><button class="boton chico" data-accion="esc-propia">Poner la mía</button>'}</div></div>
       ${x('control', 'Permitir ratón y teclado', 'Apagado, solo podrán mirar.')}
       ${e.fija ? x('sin_nadie', 'Entrar sin nadie delante', 'Para tus propios PC. Las personas de tu chat que sepan tu clave entran sin que nadie lo acepte.') : ''}`}`}`);
-  pon($('#esc-accesos'), e.accesos.length ? `<h3>Últimas conexiones a este PC</h3><div class="lista">${e.accesos.map(a => `<div class="item">${ico(a.control ? 'llave' : 'pc')}<div class="nombre">${esc(a.nombre)}<small>${dia(a.desde)}, de ${reloj(a.desde)} a ${reloj(a.hasta)} · ${a.control ? 'con ratón y teclado' : 'solo mirando'}</small></div></div>`).join('')}</div>` : '');
+  pon($('#esc-accesos'), e.accesos.length ? `<h3>Últimas conexiones a este PC</h3><div class="lista">${e.accesos.map(a => `<div class="item">${ico(a.control ? 'llave' : 'pc')}<div class="nombre">${esc(a.nombre)}<small>${dia(a.desde)} · ${reloj(a.desde)} – ${reloj(a.hasta)} · ${a.control ? 'con ratón y teclado' : 'solo mirando'}</small></div></div>`).join('')}</div>` : '');
   $('#esc-accesos').hidden = !e.accesos.length;
 }
 
@@ -39,7 +39,7 @@ function entrarEn(clave) { const p = E.chat.personas.find(x => x.clave === clave
 
 function preguntarEntrada(p) {
   let dicho = false;
-  const m = modal(`<h2>${esc(p.nombre)} quiere ${p.control ? 'manejar' : 'ver'} este PC</h2>
+  const m = modal(`<h2>${p.control ? `${esc(p.nombre)} quiere manejar este PC` : `${esc(p.nombre)} quiere ver este PC`}</h2>
     <p>${p.control ? 'Podrá usar el ratón y el teclado, abrir tus archivos y ver todo lo que tengas en pantalla.' : 'Verá todo lo que tengas en pantalla.'} Podrás cortarlo cuando quieras.</p>
     ${p.conocido ? '' : '<p class="nota"><b>No está en tus contactos.</b> El nombre lo ha elegido esa persona. Si no esperabas esta conexión, o alguien te ha llamado para pedírtela, di que no: es la estafa más habitual.</p>'}
     <div class="pie"><button class="boton" data-m="no">No</button><button class="boton ${p.control ? '' : 'primario'}" data-m="ver">Solo mirar</button>${p.control ? '<button class="boton primario" data-m="control">Dejar que lo maneje</button>' : ''}</div>`);
@@ -71,7 +71,7 @@ function claveEscritorio() {
 
 function conectarEscritorio(p) {
   if (!p) return;
-  const m = modal(`<h2>Entrar en ${p.clave === 'pc' ? '' : 'el PC de '}${esc(p.nombre)}</h2><p class="suave">La clave se ve en su Nidus, en «Escritorio remoto». ${ES_MOVIL ? 'Tu PC la usa solo para demostrar que la sabes y no la guarda.' : 'No sale de este PC: solo se demuestra que la sabes.'}</p>
+  const m = modal(`<h2>${p.clave === 'pc' ? `Entrar en ${esc(p.nombre)}` : `Entrar en el PC de ${esc(p.nombre)}`}</h2><p class="suave">La clave se ve en su Nidus, en «Escritorio remoto». ${ES_MOVIL ? 'Tu PC la usa solo para demostrar que la sabes y no la guarda.' : 'No sale de este PC: solo se demuestra que la sabes.'}</p>
     <label class="campo">Clave<input id="esc-clave" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Por ejemplo: k7m-p92-xqa"></label>
     <label class="opcion-linea"><input type="checkbox" id="esc-mirar"> Solo mirar, sin tocar nada</label>
     <div class="pie"><button class="boton" data-m="no">Cancelar</button><button class="boton primario" data-m="si">Conectar</button></div>`);

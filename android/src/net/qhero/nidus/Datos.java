@@ -1,5 +1,7 @@
 package net.qhero.nidus;
 
+import static net.qhero.nidus.Textos.t;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
@@ -32,7 +34,7 @@ final class Datos {
 
     String direccion() { return p.getString("direccion", ""); }
     String huella() { return p.getString("huella", ""); }
-    String pc() { return p.getString("pc", "tu PC"); }
+    String pc() { return p.getString("pc", t("tu PC")); }
     String nombre() { return p.getString("nombre", (Build.MANUFACTURER + " " + Build.MODEL).trim()); }
     boolean vinculado() { return !p.getString("llave", "").isEmpty(); }
 
@@ -62,7 +64,7 @@ final class Datos {
         } catch (KeyPermanentlyInvalidatedException | AEADBadTagException e) {
             return "";
         } catch (GeneralSecurityException | RuntimeException | IOException e) {     // si el almacén no contesta, Android da hasta un NullPointerException
-            throw new Red.Fallo(LLAVE_CERRADA, "Este teléfono no ha podido abrir la llave guardada. Prueba otra vez o reinícialo.");
+            throw new Red.Fallo(LLAVE_CERRADA, t("Este teléfono no ha podido abrir la llave guardada. Prueba otra vez o reinícialo."));
         }
     }
 

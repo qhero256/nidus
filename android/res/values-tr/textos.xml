@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe herramientas/frases_apps.py: no se toca a mano. -->
+<resources>
+    <string name="enviar">PC’me gönder</string>
+    <string-array name="textos">
+        <item>Nidus artık PC’nize bağlı değil</item>
+        <item>Yeniden bağlamak için uygulamayı açın.</item>
+        <item>1 okunmamış mesajınız var</item>
+        <item>{0} okunmamış mesajınız var</item>
+        <item>PC’niz size bir şey gönderdi</item>
+        <item>PC’niz size {0} öğe gönderdi</item>
+        <item>Biri size dosya göndermek istiyor</item>
+        <item>{0} cihaz size dosya göndermek istiyor</item>
+        <item>PC’nizin yedeğine bakmanız gerekiyor</item>
+        <item>PC’nizden mesajlar ve haberler</item>
+        <item>Önce bu telefonu PC’nize bağlayın.</item>
+        <item>Nidus bunu gönderemez.</item>
+        <item>1 dosya</item>
+        <item>{0} dosya</item>
+        <item>Bunlar {0} dosyanın ilkleri: gerisini sonra paylaşın.</item>
+        <item>“{0}”</item>
+        <item>Çok uzun: yalnızca başı gönderilir ({1} karakterin {0} tanesi). Tamamını göndermek için dosya olarak paylaşın.</item>
+        <item>“{0}” adlı PC’ye gönderilsin mi?</item>
+        <item>Gönder</item>
+        <item>PC’nize gönderiliyor…</item>
+        <item>Diğer uygulama bunun okunmasına izin vermedi. Telefona kaydedin ve oradan paylaşın.</item>
+        <item>İptal</item>
+        <item>PC’niz</item>
+        <item>Bu telefon kayıtlı anahtarı açamadı. Yeniden deneyin veya telefonu yeniden başlatın.</item>
+        <item>Kodun şu anda PC’nizde görünen kod olduğunu kontrol edin ve “Bağla” düğmesine dokunun.</item>
+        <item>Başka bir PC’ye bağlansın mı?</item>
+        <item>Bu telefon zaten “{0}” adlı PC’ye bağlı. Yalnızca birine bağlı olabilir.</item>
+        <item>Değiştir</item>
+        <item>Olduğu gibi bırak</item>
+        <item>Bir güncelleme eksik</item>
+        <item>Bu telefonun dahili tarayıcısı Nidus için çok eski. Play Store’da “Android System WebView” (veya Chrome) uygulamasını güncelleyip geri dönün.</item>
+        <item>Play Store’u aç</item>
+        <item>Tamam</item>
+        <item>Pencere kendiliğinden kapanıyor</item>
+        <item>Telefonun belleği yetersiz veya dahili tarayıcısı hata veriyor. Diğer uygulamaları kapatın, Play Store’da “Android System WebView” (veya Chrome) uygulamasını güncelleyin ve yeniden deneyin.</item>
+        <item>Yeniden dene</item>
+        <item>Bu telefon artık “{0}” adlı PC’ye bağlı değil.</item>
+        <item>PC’nize ulaşamıyorum</item>
+        <item>“{0}” adlı PC’nin açık olduğunu, Nidus’un çalıştığını ve ikisinin aynı Wi-Fi ağında (veya VPN’inizde) olduğunu kontrol edin.</item>
+        <item>Ağda aranıyor…</item>
+        <item>Başka bir PC’ye bağla</item>
+        <item>Bu ağda görünmüyor. Aramaya devam ediyorum…</item>
+        <item>Telefon anahtarı açmıyor</item>
+        <item>Bu telefonun “{0}” adlı PC’ye girdiği anahtar kayıtlı, ancak telefon onu şu anda açmıyor. Yeniden deneyin veya telefonu yeniden başlatın. Değişmezse yeniden bağlayın.</item>
+        <item>Yeniden bağla</item>
+        <item>Bu telefonu bağlayın</item>
+        <item>PC’de Nidus’u açın ve “Telefonunuz” bölümüne girin. “Telefon bağla” düğmesine basın ve çıkanı buraya yazın. İkisi de aynı Wi-Fi ağında olmalı.</item>
+        <item>PC’nin adresi</item>
+        <item>Kod</item>
+        <item>Bu telefonun adı</item>
+        <item>Android telefonum</item>
+        <item>Bağla</item>
+        <item>PC’de görünen adresi yazın, örneğin 192.168.1.20:8767.</item>
+        <item>Bağlanıyor…</item>
+        <item>O PC’ye ulaşamıyorum. Adresi, Nidus’un açık olduğunu ve ikisinin aynı Wi-Fi ağında olduğunu kontrol edin. Windows’ta güvenlik duvarının Nidus’a izin verdiğine de bakın.</item>
+        <item>“{0}” adlı PC’ye dön</item>
+        <item>Hata bildir</item>
+        <item>Bunu evinizin Wi-Fi ağında veya güvendiğiniz bir ağda yapın.</item>
+        <item>PC’niz bu Wi-Fi ağında aranıyor…</item>
+        <item>Hiçbiri görünmüyor: PC’de görünen adresi yazın.</item>
+        <item>Yeniden ara</item>
+        <item>O cihazın anahtarı PC’nizinki değil.</item>
+        <item>Bu telefon bağlı değil.</item>
+        <item>PC’niz isteği kabul etmedi ({0}).</item>
+        <item>Kod 12 harf ve rakamdan oluşur. PC’de, “Telefonunuz” bölümünde görünür.</item>
+        <item>O cihaz PC’niz olduğunu kanıtlamadı. Bu ağda devam etmeyin.</item>
+        <item>PC’niz anlamadığım bir yanıt verdi. PC’deki Nidus’u güncelleyin.</item>
+        <item>Bu telefon anahtarı güvenli biçimde saklayamıyor.</item>
+        <item>Gönderiliyor: {0}</item>
+        <item>Gönderilen veya alınan dosyalar</item>
+        <item>Hazırlanıyor…</item>
+        <item>İndirilemedi</item>
+        <item>“{0}”: {1}</item>
+        <item>Metin</item>
+        <item>Her şey PC’nize gönderilemedi</item>
+        <item>PC’nize gönderildi</item>
+        <item>PC’nize {0} dosya gönderildi</item>
+        <item>Android bu dosyanın okunmasına izin vermiyor.</item>
+        <item>PC’nizle bağlantı kesildi. Açık ve aynı Wi-Fi ağında olduğunu kontrol edin.</item>
+        <item>Bu dosya artık beklemiyor. Yeniden isteyin.</item>
+        <item>Android, İndirilenler klasörüne kaydetmeye izin vermiyor.</item>
+        <item>Android indirmeyi durdurdu.</item>
+        <item>İndiriliyor: {0}</item>
+        <item>İndirilenler/Nidus klasörüne kaydedildi</item>
+        <item>Diğer uygulama okunmasına izin vermiyor.</item>
+        <item>Android gönderimi durdurdu.</item>
+        <item>Açılamadı. İnternet varken yeniden deneyin.</item>
+        <item>Ülkenizde seçim yapmanız gerekmiyor. Android ayarlarında, “Google → Reklamlar” bölümünden reklam kimliğinizi silebilirsiniz.</item>
+    </string-array>
+</resources>

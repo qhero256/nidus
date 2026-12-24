@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe herramientas/frases_apps.py: no se toca a mano. -->
+<resources>
+    <string name="enviar">Enviar para o meu PC</string>
+    <string-array name="textos">
+        <item>O Nidus não está mais vinculado ao seu PC</item>
+        <item>Abra o app para vinculá-lo de novo.</item>
+        <item>Você tem 1 mensagem não lida</item>
+        <item>Você tem {0} mensagens não lidas</item>
+        <item>Seu PC enviou algo para você</item>
+        <item>Seu PC enviou {0} itens para você</item>
+        <item>Alguém quer enviar arquivos para você</item>
+        <item>{0} aparelhos querem enviar arquivos para você</item>
+        <item>A cópia do seu PC precisa da sua atenção</item>
+        <item>Mensagens e novidades do seu PC</item>
+        <item>Primeiro vincule este celular ao seu PC.</item>
+        <item>O Nidus não pode enviar isso.</item>
+        <item>1 arquivo</item>
+        <item>{0} arquivos</item>
+        <item>São os primeiros de {0}: compartilhe o resto depois.</item>
+        <item>“{0}”</item>
+        <item>É muito longo: só o começo é enviado ({0} caracteres de {1}). Para mandar tudo, compartilhe como arquivo.</item>
+        <item>Enviar para “{0}”?</item>
+        <item>Enviar</item>
+        <item>Enviando para o seu PC…</item>
+        <item>O outro app não deixou ler isso. Salve no celular e compartilhe de lá.</item>
+        <item>Cancelar</item>
+        <item>seu PC</item>
+        <item>Este celular não conseguiu abrir a chave guardada. Tente de novo ou reinicie o aparelho.</item>
+        <item>Confira se o código é o que aparece agora no seu PC e toque em “Vincular”.</item>
+        <item>Vincular a outro PC?</item>
+        <item>Este celular já está vinculado a “{0}”. Só pode estar vinculado a um.</item>
+        <item>Mudar</item>
+        <item>Deixar como está</item>
+        <item>Falta uma atualização</item>
+        <item>O navegador interno deste celular é antigo demais para o Nidus. Atualize o “Android System WebView” (ou o Chrome) na Play Store e volte.</item>
+        <item>Abrir a Play Store</item>
+        <item>Pronto</item>
+        <item>A janela fecha sozinha</item>
+        <item>O celular está com pouca memória ou o navegador interno dele falha. Feche outros apps, atualize o “Android System WebView” (ou o Chrome) na Play Store e tente de novo.</item>
+        <item>Tentar de novo</item>
+        <item>Este celular não está mais vinculado a “{0}”.</item>
+        <item>Não consigo chegar ao seu PC</item>
+        <item>Veja se “{0}” está ligado, com o Nidus aberto, e se os dois estão no mesmo Wi-Fi (ou na sua VPN).</item>
+        <item>Procurando na rede…</item>
+        <item>Vincular a outro PC</item>
+        <item>Não aparece nesta rede. Continuo procurando…</item>
+        <item>O celular não abre a chave</item>
+        <item>A chave com que este celular entra em “{0}” está guardada, mas o celular não a abre agora. Tente de novo ou reinicie o aparelho. Se continuar igual, vincule de novo.</item>
+        <item>Vincular de novo</item>
+        <item>Vincular este celular</item>
+        <item>No PC, abra o Nidus e entre em “Seu celular”. Clique em “Vincular um celular” e escreva aqui o que aparecer. Os dois precisam estar no mesmo Wi-Fi.</item>
+        <item>Endereço do PC</item>
+        <item>Código</item>
+        <item>Nome deste celular</item>
+        <item>Meu Android</item>
+        <item>Vincular</item>
+        <item>Escreva o endereço que aparece no PC, por exemplo 192.168.1.20:8767.</item>
+        <item>Vinculando…</item>
+        <item>Não consigo chegar a esse PC. Confira o endereço, se o Nidus está aberto e se os dois estão no mesmo Wi-Fi. No Windows, veja também se o firewall deixa o Nidus passar.</item>
+        <item>Voltar para “{0}”</item>
+        <item>Relatar um erro</item>
+        <item>Faça isso no Wi-Fi da sua casa ou em um de confiança.</item>
+        <item>Procurando seu PC neste Wi-Fi…</item>
+        <item>Nenhum apareceu: escreva o endereço que aparece no PC.</item>
+        <item>Procurar de novo</item>
+        <item>A chave desse aparelho não é a do seu PC.</item>
+        <item>Este celular não está vinculado.</item>
+        <item>Seu PC não aceitou o pedido ({0}).</item>
+        <item>O código tem 12 letras e números. Você o vê no PC, em “Seu celular”.</item>
+        <item>Esse aparelho não provou ser o seu PC. Não continue nesta rede.</item>
+        <item>Seu PC respondeu algo que não entendo. Atualize o Nidus no PC.</item>
+        <item>Este celular não consegue guardar a chave com segurança.</item>
+        <item>Enviando {0}</item>
+        <item>Arquivos sendo enviados ou recebidos</item>
+        <item>Preparando…</item>
+        <item>Não foi possível baixar</item>
+        <item>“{0}”: {1}</item>
+        <item>O texto</item>
+        <item>Não foi possível enviar tudo para o seu PC</item>
+        <item>Enviado para o seu PC</item>
+        <item>{0} arquivos enviados para o seu PC</item>
+        <item>O Android não deixa ler esse arquivo.</item>
+        <item>A conexão com o seu PC caiu. Veja se ele está ligado e no mesmo Wi-Fi.</item>
+        <item>Esse arquivo não está mais esperando. Peça de novo.</item>
+        <item>O Android não deixa salvar em Downloads.</item>
+        <item>O Android parou o download.</item>
+        <item>Baixando {0}</item>
+        <item>Salvo em Downloads/Nidus</item>
+        <item>O outro app não deixa ler.</item>
+        <item>O Android parou o envio.</item>
+        <item>Não foi possível abrir. Tente de novo com internet.</item>
+        <item>No seu país não é preciso escolher. Nas configurações do Android, em “Google → Anúncios”, você pode excluir seu ID de publicidade.</item>
+    </string-array>
+</resources>

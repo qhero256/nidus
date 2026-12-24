@@ -18,7 +18,7 @@ sys.path.insert(0, str(RAIZ))
 import sistema  # noqa: E402
 
 DIST = RAIZ / "dist"
-COMUNES = ["nidus.py", "instalar.py", "motor.py", "localsend.py", "p2p.py", "directorio.py", "canal.py", "chat.py", "bluetooth.py",
+COMUNES = ["nidus.py", "instalar.py", "idiomas.py", "idiomas", "motor.py", "localsend.py", "p2p.py", "directorio.py", "canal.py", "chat.py", "bluetooth.py",
            "escritorio.py", "movil.py", "servidor.py", "sistema.py", "requirements.txt", "LICENSE", "web", "android/nidus.apk", "android/apk.json"]
 LEGALES = {"LICENCIA.txt": "web/legal.txt", "LICENCIAS-DE-TERCEROS.txt": "web/licencias.txt"}   # a la vista, junto al lanzador
 PROPIO_DEL_USO = {"datos", "lib", "bin"}

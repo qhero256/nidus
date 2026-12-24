@@ -1,0 +1,1343 @@
+File Anda, aman
+Beranda
+Kirim
+Kirim dan terima
+Obrolan
+Pulihkan
+Cloud
+Ponsel Anda
+Desktop
+Cloud
+Aktivitas
+Pengaturan
+Bantuan
+Dukung Qhero
+Laporkan kesalahan
+© 2026 <1>Qhero · qhero.net</1>
+Info hukum dan privasi
+Yang sedang Anda lindungi
+Simpan laporan PDF
+Laporan PDF
++ Lindungi disk, folder, atau file
+Hubungkan Google Drive, OneDrive, Dropbox, MEGA, FTP… dan lebih dari 70 layanan. Anda bisa menggabungkan beberapa untuk menjumlahkan ruangnya.
++ Hubungkan cloud
+Gabungkan cloud
+Cloud terenkripsi
+Bawa kembali file Anda: di PC ini atau di PC baru. Apa pun yang Anda lakukan di sini tidak menghapus cadangan Anda.
+Cloud Anda
+Ketuk file untuk mengunduhnya ke ponsel, atau unggah foto dan file dari sini. Apa pun yang Anda lakukan tidak menghapus cadangan Anda.
+Pulihkan cadangan lengkap
+Cocok untuk PC baru atau disk baru.
+Jelajahi cloud
+Cari file tertentu, pulihkan sesuatu yang Anda hapus, atau unggah file (juga ke server FTP).
+Ke ponsel atau PC di jaringan Anda (kompatibel dengan aplikasi LocalSend) atau ke PC mana pun di dunia yang memakai Nidus: terenkripsi ujung ke ujung dan langsung setiap kali memungkinkan.
+Kirim ke
+Cari perangkat
++ Kontak
+Seret file ke sini
+atau <1>pilih file</1> · <2>sebuah folder</2>
+Pilih foto atau file
+Tulis pesan…
+Diterima
+Diterima di PC
+Pengaturan obrolan
+Obrolan baru
+Kirim file
+Emoji
+Pesan
+Lihat dan kendalikan PC lain dengan Nidus, atau biarkan orang lain membantu Anda di PC ini.
+Lihat dan kendalikan PC lain dengan Nidus.
+Terenkripsi ujung ke ujung dan langsung setiap kali memungkinkan.
+Pakai Nidus dari Android atau iPhone Anda: obrolan, file, cloud, dan PC ini, di wifi Anda dan tanpa melewati server mana pun.
+Pemulihan, unduhan, dan unggahan yang sedang berjalan.
+Nidus bekerja sendiri. Di sini Anda bisa menyesuaikannya jika mau.
+Kecepatan unggah
+Makin lambat, makin tidak terasa di internet Anda. Pemulihan selalu berjalan dengan kecepatan penuh.
+Jangan dicadangkan
+Satu per baris. Berlaku di folder mana pun. Contoh: <code>node_modules</code>, <code>*.tmp</code>, <code>Videos/Borradores</code> (hanya folder itu di dalam Videos). Kunci Nidus dan cloud Anda (<code>rclone.conf</code>) tidak pernah diunggah.
+Yang tidak dicadangkan, satu per baris
+Simpan
+Hal-hal penting, tanpa istilah teknis.
+Bagaimana cara kerja pencadangannya?
+Nidus menyimpan di cloud sebuah <b>salinan persis</b> (cermin) dari yang Anda pilih: disk atau partisi penuh, folder, atau file satuan (bisa beberapa sekaligus). Setiap kali Anda membuat, mengubah, atau menghapus sesuatu, Nidus mengunggahnya dalam hitungan detik. Yang Anda hapus dan versi lama dari yang Anda ubah tidak hilang: semuanya masuk ke folder <b>terhapus dan versi</b>, dengan tanggal pada namanya. Jika Anda menghapus folder itu di cloud, Nidus membuatnya lagi.
+Saya sudah pernah mengunggah file. Apakah akan terulang?
+Tidak. Sebelum mulai, Nidus menghitung berapa banyak yang ada di PC Anda, berapa yang sudah ada di cloud, dan berapa yang kurang, lalu memberi tahu apakah muat. Setelah itu Nidus membandingkan file satu per satu dan hanya mengunggah yang kurang atau berubah.
+Apa yang terjadi jika suatu file tidak bisa dicadangkan?
+Pencadangan berlanjut dengan yang lain. Jika bisa diperbaiki, Nidus mencobanya lagi sendiri atau memberi tahu di Beranda apa yang harus dilakukan. Jika tidak ada cara (disk tidak bisa membukanya, cloud tidak menerima nama atau ukurannya…), file itu masuk ke <b>Dilewati</b>, dengan alasannya dan keterangan apakah sudah ada salinannya di cloud. Nidus tidak bertanya lagi dan, jika suatu hari bisa, menyalinnya sendiri. Jika disk tidak bisa membacanya secara utuh (sektor rusak), Nidus menyelamatkan <b>bagian yang terbaca</b>: dibaca sekali saja dan bagian yang tidak terbaca diisi dengan nol. Jika pengguna Anda tidak punya izin, Anda bisa <b>menyalinnya sebagai administrator</b>. <b>Tautan simbolis</b> tidak disalin dan tidak muncul di daftar: lindungi juga folder atau file yang ditujunya.
+Apakah terasa di PC atau internet saya?
+Seharusnya tidak. Nidus bekerja dengan prioritas disk dan prosesor paling rendah, hanya mengunggah yang berubah, dan membatasi kecepatannya (bisa Anda atur). Jika Anda butuh seluruh koneksi, jeda pencadangan dari ikon di dekat jam.
+Disk saya punya sektor rusak
+Nidus membaca setiap file sekali saja dan tidak memaksa jika disk gagal: file yang tidak terbaca dipisahkan (di Beranda, <b>Dilewati</b>) dan Nidus lanjut dengan sisanya. Jika disk terputus, tidak ada yang disentuh di cloud.
+Bagaimana cara mendapatkan kembali file saya di PC baru?
+Pasang Nidus dan, di Beranda, klik <b>Ambil file saya dari cloud</b>. Pilih cadangan dan tempat menaruhnya: jika PC mati di tengah jalan, prosesnya berlanjut sendiri. Setelah selesai, klik <b>Lanjutkan dengan pencadangan langsung</b> dan Nidus meneruskan di folder cloud yang sama, tanpa mengunggah semuanya lagi. Sebelumnya, hapus cadangan itu di PC lama jika masih Anda pakai.
+Bisakah saya punya laporan tentang yang sudah dicadangkan?
+Di Beranda, klik <b>Laporan PDF</b> dan pilih “Simpan sebagai PDF” (atau “Cetak ke file”) di jendela yang muncul.
+Apa itu “Gabungkan cloud”?
+Fitur ini menyatukan beberapa akun (misalnya dua Google Drive dan satu OneDrive) menjadi satu cloud dengan ruang sebesar jumlah semuanya. Setiap file baru masuk ke cloud yang paling banyak ruang kosongnya.
+Bagaimana cara mengirim file ke seseorang di negara lain?
+Anda berdua perlu Nidus dengan <b>Lewat internet (Nidus Conecta)</b> aktif. Berikan <b>nama pengguna lengkap</b> Anda (misalnya <code>@ana#ybndrfg8</code>), atau minta miliknya, lalu tambahkan sebagai kontak: Nidus menemukannya dan memeriksa dengan tanda tangan digital bahwa itu benar perangkatnya. <b>Tautan kontak</b> juga bisa dipakai. Jika seseorang menduduki kode Anda di direktori, Nidus memberi tahu dan memberi Anda kode baru, dan kontak Anda tetap bisa menemukan Anda. Saat mengirim, orang itu mendapat pemberitahuan untuk menerima atau menolak. File dikirim terenkripsi dari PC ke PC dan tidak disimpan di server mana pun; jika tidak ada jalur langsung, file melewati server perantara yang tidak bisa membacanya. Jika Anda berada di jaringan yang sama, Nidus mendeteksinya dan mengirim lewat jaringan lokal, yang lebih cepat.
+Bagaimana cara kerja obrolan? Apa itu @nama saya?
+Obrolan berjalan dari PC Anda ke PC orang lain, terenkripsi ujung ke ujung: tanpa akun, tanpa nomor telepon, dan tanpa server yang menyimpan pesan. Jika orang itu tidak terhubung, pesan menunggu di PC Anda dan terkirim sendiri saat ia kembali.
+Nama pengguna Anda punya dua bagian: <code>@ana</code> adalah nama yang Anda pilih dan <code>#ybndrfg8</code> adalah kode yang berasal dari kunci rahasia PC Anda. <b>Yang mengenali Anda adalah kodenya</b>: bisa ada banyak “ana”, tetapi tidak ada orang lain yang bisa punya kode Anda. Karena itu, sebaiknya selalu berikan nama pengguna lengkap. Jika seseorang hanya menulis namanya, Nidus menampilkan nama pengguna yang utuh dan memintanya mengonfirmasi dengan Anda.
+Orang yang tidak ada di kontak Anda masuk sebagai <b>permintaan</b>: ia tidak bisa mengirim file atau tahu apakah Anda sudah membaca sampai Anda menerimanya, dan Anda bisa memblokirnya. Agar benar-benar yakin dengan siapa Anda berbicara, buka opsi percakapan dan bandingkan <b>kode keamanan</b> bersama.
+Bagaimana jika internet terputus?
+Nidus memberi tahu Anda dan menjeda pencadangan. Perubahan Anda tetap dicatat, setiap beberapa detik Nidus memeriksa apakah internet sudah kembali, lalu melanjutkan sendiri dari titik terakhir. Anda tidak perlu melakukan apa-apa.
+Dan berbagi lewat tautan?
+Di <b>Bagikan lewat tautan</b> Anda memilih file dan Nidus memberi Anda tautan <code>nidus:…</code>. Siapa pun yang memilikinya bisa mengunduh file itu dari Nidus-nya selama Nidus Anda menyala. Anda bisa berhenti berbagi kapan saja.
+Dan dengan ponsel?
+Buka <b>Ponsel Anda</b>, nyalakan, lalu arahkan kamera ponsel ke kode. Di Android Anda bisa memasang aplikasinya; di iPhone dipakai dari Safari. Anda akan punya obrolan, cloud, kiriman, dan desktop PC ini. Ini berfungsi di wifi yang sama dengan PC, dengan Nidus terbuka. Di luar rumah, hanya jika keduanya memakai VPN. Jika ponsel hilang, hapus dari daftar dan aksesnya langsung berhenti. Untuk menerima sesuatu sesekali dari orang yang tidak punya Nidus, aplikasi gratis <b>LocalSend</b> bisa dipakai.
+Bagaimana cara menghapus Nidus sepenuhnya?
+Nidus pergi beserta pengaturannya, kuncinya, mulai otomatisnya, dan semua yang ditaruhnya di PC ini. Yang tetap ada: file Anda, yang Anda terima, dan yang sudah ada di cloud.
+<b>Windows:</b> Setelan → Aplikasi → Nidus → Hapus instalan. Jika Anda memakainya dari folder hasil ekstrak, klik dua kali <code>Desinstalar.bat</code>.
+<b>macOS:</b> klik dua kali <code>Desinstalar.command</code>, di folder Nidus.
+<b>Linux:</b> buka terminal di folder Nidus dan ketik <code>./Nidus.sh --desinstalar</code>.
+Buka folder Nidus
+Ada yang tidak beres. Bagaimana cara melapor?
+Klik <b>Laporkan kesalahan</b>, di menu: halaman kontak Qhero terbuka di browser Anda. Ceritakan apa yang sedang Anda lakukan, apa yang terjadi, dan sistem apa yang Anda pakai. Nidus tidak mengirim apa pun sendiri: hanya yang Anda tulis yang sampai. Jangan tulis kata sandi atau kunci.
+Siapa pemilik Nidus? Apakah legal, apakah privat?
+Nidus dibuat oleh <b>Qhero</b> (<1>qhero.net</1>). Gratis, sumber terbuka (GPL-3.0), tidak perlu mendaftar, dan tidak mengirim apa pun ke Qhero. Baca <2>info hukum dan privasi</2> dan <3>lisensi pihak ketiga</3>.
+PC Anda tidak ditemukan. Pastikan PC menyala, Nidus terbuka, dan berada di wifi yang sama.
+Nidus · Izin diterima
+Nidus · Tidak terhubung
+Selesai! Izin diterima
+Kembali ke Nidus: dalam beberapa detik cloud Anda akan muncul di sana, siap dipakai.
+Anda bisa menutup tab ini.
+Cloud Anda tidak terhubung
+Biasanya karena izin tidak diberikan atau dibatalkan di tengah jalan. Tidak ada yang berubah: file Anda tetap aman.
+Kembali ke jendela Nidus.
+Klik “Coba lagi”.
+Pilih akun Anda dan klik “Izinkan”.
+Detail kesalahan
+Nidus · tautkan ponsel ini
+Tautkan ponsel ini
+Di PC, buka Nidus dan masuk ke <b>Ponsel Anda</b>. Klik “Tautkan ponsel” dan tulis di sini kode yang muncul.
+Kode
+Nama ponsel ini
+Tautkan
+Lebih baik dengan aplikasi
+Memberi tahu saat ada pesan, menemukan PC Anda meski alamatnya berubah, dan memeriksa sendiri bahwa tidak ada orang yang menyusup di tengah.
+<1>Unduh aplikasi</1><2>Sudah punya: buka</2>
+Setelah itu, di Safari, ketuk <b>Bagikan → Tambah ke Layar Utama</b> agar Nidus ada di samping aplikasi Anda. Sudah punya aplikasi Nidus? <1>Buka</1>.
+Lakukan ini hanya di wifi rumah Anda atau yang tepercaya. © 2026 Qhero · qhero.net
+Kesalahan
+{0} mnt lalu
+{0} jam lalu
+{0} hari lalu
+{0} mnt
+{0} jam {1} mnt
+dalam {0} mnt
+pukul {0}
+{0} dari {1}
+sisa {0}
+{0} dan {1} lainnya
+Terima
+Batal
+Tidak bisa disalin
+Disalin
+Mengunduh ke ponsel…
+Terbaru
+Mengunggah
+Memeriksa
+Menyiapkan
+Ada peringatan
+Tanpa internet
+Cloud penuh
+Hubungkan ulang
+Tanpa cadangan
+Keluar dari desktop?
+Koneksi dengan perangkat itu akan terputus.
+Keluar
+<b>Jendela ini tidak punya izin</b>Tutup dan buka Nidus dari ikonnya: dengan begitu tidak ada orang lain di PC ini yang bisa mengendalikannya.
+<b>Nidus tertutup</b>Buka lagi dari menu aplikasi.
+Diperiksa
+Belum ada cadangan
+PC Anda belum melindungi apa pun
+Mulai dengan melindungi file Anda
+Pilih di PC: disk, folder, atau file.
+Pilih disk, folder, atau file:
+Nidus akan menyimpan salinan persis di cloud dan langsung memperbaruinya.
+Hubungkan ulang “{0}”
+Lindungi sekarang
+Ambil file saya dari cloud
+PC baru? Ambil dulu file yang sudah Anda punya di cloud.
+Sebelumnya, hubungkan lagi “{0}”: sesinya sudah kedaluwarsa.
+Cadangan Anda sudah terbaru
+Semua terlindungi
+Kecuali satu file yang tidak bisa dicadangkan: alasannya ada di bawah.
+Kecuali {0} file yang tidak bisa dicadangkan: alasannya ada di bawah.
+Pemeriksaan terakhir {0}
+1 cadangan langsung
+1 cadangan
+{0} cadangan langsung
+{0} cadangan
+Pencadangan dijeda
+Sampai Anda melanjutkannya. Perubahan akan diunggah saat dilanjutkan.
+Berlanjut sendiri {0}.
+Hubungkan lagi “{0}”
+Hubungkan lagi cloud Anda
+Sesi dengan cloud sudah kedaluwarsa. Perubahan Anda menunggu dengan aman di PC.
+Anda tidak perlu melakukan apa-apa: begitu internet kembali, Nidus lanjut sendiri. Perubahan Anda tetap dicatat.
+Cloud Anda penuh: pencadangan dijeda
+Tidak ada yang hilang: yang sudah diunggah tetap aman dan yang Anda ubah tetap dicatat.
+Beli ruang tambahan, atau tambahkan cloud lain dari PC, dan Nidus lanjut sendiri.
+Begitu ada ruang, Nidus lanjut sendiri.
+Dapatkan ruang tambahan
+Periksa sekarang
+Sebuah disk tidak ditemukan
+Sementara itu tidak ada yang disentuh di cloud. Saya mencoba memasangnya sendiri dan, begitu kembali, saya cari yang berubah lalu lanjut.
+Hampir semua terlindungi
+Beberapa file tidak bisa dicadangkan. Lihat di bawah apa masalahnya dan cara menyalinnya.
+Ada yang perlu perhatian Anda
+Coba lagi sekarang
+Menyiapkan Nidus…
+Sebentar.
+Pencadangan pertama: membandingkan dan mengunggah yang kurang…
+Memeriksa cadangan Anda…
+Mengunggah perubahan Anda…
+{0} file dibandingkan dengan cloud
+Akan diunggah dalam beberapa detik.
+Nidus memeriksa bahwa semuanya ada di cloud.
+Jeda
+Sinkronkan
+Mengambil file Anda dari cloud…
+{0} Nidus terus mencoba sendiri.
+Melihat apa yang ada di cloud…
+File Anda sudah ada di sini
+Tinggal satu langkah: biarkan Nidus terus mencadangkannya dari PC ini, di folder cloud yang sama. Tidak ada yang diunggah lagi.
+Hampir semua file Anda sudah sampai
+Beberapa tidak bisa diambil: {0}
+Anda bisa memakai PC seperti biasa. Jika PC mati atau internet terputus, prosesnya berlanjut sendiri.
+Lanjutkan dengan pencadangan langsung
+Nanti saja
+Coba lagi
+Yang Anda lindungi di PC akan terlihat di sini.
+Anda belum melindungi apa pun.
+{0} dibandingkan
+1 file perlu perhatian (di bawah)
+{0} file perlu perhatian (di bawah)
+Diperiksa {0}
+1 dilewati (di bawah)
+{0} dilewati (di bawah)
+Opsi
+1 item
+{0} item
+{0} (meminta kata sandi Anda)
+Aktifkan pencadangan langsung
+Pantau semua folder
+Pasang disk
+Tidak terbaca di disk (sektor rusak?)
+Nidus mengunggah sendiri bagian yang bisa dibaca, dengan sekali baca agar disk tidak makin rusak. Anda juga bisa memintanya sekarang.
+Pengguna Anda tidak punya izin untuk membacanya
+Anda bisa menyalinnya sebagai administrator.
+Sedang dipakai program lain
+Nidus akan mencobanya lagi sendiri. Jika bisa, tutup program itu.
+Berubah saat sedang disalin
+Nidus akan mencobanya lagi sendiri dan, jika terus berubah, menyalin keadaannya pada saat itu.
+Disk tidak bisa membuka file ini
+Namanya masih ada di folder, tetapi indeks disk di bagian itu rusak. Nidus memisahkannya, menyimpan salinan di cloud, dan lanjut dengan yang lain. Ini teratasi dengan memperbaiki disk.
+Nidus akan mencobanya lagi sendiri.
+Beres
+Disk tidak bisa membukanya
+Namanya masih ada di folder, tetapi bagian indeks disk itu rusak dan tidak ada program yang bisa membukanya. Disk perlu diperbaiki atau diganti.
+Disk tidak bisa membacanya
+File-file ini ada di area yang rusak. Nidus sudah mencoba dan tidak memaksa, agar disk tidak makin rusak.
+Cloud tidak menerima namanya
+Namanya terlalu panjang atau berisi karakter yang tidak diterima cloud itu. Ganti namanya dan file akan disalin sendiri.
+Ukurannya melebihi yang diterima cloud
+Cloud itu punya batas ukuran per file. Simpan di cloud lain atau bagi filenya.
+Pengguna Anda tidak bisa membacanya
+Anda meminta untuk melewatinya. Jika Anda memberi izin baca, file akan disalin sendiri.
+Program lain tidak melepaskannya
+Sudah lebih dari sehari dipakai. Begitu program itu menutupnya, file akan disalin sendiri.
+Terus berubah
+Sudah lebih dari sehari ditulis tanpa henti. Begitu berhenti beberapa detik, file akan disalin sendiri.
+Cloud menolaknya beberapa kali
+Nidus sudah mencoba beberapa kali. Saat melihat file, alasan tepat untuk masing-masing akan muncul.
+Salinan terakhirnya aman di cloud.
+{0} punya salinan terakhir yang aman di cloud.
+Semuanya punya salinan terakhir yang aman di cloud.
+{0} dengan salinan di cloud dan {1} tanpa salinan apa pun.
+{0} tanpa salinan apa pun.
+Dilewati ({0})
+Nidus tidak bisa menyalinnya, jadi file ini dipisahkan dan Nidus lanjut dengan yang lain. Anda tidak perlu melakukan apa-apa: jika suatu hari bisa, Nidus menyalinnya sendiri.
+Lihat file
+Tutup
+Dengan salinan di cloud
+Tanpa salinan di cloud
+Selamatkan yang terbaca
+Salin sebagai administrator
+Dan {0} lagi. Laporan PDF di “Beranda” memuat semuanya.
+Periksa lagi
+Memeriksa…
+File yang perlu perhatian ({0})
+Coba lagi semua
+File Anda yang lain sudah aman. Untuk yang ini Anda bisa membantu; jika tidak penting, lewati saja dan Nidus tidak akan bertanya lagi.
+Coba lagi
+Hapus dari daftar
+Lewati
+Pulihkan ke PC ini…
+Lihat salinan di cloud
+Lihat terhapus dan versi
+Buka folder
+Berhenti melindungi
+Nidus akan berhenti mencadangkan “{0}”. <b>Yang sudah ada di cloud tidak dihapus.</b>
+Jeda pencadangan
+Perubahan disimpan dan akan diunggah saat dilanjutkan.
+Terhapus: {0}
+Diperiksa {0}
+{0} terpakai dari {1} · {2} kosong
+· dengan salinan di cloud
+· <b>tanpa salinan di cloud</b>
+Laporan pencadangan
+{0} · {1} · dibuat oleh Nidus
+Yang dilindungi
+Apa
+Di mana
+Status
+File yang perlu perhatian
+Belum ada.
+Tidak ada cloud terhubung.
+Tidak ada.
+File yang dilewati: tidak bisa dicadangkan
+Pilih folder ini
+Memuat…
+Folder kosong
+Masuk dulu ke sebuah folder.
+Pilih yang mau dilindungi
+Tandai disk, folder, atau file (Anda bisa masuk ke folder dan menandai di beberapa tempat).
+Selesai
+1 dipilih
+{0} dipilih
+Folder · klik untuk masuk
+Mencari cadangan Anda di cloud…
+Cadangan mana yang mau diambil?
+Ini adalah cadangan lengkap yang ditemukan Nidus di cloud Anda. Mengambilnya tidak menghapus atau mengubah apa pun di sana.
++ Hubungkan cloud lain
+Ada di folder lain…
+Tidak ada cadangan buatan Nidus yang ditemukan.
+Di mana kita taruh di PC ini?
+File saya
+Ambil file saya
+<b>{0} › {1}</b> akan disalin ke <b>{2}</b>. Tidak ada yang dihapus dari yang sudah Anda punya di sana. Ini bisa cukup lama: jika PC mati, prosesnya berlanjut sendiri saat dinyalakan.
+Ambil
+Menyiapkan perhitungan…
+Menghitung isi PC Anda dan yang sudah ada di cloud… ({0} dtk)
+Tidak bisa dihitung: {0}. Anda tetap bisa melindungi: Nidus membandingkan dan hanya mengunggah yang kurang.
+Di PC Anda: <b>{0}</b> ({1} file)
+Sudah di cloud: <b>{0}</b> ({1})
+Perlu diunggah: <b>≈ {0}</b>
+Di sini tidak ada <b>{0}</b> file yang ada di cloud. Jika Anda lanjut, di sana file itu pindah ke “Terhapus dan versi” (tidak dihapus).
+Di cloud ada jauh lebih banyak daripada di PC Anda. Yang tidak ada di sini akan pindah ke “Terhapus dan versi”. Jika ini disk baru atau kosong, unduh dulu cadangan Anda (Pulihkan).
+Muat: tersisa {0} kosong di cloud.
+Tidak muat: kurang ruang {0}. Kosongkan ruang atau gabungkan beberapa cloud (Cloud → Gabungkan).
+Apa yang mau Anda lindungi?
+Disk atau partisi penuh, folder, atau file satuan. Anda bisa memilih beberapa.
+Pilih folder atau file…
+Berikutnya
+Di cloud mana kita simpan?
+Anda bisa memakai cloud gabungan untuk menambah ruang.
+Kembali
+· perlu dihubungkan ulang
+{0} kosong
+Anda belum menghubungkan cloud apa pun.
+Sesi “{0}” sudah kedaluwarsa: hubungkan ulang agar Nidus bisa membandingkan dan mengunggah. <1>Hubungkan ulang sekarang</1>
+Periksa dan mulai
+Nidus membandingkan dengan yang sudah ada di cloud dan hanya mengunggah yang kurang: tidak ada yang terulang atau hilang.
+Tidak perlu menunggu perhitungan. Pencadangan pertama bekerja pelan dan dengan prioritas rendah agar tidak terasa. Tautan simbolis tidak disalin: lindungi juga folder yang ditujunya.
+Lindungi
+Di “{0}” sudah ada cadangan di {1}. Dari PC mana?
+Jika itu dari PC lain dan Anda lanjut di sini, keduanya akan tercampur.
+Dari PC ini: lanjutkan dari yang terakhir
+Dari PC lain: simpan yang ini terpisah
+Salinan persis: {0} › {1}
+Terhapus dan versi: {0} › {1}
+Ubah folder di cloud
+Salinan persis
+Terhapus dan versi
+<b>Apakah PC yang lama masih memakai Nidus?</b> Hapus dulu cadangan ini di sana: jika tidak, keduanya akan mengubah cadangan yang sama.
+Selesai! Nidus sudah melindungi file Anda.
+Email
+Kata sandi
+Nama pengguna
+Kode 2FA (jika Anda pakai)
+Kata sandi aplikasi
+Nextcloud / WebDAV
+Alamat WebDAV (https://…/remote.php/dav/files/pengguna)
+Server FTP
+Server
+Port
+Folder jaringan (SMB)
+Layanan lain
+Gabungan:
+Terenkripsi, di dalam
+Buat proyek
+Beri nama apa saja. Pakai akun Google yang sama dengan Drive Anda.
+Aktifkan “Google Drive API”
+Lakukan di proyek yang sama.
+Atur layar izin
+Klik “Mulai”, isi nama dan email Anda, lalu pilih audiens <b>Eksternal</b>.
+Klik “Publikasikan aplikasi”
+Ada di “Audiens”. Jika dibiarkan dalam pengujian, Google akan memutus koneksi setiap 7 hari.
+Buat klien
+Dengan jenis <b>Aplikasi desktop</b>. Salin ID dan rahasianya ke bawah ini.
+ID klien
+Rahasia klien
+Saat memberi izin, Google akan bilang belum memverifikasi aplikasi ini: itu milik Anda sendiri. Klik “Lanjutan” dan teruskan.
+“{0}” terhubung
+Anda sudah bisa menyimpan cadangan file Anda di sana.
+Pencadangan berlanjut sendiri, dari titik terakhir.
+Otorisasi lain sudah dimulai.
+Tidak terhubung
+Coba lagi
+Browser Anda sudah terbuka: masuk dan klik <b>Izinkan</b>. Jendela ini akan diperbarui sendiri.
+Tidak terbuka? <1>Buka halaman otorisasi</1>
+Diminta setiap minggu? Aplikasi Google Anda masih dalam pengujian: <1>klik “Publikasikan aplikasi”</1> lalu hubungkan lagi.
+Kunci sendiri untuk “{0}”
+Google akan mematikan kunci bersama yang dipakai semua aplikasi rclone, seperti Nidus. Dengan kunci Anda sendiri, yang gratis, pencadangan tidak terputus dan biasanya lebih cepat. Selama Anda mengurusnya, semuanya tetap seperti sekarang.
+Simpan dan beri izin
+Menunggu…
+Hubungkan cloud
+Pilih layanan Anda. Kata sandi Anda hanya disimpan di PC ini, dalam file yang hanya bisa dibuka pengguna Anda.
+Nama untuk mengenalinya
+Hubungkan
+Layanan
+Parameter (satu per baris: kunci=nilai)
+Diotorisasi di browser (Google, Microsoft…)
+Kunci Google Anda (sangat disarankan)
+Google akan mematikan kunci bersama yang dipakai semua aplikasi rclone. Anda bisa membiarkannya kosong, tetapi pencadangan akan terputus pada hari itu.
+Saat Anda klik “Hubungkan”, browser akan terbuka agar Anda masuk dan memberi izin. Nidus tidak pernah melihat kata sandi Anda.
+Menghubungkan…
+{0}Pilih yang paling cocok untuk Anda:
+“{0}” penuh
+Ruang tambahan untuk “{0}”
+Pencadangan dijeda dan tidak ada yang hilang: yang sudah diunggah tetap aman dan yang Anda ubah tetap dicatat.
+Sudah ada ruang: periksa sekarang
+Tambahkan cloud lain
+Nidus akan memakai keduanya seolah-olah satu. Tidak ada yang diunggah lagi: yang sudah ada tetap di tempatnya dan yang baru masuk ke cloud yang lebih lapang.
+Hubungkan cloud lain
+Beli ruang tambahan
+Di situs web cloud Anda. Nidus memeriksa setiap sepuluh menit apakah sudah ada ruang dan lanjut sendiri.
+Kosongkan ruang
+Kosongkan tempat sampah cloud Anda: yang dihapus masih memakan ruang sampai saat itu. Anda juga bisa menghapus di situsnya apa yang tidak lagi Anda perlukan dari “Respaldo PC”, tempat versi-versi lama disimpan.
+Pakai “{0}”
+Lihat paket {0}
+Menggabungkan…
+Sekarang ruang Anda bertambah
+{0}“{1}” dan “{2}” sekarang bekerja sebagai satu cloud{3}. Cadangan Anda terbagi di keduanya: jangan hapus salah satunya.
+Pencadangan berlanjut sendiri.
+Belum ada cloud yang terhubung.
+Sesi dengan cloud ini sudah kedaluwarsa. Klik “Hubungkan ulang” untuk memberi izin lagi; file Anda masih ada di sana.
+Tidak bisa diperiksa: {0}
+Layanan ini tidak memberi tahu ruangnya
+Mengukur ruang…
+Google akan mematikan kunci bersama yang dipakai cloud ini. Pasang kunci Anda sendiri, gratis, agar pencadangan tidak terputus.
+Jelajahi
+Hapus
+Penuh
+Pasang kunci saya
+Lihat kuncinya
+Hubungkan setidaknya dua cloud untuk menggabungkannya.
+Pilih cloud yang mau disatukan. Anda akan melihat satu cloud dengan jumlah ruang semuanya; setiap file baru masuk ke cloud yang paling banyak ruang kosongnya.
+Nama cloud gabungan
+Gabungkan
+Cloud digabungkan
+Tanpa kunci ini tidak ada yang bisa membaca cadangan Anda, <b>termasuk Anda</b>. Jika PC ini hilang, hanya kunci ini yang bisa membukanya. Simpan di luar PC: di pengelola kata sandi atau di kertas.
+Salin
+Simpan kunci ini
+Kunci cadangan terenkripsi
+Sudah saya simpan
+Hubungkan dulu sebuah cloud.
+Semua dienkripsi di PC ini sebelum diunggah: layanan maupun orang yang masuk ke akun Anda tidak bisa membaca file atau namanya. Ini memakai satu folder di cloud Anda, lalu Anda memilihnya sebagai tujuan pencadangan.
+Di dalam
+Nama
+Saya sudah punya cadangan terenkripsi dan mau membukanya di sini
+Kuncinya
+Hanya jika Anda membuatnya dengan rclone
+Kata sandi kedua
+Yang sudah Anda unggah tanpa enkripsi tetap seperti sekarang. Untuk mengenkripsinya, Anda perlu membuat cadangan baru di cloud ini, yang mengunggah semuanya lagi, lalu menghapus yang lama.
+Lanjutkan
+Sebentar…
+Cadangan terenkripsi dibuka
+Pilih folder cloud lain…
+Pulihkan…
+Ambil cadangan dari PC lain
+Hubungkan cloud di PC untuk menjelajahinya.
+Hubungkan cloud untuk menjelajahinya.
+Di mana kita taruh “{0}”?
+Pulihkan
+<b>{0} › {1}</b> akan disalin ke <b>{2}</b>. Tidak ada yang dihapus dari yang sudah Anda punya di sana, dan jika Anda punya versi file yang lebih baru, versi Anda yang dipertahankan.
+Pemulihan berjalan
+Cadangan {0}
+Terhapus dari {0}
+Unduh yang dipilih…
+Unggah ke sini…
+Pulihkan folder ini…
+Folder
+Tolak
+Terbukti ini kontak Anda
+Kontak Anda
+Namanya ditulis oleh pengirim: terima hanya jika Anda memang menunggu file ini
+Belum diperiksa
+Ingin mengirim 1 file ke PC Anda
+Ingin mengirim 1 file kepada Anda
+Ingin mengirim {0} file ke PC Anda
+Ingin mengirim {0} file kepada Anda
+lewat internet
+dari jaringan Anda
+Hapus kontak
+Jaringan yang sama
+Internet
+Perangkat itu tidak memakai HTTPS: yang Anda kirim bisa dibaca orang lain di jaringan Anda. Perbarui Nidus-nya atau aktifkan enkripsi di LocalSend-nya.
+Tidak terenkripsi
+Mencari perangkat… Buka Nidus atau LocalSend di perangkat lain, atau tambahkan kontak dengan nama penggunanya.
+(kontak Anda)
+Unduh
+Buka
+Yang dikirim ke PC Anda akan muncul di sini.
+Yang dikirim kepada Anda akan muncul di sini.
+PC Anda mengirim kepada Anda
+Terunduh
+Menghubungkan ke jaringan aman…
+Mengunduh komponen aman (3 MB)…
+Perangkat Anda
+Nama yang dilihat orang lain
+Jaringan lokal
+Lewat internet (Nidus Conecta)
+Langsung dari PC ke PC, terenkripsi ujung ke ujung.
+Folder untuk yang diterima
+Ubah
+Terima tanpa bertanya
+Hanya dari jaringan lokal Anda. Lewat internet selalu ditanya.
+Terlihat di jaringan Anda ({0})
+Nonaktif
+Nama pengguna Anda (berikan secara lengkap kepada orang yang mau menulis atau mengirim sesuatu kepada Anda):
+Pilih nama
+Terbit di direktori: orang bisa menemukan Anda.
+Menerbitkan di direktori…
+Seseorang menduduki kode Anda di direktori. Ia tidak bisa menyamar sebagai Anda dan kontak Anda yang sekarang tidak terpengaruh. <1>Beri saya kode baru</1>
+<b>Tautan kontak</b> Anda: selalu berfungsi, tidak ada yang bisa memblokirnya.
+Salin tautan
+Orang lain juga memakai nama “{0}”. Tidak masalah: selalu berikan nama pengguna lengkap Anda, dengan kodenya.
+Nomor dan kode panjang (lanjutan)
+Nomor Anda, untuk orang yang punya Nidus versi lama: <1>{0}</1>
+Salin kode
+Bagikan lewat tautan
+Anda mendapat tautan?
+Unduh
+Orang yang punya tautan bisa mengunduhnya dari Nidus-nya selama Nidus Anda menyala. Setiap tautan berlaku 7 hari.
+Pilih file…
+Tautan
+Hentikan
+Sampai {0}
+File sudah tidak ada
+Aktifkan “Lewat internet (Nidus Conecta)” untuk membagikan file dengan tautan.
+Bagikan folder lewat SFTP atau FTP
+Untuk perangkat, televisi, atau aplikasi di jaringan Anda. Untuk terhubung ke server, tambahkan di <1>Cloud</1>.
+Nama pengguna dan kata sandi
+Alamat (terenkripsi)
+Alamat (tidak terenkripsi)
+Folder (hanya baca)
+Koneksi terenkripsi (SFTP)
+Matikan hanya untuk perangkat yang tidak mendukungnya, seperti beberapa televisi: lewat FTP, kata sandi dan file terlihat di jaringan Anda.
+Hanya baca
+Orang lain bisa mengunduh tetapi tidak bisa mengunggah atau menghapus.
+Belum dipilih
+Pilih
+Gagal mengirim
+Pilih dulu mau dikirim ke siapa.
+Disimpan di “{0}”
+Menghubungkan dengan {0} dan menunggu diterima…
+Menunggu {0} menerima…
+Mengirim “{0}” ({1} dari {2}) ke {3}
+Terkirim ke {0}
+Mengirim…
+Biarkan layar ini terbuka sampai selesai.
+“{0}” ({1} dari {2})
+{0} file
+…dan {0} lagi
+Apakah ini {0}?
+Anda hanya menulis namanya, dan nama bisa dipakai siapa saja. Saat ini “{0}” adalah <b>{1}</b>: tanyakan kepada orang itu apakah itu nama pengguna lengkapnya.
+Ya, itu nama penggunanya
+Nama pengguna Anda
+Pilih nama pendek: huruf, angka, titik, atau tanda hubung. Di belakangnya selalu ada kode yang berasal dari kunci PC Anda: karena itu tidak ada yang bisa menyamar sebagai Anda, meski memakai nama yang sama.
+Misalnya: ana
+Sekarang Anda adalah {0}
+Tambah kontak
+Tulis <b>nama pengguna lengkapnya</b> atau tempel <b>tautan kontaknya</b>. Nidus menemukannya di mana pun ia berada dan memeriksa bahwa itu benar perangkatnya.
+Misalnya: {0}
+Nama pengguna, nomor, atau tautan
+Misalnya: Ana
+Anda mau memanggilnya apa (opsional)
+Tambah
+Mencari…
+{0} ditambahkan · identitas terverifikasi
+{0} ditambahkan · akan diperiksa saat ia terhubung
+Selesai
+Tidak tuntas: {0}
+Beres
+Menghubungkan dengan PC lain…
+Terunduh
+Tidak ada yang berjalan. Di sini Anda akan melihat pemulihan, unduhan, dan unggahan.
+Dukung Qhero
+{0}. Donasi Anda membiayai server, perbaikan, dan jam kerja. Setiap dukungan, sekecil apa pun, berarti.
+PayPal atau kartu
+Dengan akun PayPal Anda atau dengan kartu. Anda memilih jumlahnya di halaman PayPal.
+Donasi dengan PayPal
+Kripto
+Kirim hanya koin dan jaringan yang tertulis di setiap baris: jika tidak, dana akan hilang.
+Tanpa biaya antarakun Binance. Pindai kode dengan aplikasinya atau salin Pay ID.
+Kode QR Binance Pay milik Qhero (nickname qhero256)
+Jangan tampilkan lagi
+(tombol “Dukung” tetap ada di sini)
+Nidus gratis
+Nidus gratis dan tanpa iklan
+Binance Pay ID
+Teks tidak bisa dibuka. Teksnya ada di folder Nidus.
+Lisensi pihak ketiga
+Senyap
+0,5 MB/s · hampir tidak terasa
+Seimbang
+2 MB/s · disarankan
+Cepat
+8 MB/s
+Tanpa batas
+Seluruh koneksi Anda
+Ponsel ini
+Tertaut dengan “{0}”. Berfungsi di wifi yang sama dengan PC.
+Lepas tautan
+Ada pertanyaan?
+Lihat bantuan
+Privasi iklan
+Aplikasi ini memuat iklan Google. Iklan itu tidak menerima apa pun dari yang Anda lakukan di Nidus. Di sini Anda bisa mengubah pilihan Anda.
+Ada versi baru aplikasi
+Unduh, ketuk notifikasinya, masuk ke folder “Nidus”, lalu buka “Nidus.apk”. Aplikasi terpasang di atas yang lama, tanpa kehilangan apa pun.
+Umum
+Jalankan Nidus saat PC dinyalakan
+Disarankan: dengan begitu pencadangan tidak pernah berhenti.
+Nama PC ini di cloud
+Folder utama untuk cadangan baru: “Mi PC” dan sistem Anda (misalnya “Mi PC Linux”).
+Pemeriksaan lengkap
+Selain pencadangan langsung, Nidus memeriksa semuanya secara berkala.
+Bahasa
+Bahasa jendela ini, pemberitahuan, dan ponsel Anda.
+Bahasa sistem Anda
+Setiap 6 jam
+Setiap 12 jam
+Sekali sehari
+Setiap 3 hari
+Sekali seminggu
+Disimpan
+Tentang
+Dibuat oleh Qhero
+<1>qhero.net</1> · © 2026 Qhero · perangkat lunak bebas (GPL-3.0)
+Info hukum
+Lisensi
+Gratis dan sumber terbuka. Cara menghapusnya sepenuhnya: ada di Bantuan.
+Ada yang tidak beres?
+Ceritakan di halaman kontak Qhero. Nidus tidak mengirim apa pun sendiri.
+Mesin: rclone {0}
+Berjalan
+Mengunduh…
+Memulai…
+Berhenti
+Konfigurasi cloud
+Segera hadir
+Akses dari ponsel
+Jika mati, tidak ada yang bahkan bisa mencoba.
+Di toko aplikasi: {0} · {1}
+Tautkan ponsel Anda sekali saja. Keduanya harus berada di wifi yang sama.
+Tautkan ponsel
+Kode QR untuk menautkan ponsel
+Arahkan <b>kamera ponsel</b> ke kode ini dan buka alamatnya.
+Browser akan memperingatkan bahwa koneksi tidak privat. Itu wajar: sertifikatnya dibuat oleh PC ini. Ketuk <b>Lanjutan → Lanjutkan</b> (di iPhone, <b>Tampilkan Detail → kunjungi situs web ini</b>).
+Tanpa kamera: tulis <1>https://{0}</1> di browser dan kode ini:
+Berlaku untuk satu ponsel saja, sampai pukul {0}
+Kode lain
+Lakukan di wifi rumah Anda, bukan di wifi umum. Jangan tunjukkan kode ini kepada siapa pun.
+Di Android, unduh aplikasinya dan buka; di iPhone, ketuk <b>Tautkan</b>.
+Ketuk <b>Tautkan</b>.
+Ponsel tertaut
+Apa yang bisa dilakukan ponsel tertaut?
+Mengobrol, mengirim dan menerima file, melihat dan mengunduh isi cloud Anda, mengunggah ke sana, melihat status pencadangan, menjedanya, dan masuk ke PC ini dengan kata sandi desktop jarak jauh. Ponsel tidak bisa menghapus cadangan, menghapus cloud, melihat kunci, atau menelusuri disk Anda.
+Jika ponsel hilang, hapus dari sini: aksesnya langsung berhenti. Ponsel yang 90 hari tidak dipakai terhapus sendiri.
+Kirimi…
+Hapus ponsel ini
+Aplikasi Android
+Browser
+Terhubung
+terlihat {0}
+1 kiriman belum diambil
+{0} kiriman belum diambil
+Belum ada.
+Beres: “{0}” akan melihatnya di “Kirim”
+Kirim ke “{0}”
+Diambil di ponsel, di “Kirim”. Kiriman menunggu sehari atau sampai Anda menutup Nidus.
+Teks atau tautan
+Pilih file…
+Kirim teks
+Pilih file
+Tandai file yang mau Anda kirim. Folder tidak bisa dikirim utuh.
+Akses “{0}” ke Nidus akan langsung berhenti. Untuk memakainya lagi, ponsel itu harus ditautkan kembali.
+Lepas tautan ponsel ini
+Ponsel ini tidak akan punya akses lagi ke PC Anda. Anda bisa menautkannya lagi kapan saja.
+Berhenti mengambil
+Yang sudah terunduh tetap di PC ini. Jika Anda memulai lagi di folder yang sama, prosesnya berlanjut dari titik terakhir.
+File Anda tetap di PC ini, tetapi yang Anda ubah tidak akan dicadangkan ke cloud sampai Anda melindunginya.
+Mengerti
+Memeriksa sekarang…
+Memeriksa apakah sudah ada ruang…
+Memasang disk… jika sistem meminta, tulis kata sandi Anda.
+Disk terpasang: saya lanjut dalam beberapa detik
+Masukkan kata sandi Anda di jendela sistem…
+Beres: pencadangan langsung sedang aktif sendiri
+Mencoba lagi…
+Nidus akan membaca file <b>sekali saja</b>, melewati area yang rusak (diisi dengan nol), dan mengunggah hasilnya. Versi yang ada di cloud disimpan di terhapus dan versi.
+Selamatkan
+Nidus akan melupakan “{0}”. File Anda di cloud itu tidak dihapus.
+Cloud ini <b>terenkripsi</b>: tanpa kuncinya tidak ada yang bisa membaca cadangan itu lagi, <b>termasuk Anda</b>.
+Simpan dulu di luar PC ini:
+Cloud ini tidak dienkripsi dari Nidus ini: pastikan Anda punya kuncinya sebelum lanjut.
+Hapus cloud
+Saya punya kuncinya: hapus
+Hubungkan dulu sebuah cloud.
+Pilih folder “{0}” yang mau dipulihkan
+Tandai dulu yang mau Anda unduh.
+Di mana kita simpan?
+Unduhan berjalan
+Diunggah ke cloud
+Pilih file atau folder untuk diunggah
+Unggahan berjalan
+Mencari perangkat di jaringan Anda…
+Anda bisa menambahkannya lagi dengan nama penggunanya.
+Pesan terkirim
+Kode baru
+Nama pengguna Anda akan langsung punya kode lain. Kontak Anda yang sekarang tetap bisa menemukan Anda; kepada yang baru, berikan nama pengguna baru atau tautan kontak Anda.
+Beri saya kode baru
+Nama pengguna baru Anda:
+Folder untuk yang Anda terima
+Pilih file yang mau dibagikan
+Tautan dibuat dan disalin
+Tempel dulu tautannya.
+Folder yang mau Anda bagikan
+Terhubung di jaringan Anda
+Terhubung lewat internet
+Terhubung lewat Bluetooth
+Hari ini
+Kemarin
+Akan terkirim begitu orang itu tersedia
+Dibaca
+Sampai
+Nyalakan
+Agar orang bisa menulis dari luar jaringan Anda, nyalakan “Lewat internet” di PC.
+Agar orang bisa menulis dari luar jaringan Anda, nyalakan “Lewat internet”.
+Ubah nama Anda
+Salin nama pengguna Anda
+Menyiapkan nama pengguna Anda…
+Obrolan mati.{0}
+Nyalakan di PC.
+sedang menulis…
+Ingin berbicara dengan Anda
+Diblokir
+Anda:
+Pesan dihapus
+Belum ada pesan
+Berbicara dari PC ke PC: tanpa akun dan terenkripsi ujung ke ujung.
+Mulai obrolan
+Pilih percakapan.
+Tanpa koneksi: pesan Anda akan terkirim saat koneksi kembali
+Kembali
+Opsi lain
+Tidak ada di kontak Anda
+Lihat atau kendalikan PC-nya
+Lihat pesan sebelumnya
+Belum ada pesan. Sapa dulu!
+Berbicara dengan {0}?
+Orang ini tidak ada di kontak Anda. Ia tidak tahu apa pun tentang Anda atau apakah Anda sudah membaca sampai Anda menerima, dan ia tidak bisa mengirim file. Namanya dipilih oleh orang itu sendiri: jika ia mengaku sebagai orang yang Anda kenal, pastikan lewat cara lain.
+Hapus
+Blokir
+Anda tidak menerima apa pun dari orang ini.
+Buka blokir
+{0}% · <1>Batal</1>
+Sudah tidak ada di tempatnya: orang itu tidak akan bisa mengunduhnya.
+Simpan di ponsel
+<1>Buka</1> ·
+Lihat di folder
+Unduh ke PC
+Foto
+Buka dulu sebuah percakapan.
+Menyiapkan “{0}” · {1}%
+Tambah PC lain
+Pilih PC yang mau Anda masuki. Nidus harus terbuka di sana dan desktop jarak jauhnya menyala.
+Orang itu perlu Nidus yang terbuka. Jika sekarang tidak ada, pesan menunggu dan terkirim sendiri.
+Nama pengguna PC itu
+Tulis nama penggunanya
+Bicara
+Untuk menemukan seseorang dari nama penggunanya, nyalakan “Lewat internet” di PC.
+Untuk menemukan seseorang dari nama penggunanya, nyalakan “Lewat internet”.
+Di jaringan Anda
+Perangkat dengan Nidus
+Kontak Anda
+Lewat internet
+Lewat Bluetooth
+Dipasangkan dengan perangkat ini
+Belum ada siapa pun yang terlihat. Buka Nidus di perangkat lain di jaringan Anda atau tulis nama penggunanya.
+Belum ada siapa pun yang terlihat. Buka Nidus di perangkat lain di jaringan Anda.
+Pastikan ini {0}
+Bandingkan kode ini lewat telepon atau bertemu langsung. Jika di kedua sisi sama, tidak ada yang menyusup di tengah atau menyamar.
+Cocok
+Menyebut dirinya “{0}”.
+Hapus tanda
+Anda mau memanggilnya apa
+Nama (hanya Anda yang melihatnya)
+Pesan hanya disimpan di PC ini dan di PC orang itu, dalam file yang hanya bisa dibaca pengguna Anda.
+Obrolan menyala
+Jika mati, tidak ada yang bisa menulis kepada Anda.
+Beri tahu bahwa saya sudah membaca
+Orang lain melihat kapan Anda membaca pesan mereka.
+Terima permintaan
+Orang yang tidak Anda kenal bisa meminta berbicara. Anda yang memutuskan.
+Bluetooth, jika tidak ada jaringan
+Dengan perangkat yang sudah dipasangkan dan berada di dekat Anda. Lambat: untuk teks dan file kecil.
+Perangkat ini tidak bisa memakai Bluetooth untuk obrolan.
+Pilih file yang mau Anda kirim
+Hapus untuk berdua
+Hapus hanya di sini
+Periksa identitasnya
+Ganti nama
+Kosongkan percakapan
+Pesan dihapus dari PC Anda. Orang itu tetap menyimpan pesannya.
+Kosongkan
+Hapus dari obrolan
+Percakapan dan orang itu dihapus dari PC ini. Jika ia menulis lagi, pesannya masuk sebagai permintaan.
+Obrolan hanya untuk file satuan. Untuk satu folder utuh, pakai “Kirim”.
+Tombol Windows / Super
+Ctrl + Shift + Esc
+Del
+Print Screen
+Putuskan sekarang
+<b>{0}</b> mengendalikan PC sejak pukul {1}
+<b>{0}</b> melihat PC sejak pukul {1}
+PC Anda. Klik untuk melihat dan mengendalikannya
+PC Anda. Untuk masuk, nyalakan dulu “Desktop jarak jauh” di sana
+Masuk ke PC lain
++ PC lain
+Nidus harus terbuka di sana dan desktop jarak jauhnya menyala. Anda perlu kata sandi yang terlihat di sana.
+Klik untuk mencarinya
+Tambahkan dulu PC lain: pilih jika ada di jaringan Anda atau pakai nama pengguna Nidus-nya.
+Izinkan masuk ke PC ini
+Desktop jarak jauh menyala
+Kata sandi untuk masuk
+Kata sandi Anda sendiri
+Kata sandi untuk masuk (berubah setelah setiap kunjungan)
+Pakai yang acak
+Ubah
+Yang lain
+Pasang milik saya
+Izinkan mouse dan keyboard
+Jika mati, mereka hanya bisa melihat.
+Masuk tanpa ada orang di depan PC
+Untuk PC Anda sendiri. Orang di obrolan Anda yang tahu kata sandinya masuk tanpa perlu diterima siapa pun.
+Koneksi terakhir ke PC ini
+dengan mouse dan keyboard
+hanya melihat
+{0} Anda bisa memutuskannya kapan saja.
+Tidak
+Hanya melihat
+{0} ingin mengendalikan PC ini
+{0} ingin melihat PC ini
+Orang itu bisa memakai mouse dan keyboard, membuka file Anda, dan melihat semua yang ada di layar.
+Orang itu akan melihat semua yang ada di layar Anda.
+<b>Orang ini tidak ada di kontak Anda.</b> Namanya dipilih oleh orang itu sendiri. Jika Anda tidak menunggu koneksi ini, atau ada yang menelepon untuk memintanya, tolak: ini penipuan yang paling umum.
+Izinkan mengendalikan
+Kata sandi Anda untuk masuk
+Minimal 10 karakter. Lebih baik sebuah kalimat yang tidak Anda pakai di tempat lain. Nidus tidak menyimpannya: hanya yang perlu untuk memeriksanya.
+Kata sandi
+Ulangi
+Keduanya tidak sama.
+Tulis kata sandi.
+Kata sandi disimpan
+Kata sandi terlihat di Nidus orang itu, di “Desktop jarak jauh”. {0}
+Misalnya: k7m-p92-xqa
+Hanya melihat, tanpa menyentuh apa pun
+Masuk ke {0}
+Masuk ke PC {0}
+PC Anda hanya memakainya untuk membuktikan bahwa Anda tahu, dan tidak menyimpannya.
+Kata sandi tidak keluar dari PC ini: hanya dibuktikan bahwa Anda tahu.
+Layar
+Kualitas
+Lebih lancar
+Lebih tajam
+Perbesar
+Keyboard
+Tombol khusus
+Salin dan tempel
+Layar penuh
+Putuskan
+Mencari {0}…
+Layar {0}
+Semua
+Tulis atau tempel teks di sana
+Ambil yang disalin di sana
+Bawa ke sana yang saya salin
+Kirim file ke {0}
+Disimpan di PC Anda
+Sudah ada di obrolannya, siap diunduh
+Tempel teks di {0}
+Teks
+Taruh di papan klipnya
+Disalin di {0}
+Terputus
+Menunggu diterima di PC lain…
+Hanya melihat
+Sudah ada di papan klipnya: tempel di sana.
+Siapa pun di obrolan Anda yang tahu kata sandinya bisa memakai PC ini kapan saja, tanpa perlu diterima siapa pun. Pakai hanya untuk perangkat Anda sendiri.
+Aktifkan
+Browser saya
+Beri nama agar mudah dikenali di PC, lalu ketuk “Tautkan”.
+Tidak bisa ditautkan.
+PC tidak bisa dijangkau. Pastikan PC menyala dan keduanya berada di wifi yang sama.
+== PROGRAMA ==
+“{0}” penuh. Pencadangan dijeda dan menunggu: beli ruang tambahan, tambahkan cloud lain, atau kosongkan ruang, dan Nidus lanjut sendiri. Yang sudah diunggah aman, dan yang Anda ubah tetap dicatat.
+Tanpa internet: pencadangan dijeda. Nidus memeriksanya setiap beberapa detik dan lanjut sendiri begitu internet kembali.
+Nama tidak valid: gunakan 2 sampai 40 huruf, angka, - atau _.
+“{0}” akan mengecualikan semua file Anda.
+“{0}”: cukup satu “*”, yang berlaku untuk bagian mana pun dari nama.
+Mengunduh mesin pencadangan (rclone, ~25 MB)…
+Memulai mesin…
+rclone tidak mau berjalan: {0}
+Menyiapkan…
+Mencari perubahan sejak terakhir kali (hanya di disk Anda)…
+Linux tidak mengizinkan memantau lebih banyak folder: folder baru diperiksa setiap jam.
+“{0}” perlu dihubungkan lagi (sesinya kedaluwarsa).
+Tidak ada koneksi dengan cloud. Akan dicoba lagi sendiri.
+Memulai ulang mesin…
+Beberapa file tidak bisa dibaca dari disk. Sisanya aman.
+Cloud meminta agar lebih pelan (batas kecepatan atau harian). Nidus lanjut sendiri dalam beberapa menit.
+Kesalahan: {0}
+Disalin dengan izin administrator.
+Otorisasi dibatalkan.
+Program lain sedang memakai port 53682 (mungkin otorisasi rclone lain yang belum selesai). Tutup program itu dan coba lagi.
+Izin tidak diberikan di browser.
+rclone tertutup tanpa memberi tahu alasannya.
+Pulihkan “{0}” ke {1}
+Unduh “{0}”
+Unggah “{0}”
+Pencadangan langsung aktif
+mesin tidak tersedia
+Sesi dengan cloud sudah kedaluwarsa: hubungkan ulang di “Cloud”.
+Tidak ada koneksi dengan cloud. Periksa internet Anda.
+Cloud meminta agar lebih pelan. Coba lagi dalam beberapa menit.
+Cloud penuh: beli ruang tambahan, kosongkan ruang, atau tambahkan cloud lain.
+Mesin masih dimulai. Tunggu beberapa detik.
+mesin tidak tersedia: masih disiapkan
+Nidus · konfigurasi rusak
+Dijeda
+Nidus · tanpa internet
+Pencadangan dijeda. Akan lanjut sendiri begitu internet kembali.
+Internet sudah kembali: saya lanjutkan pencadangan…
+Nidus · internet sudah kembali
+Pencadangan berlanjut dari titik terakhir.
+Kecepatan tidak dikenal
+Folder itu menyimpan kunci Nidus: tidak dicadangkan dan tidak dibagikan.
+Perubahan di {0} folder sejak terakhir kali: sedang diunggah…
+Sebuah disk berubah saat pencadangan: diperiksa lagi…
+Nidus · disk terputus
+“{0}” tidak ditemukan. Di cloud tidak ada yang disentuh; Nidus lanjut sendiri saat disk kembali.
+Disk atau folder tidak ditemukan. Di cloud tidak ada yang disentuh; saya lanjut sendiri saat ia kembali.
+Saya tidak tahu disk yang mana: hubungkan atau buka dari pengelola file Anda.
+Tidak bisa dipasang. Apakah disk terhubung?
+Hanya perlu (dan hanya bisa) di Linux.
+{0}: tidak terhubung; salinannya di cloud tidak disentuh.
+item rusak: {0}
+Disk tidak terhubung.
+Nidus · sudah ada ruang di cloud
+Pencadangan berlanjut sendiri dan file Anda sedang diunggah.
+Mengunggah perubahan…
+Nidus butuh bantuan Anda
+Hubungkan lagi “{0}” dari Nidus untuk terus melindungi file Anda.
+Pencadangan pertama: membandingkan dengan cloud dan mengunggah yang kurang…
+Memeriksa bahwa semuanya ada di cloud…
+Menyiapkan mesin pencadangan…
+Nidus · file dilewati
+File itu sudah tidak ada di daftar.
+File itu sedang disalin.
+Disalin utuh: kali ini disk membacanya dengan baik.
+Diselamatkan. {0} KB yang tidak terbaca diisi dengan nol; sisanya aman.
+Ini folder: beri pengguna Anda izin baca untuk folder itu, lalu klik “Coba lagi semua”.
+Beri pengguna Anda izin baca untuk file itu, lalu klik “Coba lagi”.
+Disk {0}
+Pilih setidaknya satu folder, disk, atau file.
+Folder itu tidak ada.
+Folder cermin dan folder terhapus harus berbeda dan tidak boleh saling berada di dalamnya.
+Cadangan itu tidak ada.
+10 menit berlalu tanpa jawaban.
+Mesin masih disiapkan. Tunggu beberapa detik.
+ID klien tidak benar: akhirannya “.apps.googleusercontent.com”.
+Rahasia klien kurang atau tidak benar: biasanya diawali “GOCSPX-”.
+Cloud itu bukan milik Google.
+Tulis kedua datanya: ID dan rahasianya.
+Sudah ada cloud dengan nama itu.
+Cloud itu sudah tidak ada.
+Hubungkan ulang “{0}”: “{1}” bergantung padanya.
+Cloud itu dipakai oleh sebuah cadangan. Hapus dulu cadangannya.
+“{0}” bergantung pada cloud itu. Hapus dulu “{1}”.
+Cloud itu terenkripsi: simpan dulu kuncinya. Tanpa kunci, tidak ada yang bisa membaca cadangan itu.
+Pilih cloud tempat menyimpannya.
+Di “{0}” sudah ada cadangan terenkripsi. Tulis kuncinya untuk membukanya.
+Di “{0}” tidak ada cadangan terenkripsi yang bisa dibuka.
+Cloud itu tidak dienkripsi dari Nidus ini: kuncinya ada pada orang yang membuatnya.
+Pilih setidaknya dua cloud.
+Salah satu cloud itu sudah tidak ada.
+“{0}” dan “{1}” memakai ruang yang sama: pilih cloud lain.
+“{0}” tidak bisa memindahkan file di dalamnya, dan tanpa itu versi-versi tidak bisa disimpan. Pilih cloud lain.
+“{0}” tidak menyimpan tanggal file dan Nidus bisa melewatkan perubahan. Pilih cloud lain.
+File dari cloud sudah sedang diambil. Tunggu sampai selesai atau batalkan.
+Disk tempat menaruhnya tidak ditemukan. Begitu kembali, saya lanjut.
+Pilih dulu folder yang mau Anda bagikan.
+Folder yang mau dibagikan tidak ada.
+Folder tidak bisa dibagikan: {0}
+Mengaktifkan pencadangan langsung: Nidus sedang mendaftarkan folder Anda. Bisa makan waktu beberapa menit.
+Pencadangan langsung belum aktif
+Pencadangan langsung dijeda: Nidus mencatat perubahan dan mengunggahnya saat dilanjutkan
+Pencadangan langsung aktif, kecuali di folder baru
+ini bukan konfigurasi
+mesin tidak tersedia: {0}
+Perubahan terdeteksi, akan diunggah dalam beberapa detik
+Konfigurasi sebelumnya sudah dipulihkan.
+Tidak bisa dibaca dan Nidus mulai dari nol: periksa cadangan Anda. Yang rusak tersimpan di datos/config.json.danado.
+Mesin pencadangan (rclone) tidak bisa disiapkan. Untuk pertama kali, perlu internet untuk mengunduhnya. Dicoba lagi sendiri setiap 5 menit. [{0}]
+Di tempat disk Anda ada disk lain. Di cloud tidak ada yang disentuh; saya lanjut sendiri saat disk yang biasa kembali. Jika ini disk baru Anda, hapus cadangan ini dan buat lagi: yang sudah diunggah tidak diulang.
+Disk untuk folder ini tidak terpasang. Di cloud tidak ada yang disentuh; saya lanjut sendiri saat ia kembali. Jika Anda memindahkannya ke disk lain, hapus cadangan ini dan buat lagi: yang sudah diunggah tidak diulang.
+Tanpa pemantauan langsung (“watchdog” tidak ada): diperiksa setiap jam.
+Linux tidak mengizinkan memantau sebanyak itu sekaligus: sementara ini diperiksa setiap jam.
+Tanpa pemantauan langsung ({0}): diperiksa setiap jam.
+Izin tidak diberikan.
+Permintaan kata sandi tidak dijawab.
+Mengaktifkan pencadangan langsung…
+Nidus · cloud penuh: pencadangan dijeda
+“{0}” kehabisan ruang. Beli ruang tambahan, tambahkan cloud lain, atau kosongkan ruang, dan Nidus lanjut sendiri.
+Sudah ada ruang di cloud: saya lanjutkan pencadangan…
+Memeriksa apakah sudah ada ruang di cloud…
+{0} file tidak bisa dicadangkan dan tidak punya salinan di cloud. Buka Nidus untuk melihat alasannya.
+Satu file tidak bisa dicadangkan dan tidak punya salinan di cloud. Buka Nidus untuk melihat alasannya.
+Izin administrator tidak diberikan.
+Isi cloud tidak bisa dilihat: {0}
+“{0}” sudah tidak ada.
+“{0}” tidak ada di {1}.
+“{0}” adalah tautan, dan tautan tidak disalin. Pilih {1}.
+Sebagian yang Anda pilih sudah dilindungi di “{0}”. Hapus dulu cadangan itu agar tidak mengunggah hal yang sama dua kali.
+Folder cloud itu sudah dipakai cadangan lain.
+File dari cloud masih sedang diambil ke folder itu. Tunggu sampai selesai atau batalkan.
+Layanan ini perlu data tambahan: pakai “Layanan lain” atau `rclone config`.
+Tidak bisa terhubung: {0}
+Itu bukan kunci cadangan terenkripsi ini.
+“{0}” tidak bisa diperluas: tidak berada di dalam cloud lain.
+Tidak bisa diperluas: setelah digabung, tidak seluruh cadangan terlihat. Tidak ada yang diubah.
+“{0}” ditambahkan: saya lanjutkan pencadangan…
+Di “{0}” sudah ada cadangan di “{1}”. Keduanya akan tercampur: pilih cloud lain.
+Folder atau cadangan itu sudah dipakai di “{0}”. Untuk mengambil sesuatu dari sana, pakai “Pulihkan”.
+Port {0} sedang dipakai program lain. Pilih yang lain.
+Terlalu banyak area yang tidak terbaca: penyelamatan dihentikan agar disk tidak makin rusak
+Nidus · disk PC ini penuh
+Kosongkan sedikit ruang: sementara ini Nidus tidak bisa menyimpan pengaturannya. Pencadangan tetap berjalan.
+Disk sudah kembali: mencari perubahan…
+kesalahan tidak dikenal
+Ada yang gagal dan Nidus akan mencobanya lagi sendiri: {0}
+rclone rcat gagal
+Tidak bisa: {0}
+Nidus · file Anda sudah ada di sini
+Buka Nidus untuk melanjutkan pencadangan langsung dari PC ini.
+Tidak ada ruang lagi di disk PC ini. Begitu ada, saya lanjut dari titik terakhir.
+Disk PC ini penuh. Kosongkan ruang dan ulangi: yang sudah sampai tidak diunduh lagi.
+Sebuah disk berubah: mencari perubahan…
+Nidus · pencadangan tidak kunjung selesai
+“{0}” sudah {1} hari tidak bisa diperiksa seluruhnya. Buka Nidus untuk melihat alasannya.
+Saya berhenti mengambil file Anda. Kosongkan ruang dan saya lanjut sendiri dari titik terakhir.
+Pemantauan langsung terus terputus: sementara ini diperiksa setiap jam.
+Menyelamatkan… {0}%
+Memulihkan pencadangan langsung…
+{0} file perlu perhatian
+1 file perlu perhatian
+Jalur tidak valid
+Buka Nidus dari ikonnya.
+Tulis nama untuk folder PC ini di cloud.
+seharusnya sebuah objek
+Tidak ada
+Permintaan tidak valid
+Ada yang gagal di dalam Nidus. Sudah dicatat: coba lagi.
+Sesi dengan cloud itu sudah kedaluwarsa: klik “Hubungkan ulang”.
+Data tidak lengkap
+Masuk dengan alamat yang ada di “Ponsel Anda”, di Nidus pada PC Anda.
+Nidus · ponsel tertaut
+“{0}” sekarang bisa memakai Nidus di PC ini. Jika itu bukan Anda, hapus di “Ponsel Anda”.
+Nidus · diterima
+File dari {0}: {1}
+Pesan dari {0}
+Terlalu panjang untuk kode QR.
+Nyalakan dulu akses dari ponsel.
+Sudah ada {0} ponsel. Hapus salah satu yang tidak Anda pakai.
+PC ini tidak terhubung ke jaringan mana pun. Hubungkan ke wifi atau router dan coba lagi.
+Ponsel
+Ponsel itu sudah tidak tertaut.
+Cloud itu tidak terhubung di PC.
+Tidak muat di disk PC.
+Tulis sesuatu.
+Terlalu panjang untuk sebuah pesan. Simpan dalam file dan kirim filenya.
+Ada file lain yang sedang dikirim. Coba sebentar lagi.
+Port {0} tidak bisa dibuka: {1}.
+Kode itu sudah tidak berlaku. Minta yang baru di Nidus, di PC.
+Kode itu tidak benar. Pastikan sama dengan yang sekarang terlihat di PC.
+Terlalu banyak file yang menunggu. Unduh atau buang salah satunya.
+Pilih file satuan: folder tidak bisa dikirim utuh ke ponsel.
+File itu sudah tidak ada di PC.
+Cloud tidak menerimanya: {0}
+Tautkan lagi ponsel ini.
+Tidak ada apa-apa di sini.
+Ukuran file tidak ada.
+File itu sudah tidak siap diunduh. Minta lagi.
+File tidak bisa dibaca. Coba lagi.
+File itu sudah tidak ada di cloud.
+Masuk ke folder dan pilih filenya.
+coba lagi.
+PC Anda
+Terputus. Jika Anda mengetuk “Unduh” lagi, prosesnya berlanjut dari titik terakhir.
+Terputus. Nidus mencoba lagi sendiri…
+Riwayat obrolan Anda tidak bisa dibuka (disk penuh atau rusak?). Mulai ulang Nidus; sementara itu, tidak ada pesan yang diterima.
+Nidus · obrolan
+Nidus itu sekarang tidak menerima pesan.
+Nidus itu hanya menerima pesan dari kontaknya.
+Tanpa nama
+Terkirim
+Sampai tidak lengkap atau rusak. Klik “Unduh” lagi.
+File itu sudah tidak ada di obrolan.
+Tanpa pratinjau.
+File itu tidak ada di PC. Unduh dulu.
+Terima dulu orang itu.
+Terlalu panjang (maksimal {0} karakter): kirim sebagai file.
+Pilih file.
+Percakapan itu sudah tidak ada.
+Orang itu sudah tidak ada.
+Seseorang yang tidak Anda kenal ingin berbicara dengan Anda. Lihat di Obrolan.
+Perangkat lain sedang mengirim banyak file sekaligus. Coba sebentar lagi.
+Sudah tidak tersedia di perangkat lain.
+lebih dari yang diumumkan
+Tidak bisa disimpan (disk penuh?).
+Tidak bisa disimpan di folder unduhan.
+Tidak muat di disk folder unduhan Anda.
+Kontak itu sudah tidak ada.
+Terlalu banyak pesan berturut-turut.
+Menawarkan file: {0}
+Perangkat itu sudah tidak tersedia. Klik “Cari”.
+{0} tidak memakai Nidus: Anda bisa mengirim pesan dan file dari “Kirim dan terima”.
+Tujuan tidak valid.
+Tidak menjawab. Apakah Nidus-nya terbuka?
+file berubah
+Saat ini orang itu tidak bisa dijangkau: ia tidak ada di jaringan Anda.
+Saat ini orang itu tidak bisa dijangkau: ia tidak ada di jaringan Anda dan “Lewat internet” mati (Kirim dan terima).
+Minta tautan kontaknya: tautan itu tidak bisa diblokir.
+Tautan itu bukan tautan Nidus yang valid.
+Seseorang mengunduh “{0}” dengan tautan Anda.
+Terowongan tertutup; mencoba lagi…
+Kode itu tidak valid.
+Kode itu milik Anda sendiri.
+Aktifkan dulu “Lewat internet (Nidus Conecta)”.
+Perangkat itu tidak punya Nidus versi terbaru.
+Tanda tangan perangkat lain tidak valid: mungkin ada yang menyamar.
+Kode itu bukan milik perangkat itu: mungkin ada yang menyamar.
+Perangkat itu bukan milik kontak Anda (identitasnya berubah).
+Pakai 3 sampai 40 huruf, angka, titik, atau tanda hubung (tanpa spasi atau aksen).
+Kartunya tidak ditemukan. Apakah Nidus-nya terbuka dengan “Lewat internet” aktif?
+Kartunya tidak punya kode yang valid.
+Kartunya mengarah ke perangkat lain: mungkin ada yang menyamar.
+Tulis nama pengguna lengkapnya (@nama#kode), nomor 12 angkanya, atau tautan kontaknya.
+Orang itu tidak ditemukan. Apakah Nidus-nya terbuka dengan “Lewat internet” aktif? Jika ya, mungkin ada yang memblokirnya. {0}
+Nama pengguna atau nomor itu tidak cocok dengan pemiliknya: diblokir atau dipalsukan. {0}
+Nama pengguna atau nomor itu tidak cocok dengan kartunya: diblokir atau dipalsukan. {0}
+kontak Anda
+Itu Anda sendiri.
+Kontak
+Tantangan tidak valid
+Terlalu banyak permintaan
+Nidus Conecta tidak bisa diaktifkan: {0}
+Peringatan: format kode iroh sudah berubah; pemeriksaan identitas tambahan kini hanya berupa tanda tangan. Perbarui Nidus.
+Untuk saat ini tanpa koneksi internet: akan dicoba lagi sendiri.
+Kartunya rusak.
+Nama pengguna atau nomor itu diblokir atau rusak di direktori. {0}
+Identitas kontak itu berubah: tidak ada yang dikirim.
+Tautan itu sudah tidak dibagikan
+Dibatalkan
+Terowongan tidak bisa dibuka dengan kode itu.
+Tautan kontak itu tidak valid.
+Tidak bisa terhubung dengan {0} (apakah Nidus-nya terbuka?).
+PC lain tidak memberi tahu ukuran file: tidak diunduh.
+Tidak ada ruang di disk untuk file itu.
+Tautan itu sudah tidak dibagikan.
+PC lain menjawab {0}.
+Unduhan terputus; coba lagi.
+Dibatalkan.
+Tidak bisa disimpan: {0}.
+Tidak bisa terhubung dengan PC lain (apakah Nidus-nya terbuka dan Conecta aktif?).
+titik tidak valid
+Data perangkat itu tidak valid: mungkin ada yang menyamar.
+Nama pengguna itu salah tulis. Bentuknya: @nama#kode, dengan 8 huruf atau angka pada kodenya.
+Kode nama pengguna itu salah tulis: periksa lagi dengan orangnya.
+Teks z-base-32 tidak valid
+Catatan terlalu besar
+Jawaban terlalu pendek
+Tanda tangan tidak valid
+Catatan bertanggal masa depan: tidak bisa dipercaya
+Paket rusak: {0}
+Jawaban relay tidak valid: {0}
+Terlalu banyak file dengan nama yang sama
+Koneksi terputus
+Isi terlalu besar
+Yang menjawab di jaringan bukan {0}: sertifikatnya tidak cocok. Tidak ada yang dikirim.
+Port 53317 sedang dipakai (apakah aplikasi LocalSend terbuka di perangkat ini?).
+Tanpa penemuan otomatis di jaringan: {0}
+Nidus · file masuk
+Permintaan itu sudah tidak menunggu.
+File dari {0}: {1}, di {2}
+Sesi pengiriman tidak valid.
+Tidak diizinkan
+Tidak ditemukan
+Tanpa file
+jaringan lokal
+Ditolak
+Dibatalkan
+Tidak bisa menghubungi {0}: {1}
+{0} menjawab dengan kesalahan {1}.
+Perangkat lain menjawab {0}.
+Diterima lebih dari yang diumumkan
+Terlalu banyak permintaan berturut-turut
+Sibuk dengan kiriman lain
+{0} ingin mengirim {1} file kepada Anda lewat internet.
+{0} ingin mengirim {1} file kepada Anda.
+{0} ingin mengirim satu file kepada Anda lewat internet.
+{0} ingin mengirim satu file kepada Anda.
+{0} meminta PIN: minta agar dinonaktifkan di LocalSend-nya.
+{0} menolak kiriman.
+{0} sibuk dengan kiriman lain.
+{0} menerima terlalu banyak permintaan.
+Saluran tertutup.
+Koneksi terputus.
+Salam tidak valid.
+Perangkat lain tidak berbicara seperti Nidus.
+Nidus itu tidak menyediakan fungsi ini.
+Perangkat lain menutup koneksi.
+Pesan terlalu besar.
+Yang menjawab bukan kontak Anda: identitasnya tidak cocok. Tidak ada yang dikirim.
+Tanda tangan tidak valid.
+Perangkat itu tidak punya Nidus dengan obrolan: minta agar diperbarui.
+Nidus itu sedang sibuk. Coba sebentar lagi.
+Bingkai data tidak valid.
+Terlalu banyak salam sekaligus.
+Perangkat itu tidak mengizinkan masuk.
+Kata sandi salah.
+Perangkat lain tidak menerima koneksi.
+Perangkat ini tidak punya Bluetooth yang bisa dipakai Nidus.
+Bluetooth tidak merespons (apakah menyala?): {0}
+Sesi ini memakai Wayland, yang tidak mengizinkan aplikasi lain melihat layar. Keluar dari sesi dan, saat masuk lagi, pilih “Xorg” atau “X11”.
+Perangkat ini tidak punya layar yang terbuka.
+Komponen yang menangkap layar (Pillow) tidak cocok untuk sistem ini.
+Komponen yang menangkap layar (Pillow) tidak ada. Tutup Nidus dan buka dengan peluncurnya: komponen itu terpasang sendiri.
+Pustaka libXtst tidak ada (paket libxtst6).
+Papan klip sedang dipakai.
+Untuk memakai papan klip, pasang “xclip” di PC itu.
+Desktop jarak jauh di PC itu tidak menyala.
+PC itu tidak bisa membagikan layarnya.
+Sudah ada orang lain yang terhubung ke PC itu.
+Terlalu banyak percobaan. Coba lagi dalam {0} mnt.
+Tidak ada layar di perangkat ini.
+Papan klip tidak merespons.
+Isi minimal 10 karakter. Kalimat pendek mudah diingat dan sulit ditebak.
+Kata sandi itu mudah ditebak. Campurkan lebih banyak huruf atau angka.
+Desktop jarak jauh
+{0} sudah tidak terhubung ke PC ini.
+Permintaan itu sudah tidak ada.
+Ada yang terhubung ke PC ini. Putuskan koneksinya sebelum mengubah ini.
+Agar bisa masuk tanpa ada orang di depan PC, pasang dulu kata sandi Anda sendiri.
+Orang itu tidak ada di obrolan Anda.
+Tulis kata sandi yang terlihat di PC lain.
+Anda sudah membuka empat PC.
+Koneksi itu sudah tidak terbuka.
+Koneksi itu sudah sedang ditampilkan.
+Seseorang
+{0} sedang mengendalikan PC ini. Anda bisa memutuskannya di Nidus.
+{0} sedang melihat PC ini. Anda bisa memutuskannya di Nidus.
+{0} ingin mengendalikan PC ini. Buka Nidus untuk memutuskan.
+{0} ingin melihat PC ini. Buka Nidus untuk memutuskan.
+Terlalu banyak percobaan. Tunggu sebentar.
+Koneksi tidak diterima.
+PC itu mengubah izinnya. Hubungkan lagi.
+Disalin: sekarang Anda bisa menempelnya di sini.
+PC itu saat ini tidak mengizinkan layarnya ditangkap.
+unduhan {0} bukan file resmi yang diharapkan (jumlah periksanya tidak cocok); tidak dipasang
+tidak ada versi {0} yang terverifikasi untuk perangkat ini ({1} {2})
+Nidus sedang ditutup.
+Pencadangan langsung folder Anda di cloud
+Folder pribadi
+{0} sudah diunduh, tetapi tidak bisa berjalan di perangkat ini
+Disk {0}:
+Seluruh sistem
+Pencadangan di cloud
+Nidus butuh Python 3.10 atau yang lebih baru. Unduh dari https://www.python.org/downloads/
+belum
+baru saja
+Buka Nidus untuk melindungi folder Anda
+Mengunggah… {0}%
+Semua terlindungi
+Perubahan terdeteksi
+Memeriksa cadangan…
+Ada cloud yang perlu dihubungkan ulang
+Tanpa internet: pencadangan dijeda
+Cloud penuh: pencadangan dijeda
+Disk terputus
+Beberapa file perlu perhatian
+Perlu perhatian Anda
+Menyiapkan Nidus (beberapa komponen kecil)…
+Nidus sudah berjalan, tetapi Windows ini tidak punya browser untuk menampilkan jendelanya.
+Pasang Edge, Chrome, atau Firefox, lalu buka lagi Nidus dari ikonnya.
+Terbaru, dengan satu file dilewati
+Terbaru, dengan {0} file dilewati
+Buka Nidus
+Kirim file…
+Sinkronkan sekarang
+Mulai saat PC dinyalakan
+Keluar dari Nidus
+Nidus tertutup sendiri
+Nidus terus mencoba terbuka. Alasannya ada di datos/errores.log.
+Nidus tidak bisa dibuka
+Nidus tidak punya izin untuk menyimpan pengaturannya di {0}. Pindahkan foldernya ke tempat lain (misalnya ke Dokumen Anda) dan buka dari sana.
+Program lain sedang memakai port {0} di PC ini. Tutup program itu dan buka lagi Nidus.
+Peringatan: tidak bisa dipasang; Nidus akan berjalan tanpa ikon di baki sistem atau tanpa pencadangan langsung.
+Peringatan: tidak bisa diperbarui; Nidus lanjut dengan yang sudah ada.
+Nidus berjalan tanpa ikon di baki sistem. Jendela: {0}
+Putuskan {0}
+Lanjutkan pencadangan
+Jeda pencadangan
+Lanjutkan
+30 menit
+2 jam
+Sampai besok pukul 8.00
+Sampai saya melanjutkannya
+{0} ada di PC ini
+Nidus masih terbuka dan tidak bisa ditutup. Tutup dari ikonnya (“Keluar dari Nidus”) dan ulangi perintahnya. Tidak ada yang diubah.
+Nidus {0} ada di {1}
+Foldernya, yang sudah kosong, terhapus sendiri saat Anda menutup jendela ini.
+Nidus akan dihapus dari {0}, beserta pengaturannya, cloud yang terhubung, kontak, dan riwayat obrolan.
+Yang tetap ada: semua yang sudah Anda unggah ke cloud, file Anda, dan yang Anda terima dari perangkat lain.
+Folder ini bukan salinan Nidus yang siap dipasang.
+Pilih folder lain untuk memasang Nidus.
+{0} sudah ada dan bukan Nidus: tidak disentuh.
+Jalankan dengan pengguna Anda, bukan sebagai administrator (root).
+Tidak ada yang diubah.
+Nidus tidak lagi mulai sendiri dan tidak ada lagi di menu. Folder ini berisi kode, jadi tetap ada: hapus sendiri jika Anda tidak menginginkannya lagi ({0}).
+PENTING: cloud terenkripsi Anda hanya bisa dibuka dengan kuncinya. Kuncinya tersimpan di {0}: simpan di tempat yang aman.
+Ini tidak bisa dihapus; hapus secara manual:
+Selesai: Nidus sudah tidak ada di PC ini.
+Linux akan meminta kata sandi untuk menghapus pengaturan folder yang dipantau.
+Peringatan: Nidus sudah terpasang, tetapi tanpa pintasannya ({0}).
+Hapus Nidus?
+Nidus memasang Python {0} di PC ini. Hapus juga? (Tidak, jika dipakai program lain)
+ada file yang bukan milik Nidus
+kosong, tetapi sedang dibuka program lain

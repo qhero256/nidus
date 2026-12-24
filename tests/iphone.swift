@@ -1,6 +1,6 @@
 import Foundation
 
-/// La lógica de la app de iPhone, sin iPhone: swiftc ios/Nidus/{Ritmo,Red,Datos}.swift tests/iphone.swift -o prueba && ./prueba tests/apps.json
+/// La lógica de la app de iPhone, sin iPhone: swiftc ios/Nidus/{Ritmo,Red,Datos,Textos}.swift tests/iphone.swift -o prueba && ./prueba tests/apps.json
 @main enum Prueba {
     static func main() throws {
         let j = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))) as! [String: Any]

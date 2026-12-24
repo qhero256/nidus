@@ -1,5 +1,7 @@
 package net.qhero.nidus;
 
+import static net.qhero.nidus.Textos.t;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentResolver;
@@ -21,9 +23,10 @@ public final class Compartir extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Textos.poner(this);
         Datos d = new Datos(this);
         if (!d.vinculado()) {
-            Toast.makeText(this, "Primero vincula este móvil con tu PC.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, t("Primero vincula este móvil con tu PC."), Toast.LENGTH_LONG).show();
             startActivity(new Intent(this, Principal.class));
             finish();
             return;
@@ -46,23 +49,23 @@ public final class Compartir extends Activity {
             // lo que manda la otra app no se entiende: se dice abajo
         }
         if (archivos.isEmpty() && (texto == null || texto.isEmpty())) {
-            Toast.makeText(this, "Nidus no puede enviar eso.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, t("Nidus no puede enviar eso."), Toast.LENGTH_LONG).show();
             finish();
             return;
         }
         String mando = texto == null ? null : recorte(texto, TEXTO);
-        String que = texto == null ? (archivos.size() == 1 ? "1 archivo" : archivos.size() + " archivos") + (total > ARCHIVOS ? ". Son los primeros de " + total + ": comparte el resto después." : "")
-            : "«" + recorte(texto, 200) + (texto.length() > 200 ? "…" : "") + "»" + (texto.length() > TEXTO ? "\n\nEs muy largo: solo se envía el principio (" + TEXTO + " caracteres de " + texto.length() + "). Para mandarlo entero, compártelo como archivo." : "");
-        new AlertDialog.Builder(this).setTitle("¿Enviar a «" + d.pc() + "»?").setMessage(que)
-            .setPositiveButton("Enviar", (x, y) -> {
-                String nota = "Enviando a tu PC…";
+        String que = texto == null ? (archivos.size() == 1 ? t("1 archivo") : t("{0} archivos", archivos.size())) + (total > ARCHIVOS ? "\n\n" + t("Son los primeros de {0}: comparte el resto después.", total) : "")
+            : t("«{0}»", recorte(texto, 200) + (texto.length() > 200 ? "…" : "")) + (texto.length() > TEXTO ? "\n\n" + t("Es muy largo: solo se envía el principio ({0} caracteres de {1}). Para mandarlo entero, compártelo como archivo.", TEXTO, texto.length()) : "");
+        new AlertDialog.Builder(this).setTitle(t("¿Enviar a «{0}»?", d.pc())).setMessage(que)
+            .setPositiveButton(t("Enviar"), (x, y) -> {
+                String nota = t("Enviando a tu PC…");
                 try {
                     Traslados.subir(this, archivos, mando);
                 } catch (RuntimeException e) {
-                    nota = "La otra app no ha dejado leer eso. Guárdalo en el teléfono y compártelo desde ahí.";
+                    nota = t("La otra app no ha dejado leer eso. Guárdalo en el teléfono y compártelo desde ahí.");
                 }
                 Toast.makeText(this, nota, Toast.LENGTH_LONG).show();
             })
-            .setNegativeButton("Cancelar", null).setOnDismissListener(x -> finish()).show();
+            .setNegativeButton(t("Cancelar"), null).setOnDismissListener(x -> finish()).show();
     }
 }

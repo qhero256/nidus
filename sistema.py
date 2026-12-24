@@ -23,6 +23,8 @@ import time
 import traceback
 from pathlib import Path
 
+import idiomas
+
 SO = platform.system()  # "Linux", "Windows" o "Darwin"
 WIN = SO == "Windows"
 MAC = SO == "Darwin"
@@ -388,8 +390,8 @@ def fijar_autoarranque(activar):
 def _entrada_desktop(cmd, autostart=False):
     exec_ = " ".join(f'"{c}"' for c in cmd)
     extra = "X-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=30\n" if autostart else ""
-    return ("[Desktop Entry]\nType=Application\nName=Nidus\nGenericName=Copia de seguridad en la nube\n"
-            "Comment=Copia en vivo de tus carpetas en la nube\n"
+    return ("[Desktop Entry]\nType=Application\nName=Nidus\nGenericName=" + idiomas.t("Copia de seguridad en la nube") + "\n"
+            "Comment=" + idiomas.t("Copia en vivo de tus carpetas en la nube") + "\n"
             f"Exec={exec_}\nIcon={APP_DIR / 'web' / 'icono.svg'}\nTerminal=false\n"
             f"Categories=Utility;Archiving;\nStartupNotify=false\n{extra}")
 
@@ -424,8 +426,10 @@ def renovar_autoarranque():
 
 
 # ---------------------------------------------------------------- utilidades
-def notificar(titulo, mensaje):
-    """Notificación del escritorio. Solo para cosas importantes: Nidus debe pasar desapercibido."""
+def notificar(titulo, mensaje, ajeno=False):
+    """Notificación del escritorio. Solo para cosas importantes: Nidus debe pasar desapercibido.
+    «ajeno»: el mensaje lo escribió otra persona, y va tal cual."""
+    titulo, mensaje = idiomas.t(titulo), mensaje if ajeno else idiomas.t(mensaje)
     try:
         if WIN:
             # El texto puede venir de otro equipo (alias, mensaje): va en variables de entorno, nunca dentro de la
@@ -474,12 +478,12 @@ def ip_local():
 def raices():
     """Discos y carpetas de inicio para el explorador."""
     casa = Path.home()
-    out = [{"nombre": "Carpeta personal", "ruta": str(casa)}]
+    out = [{"nombre": idiomas.t("Carpeta personal"), "ruta": str(casa)}]
     for n in ("Escritorio", "Desktop", "Documentos", "Documents", "Imágenes", "Pictures", "Descargas", "Downloads"):
         if (casa / n).is_dir():
             out.append({"nombre": n, "ruta": str(casa / n)})
     if WIN:
-        out += [{"nombre": f"Disco {l}:", "ruta": f"{l}:\\"} for l in "CDEFGHIJKLMNOPQRSTUVWXYZ" if os.path.exists(f"{l}:\\")]
+        out += [{"nombre": idiomas.t(f"Disco {l}:"), "ruta": f"{l}:\\"} for l in "CDEFGHIJKLMNOPQRSTUVWXYZ" if os.path.exists(f"{l}:\\")]
     else:
         bases = [Path("/Volumes")] if MAC else [Path("/media") / casa.name, Path("/run/media") / casa.name, Path("/mnt")]
         for b in bases:
@@ -487,7 +491,7 @@ def raices():
                 out += [{"nombre": d.name, "ruta": str(d)} for d in sorted(b.iterdir()) if d.is_dir()]
             except OSError:
                 pass
-        out.append({"nombre": "Todo el sistema", "ruta": "/"})
+        out.append({"nombre": idiomas.t("Todo el sistema"), "ruta": "/"})
     return out
 
 

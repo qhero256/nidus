@@ -23,6 +23,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import idiomas
 import sistema
 
 APP_DIR = sistema.APP_DIR
@@ -37,25 +38,8 @@ _DE_LA_VENTANA = ("hsts-storage.sqlite", "mediakeys", "storage", "CacheStorage",
                   "localstorage", "serviceworkers", "deviceidhashsalts", "itp")
 
 
-def _en_espanol():
-    if sistema.WIN:
-        import ctypes
-        return ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF == 0x0A
-    idioma = next((v for v in (os.environ.get(k) for k in ("LC_ALL", "LC_MESSAGES", "LANG")) if v), "")
-    if sistema.MAC and idioma[:2] in ("", "C", "C."):
-        try:
-            idioma = subprocess.run(["defaults", "read", "-g", "AppleLocale"], capture_output=True, text=True, timeout=10).stdout
-        except (OSError, subprocess.SubprocessError):
-            pass
-    return idioma[:2].lower() == "es"
-
-
-def T(es, en):
-    return es if _en_espanol() else en
-
-
-def decir(es, en):
-    print(T(es, en), flush=True)
+def decir(texto):
+    print(idiomas.t(texto), flush=True)
 
 
 def lista(carpeta):
@@ -131,8 +115,7 @@ def _vivo(pid):
         return True
 
 
-NO_SE_CIERRA = ("Nidus sigue abierto y no se pudo cerrar. Ciérralo desde su icono («Salir de Nidus») y repite la orden. No se ha cambiado nada.",
-                "Nidus is still open and could not be closed. Close it from its tray icon («Salir de Nidus») and run this again. Nothing was changed.")
+NO_SE_CIERRA = ("Nidus sigue abierto y no se pudo cerrar. Ciérralo desde su icono («Salir de Nidus») y repite la orden. No se ha cambiado nada.")
 
 
 # ---------------------------------------------------------------- instalar y poner al día
@@ -140,17 +123,17 @@ def instalar(destino):
     destino = Path(os.path.expanduser(destino)).resolve()      # sin enlaces, como APP_DIR: así, al quitarlo, reconoce lo suyo
     nuevos = lista(APP_DIR)
     if not nuevos:
-        decir("Esta carpeta no es una copia de Nidus lista para instalar.", "This folder is not a Nidus package.")
+        decir("Esta carpeta no es una copia de Nidus lista para instalar.")
         return 1
     if destino == APP_DIR or destino in APP_DIR.parents or (destino / ".git").exists():
-        decir("Elige otra carpeta para instalar Nidus.", "Choose another folder to install Nidus.")
+        decir("Elige otra carpeta para instalar Nidus.")
         return 1
     if destino.exists() and not destino.is_dir() or destino.is_dir() and any(destino.iterdir()) and not lista(destino):
-        decir(f"{destino} ya existe y no es Nidus: no se toca.", f"{destino} already exists and is not Nidus: left alone.")
+        decir(f"{destino} ya existe y no es Nidus: no se toca.")
         return 1
     viejos = lista(destino)
     if not cerrar(destino):
-        decir(*NO_SE_CIERRA)
+        decir(NO_SE_CIERRA)
         return 1
     # La lista, primero y con lo viejo y lo nuevo: si algo se corta a medias, desinstalar o repetir sabe qué hay
     _escribir(destino / LISTA, "\n".join(dict.fromkeys(nuevos + viejos)).encode() + b"\n")
@@ -170,9 +153,8 @@ def instalar(destino):
         elif sistema.MAC:
             _app_mac(destino)
     except (OSError, subprocess.SubprocessError) as e:
-        decir(f"Aviso: Nidus quedó instalado, pero sin su acceso directo ({e}).", f"Note: Nidus is installed, but without its shortcut ({e}).")
-    decir(f"Nidus {(destino / 'VERSION').read_text(encoding='utf-8').strip()} está en {destino}",
-          f"Nidus {(destino / 'VERSION').read_text(encoding='utf-8').strip()} is in {destino}")
+        decir(f"Aviso: Nidus quedó instalado, pero sin su acceso directo ({e}).")
+    decir(f"Nidus {(destino / 'VERSION').read_text(encoding='utf-8').strip()} está en {destino}")
     return 0
 
 
@@ -372,7 +354,7 @@ def _borrar_luego(carpeta):
                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except OSError:
         return False
-    decir("Su carpeta, ya vacía, se borra sola al cerrar esta ventana.", "Its folder, now empty, goes away when you close this window.")
+    decir("Su carpeta, ya vacía, se borra sola al cerrar esta ventana.")
     return True
 
 
@@ -386,9 +368,9 @@ def _vaciar_carpetas(base, rutas):
             pass
 
 
-def _preguntar(es, en):
+def _preguntar(texto):
     try:
-        return input(T(es + " [s/N] ", en + " [y/N] ")).strip().lower() in ("s", "si", "sí", "y", "yes")
+        return input(idiomas.t(texto) + (" [s/N] " if idiomas.actual == "es" else " [y/N] ")).strip().lower() in ("s", "si", "sí", "y", "yes")
     except EOFError:
         print()
         return False
@@ -396,23 +378,20 @@ def _preguntar(es, en):
 
 def desinstalar(sin_preguntar=False):
     if getattr(os, "geteuid", lambda: 1)() == 0:
-        decir("Ejecútalo con tu usuario, no como administrador (root).", "Run this as your own user, not as root.")
+        decir("Ejecútalo con tu usuario, no como administrador (root).")
         return 1
     codigo = (APP_DIR / ".git").exists() or not lista(APP_DIR)
     decir(f"Se va a quitar Nidus de {APP_DIR}, con sus ajustes, las nubes conectadas, los contactos y el historial del chat.\n"
-          "Se queda: todo lo que ya subiste a la nube, tus archivos y lo que recibiste de otros equipos.",
-          f"This removes Nidus from {APP_DIR}, with its settings, connected clouds, contacts and chat history.\n"
-          "It keeps: everything already in your cloud, your files, and whatever you received from other computers.")
-    if not sin_preguntar and not _preguntar("¿Quitar Nidus?", "Remove Nidus?"):
-        decir("No se ha cambiado nada.", "Nothing was changed.")
+          "Se queda: todo lo que ya subiste a la nube, tus archivos y lo que recibiste de otros equipos.")
+    if not sin_preguntar and not _preguntar("¿Quitar Nidus?"):
+        decir("No se ha cambiado nada.")
         return 1
     python = _python_de_nidus()
     if python and not sin_preguntar and not _preguntar(
-            f"Nidus instaló Python {python[0]} en este PC. ¿Quitarlo también? (No, si lo usa otro programa)",
-            f"Nidus installed Python {python[0]} on this PC. Remove it too? (No, if another program uses it)"):
+            f"Nidus instaló Python {python[0]} en este PC. ¿Quitarlo también? (No, si lo usa otro programa)"):
         python = None
     if not cerrar(APP_DIR):
-        decir(*NO_SE_CIERRA)
+        decir(NO_SE_CIERRA)
         return 1
     if sistema.SO == "Linux" and not _contesta():      # la ventana es otro proceso; si contesta otro Nidus, es la suya
         try:
@@ -423,21 +402,19 @@ def desinstalar(sin_preguntar=False):
     claves = None if codigo else _guardar_claves_cifradas()      # si no se puede guardar, se para aquí: aún está todo
     quedan = [str(r) for r in _quitar_de_fuera() if r]
     if codigo:
-        decir(f"Nidus ya no arranca solo ni está en el menú. Esta carpeta es de código, así que se queda: bórrala tú si ya no la quieres ({APP_DIR}).",
-              f"Nidus no longer starts by itself and is out of your menu. This is a source folder, so it stays: delete it yourself if you want ({APP_DIR}).")
+        decir(f"Nidus ya no arranca solo ni está en el menú. Esta carpeta es de código, así que se queda: bórrala tú si ya no la quieres ({APP_DIR}).")
     else:
         quedan += _quitar_carpeta()
     if python:
         _quitar_python(*python)
     if claves:
-        decir(f"IMPORTANTE: tu nube cifrada solo se abre con su clave. Queda guardada en {claves}: consérvala en un lugar seguro.",
-              f"IMPORTANT: your encrypted cloud can only be opened with its key. It was saved to {claves}: keep it somewhere safe.")
+        decir(f"IMPORTANTE: tu nube cifrada solo se abre con su clave. Queda guardada en {claves}: consérvala en un lugar seguro.")
     if quedan:
-        decir("Esto no se pudo quitar; bórralo a mano:", "These could not be removed; delete them yourself:")
+        decir("Esto no se pudo quitar; bórralo a mano:")
         print("\n".join("  " + q for q in quedan))
         return 1
     if not codigo:
-        decir("Listo: Nidus ya no está en este PC.", "Done: Nidus is gone from this computer.")
+        decir("Listo: Nidus ya no está en este PC.")
     return 0
 
 
@@ -491,8 +468,7 @@ def _quitar_de_fuera():
         except OSError:
             yield carpeta
     if SYSCTL.exists():               # «Ampliar» la vigilancia: lo puso el administrador, lo quita el administrador
-        decir("Linux te pedirá la contraseña para quitar el ajuste de carpetas vigiladas.",
-              "Linux will ask for your password to remove the watched-folders setting.")
+        decir("Linux te pedirá la contraseña para quitar el ajuste de carpetas vigiladas.")
         try:
             subprocess.run(["pkexec", "rm", "-f", "--", str(SYSCTL)], timeout=600)
         except (OSError, subprocess.SubprocessError):
@@ -524,9 +500,9 @@ def _quitar_carpeta():
         _borrar(APP_DIR / LISTA)
         suyos = {Path(r).parts[0] for r in (*rutas, LISTA)}
         if any(p.name not in suyos for p in APP_DIR.iterdir()):
-            quedan.append(f"{APP_DIR}  ({T('hay archivos que no son de Nidus', 'it has files that are not from Nidus')})")
+            quedan.append(f"{APP_DIR}  ({idiomas.t('hay archivos que no son de Nidus')})")
         elif not _borrar_vacia(APP_DIR) and not _borrar_luego(APP_DIR):
-            quedan.append(f"{APP_DIR}  ({T('está vacía, pero otro programa la tiene abierta', 'it is empty, but another program has it open')})")
+            quedan.append(f"{APP_DIR}  ({idiomas.t('está vacía, pero otro programa la tiene abierta')})")
     return quedan
 
 
@@ -538,7 +514,7 @@ def main(args):
     if "--cerrar" in args:
         if cerrar(APP_DIR):
             return 0
-        decir(*NO_SE_CIERRA)
+        decir(NO_SE_CIERRA)
         return 1
     if "--desinstalar" in args or "--uninstall" in args:
         return desinstalar("--si" in args or "--yes" in args)

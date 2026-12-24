@@ -38,7 +38,7 @@ CORRER = ("import os, sys, unittest\n"
 def una(pruebas):
     with tempfile.TemporaryDirectory(prefix="nidus-pruebas-") as t:
         return subprocess.run([sys.executable, "-X", "faulthandler", "-B", "-c", CORRER, *pruebas], cwd="tests", capture_output=True, text=True,
-                              env={**os.environ, "TMPDIR": t, "PYTHONDONTWRITEBYTECODE": "1"})
+                              env={**os.environ, "TMPDIR": t, "PYTHONDONTWRITEBYTECODE": "1", "NIDUS_IDIOMA": "es"})
 
 
 def main(clases):

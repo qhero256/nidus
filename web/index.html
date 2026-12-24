@@ -14,11 +14,11 @@
   <div class="marca"><img src="icono.svg" alt=""><div><b>Nidus</b><small>Tus archivos, a salvo</small></div></div>
   <nav id="nav">
     <a href="#inicio" data-sec="inicio"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
-    <a href="#enviar" data-sec="enviar"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>Enviar<span class="largo">&nbsp;y recibir</span></span><span class="insignia" id="ins-enviar"></span></a>
+    <a href="#enviar" data-sec="enviar"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span class="corto">Enviar</span><span class="largo">Enviar y recibir</span><span class="insignia" id="ins-enviar"></span></a>
     <a href="#chat" data-sec="chat"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat<span class="insignia" id="ins-chat"></span></a>
     <a href="#recuperar" data-sec="recuperar"><svg class="ico" viewBox="0 0 24 24"><g class="solo-pc"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></g><g class="solo-movil"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></g></svg><span class="solo-pc">Recuperar</span><span class="solo-movil">Nube</span></a>
     <a href="#movil" data-sec="movil" class="solo-pc"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Tu móvil</a>
-    <a href="#escritorio" data-sec="escritorio"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Escritorio<span class="largo"> remoto</span></span></a>
+    <a href="#escritorio" data-sec="escritorio"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="corto">Escritorio</span><span class="largo">Escritorio remoto</span></a>
     <a href="#nubes" data-sec="nubes" class="solo-pc"><svg class="ico" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></svg>Nubes</a>
     <a href="#actividad" data-sec="actividad"><svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Actividad<span class="insignia" id="ins-actividad"></span></a>
     <a href="#ajustes" data-sec="ajustes"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Ajustes</a>
@@ -70,7 +70,7 @@
     </div>
     <div class="dos-columnas">
       <div class="tarjeta solo-pc" id="compartir"></div>
-      <div class="tarjeta"><h3>Recibido<span class="solo-movil">&nbsp;en el PC</span></h3><div id="recibidos"></div></div>
+      <div class="tarjeta"><h3><span class="solo-pc">Recibido</span><span class="solo-movil">Recibido en el PC</span></h3><div id="recibidos"></div></div>
     </div>
     <div class="tarjeta solo-pc" id="ftp"></div>
   </section>
@@ -95,7 +95,7 @@
   </section>
 
   <section id="escritorio" class="seccion">
-    <header><h1>Escritorio remoto</h1><p>Mira y maneja otro PC con Nidus<span class="solo-pc">, o deja que te ayuden en este</span>. Cifrado de extremo a extremo y directo siempre que se puede.</p></header>
+    <header><h1>Escritorio remoto</h1><p><span class="solo-pc">Mira y maneja otro PC con Nidus, o deja que te ayuden en este.</span><span class="solo-movil">Mira y maneja otro PC con Nidus.</span> Cifrado de extremo a extremo y directo siempre que se puede.</p></header>
     <div class="dos-columnas"><div class="tarjeta" id="esc-entrar"></div><div class="tarjeta solo-pc" id="esc-dejar"></div></div>
     <div class="tarjeta" id="esc-accesos" hidden></div>
   </section>

@@ -1,0 +1,1343 @@
+Dosyalarınız güvende
+Ana sayfa
+Gönder
+Gönder ve al
+Sohbet
+Kurtar
+Bulut
+Telefonunuz
+Masaüstü
+Bulutlar
+Etkinlik
+Ayarlar
+Yardım
+Qhero’yu destekle
+Hata bildir
+© 2026 <1>Qhero · qhero.net</1>
+Yasal uyarı ve gizlilik
+Koruduklarınız
+PDF raporu kaydet
+PDF raporu
++ Disk, klasör veya dosya koru
+Google Drive, OneDrive, Dropbox, MEGA, FTP… ve 70’ten fazla hizmeti bağlayın. Alanlarını toplamak için birkaçını birleştirebilirsiniz.
++ Bulut bağla
+Bulutları birleştir
+Şifreli bulut
+Dosyalarınızı geri getirin: bu PC’ye veya yeni bir PC’ye. Burada yaptığınız hiçbir şey kopyanızı silmez.
+Bulutunuz
+Telefona indirmek için bir dosyaya dokunun veya buradan fotoğraf ve dosya yükleyin. Yaptığınız hiçbir şey kopyanızı silmez.
+Tam bir kopyayı geri yükle
+Yeni bir PC veya yeni bir disk için ideal.
+Bulutta gezin
+Belirli bir dosyayı arayın, sildiğiniz bir şeyi kurtarın veya dosya yükleyin (FTP sunucularına da).
+Ağınızdaki bir telefona veya PC’ye (LocalSend uygulamasıyla uyumlu) ya da dünyanın herhangi bir yerinde Nidus olan bir PC’ye: uçtan uca şifreli ve mümkün olduğunca doğrudan.
+Alıcı
+Cihaz ara
++ Kişi
+Dosyaları buraya sürükleyin
+veya <1>dosya seçin</1> · <2>bir klasör</2>
+Fotoğraf veya dosya seç
+Mesaj yazın…
+Alınanlar
+PC’de alınanlar
+Sohbet ayarları
+Yeni sohbet
+Dosya gönder
+İfadeler
+Mesaj
+Nidus olan başka bir PC’yi görün ve kullanın ya da bu PC’de size yardım edilmesine izin verin.
+Nidus olan başka bir PC’yi görün ve kullanın.
+Uçtan uca şifreli ve mümkün olduğunca doğrudan.
+Nidus’u Android telefonunuzdan veya iPhone’unuzdan kullanın: sohbet, dosyalarınız, bulut ve bu PC; kendi Wi-Fi ağınızda, hiçbir sunucudan geçmeden.
+Devam eden geri yüklemeler, indirmeler ve yüklemeler.
+Nidus kendi kendine çalışır. İsterseniz buradan ince ayar yapabilirsiniz.
+Yükleme hızı
+Ne kadar yavaşsa internetinizde o kadar az hissedilir. Geri yüklemeler her zaman tam hızda çalışır.
+Kopyalanmayacaklar
+Her satıra bir tane. Tüm klasörlerde geçerlidir. Örnekler: <code>node_modules</code>, <code>*.tmp</code>, <code>Videos/Borradores</code> (yalnızca Videos içindeki o klasör). Nidus’un ve bulutlarınızın anahtarları (<code>rclone.conf</code>) asla yüklenmez.
+Kopyalanmayacaklar, her satıra bir tane
+Kaydet
+Temel bilgiler, teknik terimler olmadan.
+Kopyalama nasıl çalışır?
+Nidus, seçtiklerinizin <b>birebir kopyasını</b> (aynasını) bulutta tutar: tam bir disk veya bölüm, klasörler ya da tek tek dosyalar (aynı anda birkaçını seçebilirsiniz). Bir şey oluşturduğunuzda, değiştirdiğinizde veya sildiğinizde saniyeler içinde yükler. Sildikleriniz ve değiştirdiklerinizin önceki sürümleri kaybolmaz: adında tarihle birlikte <b>silinenler ve sürümler</b> klasörüne gider. Bulutta o klasörü silerseniz Nidus yeniden oluşturur.
+Daha önce dosya yüklemiştim. Tekrarlanacaklar mı?
+Hayır. Başlamadan önce Nidus, PC’nizde ne kadar olduğunu, bulutta ne kadar bulunduğunu ve ne kadarının eksik olduğunu hesaplar, sığıp sığmayacağını söyler. Sonra dosyaları tek tek karşılaştırır ve yalnızca eksik veya değişmiş olanları yükler.
+Bir dosya kopyalanamazsa ne olur?
+Kopyalama geri kalan her şeyle devam eder. Düzeltilebiliyorsa Nidus kendisi yeniden dener veya ne yapmanız gerektiğini Ana sayfa’da söyler. Hiçbir yolu yoksa (disk açılmasına izin vermiyor, bulut adını veya boyutunu kabul etmiyor…) nedeniyle ve bulutta zaten bir kopyanız olup olmadığıyla birlikte <b>Atlananlar</b> bölümüne koyar. Size bir daha sormaz; bir gün mümkün olursa kendisi kopyalar. Disk dosyanın tamamını okuyamıyorsa (hasarlı sektör) <b>okunabilen kısmı</b> kurtarır: yalnızca bir kez okunur, okunamayan yerler sıfırla doldurulur. Kullanıcınızın izni yoksa <b>yönetici olarak kopyalayabilirsiniz</b>. <b>Sembolik bağlantılar</b> kopyalanmaz ve listede görünmez: gösterdikleri klasörü veya dosyayı da koruyun.
+PC’mde veya internetimde hissedilir mi?
+Hissedilmemesi gerekir. Nidus disk ve işlemcide en düşük öncelikle çalışır, yalnızca değişenleri yükler ve hızını sınırlar (ayarlayabilirsiniz). Bağlantınızın tamamına ihtiyacınız varsa saatin yanındaki simgeden kopyalamayı duraklatın.
+Diskimde hasarlı sektörler var
+Nidus her dosyayı yalnızca bir kez okur ve disk hata verirse ısrar etmez: okuyamadıklarını ayırır (Ana sayfa’da, <b>Atlananlar</b>) ve gerisiyle devam eder. Diskin bağlantısı kesilirse bulutta hiçbir şeye dokunmaz.
+Yeni bir PC’de dosyalarımı nasıl geri alırım?
+Nidus’u kurun ve Ana sayfa’da <b>Dosyalarımı buluttan getir</b> düğmesine basın. Kopyayı ve nereye konacağını seçin: PC yarıda kapanırsa kendisi devam eder. Bitince <b>Canlı kopyayla devam et</b> düğmesine basın; Nidus her şeyi yeniden yüklemeden buluttaki aynı klasörde devam eder. Eski PC’yi hâlâ kullanıyorsanız önce oradaki yedeği kaldırın.
+Kopyalananların bir raporunu alabilir miyim?
+Ana sayfa’da <b>PDF raporu</b> düğmesine basın ve açılan pencerede “PDF olarak kaydet” (veya “Dosyaya yazdır”) seçeneğini seçin.
+“Bulutları birleştir” nedir?
+Birkaç hesabı (örneğin iki Google Drive ve bir OneDrive) alanı hepsinin toplamı olan tek bir bulutta birleştirir. Her yeni dosya en çok boş alanı olana gider.
+Başka bir ülkedeki birine nasıl dosya gönderirim?
+İkinizde de <b>İnternet üzerinden (Nidus Conecta)</b> açık olan Nidus bulunmalı. Ona <b>tam kullanıcı adınızı</b> (<code>@ana#ybndrfg8</code> gibi) verin veya onunkini isteyip kişi olarak ekleyin: Nidus onu bulur ve cihazın gerçekten ona ait olduğunu bir imzayla doğrular. <b>Kişi bağlantısı</b> da işe yarar. Biri dizinde kodunuzu işgal ederse Nidus sizi uyarır ve yeni bir kod verir; kişileriniz sizi bulmaya devam eder. Gönderdiğinizde karşı tarafa kabul etmesi veya reddetmesi için bir bildirim çıkar. Dosyalar PC’den PC’ye şifreli gider ve hiçbir sunucuda saklanmaz; doğrudan yol yoksa onları okuyamayan bir ara sunucudan geçer. Aynı ağdaysanız Nidus bunu algılar ve daha hızlı olan yerel ağdan gönderir.
+Sohbet nasıl çalışır? @kullanıcı adım nedir?
+Sohbet, PC’nizden diğer kişinin PC’sine uçtan uca şifreli gider: hesap yok, telefon numarası yok, mesajları saklayan bir sunucu yok. Diğer kişi bağlı değilse mesaj PC’nizde bekler ve o dönünce kendiliğinden gider.
+Kullanıcı adınızın iki parçası vardır: <code>@ana</code> seçtiğiniz ad, <code>#ybndrfg8</code> ise PC’nizin gizli anahtarından çıkan bir koddur. <b>Sizi tanımlayan şey koddur</b>: pek çok “ana” olabilir ama sizin kodunuz başka kimsede olamaz. Bu yüzden her zaman tam kullanıcı adınızı vermeniz iyi olur. Biri yalnızca adı yazarsa Nidus ona tam kullanıcı adını gösterir ve sizinle doğrulamasını ister.
+Kişilerinizde olmayanlar size <b>istek</b> olarak gelir: siz kabul edene kadar size dosya gönderemezler ve okuyup okumadığınızı bilemezler; onları engelleyebilirsiniz. Kiminle konuştuğunuzdan tamamen emin olmak için konuşmanın seçeneklerini açın ve <b>güvenlik kodunu</b> karşılaştırın.
+Ya internet kesilirse?
+Nidus sizi uyarır ve kopyalamayı duraklatır. Değiştirdiklerinizi not etmeyi sürdürür, internetin geri gelip gelmediğine birkaç saniyede bir bakar ve geldiğinde kaldığı yerden kendisi devam eder. Hiçbir şey yapmanız gerekmez.
+Peki bağlantıyla paylaşmak?
+<b>Bağlantıyla paylaş</b> bölümünde bir dosya seçersiniz ve Nidus size bir <code>nidus:…</code> bağlantısı verir. Bağlantıya sahip olan, sizin Nidus’unuz açık olduğu sürece dosyayı kendi Nidus’undan indirebilir. Paylaşmayı istediğiniz zaman bırakabilirsiniz.
+Peki telefonla?
+<b>Telefonunuz</b> bölümüne girin, açın ve telefonun kamerasını koda tutun. Android’de uygulamayı kurabilirsiniz; iPhone’da Safari’den kullanılır. Sohbet, bulutunuz, gönderimler ve bu PC’nin masaüstü elinizin altında olur. PC ile aynı Wi-Fi ağında, Nidus açıkken çalışır. Ev dışında yalnızca ikisi de bir VPN kullanıyorsa. Telefonunuzu kaybederseniz listeden kaldırın; erişimi anında biter. Nidus’u olmayan birinden tek bir şey almak için ücretsiz <b>LocalSend</b> uygulaması işinizi görür.
+Nidus’u tamamen nasıl kaldırırım?
+Ayarları, anahtarları, otomatik başlatması ve bu PC’ye koyduğu her şeyle birlikte gider. Dosyalarınız, aldıklarınız ve zaten bulutta olanlar kalır.
+<b>Windows:</b> Ayarlar → Uygulamalar → Nidus → Kaldır. Sıkıştırılmış dosyadan çıkardığınız bir klasörden kullanıyorsanız <code>Desinstalar.bat</code> dosyasına çift tıklayın.
+<b>macOS:</b> Nidus klasöründeki <code>Desinstalar.command</code> dosyasına çift tıklayın.
+<b>Linux:</b> Nidus klasöründe bir terminal açın ve <code>./Nidus.sh --desinstalar</code> yazın.
+Nidus klasörünü aç
+Bir şey çalışmıyor. Nasıl haber veririm?
+Menüde <b>Hata bildir</b> düğmesine basın: tarayıcınızda Qhero’nun iletişim sayfası açılır. Ne yaptığınızı, ne olduğunu ve hangi sistemi kullandığınızı anlatın. Nidus kendi başına hiçbir şey göndermez: yalnızca sizin yazdıklarınız ulaşır. Parola veya anahtar yazmayın.
+Nidus kimin? Yasal mı, gizliliğe saygılı mı?
+Nidus, <b>Qhero</b>’ya aittir (<1>qhero.net</1>). Ücretsizdir, açık kaynaklıdır (GPL-3.0), kayıt istemez ve Qhero’ya hiçbir şey göndermez. <2>Yasal uyarı ve gizlilik metnini</2> ve <3>üçüncü taraf lisanslarını</3> okuyun.
+PC’nizi bulamıyorum. Açık olduğundan, Nidus’un çalıştığından ve aynı Wi-Fi ağında olduğundan emin olun.
+Nidus · İzin alındı
+Nidus · Bağlanamadı
+Hazır! İzin alındı
+Nidus’a dönün: birkaç saniye içinde bulutunuzu orada kullanıma hazır göreceksiniz.
+Bu sekmeyi artık kapatabilirsiniz.
+Bulutunuz bağlanamadı
+Genellikle izin verilmemiştir veya işlem yarıda iptal edilmiştir. Hiçbir şey değişmedi: dosyalarınız güvende.
+Nidus penceresine dönün.
+“Yeniden dene” düğmesine basın.
+Hesabınızı seçin ve “İzin ver” düğmesine basın.
+Hatanın ayrıntısı
+Nidus · bu telefonu bağla
+Bu telefonu bağlayın
+PC’de Nidus’u açın ve <b>Telefonunuz</b> bölümüne girin. “Telefon bağla” düğmesine basın ve çıkan kodu buraya yazın.
+Kod
+Bu telefonun adı
+Bağla
+Uygulamayla daha iyi
+Mesajları bildirir, adresi değişse bile PC’nizi bulur ve araya kimsenin girmediğini kendisi denetler.
+<1>Uygulamayı indir</1><2>Zaten var: aç</2>
+Ardından Nidus’u uygulamalarınızın yanında tutmak için Safari’de <b>Paylaş → Ana Ekrana Ekle</b> seçeneğine basın. Nidus uygulaması zaten var mı? <1>Açın</1>.
+Bunu yalnızca evinizin Wi-Fi ağında veya güvendiğiniz bir ağda yapın. © 2026 Qhero · qhero.net
+Hata
+{0} dk önce
+{0} sa önce
+{0} gün önce
+{0} dk
+{0} sa {1} dk
+{0} dk içinde
+saat {0}
+{0} / {1}
+{0} kaldı
+{0} ve {1} tane daha
+Kabul et
+İptal
+Kopyalanamadı
+Kopyalandı
+Telefona indiriliyor…
+Güncel
+Yükleniyor
+Denetleniyor
+Hazırlanıyor
+Uyarı var
+İnternet yok
+Bulut dolu
+Yeniden bağla
+Kopya yok
+Masaüstünden çıkılsın mı?
+O cihazla bağlantı kesilir.
+Çık
+<b>Bu pencerenin izni yok</b>Kapatın ve Nidus’u simgesinden açın: böylece bu PC’deki başka kimse onu yönetemez.
+<b>Nidus kapalı</b>Uygulama menüsünden yeniden açın.
+Denetlendi
+Henüz kopya yok
+PC’niz henüz hiçbir şeyi korumuyor
+Dosyalarınızı koruyarak başlayın
+PC’de seçin: diskler, klasörler veya dosyalar.
+Disk, klasör veya dosya seçin:
+Nidus bulutta birebir bir kopya tutar ve onu anında güncel tutar.
+“{0}” bulutunu yeniden bağla
+Şimdi koru
+Dosyalarımı buluttan getir
+PC yeni mi? Önce bulutta zaten bulunan dosyalarınızı getirin.
+Önce “{0}” bulutunu yeniden bağlayın: oturumunun süresi doldu.
+Kopyanız güncel
+Her şey korunuyor
+Kopyalanamayan bir dosya dışında: nedeni aşağıda.
+Kopyalanamayan {0} dosya dışında: nedeni aşağıda.
+Son denetim: {0}
+1 canlı kopya
+1 kopya
+{0} canlı kopya
+{0} kopya
+Kopyalama duraklatıldı
+Siz sürdürene kadar. Değişiklikler sürdürdüğünüzde yüklenecek.
+Kendiliğinden devam edecek: {0}.
+“{0}” bulutunu yeniden bağlayın
+Bulutunuzu yeniden bağlayın
+Bulut oturumunun süresi doldu. Değişiklikleriniz PC’de güvenle bekliyor.
+Hiçbir şey yapmanız gerekmez: internet gelir gelmez Nidus kendisi devam eder. Değişiklikleriniz not ediliyor.
+Bulutunuz dolu: kopyalama duraklatıldı
+Hiçbir şey kaybolmaz: yüklenenler güvende, değiştirdikleriniz ise not ediliyor.
+Daha fazla alan satın alın veya PC’den başka bir bulut ekleyin; Nidus kendisi devam eder.
+Yer açılır açılmaz Nidus kendisi devam eder.
+Daha fazla alan edin
+Şimdi denetle
+Bir diski bulamıyorum
+Bu sırada bulutta hiçbir şeye dokunulmaz. Diski kendim bağlamayı deniyorum; geri gelir gelmez değişenleri arayıp devam edeceğim.
+Neredeyse her şey korunuyor
+Bazı dosyalar kopyalanamadı. Ne olduğunu ve nasıl kopyalanacağını aşağıda görebilirsiniz.
+Bir şey ilginizi bekliyor
+Şimdi yeniden dene
+Nidus hazırlanıyor…
+Bir saniye.
+İlk kopya: karşılaştırılıyor ve eksikler yükleniyor…
+Kopyanız denetleniyor…
+Değişiklikleriniz yükleniyor…
+Bulutla karşılaştırılan dosya: {0}
+Birkaç saniye içinde yüklenecek.
+Nidus her şeyin bulutta olduğunu denetliyor.
+Duraklat
+Eşitle
+Dosyalarınız buluttan getiriliyor…
+{0} Nidus kendisi denemeyi sürdürüyor.
+Bulutta ne olduğuna bakılıyor…
+Dosyalarınız artık burada
+Tek adım kaldı: Nidus’un onları bu PC’den, bulutta aynı klasöre kopyalamayı sürdürmesi. Hiçbir şey yeniden yüklenmez.
+Dosyalarınızın neredeyse hepsi geldi
+Bazıları getirilemedi: {0}
+PC’yi normal şekilde kullanabilirsiniz. Kapanırsa veya internet kesilirse kendisi devam eder.
+Canlı kopyayla devam et
+Şimdi değil
+Yeniden dene
+PC’de koruduklarınız burada görünür.
+Henüz hiçbir şeyi korumuyorsunuz.
+{0} karşılaştırıldı
+1 dosya ilginizi bekliyor (aşağıda)
+{0} dosya ilginizi bekliyor (aşağıda)
+Denetlendi: {0}
+1 atlanan (aşağıda)
+{0} atlanan (aşağıda)
+Seçenekler
+1 öğe
+{0} öğe
+{0} (parolanızı ister)
+Canlı kopyayı etkinleştir
+Tüm klasörleri izle
+Diski bağla
+Diskten okunamıyor (hasarlı sektör olabilir)
+Nidus, diske daha fazla zarar vermemek için tek bir okumayla yalnızca okunabilen kısmı yükler. Bunu şimdi de isteyebilirsiniz.
+Kullanıcınızın bunu okuma izni yok
+Yönetici olarak kopyalayabilirsiniz.
+Başka bir program kullanıyor
+Nidus kendisi yeniden deneyecek. Mümkünse o programı kapatın.
+Kopyalanırken değişiyordu
+Nidus kendisi yeniden deneyecek; değişmeye devam ederse o andaki hâliyle kopyalayacak.
+Disk bu dosyanın açılmasına izin vermiyor
+Adı klasörde duruyor ama diskin dizini o noktada hasarlı. Nidus onu ayırır, buluttaki kopyayı korur ve geri kalan her şeyle devam eder. Disk onarılınca düzelir.
+Nidus kendisi yeniden deneyecek.
+Çözüldü
+Disk bunların açılmasına izin vermiyor
+Adları klasörde duruyor ama disk dizininin o bölümü hasarlı ve hiçbir program onları açamıyor. Diskin onarılması veya değiştirilmesi gerekir.
+Disk bunların okunmasına izin vermiyor
+Hasarlı bir bölgedeler. Nidus zaten denedi ve diske daha fazla zarar vermemek için ısrar etmiyor.
+Bulut adlarını kabul etmiyor
+Ad çok uzun veya o bulutun kabul etmediği bir karakter içeriyor. Adını değiştirin, kendiliğinden kopyalanır.
+Bulutun kabul ettiğinden büyükler
+O bulutta dosya başına bir boyut sınırı var. Başka bir bulutta saklayın veya bölün.
+Kullanıcınız bunları okuyamıyor
+Atlanmalarını siz istediniz. Okuma izni verirseniz kendiliğinden kopyalanırlar.
+Başka bir program bunları bırakmıyor
+Bir günden uzun süredir kullanımdalar. O program kapatır kapatmaz kendiliğinden kopyalanırlar.
+Sürekli değişiyorlar
+Bir günden uzun süredir aralıksız yazılıyorlar. Birkaç saniye durduklarında kendiliğinden kopyalanırlar.
+Bulut bunları birkaç kez reddetti
+Nidus birkaç kez denedi. Dosyaları görüntülediğinizde her birinin kesin nedeni yazar.
+Son kopyası bulutta güvende.
+{0} tanesinin son kopyası bulutta güvende.
+Hepsinin son kopyası bulutta güvende.
+Bulutta kopyası olan: {0}; hiç kopyası olmayan: {1}.
+Hiç kopyası olmayan: {0}.
+Atlananlar ({0})
+Nidus bunları kopyalayamadığı için ayırır ve geri kalan her şeyle devam eder. Hiçbir şey yapmanız gerekmez: bir gün mümkün olursa kendisi kopyalar.
+Dosyaları göster
+Kapat
+Bulutta kopyası var
+Bulutta kopyası yok
+Okunabilen kısmı kurtar
+Yönetici olarak kopyala
+Ve {0} tane daha. “Ana sayfa”daki PDF raporunda hepsi yer alır.
+Yeniden denetle
+Denetleniyor…
+İlginizi bekleyen dosyalar ({0})
+Hepsini yeniden dene
+Dosyalarınızın geri kalanı güvende. Bunlarda siz yardımcı olabilirsiniz; önemsemiyorsanız atlayın, Nidus bir daha sormaz.
+Yeniden dene
+Listeden kaldır
+Atla
+Bu PC’ye geri yükle…
+Buluttaki kopyayı gör
+Silinenleri ve sürümleri gör
+Klasörü aç
+Korumayı bırak
+Nidus “{0}” için kopyalamayı bırakacak. <b>Zaten bulutta olanlar silinmez.</b>
+Kopyalamayı duraklat
+Değişiklikler not edilir ve sürdürdüğünüzde yüklenir.
+Silinenler: {0}
+Denetlendi: {0}
+{0} / {1} kullanılıyor · {2} boş
+· bulutta kopyası var
+· <b>bulutta kopyası yok</b>
+Yedekleme raporu
+{0} · {1} · Nidus tarafından oluşturuldu
+Korunanlar
+Ne
+Nerede
+Durum
+İlginizi bekleyen dosyalar
+Henüz hiçbir şey yok.
+Bağlı bulut yok.
+Hiçbiri.
+Atlanan dosyalar: kopyalanamıyor
+Bu klasörü seç
+Yükleniyor…
+Klasör boş
+Önce bir klasöre girin.
+Neyin korunacağını seçin
+Diskleri, klasörleri veya dosyaları işaretleyin (klasörlere girip birkaçında işaretleme yapabilirsiniz).
+Tamam
+1 seçildi
+{0} seçildi
+Klasör · girmek için basın
+Buluttaki kopyalarınız aranıyor…
+Hangi kopyayı getirmek istiyorsunuz?
+Nidus’un bulutunuzda bulduğu tam kopyalar bunlar. Getirmek orada hiçbir şeyi silmez veya değiştirmez.
++ Başka bir bulut bağla
+Başka bir klasörde…
+Nidus ile yapılmış bir kopya bulamıyorum.
+Bu PC’de nereye koyalım?
+Dosyalarım
+Dosyalarımı getir
+<b>{0} › {1}</b>, şuraya kopyalanacak: <b>{2}</b>. Orada bulunan hiçbir şey silinmez. Uzun sürebilir: PC kapanırsa açıldığında kendisi devam eder.
+Getir
+Hesaplama hazırlanıyor…
+PC’nizdekiler ve zaten bulutta olanlar sayılıyor… ({0} sn)
+Hesaplanamadı: {0}. Yine de koruyabilirsiniz: Nidus karşılaştırır ve yalnızca eksikleri yükler.
+PC’nizde: <b>{0}</b> ({1} dosya)
+Zaten bulutta: <b>{0}</b> ({1})
+Yüklenecek: <b>≈ {0}</b>
+Bulutta olup burada bulunmayan <b>{0}</b> dosya var. Devam ederseniz orada “Silinenler ve sürümler” klasörüne taşınırlar (silinmezler).
+Bulutta PC’nizdekinden çok daha fazlası var. Burada eksik olanlar “Silinenler ve sürümler” klasörüne taşınır. Disk yeni veya boşsa önce kopyanızı indirin (Geri yükle).
+Sığıyor: bulutta {0} boş kalıyor.
+Sığmıyor: {0} alan eksik. Yer açın veya birkaç bulutu birleştirin (Bulutlar → Birleştir).
+Neyi korumak istiyorsunuz?
+Tam bir disk veya bölüm, klasörler ya da tek tek dosyalar. Birkaçını seçebilirsiniz.
+Klasör veya dosya seç…
+İleri
+Hangi bulutta saklayalım?
+Alanı toplamak için birleşik bir bulut kullanabilirsiniz.
+Geri
+· yeniden bağlanması gerekiyor
+{0} boş
+Henüz bir bulut bağlamadınız.
+“{0}” oturumunun süresi doldu: Nidus’un karşılaştırıp yükleyebilmesi için yeniden bağlayın. <1>Şimdi yeniden bağla</1>
+Gözden geçirin ve başlayın
+Nidus bulutta zaten olanlarla karşılaştırır ve yalnızca eksikleri yükler: hiçbir şey tekrarlanmaz veya kaybolmaz.
+Hesaplamanın bitmesini beklemeniz gerekmez. İlk kopya, siz fark etmeyin diye yavaş ve düşük öncelikle çalışır. Sembolik bağlantılar kopyalanmaz: gösterdikleri klasörü de koruyun.
+Koru
+“{0}” bulutunda, {1} içinde zaten bir kopya var. Hangi PC’ye ait?
+Başka bir PC’ye aitse ve buradan devam ederseniz ikisi birbirine karışır.
+Bu PC’ye ait: kaldığı yerden devam et
+Başka bir PC’ye ait: bunu ayrı sakla
+Birebir kopya: {0} › {1}
+Silinenler ve sürümler: {0} › {1}
+Buluttaki klasörleri değiştir
+Birebir kopya
+Silinenler ve sürümler
+<b>Önceki PC hâlâ Nidus kullanıyor mu?</b> Önce orada bu yedeği kaldırın: yoksa ikisi de aynı kopyayı değiştirir.
+Hazır! Nidus artık dosyalarınızı koruyor.
+E-posta
+Parola
+Kullanıcı
+2FA kodu (kullanıyorsanız)
+Uygulama parolası
+Nextcloud / WebDAV
+WebDAV adresi (https://…/remote.php/dav/files/kullanıcı)
+FTP sunucusu
+Sunucu
+Bağlantı noktası
+Ağ klasörü (SMB)
+Başka bir hizmet
+Birleşik:
+Şifreli, şunun içinde:
+Bir proje oluşturun
+İstediğiniz adı verin. Drive’ınızdaki Google hesabını kullanın.
+“Google Drive API” hizmetini etkinleştirin
+Bunu aynı projede yapın.
+İzin ekranını ayarlayın
+“Başlayın” düğmesine basın, bir ad ve e-postanızı yazın, kitle olarak <b>Harici</b> seçin.
+“Uygulamayı yayınla” düğmesine basın
+“Kitle” bölümündedir. Test aşamasında bırakırsanız Google bağlantıyı her 7 günde bir keser.
+Bir istemci oluşturun
+Türü <b>Masaüstü uygulaması</b> olsun. Kimliğini ve gizli anahtarını aşağıya kopyalayın.
+İstemci kimliği
+İstemci gizli anahtarı
+İzin verirken Google uygulamayı doğrulamadığını söyler: o uygulama sizin. “Gelişmiş” seçeneğine basıp devam edin.
+“{0}” bağlandı
+Artık dosyalarınızın kopyasını onda saklayabilirsiniz.
+Kopyalama kaldığı yerden kendiliğinden devam ediyor.
+Başka bir izin işlemi başlatıldı.
+Bağlanamadı
+Yeniden dene
+Tarayıcınız açıldı: oturum açın ve <b>İzin ver</b> düğmesine basın. Bu pencere kendiliğinden güncellenir.
+Açılmadı mı? <1>İzin sayfasını aç</1>
+Her hafta mı soruyor? Google uygulamanız test aşamasında: <1>“Uygulamayı yayınla” düğmesine basın</1> ve yeniden bağlanın.
+“{0}” için kendi anahtarınız
+Google, Nidus gibi rclone kullanan tüm uygulamaların paylaştığı anahtarı kapatacak. Ücretsiz olan kendi anahtarınızla kopyalama kesilmez ve genellikle daha hızlı olur. Siz bunu yaparken her şey olduğu gibi kalır.
+Kaydet ve izin ver
+Bekleniyor…
+Bulut bağla
+Hizmetinizi seçin. Parolalarınız yalnızca bu PC’de, yalnızca kullanıcınızın açabildiği bir dosyada saklanır.
+Tanımak için bir ad
+Bağlan
+Hizmet
+Parametreler (her satıra bir tane: anahtar=değer)
+Tarayıcıda izin verilir (Google, Microsoft…)
+Google anahtarınız (kesinlikle önerilir)
+Google, rclone kullanan tüm uygulamaların paylaştığı anahtarı kapatacak. Boş bırakabilirsiniz ama o gün kopyalama kesilir.
+“Bağlan” düğmesine bastığınızda oturum açıp izin vermeniz için tarayıcınız açılır. Nidus parolanızı asla görmez.
+Bağlanıyor…
+{0}Size en uygun olanı seçin:
+“{0}” dolu
+“{0}” için daha fazla alan
+Kopyalama duraklatıldı ve hiçbir şey kaybolmuyor: yüklenenler güvende, değiştirdikleriniz ise not ediliyor.
+Yer açıldı: şimdi denetle
+Başka bir bulut ekle
+Nidus ikisini tek bir bulut gibi kullanır. Hiçbir şey yeniden yüklenmez: elinizdekiler olduğu yerde kalır, yeniler en çok yeri olana gider.
+Başka bir bulut bağla
+Daha fazla alan satın al
+Bulutunuzun web sitesinde. Nidus on dakikada bir yer açılıp açılmadığına bakar ve kendisi devam eder.
+Yer aç
+Bulutunuzun çöp kutusunu boşaltın: silinenler o zamana kadar yer kaplamayı sürdürür. Ayrıca web sitesinde, önceki sürümlerin bulunduğu “Respaldo PC” içinden artık istemediklerinizi silebilirsiniz.
+“{0}” bulutunu kullan
+{0} planlarını gör
+Birleştiriliyor…
+Artık daha fazla alanınız var
+{0}“{1}” ve “{2}” artık tek bir bulut gibi çalışıyor{3}. Kopyanız ikisi arasında paylaştırıldı: hiçbirini kaldırmayın.
+Kopyalama kendiliğinden devam ediyor.
+Henüz bağlı bulut yok.
+Bu bulutun oturum süresi doldu. Yeniden izin vermek için “Yeniden bağla” düğmesine basın; dosyalarınız hâlâ orada.
+Bilgi alınamadı: {0}
+Bu hizmet boş alanı bildirmiyor
+Alan ölçülüyor…
+Google bu bulutun kullandığı ortak anahtarı kapatacak. Kopyalamanın kesilmemesi için ücretsiz olan kendi anahtarınızı koyun.
+Gez
+Kaldır
+Dolu
+Kendi anahtarımı koy
+Anahtarını gör
+Birleştirmek için en az iki bulut bağlayın.
+Birleştirmek istediğiniz bulutları seçin. Alanlarının toplamına sahip tek bir bulut görürsünüz; her yeni dosya en çok boş yeri olana gider.
+Birleşik bulutun adı
+Birleştir
+Bulutlar birleştirildi
+O olmadan kopyanızı kimse okuyamaz, <b>siz bile</b>. Bu PC kaybolursa onu açan tek şey budur. PC’nin dışında saklayın: bir parola yöneticisinde veya kâğıtta.
+Kopyala
+Bu anahtarı saklayın
+Şifreli kopyanın anahtarı
+Sakladım
+Önce bir bulut bağlayın.
+Her şey yüklenmeden önce bu PC’de şifrelenir: ne hizmet ne de hesabınıza giren biri dosyaları veya adlarını okuyabilir. Bulutunuzda bir klasör kaplar; ardından onu bir kopyanın hedefi olarak seçersiniz.
+Şunun içinde
+Ad
+Zaten şifreli bir kopyam var ve burada açmak istiyorum
+Anahtarı
+Yalnızca rclone ile oluşturduysanız
+İkinci parola
+Şifresiz yüklediğiniz her şey olduğu gibi kalır. Şifrelemek için bu bulutta her şeyi yeniden yükleyen yeni bir kopya oluşturmanız, sonra eskisini silmeniz gerekir.
+Devam
+Bir saniye…
+Şifreli kopya açıldı
+Bulutta başka bir klasör seç…
+Geri yükle…
+Başka bir PC’nin kopyasını getir
+Gezmek için PC’de bir bulut bağlayın.
+Gezmek için bir bulut bağlayın.
+“{0}” nereye konsun?
+Geri yükle
+<b>{0} › {1}</b>, şuraya kopyalanacak: <b>{2}</b>. Orada bulunan hiçbir şey silinmez; bir dosyanın daha yeni sürümü sizdeyse sizinki korunur.
+Geri yükleme sürüyor
+Kopya: {0}
+Silinenler: {0}
+Seçilenleri indir…
+Buraya yükle…
+Bu klasörü geri yükle…
+Klasör
+Reddet
+Kişiniz olduğunu kanıtladı
+Kişiniz
+Adı gönderen yazar: yalnızca bu dosyaları bekliyorsanız kabul edin
+Doğrulanmadı
+PC’nize 1 dosya göndermek istiyor
+Size 1 dosya göndermek istiyor
+PC’nize {0} dosya göndermek istiyor
+Size {0} dosya göndermek istiyor
+internet üzerinden
+ağınızdan
+Kişiyi kaldır
+Aynı ağ
+İnternet
+O cihaz HTTPS kullanmıyor: gönderdiklerinizi ağınızdaki başka biri okuyabilir. Nidus’unu güncelleyin veya LocalSend’inde şifrelemeyi açın.
+Şifresiz
+Cihazlar aranıyor… Diğer cihazda Nidus’u veya LocalSend’i açın ya da kullanıcı adıyla bir kişi ekleyin.
+(kişiniz)
+İndir
+Aç
+PC’nize gönderilenler burada görünür.
+Size gönderilenler burada görünür.
+PC’niz size gönderdi
+İndirildi
+Güvenli ağa bağlanıyor…
+Güvenli bileşen indiriliyor (3 MB)…
+Cihazınız
+Başkalarının gördüğü ad
+Yerel ağ
+İnternet üzerinden (Nidus Conecta)
+PC’den PC’ye doğrudan, uçtan uca şifreli.
+Alınanlar klasörü
+Değiştir
+Sormadan kabul et
+Yalnızca yerel ağınızdan. İnternet üzerinden her zaman sorulur.
+Ağınızda görünür ({0})
+Kapalı
+Kullanıcı adınız (size yazmak veya bir şey göndermek isteyenlere tamamını verin):
+Ad seç
+Dizinde yayınlandı: sizi bulabilirler.
+Dizinde yayınlanıyor…
+Biri dizinde kodunuzu işgal etmiş. Kendini siz gibi gösteremez ve mevcut kişileriniz etkilenmez. <1>Bana yeni bir kod ver</1>
+<b>Kişi bağlantınız</b>: her zaman çalışır, kimse engelleyemez.
+Bağlantıyı kopyala
+“{0}” adını başka biri de kullanıyor. Sorun değil: her zaman koduyla birlikte tam kullanıcı adınızı verin.
+Numara ve uzun kod (gelişmiş)
+Eski bir Nidus kullananlar için numaranız: <1>{0}</1>
+Kodu kopyala
+Bağlantıyla paylaş
+Size bir bağlantı mı gönderdiler?
+İndir
+Bağlantıya sahip olan, sizin Nidus’unuz açık olduğu sürece dosyayı kendi Nidus’undan indirebilir. Her bağlantı 7 gün geçerlidir.
+Dosya seç…
+Bağlantı
+Bırak
+Bitiş: {0}
+Dosya artık yok
+Dosyaları bağlantıyla paylaşmak için “İnternet üzerinden (Nidus Conecta)” seçeneğini açın.
+Bir klasörü SFTP veya FTP ile paylaş
+Ağınızdaki cihazlar, televizyonlar veya uygulamalar için. Bir sunucuya bağlanmak için onu <1>Bulutlar</1> bölümüne ekleyin.
+Kullanıcı ve parola
+Adres (şifreli)
+Adres (şifresiz)
+Klasör (salt okunur)
+Şifreli bağlantı (SFTP)
+Yalnızca bazı televizyonlar gibi bunu anlamayan bir cihaz için kapatın: FTP’de parola ve dosyalar ağınızda açıkta dolaşır.
+Salt okunur
+Diğerleri indirebilir ama yükleyemez ve silemez.
+Seçilmedi
+Seç
+Gönderme hatası
+Önce kime göndereceğinizi seçin.
+Kaydedildi: “{0}”
+{0} ile bağlantı kuruluyor ve kabul etmesi bekleniyor…
+Kabul etmesi bekleniyor: {0}…
+“{0}” gönderiliyor ({1} / {2}) → {3}
+Gönderildi: {0}
+Gönderiliyor…
+Bitene kadar bu ekranı açık bırakın.
+“{0}” ({1} / {2})
+{0} dosya
+…ve {0} tane daha
+Bu kişi {0} mu?
+Yalnızca adı yazdınız ve adları herkes kullanabilir. Şu anda “{0}”, <b>{1}</b> demek: o kişiye tam kullanıcı adının bu olup olmadığını sorun.
+Evet, onun kullanıcı adı
+Kullanıcı adınız
+Kısa bir ad seçin: harf, rakam, nokta veya kısa çizgi. Arkasında her zaman PC’nizin anahtarından çıkan bir kod bulunur: bu yüzden aynı adı kullansa bile kimse kendini siz gibi gösteremez.
+Örneğin: ana
+Yeni kullanıcı adınız: {0}
+Kişi ekle
+<b>Tam kullanıcı adını</b> yazın veya <b>kişi bağlantısını</b> yapıştırın. Nidus onu nerede olursa olsun bulur ve cihazın gerçekten ona ait olduğunu doğrular.
+Örneğin: {0}
+Kullanıcı adı, numara veya bağlantı
+Örneğin: Ana
+Ona ne ad vermek istersiniz (isteğe bağlı)
+Ekle
+Aranıyor…
+{0} eklendi · kimliği doğrulandı
+{0} eklendi · bağlandığında doğrulanacak
+Bitti
+Tamamlanamadı: {0}
+Tamam
+Diğer PC’ye bağlanıyor…
+İndirildi
+Devam eden bir şey yok. Geri yüklemeleri, indirmeleri ve yüklemeleri burada göreceksiniz.
+Qhero’yu destekleyin
+{0}. Bağışınız sunucuları, iyileştirmeleri ve çalışma saatlerini karşılar. Ne kadar küçük olursa olsun her katkı önemlidir.
+PayPal veya kart
+PayPal hesabınızla veya kartla. Tutarı PayPal sayfasında seçersiniz.
+PayPal ile bağış yap
+Kripto
+Yalnızca her satırda belirtilen parayı ve ağı kullanın: yoksa gönderdiğiniz kaybolur.
+Binance hesapları arasında komisyonsuz. Kodu uygulamayla tarayın veya Pay ID’yi kopyalayın.
+Qhero’nun Binance Pay QR kodu (takma ad qhero256)
+Bir daha gösterme
+(“Destekle” düğmesi burada kalır)
+Nidus ücretsizdir
+Nidus ücretsizdir ve reklam içermez
+Binance Pay ID
+Metin açılamadı. Nidus klasöründe bulabilirsiniz.
+Üçüncü taraf lisansları
+Sessiz
+0,5 MB/sn · neredeyse hissedilmez
+Dengeli
+2 MB/s · önerilen
+Hızlı
+8 MB/s
+Sınırsız
+Bağlantınızın tamamı
+Bu telefon
+“{0}” ile bağlı. PC ile aynı Wi-Fi ağında çalışır.
+Bağlantıyı kaldır
+Sorunuz mu var?
+Yardımı aç
+Reklam gizliliği
+Bu uygulamada Google reklamları var. Nidus’ta yaptığınız hiçbir şeyi almazlar. Seçiminizi buradan değiştirebilirsiniz.
+Uygulamanın yeni bir sürümü var
+İndirin, bildirime dokunun, “Nidus” klasörüne girin ve “Nidus.apk” dosyasını açın. Hiçbir şey kaybolmadan üstüne kurulur.
+Genel
+PC açıldığında Nidus’u başlat
+Önerilir: böylece kopyalama hiç durmaz.
+Bu PC’nin buluttaki adı
+Yeni kopyalar için ana klasör: “Mi PC” ve sisteminiz (ör. “Mi PC Linux”).
+Tam denetim
+Canlı kopyanın yanı sıra Nidus belirli aralıklarla her şeyi denetler.
+Dil
+Bu pencerenin, bildirimlerin ve telefonunuzun dili.
+Sisteminizin dili
+6 saatte bir
+12 saatte bir
+Günde bir kez
+3 günde bir
+Haftada bir kez
+Kaydedildi
+Hakkında
+Qhero tarafından yapıldı
+<1>qhero.net</1> · © 2026 Qhero · özgür yazılım (GPL-3.0)
+Yasal uyarı
+Lisanslar
+Ücretsiz ve açık kaynaklı. Tamamen kaldırma yöntemi: Yardım bölümünde.
+Bir şey mi çalışmıyor?
+Qhero’nun iletişim sayfasında anlatın. Nidus kendi başına hiçbir şey göndermez.
+Motor: rclone {0}
+Çalışıyor
+İndiriliyor…
+Başlatılıyor…
+Durdu
+Bulut ayarları
+Çok yakında
+Telefondan erişim
+Kapalıyken kimse deneyemez bile.
+Uygulama mağazalarında: {0} · {1}
+Telefonunuzu bir kez bağlayın. İkisi de aynı Wi-Fi ağında olmalı.
+Telefon bağla
+Telefonu bağlamak için QR kodu
+<b>Telefonun kamerasını</b> bu koda tutun ve adresi açın.
+Tarayıcı bağlantının gizli olmadığı konusunda uyarır. Bu normaldir: sertifikayı bu PC oluşturur. <b>Gelişmiş → Devam et</b> seçeneğine basın (iPhone’da <b>Ayrıntıları Göster → bu web sitesini ziyaret et</b>).
+Kamera yoksa tarayıcıya <1>https://{0}</1> yazın ve şu kodu girin:
+Tek bir telefon için geçerli, bitiş: {0}
+Başka kod
+Bunu herkese açık bir ağda değil, evinizin Wi-Fi ağında yapın. Bu kodu kimseye göstermeyin.
+Android’de uygulamayı indirip açın; iPhone’da <b>Bağla</b> düğmesine basın.
+<b>Bağla</b> düğmesine basın.
+Bağlı telefonlar
+Bağlı bir telefon neler yapabilir?
+Sohbet edebilir, dosya gönderip alabilir, bulutunuzu görüp oradan indirebilir, oraya yükleyebilir, kopyaların durumunu görüp duraklatabilir ve uzak masaüstü anahtarıyla bu PC’ye girebilir. Kopyaları silemez, bulutları kaldıramaz, anahtarları göremez ve disklerinizde gezemez.
+Bir telefonu kaybederseniz kaldırın: erişimi anında biter. 90 gün kullanılmayanlar kendiliğinden kaldırılır.
+Ona gönder…
+Bu telefonu kaldır
+Android uygulaması
+Tarayıcı
+Bağlı
+son görülme: {0}
+Alınmayı bekleyen 1 gönderim
+Alınmayı bekleyen {0} gönderim
+Henüz hiç yok.
+Tamam: “{0}” bunu “Gönder” bölümünde görecek
+Gönder: “{0}”
+Telefonda “Gönder” bölümünden alır. Bir gün veya siz Nidus’u kapatana kadar bekler.
+Bir metin veya bağlantı
+Dosya seç…
+Metni gönder
+Dosyaları seçin
+Göndermek istediğiniz dosyaları işaretleyin. Klasörler bütün olarak gönderilemez.
+“{0}” telefonunun Nidus’a erişimi hemen şimdi bitecek. Yeniden kullanmak için tekrar bağlamanız gerekir.
+Bu telefonun bağlantısını kaldır
+PC’nize erişimi bitecek. İstediğiniz zaman yeniden bağlayabilirsiniz.
+Getirmeyi durdur
+İnmiş olanlar bu PC’de kalır. Aynı klasörde yeniden başlarsanız kaldığı yerden devam eder.
+Dosyalarınız bu PC’de kalır ama siz onları koruyana kadar değiştirdikleriniz buluta kopyalanmaz.
+Anladım
+Şimdi denetleniyor…
+Yer açılıp açılmadığına bakılıyor…
+Bağlanıyor… sistem isterse parolanızı yazın.
+Disk bağlandı: birkaç saniye içinde devam ediyorum
+Sistem penceresine parolanızı yazın…
+Tamam: canlı kopya kendiliğinden etkinleşiyor
+Yeniden deneniyor…
+Nidus dosyayı <b>yalnızca bir kez</b> okuyacak, hasarlı bölgeleri atlayacak (sıfırla doldurulur) ve sonucu yükleyecek. Bulutta bir sürümü varsa silinenler ve sürümler klasöründe saklanır.
+Kurtar
+Nidus “{0}” bulutunu unutacak. O buluttaki dosyalarınız silinmez.
+<b>Şifreli</b>: anahtarı olmadan bu kopyayı bir daha kimse okuyamaz, <b>siz bile</b>.
+Önce bu PC’nin dışında bir yerde saklayın:
+Bu Nidus’tan şifrelenmedi: devam etmeden önce anahtarın sizde olduğundan emin olun.
+Bulutu kaldır
+Anahtar bende: kaldır
+Önce bir bulut bağlayın.
+Geri yüklenecek klasörü seçin: “{0}”
+Önce indirmek istediklerinizi işaretleyin.
+Nereye kaydedelim?
+İndirme sürüyor
+Buluta yüklendi
+Yüklemek için bir dosya veya klasör seçin
+Yükleme sürüyor
+Ağınızdaki cihazlar aranıyor…
+Onu kullanıcı adıyla yeniden ekleyebilirsiniz.
+Mesaj gönderildi
+Yeni kod
+Kullanıcı adınızın kodu hemen değişir. Mevcut kişileriniz sizi bulmaya devam eder; yenilere yeni kullanıcı adınızı veya kişi bağlantınızı verin.
+Bana yeni bir kod ver
+Yeni kullanıcı adınız:
+Aldıklarınız için klasör
+Paylaşılacak dosyayı seçin
+Bağlantı oluşturuldu ve kopyalandı
+Önce bağlantıyı yapıştırın.
+Paylaşmak istediğiniz klasör
+Ağınızda bağlı
+İnternet üzerinden bağlı
+Bluetooth ile bağlı
+Bugün
+Dün
+O kişi ulaşılabilir olur olmaz gidecek
+Okundu
+Teslim edildi
+Aç
+Ağınızın dışından size yazabilmeleri için PC’de “İnternet üzerinden” seçeneğini açın.
+Ağınızın dışından size yazabilmeleri için “İnternet üzerinden” seçeneğini açın.
+Adınızı değiştirin
+Kullanıcı adınızı kopyalayın
+Kullanıcı adınız hazırlanıyor…
+Sohbet kapalı.{0}
+PC’de açın.
+yazıyor…
+Sizinle konuşmak istiyor
+Engellendi
+Siz:
+Mesaj silindi
+Henüz mesaj yok
+PC’den PC’ye konuşun: hesapsız ve uçtan uca şifreli.
+Sohbet başlat
+Bir konuşma seçin.
+Bağlantı yok: mesajlarınız bağlantı gelince gidecek
+Geri
+Diğer seçenekler
+Kişilerinizde değil
+PC’sini gör veya yönet
+Önceki mesajları göster
+Henüz mesaj yok. Bir merhaba deyin!
+{0} ile konuşmak ister misiniz?
+Kişilerinizde değil. Siz kabul edene kadar hakkınızda hiçbir şey bilmez, okuyup okumadığınızı göremez ve size dosya gönderemez. Adı o kişi seçti: tanıdığınız biri olduğunu söylüyorsa başka bir yoldan doğrulayın.
+Sil
+Engelle
+Bu kişiden hiçbir şey almıyorsunuz.
+Engeli kaldır
+%{0} · <1>İptal</1>
+Artık yerinde değil: indiremeyecek.
+Telefona kaydet
+<1>Aç</1> ·
+Klasörde göster
+PC’ye indir
+Fotoğraf
+Önce bir konuşma açın.
+“{0}” hazırlanıyor · %{1}
+Başka bir PC ekle
+Girmek istediğiniz PC’yi seçin. Nidus’un çalışması ve uzak masaüstünün açık olması gerekir.
+Karşı tarafta Nidus açık olmalı. Şu an bağlı olmayan birine yazdığınız mesaj bekler ve kendiliğinden gider.
+O PC’nin kullanıcı adı
+Kullanıcı adını yazın
+Konuş
+Birini kullanıcı adıyla bulmak için PC’de “İnternet üzerinden” seçeneğini açın.
+Birini kullanıcı adıyla bulmak için “İnternet üzerinden” seçeneğini açın.
+Ağınızda
+Nidus olan cihaz
+Kişileriniz
+İnternet üzerinden
+Bluetooth ile
+Bu cihazla eşleştirildi
+Henüz kimseyi göremiyorum. Ağınızdaki diğer cihazda Nidus’u açın veya kullanıcı adını yazın.
+Henüz kimseyi göremiyorum. Ağınızdaki diğer cihazda Nidus’u açın.
+Doğrulayın: {0}
+Bu kodu telefonda veya yüz yüze karşılaştırın. İkinizde de aynıysa kimse araya girmemiştir ve kimse diğerinin yerine geçmiyordur.
+Aynı
+Kendine “{0}” diyor.
+İşareti kaldır
+Ona ne ad vermek istersiniz
+Ad (yalnızca siz görürsünüz)
+Mesajlar yalnızca bu PC’de ve diğer kişinin PC’sinde, yalnızca kullanıcınızın okuyabildiği bir dosyada saklanır.
+Sohbet açık
+Kapalıyken kimse size yazamaz.
+Okuduğumu bildir
+Diğerleri mesajlarını ne zaman okuduğunuzu görür.
+İstek al
+Tanımadığınız biri sizinle konuşmak isteyebilir. Karar sizin.
+Ağ yoksa Bluetooth
+Eşleştirilmiş ve yakındaki cihazlarla. Yavaştır: metin ve küçük dosyalar içindir.
+Bu cihaz sohbet için Bluetooth kullanamıyor.
+Göndermek istediğiniz dosyayı seçin
+İkimiz için de sil
+Yalnızca buradan sil
+Kimliğini doğrula
+Adı değiştir
+Konuşmayı boşalt
+PC’nizdeki mesajlar silinir. Diğer kişi kendindekileri korur.
+Boşalt
+Sohbetten kaldır
+Konuşma ve kişi bu PC’den silinir. Size yeniden yazarsa istek olarak gelir.
+Sohbetten tek tek dosyalar gider. Bütün bir klasör için “Gönder” bölümünü kullanın.
+Windows / Super tuşu
+Ctrl + Shift + Esc
+Delete
+Print Screen
+Şimdi kes
+<b>{0}</b>, saat {1} itibarıyla PC’yi yönetiyor
+<b>{0}</b>, saat {1} itibarıyla PC’yi görüyor
+PC’niz. Görmek ve yönetmek için basın
+PC’niz. Girmek için önce onda “Uzak masaüstü” özelliğini açın
+Başka bir PC’ye gir
++ Başka PC
+Nidus’un çalışması ve uzak masaüstünün açık olması gerekir. Orada görünen anahtara ihtiyacınız var.
+Aramak için basın
+Önce diğer PC’yi ekleyin: ağınızdaysa seçin veya Nidus kullanıcı adıyla ekleyin.
+Bu PC’ye girilmesine izin ver
+Uzak masaüstü açık
+Giriş anahtarı
+Kendi anahtarınız
+Giriş anahtarı (her ziyaretten sonra değişir)
+Rastgele bir anahtar kullan
+Değiştir
+Başka
+Kendiminkini koy
+Fare ve klavyeye izin ver
+Kapalıyken yalnızca bakabilirler.
+Başında kimse yokken gir
+Kendi PC’leriniz için. Sohbetinizdeki kişilerden anahtarınızı bilenler, kimse kabul etmeden girer.
+Bu PC’ye son bağlantılar
+fare ve klavyeyle
+yalnızca bakarak
+{0} İstediğiniz zaman kesebilirsiniz.
+Hayır
+Yalnızca bak
+{0} bu PC’yi yönetmek istiyor
+{0} bu PC’yi görmek istiyor
+Fareyi ve klavyeyi kullanabilecek, dosyalarınızı açabilecek ve ekranınızdaki her şeyi görebilecek.
+Ekranınızdaki her şeyi görecek.
+<b>Kişilerinizde değil.</b> Adı o kişi seçti. Bu bağlantıyı beklemiyorsanız veya biri sizi arayıp bunu istediyse hayır deyin: en yaygın dolandırıcılık budur.
+Yönetmesine izin ver
+Giriş anahtarınız
+En az 10 karakter. Başka hiçbir yerde kullanmadığınız bir cümle en iyisidir. Nidus onu saklamaz: yalnızca doğrulamak için gerekeni tutar.
+Anahtar
+Yineleyin
+İkisi aynı değil.
+Bir anahtar yazın.
+Anahtar kaydedildi
+Anahtar, onun Nidus’unda “Uzak masaüstü” bölümünde görünür. {0}
+Örneğin: k7m-p92-xqa
+Yalnızca bak, hiçbir şeye dokunma
+Gir: {0}
+PC’ye gir: {0}
+PC’niz onu yalnızca bildiğinizi kanıtlamak için kullanır, saklamaz.
+Bu PC’den çıkmaz: yalnızca bildiğiniz kanıtlanır.
+Ekran
+Kalite
+Daha akıcı
+Daha net
+Yakınlaştır
+Klavye
+Özel tuşlar
+Kopyala ve yapıştır
+Tam ekran
+Bağlantıyı kes
+Aranıyor: {0}…
+Ekran {0}
+Tümü
+Oraya metin yaz veya yapıştır
+Orada kopyalanmış olanı getir
+Kopyaladığımı oraya götür
+Dosya gönder: {0}
+PC’nize kaydedildi
+Sohbette, indirmesi için hazır
+Metin yapıştır: {0}
+Metin
+Panosuna bırak
+Kopyalandı: {0}
+Bağlantı kesildi
+Diğer PC’de kabul etmeleri bekleniyor…
+Yalnızca bakılıyor
+Panosunda hazır: orada yapıştırın.
+Sohbetinizdeki kişilerden anahtarınızı bilen herkes, kimse kabul etmeden bu PC’yi günün her saati kullanabilir. Bunu yalnızca kendi cihazlarınız için kullanın.
+Etkinleştir
+Tarayıcım
+PC’de tanımak için bir ad verin ve “Bağla” düğmesine basın.
+Bağlanamadı.
+PC’ye ulaşamıyorum. Açık olduğundan ve ikinizin de aynı Wi-Fi ağında olduğundan emin olun.
+== PROGRAMA ==
+“{0}” dolu. Kopyalama duraklatıldı ve bekliyor: daha fazla alan satın alın, başka bir bulut ekleyin veya yer açın; Nidus kendisi devam eder. Yüklenenler güvende, değiştirdikleriniz ise not ediliyor.
+İnternet yok: kopyalama duraklatıldı. Nidus birkaç saniyede bir bakar ve gelir gelmez kendisi devam eder.
+Geçersiz ad: 2 ile 40 arasında harf, rakam, - veya _ kullanın.
+“{0}” tüm dosyalarınızı dışarıda bırakırdı.
+“{0}”: tek bir “*” yeter; adın herhangi bir bölümünün yerine geçer.
+Kopyalama motoru indiriliyor (rclone, ~25 MB)…
+Motor başlatılıyor…
+rclone başlamadı: {0}
+Hazırlanıyor…
+Son seferden bu yana değişenler aranıyor (yalnızca diskinizde)…
+Linux daha fazla klasörün izlenmesine izin vermiyor: yeniler saatte bir denetlenir.
+“{0}” bulutunu yeniden bağlamak gerekiyor (oturumun süresi doldu).
+Bulutla bağlantı yok. Kendiliğinden yeniden denenecek.
+Motor yeniden başlatılıyor…
+Bazı dosyalar diskten okunamadı. Gerisi güvende.
+Bulut daha yavaş gidilmesini istiyor (hız sınırı veya günlük sınır). Nidus birkaç dakika içinde kendisi devam eder.
+Hata: {0}
+Yönetici izniyle kopyalandı.
+İzin işlemi iptal edildi.
+Başka bir program 53682 numaralı bağlantı noktasını kullanıyor (yarım kalmış başka bir rclone izni olabilir). Onu kapatıp yeniden deneyin.
+Tarayıcıda izin verilmedi.
+rclone nedenini söylemeden kapandı.
+“{0}” geri yükleniyor → {1}
+“{0}” indiriliyor
+“{0}” yükleniyor
+Canlı kopya etkin
+motor kullanılamıyor
+Bulut oturumunun süresi doldu: “Bulutlar” bölümünden yeniden bağlayın.
+Bulutla bağlantı yok. İnternetinizi denetleyin.
+Bulut daha yavaş gidilmesini istiyor. Birkaç dakika sonra deneyin.
+Bulut dolu: daha fazla alan satın alın, yer açın veya başka bir bulut ekleyin.
+Motor hâlâ başlatılıyor. Birkaç saniye bekleyin.
+motor kullanılamıyor: hâlâ hazırlanıyor
+Nidus · ayarlar dosyası hasarlı
+Duraklatıldı
+Nidus · internet yok
+Kopyalama duraklatıldı. İnternet gelir gelmez kendiliğinden devam edecek.
+İnternet geri geldi: kopyalamaya devam ediyorum…
+Nidus · internet geri geldi
+Kopyalama kaldığı yerden devam ediyor.
+Bilinmeyen hız
+O klasörde Nidus’un anahtarları var: kopyalanmaz ve paylaşılmaz.
+Son seferden bu yana değişen klasör: {0}; yükleniyor…
+Kopyalama sırasında bir disk değişti: yeniden denetleniyor…
+Nidus · diskin bağlantısı kesildi
+“{0}” bulunamıyor. Bulutta hiçbir şeye dokunulmaz; geri geldiğinde Nidus kendisi devam eder.
+Diski veya klasörü bulamıyorum. Bulutta hiçbir şeye dokunulmaz; geri geldiğinde kendim devam ederim.
+Hangi disk olduğunu bilmiyorum: takın veya dosya yöneticinizden açın.
+Bağlanamadı. Disk takılı mı?
+Yalnızca Linux’ta gerekir (ve yalnızca orada yapılabilir).
+{0}: bağlı değil; buluttaki kopyasına dokunulmaz.
+hasarlı girdi: {0}
+Disk bağlı değil.
+Nidus · bulutta yer açıldı
+Kopyalama kendiliğinden devam etti; dosyalarınız yükleniyor.
+Değişiklikler yükleniyor…
+Nidus’un yardımınıza ihtiyacı var
+Dosyalarınızı korumaya devam etmek için “{0}” bulutunu Nidus’tan yeniden bağlayın.
+İlk kopya: bulutla karşılaştırılıyor ve eksikler yükleniyor…
+Her şeyin bulutta olduğu denetleniyor…
+Kopyalama motoru hazırlanıyor…
+Nidus · atlanan dosyalar
+O dosya artık listede değil.
+O dosya zaten kopyalanıyor.
+Tamamı kopyalandı: disk bu kez düzgün okudu.
+Kurtarıldı. Okunamayan {0} KB sıfırla dolduruldu; gerisi güvende.
+Bu bir klasör: kullanıcınıza onu okuma izni verin ve “Hepsini yeniden dene” düğmesine basın.
+Kullanıcınıza o dosyayı okuma izni verin ve “Yeniden dene” düğmesine basın.
+Disk {0}
+En az bir klasör, disk veya dosya seçin.
+O klasör yok.
+Ayna klasörü ile silinenler klasörü farklı olmalı ve biri diğerinin içinde bulunmamalı.
+O yedek yok.
+10 dakika yanıt gelmedi.
+Motor hâlâ hazırlanıyor. Birkaç saniye bekleyin.
+İstemci kimliği doğru değil: “.apps.googleusercontent.com” ile biter.
+İstemci gizli anahtarı eksik veya doğru değil: genellikle “GOCSPX-” ile başlar.
+O bulut Google’a ait değil.
+İki bilgiyi de yazın: kimlik ve gizli anahtar.
+Bu adda bir bulut zaten var.
+O bulut artık yok.
+“{0}” bulutunu yeniden bağlayın: “{1}” ona dayanıyor.
+O bulutu bir yedek kullanıyor. Önce yedeği kaldırın.
+“{0}” o buluta dayanıyor. Önce “{1}” öğesini kaldırın.
+O bulut şifreli: önce anahtarını saklayın. O olmadan bu kopyayı kimse okuyamaz.
+Saklanacağı bulutu seçin.
+“{0}” içinde zaten şifreli bir kopya var. Açmak için anahtarını yazın.
+“{0}” içinde açılacak şifreli kopya yok.
+O bulut bu Nidus’tan şifrelenmedi: anahtarı onu oluşturanda.
+En az iki bulut seçin.
+O bulutlardan biri artık yok.
+“{0}” ve “{1}” aynı alanı kullanıyor: başka bir bulut seçin.
+“{0}” kendi içinde dosya taşıyamıyor ve bu olmadan sürümler saklanamaz. Başka bir bulut seçin.
+“{0}” dosyaların tarihini saklamıyor ve Nidus bazı değişiklikleri görmeyebilir. Başka bir bulut seçin.
+Buluttan zaten dosya getiriliyor. Bitmesini bekleyin veya iptal edin.
+Dosyaların konduğu diski bulamıyorum. Geri gelir gelmez devam edeceğim.
+Önce paylaşmak istediğiniz klasörü seçin.
+Paylaşılacak klasör yok.
+Klasör paylaşılamadı: {0}
+Canlı kopya etkinleştiriliyor: Nidus klasörlerinizi kaydediyor. Birkaç dakika sürebilir.
+Canlı kopya etkin değil
+Canlı kopya duraklatıldı: Nidus değişiklikleri not ediyor ve devam edince yükleyecek
+Canlı kopya etkin, yeni klasörler dışında
+bu bir ayar dosyası değil
+motor kullanılamıyor: {0}
+Değişiklik algılandı, birkaç saniye içinde yüklenecek
+Önceki ayarlar geri getirildi.
+Okunamadı ve Nidus sıfırdan başlıyor: yedeklerinizi gözden geçirin. Hasarlı dosya datos/config.json.danado olarak duruyor.
+Kopyalama motoru (rclone) hazırlanamadı. İlk kez kullanıyorsanız indirmek için internet gerekir. 5 dakikada bir kendiliğinden yeniden denenir. [{0}]
+Diskinizin yerinde başka bir disk var. Bulutta hiçbir şeye dokunulmaz; eskisi geri geldiğinde kendim devam ederim. Bu yeni diskinizse bu yedeği kaldırıp yeniden oluşturun: yüklenmiş olanlar tekrarlanmaz.
+Bu klasörün diski bağlı değil. Bulutta hiçbir şeye dokunulmaz; geri geldiğinde kendim devam ederim. Klasörü başka bir diske taşıdıysanız bu yedeği kaldırıp yeniden oluşturun: yüklenmiş olanlar tekrarlanmaz.
+Canlı izleme yok (“watchdog” eksik): saatte bir denetleniyor.
+Linux aynı anda bu kadar çok klasörün izlenmesine izin vermiyor: bu sırada saatte bir denetleniyor.
+Canlı izleme yok ({0}): saatte bir denetleniyor.
+İzin verilmedi.
+Parola isteğine yanıt verilmedi.
+Canlı kopya etkinleştiriliyor…
+Nidus · bulut dolu: kopyalama duraklatıldı
+“{0}” bulutunda yer yok. Daha fazla alan satın alın, başka bir bulut ekleyin veya yer açın; Nidus kendisi devam eder.
+Bulutta yer açıldı: kopyalamaya devam ediyorum…
+Bulutta yer açılıp açılmadığına bakılıyor…
+{0} dosya kopyalanamıyor ve bulutta kopyası yok. Nedenini görmek için Nidus’u açın.
+Bir dosya kopyalanamıyor ve bulutta kopyası yok. Nedenini görmek için Nidus’u açın.
+Yönetici izni verilmedi.
+Bulutta ne olduğuna bakılamadı: {0}
+“{0}” artık yok.
+“{0}”, {1} içinde değil.
+“{0}” bir bağlantı ve bağlantılar kopyalanmaz. Şunu seçin: {1}.
+Seçilenlerin bir kısmı zaten “{0}” içinde korunuyor. Aynı şeyi iki kez yüklememek için önce o yedeği kaldırın.
+Buluttaki o klasörleri zaten başka bir yedek kullanıyor.
+Dosyalar hâlâ buluttan o klasöre getiriliyor. Bitmesini bekleyin veya iptal edin.
+Bu hizmet daha fazla bilgi istiyor: “Başka bir hizmet” seçeneğini veya `rclone config` komutunu kullanın.
+Bağlanamadı: {0}
+Şifreli kopyanın anahtarı bu değil.
+“{0}” genişletilemez: başka bir bulutun içinde değil.
+Genişletilemedi: birleştirildiğinde kopyanın tamamı görünmüyordu. Hiçbir şey değiştirilmedi.
+“{0}” eklendi: kopyalamaya devam ediyorum…
+“{0}” içinde, “{1}” konumunda zaten bir kopya var. İkisi birbirine karışır: başka bir bulut seçin.
+O klasör veya kopya zaten “{0}” içinde kullanılıyor. Ondan bir şey kurtarmak için “Geri yükle” seçeneğini kullanın.
+{0} numaralı bağlantı noktasını başka bir program kullanıyor. Başka birini seçin.
+Çok fazla okunamayan bölge var: diske daha fazla zarar vermemek için kurtarma durduruluyor
+Nidus · bu PC’nin diski dolu
+Biraz yer açın: bu sırada Nidus ayarlarını kaydedemiyor. Kopyalama sürüyor.
+Disk geri geldi: değişiklikler aranıyor…
+bilinmeyen hata
+Bir şey ters gitti, Nidus kendisi yeniden deneyecek: {0}
+rclone rcat başarısız oldu
+Yapılamadı: {0}
+Nidus · dosyalarınız artık burada
+Bu PC’den canlı kopyayla devam etmek için Nidus’u açın.
+Bu PC’nin diskinde yer kalmadı. Açılır açılmaz kaldığım yerden devam ederim.
+Bu PC’nin diski dolu. Yer açıp yeniden başlatın: gelmiş olanlar bir daha indirilmez.
+Bir disk değişti: değişiklikler aranıyor…
+Nidus · kopyalama bitmiyor
+“{0}” {1} gündür tam olarak denetlenemiyor. Nedenini görmek için Nidus’u açın.
+Dosyalarınızı getirmeyi bıraktım. Yer açın; kaldığım yerden kendim devam ederim.
+Canlı izleme tekrar tekrar kesiliyor: bu sırada saatte bir denetleniyor.
+Kurtarılıyor… %{0}
+Canlı kopya geri getiriliyor…
+{0} dosya ilginizi bekliyor
+1 dosya ilginizi bekliyor
+Geçersiz yol
+Nidus’u simgesinden açın.
+Bu PC’nin buluttaki klasörü için bir ad yazın.
+bir nesne bekleniyordu
+Yok
+Geçersiz istek
+Nidus’un içinde bir şey ters gitti. Not edildi: yeniden deneyin.
+O bulutun oturum süresi doldu: “Yeniden bağla” düğmesine basın.
+Eksik bilgi
+PC’nizdeki Nidus’ta “Telefonunuz” bölümünde çıkan adresle girin.
+Nidus · telefon bağlandı
+“{0}” artık bu PC’de Nidus’u kullanabilir. Bunu siz yapmadıysanız “Telefonunuz” bölümünden kaldırın.
+Nidus · alındı
+{0} bir dosya gönderdi: {1}
+{0} mesaj gönderdi
+QR kodu için çok uzun.
+Önce telefondan erişimi açın.
+Zaten {0} telefon var. Kullanmadığınız birini kaldırın.
+Bu PC hiçbir ağa bağlı değil. Wi-Fi’ye veya yönlendiriciye bağlayıp yeniden deneyin.
+Telefon
+O telefon artık bağlı değil.
+O bulut PC’de bağlı değil.
+PC’nin diskine sığmıyor.
+Bir şey yazın.
+Mesaj için çok uzun. Bir dosyaya kaydedip öyle gönderin.
+Yolda başka dosyalar var. Birazdan deneyin.
+{0} numaralı bağlantı noktası açılamadı: {1}.
+O kod artık geçerli değil. PC’deki Nidus’tan başka bir kod isteyin.
+O kod doğru değil. Şu anda PC’de görünen kod olduğundan emin olun.
+Bekleyen çok fazla dosya var. Bazılarını indirin veya silin.
+Tek tek dosya seçin: klasörler telefona bütün olarak gönderilemez.
+O dosya artık PC’de değil.
+Bulut kabul etmedi: {0}
+Bu telefonu yeniden bağlayın.
+Burada hiçbir şey yok.
+Dosyanın boyutu eksik.
+O dosya artık indirilmeye hazır değil. Yeniden isteyin.
+Dosya okunamadı. Yeniden deneyin.
+O dosya artık bulutta değil.
+Klasöre girin ve dosyaları seçin.
+yeniden deneyin.
+PC’niz
+Kesildi. “İndir” düğmesine yeniden bastığınızda kaldığı yerden devam eder.
+Kesildi. Nidus kendisi yeniden deniyor…
+Sohbet geçmişiniz açılamıyor (disk dolu veya hasarlı olabilir). Nidus’u yeniden başlatın; bu sırada mesaj alınmaz.
+Nidus · sohbet
+O Nidus şu anda mesaj almıyor.
+O Nidus yalnızca kişilerinden mesaj alıyor.
+Adsız
+Gönderilenler
+Eksik veya hasarlı geldi. “İndir” düğmesine yeniden basın.
+O dosya artık sohbette değil.
+Önizleme yok.
+O dosya PC’de değil. Önce indirin.
+Önce o kişiyi kabul edin.
+Çok uzun (en fazla {0} karakter): dosya olarak gönderin.
+Bir dosya seçin.
+O konuşma artık yok.
+O kişi artık yok.
+Tanımadığınız biri sizinle konuşmak istiyor. Sohbet bölümünden bakın.
+Diğer cihaz aynı anda çok fazla dosya gönderiyor. Birazdan deneyin.
+Diğer cihazda artık yok.
+bildirilenden fazla
+Kaydedilemedi (disk dolu olabilir).
+İndirilenler klasörüne kaydedilemedi.
+İndirilenler klasörünüzün diskine sığmıyor.
+O kişi artık yok.
+Art arda çok fazla mesaj.
+Size bir dosya sunuyor: {0}
+O cihaza artık ulaşılamıyor. “Ara” düğmesine basın.
+{0} Nidus kullanmıyor: ona “Gönder ve al” bölümünden mesaj ve dosya gönderebilirsiniz.
+Geçersiz hedef.
+Yanıt vermiyor. Nidus’u açık mı?
+dosya değişti
+Şu anda o kişiye ulaşmanın yolu yok: ağınızda değil.
+Şu anda o kişiye ulaşmanın yolu yok: ağınızda değil ve “İnternet üzerinden” kapalı (Gönder ve al).
+Kişi bağlantısını isteyin: o engellenemez.
+O bağlantı geçerli bir Nidus bağlantısı değil.
+Biri bağlantınızla “{0}” dosyasını indirdi.
+Tünel kapandı; yeniden deneniyor…
+O kod geçerli değil.
+O kod sizin kodunuz.
+Önce “İnternet üzerinden (Nidus Conecta)” seçeneğini açın.
+O cihazda güncel bir Nidus yok.
+Diğer cihazın imzası geçerli değil: başkasının yerine geçiyor olabilir.
+O kod o cihaza ait değil: başkasının yerine geçiyor olabilir.
+O cihaz kişinizinki değil (kimliği değişmiş).
+3 ila 40 harf, rakam, nokta veya kısa çizgi kullanın (boşluk ve aksanlı harf olmadan).
+Kaydını bulamıyorum. Nidus’u açık ve “İnternet üzerinden” etkin mi?
+Kaydında geçerli bir kod yok.
+Kaydı başka bir cihazı gösteriyor: başkasının yerine geçiyor olabilir.
+Tam kullanıcı adını (@ad#kod), 12 haneli numarasını veya kişi bağlantısını yazın.
+O kişiyi bulamıyorum. Nidus’u açık ve “İnternet üzerinden” etkin mi? Öyleyse biri onu engellemiş olabilir. {0}
+O kullanıcı adı veya numara sahibiyle eşleşmiyor: engellenmiş veya sahte. {0}
+O kullanıcı adı veya numara kaydıyla eşleşmiyor: engellenmiş veya sahte. {0}
+kişiniz
+O sizsiniz.
+Kişi
+Geçersiz sınama
+Çok fazla istek
+Nidus Conecta etkinleştirilemedi: {0}
+Uyarı: iroh kodunun biçimi değişti; ek kimlik denetimi yalnızca imzayla sınırlı kalıyor. Nidus’u güncelleyin.
+Şimdilik internet bağlantısı yok: kendiliğinden yeniden denenecek.
+Kaydı hasarlı.
+O kullanıcı adı veya numara dizinde engellenmiş veya hasarlı. {0}
+O kişinin kimliği değişti: hiçbir şey gönderilmiyor.
+O bağlantı artık paylaşılmıyor
+İptal edildi
+O kodla tünel açılamadı.
+O kişi bağlantısı geçerli değil.
+Şuna bağlanamadı: {0} (Nidus’u açık mı?).
+Diğer PC dosyanın boyutunu söylemiyor: indirilmiyor.
+Diskte o dosya için yer yok.
+O bağlantı artık paylaşılmıyor.
+Diğer PC’nin yanıtı: {0}.
+İndirme kesildi; yeniden deneyin.
+İptal edildi.
+Kaydedilemedi: {0}.
+Diğer PC’ye bağlanamadı (Nidus açık ve Conecta etkin mi?).
+geçersiz nokta
+O cihazın verileri geçerli değil: başkasının yerine geçiyor olabilir.
+O kullanıcı adı yanlış yazılmış. Doğrusu şöyle: @ad#kod; kod 8 harf veya rakamdan oluşur.
+O kullanıcı adının kodu yanlış yazılmış: o kişiyle birlikte kontrol edin.
+Geçersiz z-base-32 metni
+Kayıt çok büyük
+Yanıt kısa
+Geçersiz imza
+Kaydın tarihi gelecekte: güvenilir değil
+Bozuk paket: {0}
+Aktarıcıdan geçersiz yanıt: {0}
+Aynı adda çok fazla dosya
+Bağlantı kesildi
+Gövde çok büyük
+Ağda yanıt veren {0} değil: sertifikası eşleşmiyor. Hiçbir şey gönderilmedi.
+53317 numaralı bağlantı noktası dolu (bu cihazda LocalSend uygulaması açık mı?).
+Ağda otomatik keşif yok: {0}
+Nidus · gelen dosyalar
+O istek artık beklemede değil.
+{0} dosya gönderdi: {1}, konum: {2}
+Geçersiz gönderim oturumu.
+İzin verilmiyor
+Bulunamadı
+Dosya yok
+yerel ağ
+Reddedildi
+İptal edildi
+{0} ile iletişim kurulamadı: {1}
+{0} {1} hatasıyla yanıt verdi.
+Diğer cihazın yanıtı: {0}.
+Bildirilenden fazlası alındı
+Art arda çok fazla istek
+Başka bir gönderimle meşgul
+{0} size internet üzerinden {1} dosya göndermek istiyor.
+{0} size {1} dosya göndermek istiyor.
+{0} size internet üzerinden bir dosya göndermek istiyor.
+{0} size bir dosya göndermek istiyor.
+{0} PIN istiyor: LocalSend’inde bunu kapatsın.
+{0} gönderimi reddetti.
+{0} başka bir gönderimle meşgul.
+{0} çok fazla istek alıyor.
+Kanal kapalı.
+Bağlantı kesildi.
+Geçersiz el sıkışma.
+Diğer cihaz Nidus gibi konuşmuyor.
+O Nidus bu işlevi sunmuyor.
+Diğer cihaz bağlantıyı kapattı.
+Mesaj çok büyük.
+Yanıt veren kişiniz değil: kimliği eşleşmiyor. Hiçbir şey gönderilmedi.
+Geçersiz imza.
+O cihazda sohbeti olan bir Nidus yok: güncellesin.
+O Nidus meşgul. Birazdan deneyin.
+Geçersiz çerçeve.
+Aynı anda çok fazla el sıkışma.
+O cihaz girişe izin vermiyor.
+Yanlış anahtar.
+Diğer cihaz bağlantıyı kabul etmedi.
+Bu cihazda Nidus’un kullanabileceği Bluetooth yok.
+Bluetooth yanıt vermiyor (açık mı?): {0}
+Bu oturum, başka bir uygulamanın ekranı görmesine izin vermeyen Wayland’i kullanıyor. Oturumu kapatın ve girişte “Xorg” veya “X11” seçin.
+Bu cihazda açık bir ekran yok.
+Ekranı yakalayan parça (Pillow) bu sistemde çalışmıyor.
+Ekranı yakalayan parça (Pillow) eksik. Nidus’u kapatıp başlatıcısıyla açın: kendisi kurar.
+libXtst kitaplığı eksik (libxtst6 paketi).
+Pano meşgul.
+Panoyu kullanmak için o PC’ye “xclip” kurun.
+O PC’de uzak masaüstü açık değil.
+O PC ekranını paylaşamıyor.
+O PC’ye zaten başka biri bağlı.
+Çok fazla deneme. {0} dk sonra deneyin.
+Bu cihazda ekran yok.
+Pano yanıt vermiyor.
+En az 10 karakter yazın. Kısa bir cümleyi hatırlamak kolay, tahmin etmek zordur.
+O anahtar hemen tahmin edilir. Daha fazla harf veya rakam karıştırın.
+Uzak masaüstü
+{0} artık bu PC’ye bağlı değil.
+O istek artık yok.
+Bu PC’ye bağlı biri var. Bunu değiştirmeden önce bağlantıyı kesin.
+Başında kimse yokken girmek için önce kendi anahtarınızı koyun.
+O kişi sohbetinizde değil.
+Diğer PC’de görünen anahtarı yazın.
+Zaten dört PC açık.
+O bağlantı artık açık değil.
+O bağlantı zaten görüntüleniyor.
+Biri
+{0} bu PC’yi yönetiyor. Nidus’ta kesebilirsiniz.
+{0} bu PC’yi görüyor. Nidus’ta kesebilirsiniz.
+{0} bu PC’yi yönetmek istiyor. Karar vermek için Nidus’u açın.
+{0} bu PC’yi görmek istiyor. Karar vermek için Nidus’u açın.
+Çok fazla deneme. Biraz bekleyin.
+Bağlantıyı kabul etmediler.
+O PC izinlerini değiştirdi. Yeniden bağlanın.
+Kopyalandı: artık buraya yapıştırabilirsiniz.
+O PC şu anda ekranının yakalanmasına izin vermiyor.
+{0} için indirilen, beklenen resmî dosya değil (sağlama toplamı eşleşmiyor); kurulmadı
+bu cihaz için doğrulanmış bir {0} sürümü yok ({1} {2})
+Nidus kapanıyor.
+Klasörlerinizin bulutta canlı kopyası
+Kişisel klasör
+{0} indirildi ama bu cihazda çalışmıyor
+Disk {0}:
+Tüm sistem
+Bulutta yedekleme
+Nidus, Python 3.10 veya daha yenisini gerektirir. Şuradan indirin: https://www.python.org/downloads/
+henüz değil
+az önce
+Klasörlerinizi korumak için Nidus’u açın
+Yükleniyor… %{0}
+Her şey korunuyor
+Değişiklik algılandı
+Kopya denetleniyor…
+Bir bulutu yeniden bağlamak gerekiyor
+İnternet yok: kopyalama duraklatıldı
+Bulut dolu: kopyalama duraklatıldı
+Diskin bağlantısı kesildi
+Bazı dosyalar ilginizi bekliyor
+İlginizi bekliyor
+Nidus hazırlanıyor (birkaç küçük bileşen)…
+Nidus çalışıyor ama bu Windows’ta penceresini gösterecek bir tarayıcı yok.
+Edge, Chrome veya Firefox kurun ve Nidus’u simgesinden yeniden açın.
+Güncel, bir dosya atlandı
+Güncel, {0} dosya atlandı
+Nidus’u aç
+Dosya gönder…
+Şimdi eşitle
+PC açıldığında başlat
+Nidus’tan çık
+Nidus kendiliğinden kapanıyor
+Açılmayı denemeyi sürdürüyor. Nedeni datos/errores.log dosyasında.
+Nidus açılamıyor
+Ayarlarını şuraya kaydetme izni yok: {0}. Klasörünü başka bir yere (örneğin Belgeler’e) taşıyın ve oradan açın.
+Başka bir program bu PC’nin {0} numaralı bağlantı noktasını kullanıyor. Onu kapatıp Nidus’u yeniden açın.
+Uyarı: kurulamadılar; Nidus sistem tepsisi simgesi veya canlı kopya olmadan çalışacak.
+Uyarı: yenilenemediler; Nidus eldekilerle devam ediyor.
+Nidus sistem tepsisi simgesi olmadan çalışıyor. Pencere: {0}
+Bağlantısını kes: {0}
+Kopyalamayı sürdür
+Kopyalamayı duraklat
+Sürdür
+30 dakika
+2 saat
+Yarın saat 8.00’e kadar
+Ben sürdürene kadar
+{0} bu PC’de
+Nidus hâlâ açık ve kapatılamadı. Simgesinden kapatın (“Nidus’tan çık”) ve komutu yineleyin. Hiçbir şey değiştirilmedi.
+Nidus {0} şurada: {1}
+Artık boş olan klasörü, bu pencere kapanınca kendiliğinden silinir.
+Nidus şuradan kaldırılacak: {0}. Ayarları, bağlı bulutlar, kişiler ve sohbet geçmişi de silinecek.
+Kalanlar: buluta yüklediğiniz her şey, dosyalarınız ve diğer cihazlardan aldıklarınız.
+Bu klasör, kurulmaya hazır bir Nidus kopyası değil.
+Nidus’u kurmak için başka bir klasör seçin.
+{0} zaten var ve Nidus değil: dokunulmuyor.
+Yönetici (root) olarak değil, kendi kullanıcınızla çalıştırın.
+Hiçbir şey değiştirilmedi.
+Nidus artık kendiliğinden başlamıyor ve menüde yok. Bu bir kod klasörü olduğu için duruyor: artık istemiyorsanız kendiniz silin ({0}).
+ÖNEMLİ: şifreli bulutunuz yalnızca anahtarıyla açılır. Şurada saklandı: {0}. Güvenli bir yerde tutun.
+Bunlar kaldırılamadı; elle silin:
+Tamam: Nidus artık bu PC’de değil.
+Linux, izlenen klasör ayarını kaldırmak için parolanızı isteyecek.
+Uyarı: Nidus kuruldu ama kısayolu oluşturulamadı ({0}).
+Nidus kaldırılsın mı?
+Nidus bu PC’ye Python {0} kurdu. O da kaldırılsın mı? (Başka bir program kullanıyorsa hayır)
+Nidus’a ait olmayan dosyalar var
+boş ama başka bir program açık tutuyor

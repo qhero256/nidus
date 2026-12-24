@@ -47,7 +47,7 @@ Ni Nidus en el PC, ni la app de Android que te da tu propio PC, ni la página pa
 - Para mostrarlos y medirlos, Google recibe de tu teléfono la dirección IP (de la que puede deducir una zona aproximada), datos del aparato y de la app, qué anuncios ves o tocas y, en Android, el identificador de publicidad. Lo explica en https://policies.google.com/technologies/partner-sites
 - De Nidus, Google no recibe nada: ni tus archivos, ni tus mensajes, ni el nombre, la dirección o la clave de tu PC.
 - Donde la ley lo exige, la app te pregunta antes de pedir el primer anuncio. Puedes cambiar lo que elegiste en «Ajustes», «Este móvil».
-- En iPhone, la app no pide permiso para rastrearte y no usa el identificador de publicidad de Apple. En Android puedes borrar el tuyo en los ajustes del teléfono, en «Google», «Anuncios».
+- En iPhone, los anuncios van sin personalizar: la app no pide permiso para rastrearte y no usa el identificador de publicidad de Apple. En Android puedes borrar el tuyo en los ajustes del teléfono, en «Google», «Anuncios».
 
 ## Donaciones
 Son voluntarias. No compran nada, no desbloquean funciones y no dan derecho a soporte. El pago lo gestionan PayPal, Binance o la red de la criptomoneda, con sus propias condiciones: Nidus no ve tus datos de pago.

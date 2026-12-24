@@ -1,0 +1,94 @@
+Nidus n’est plus associé à votre PC
+Ouvrez l’application pour l’associer à nouveau.
+Vous avez 1 message non lu
+Vous avez {0} messages non lus
+Votre PC vous a envoyé quelque chose
+Votre PC vous a envoyé {0} éléments
+Quelqu’un veut vous envoyer des fichiers
+{0} appareils veulent vous envoyer des fichiers
+La copie de votre PC demande votre attention
+Messages et nouvelles de votre PC
+Associez d’abord ce mobile à votre PC.
+Nidus ne peut pas envoyer cela.
+1 fichier
+Ce sont les premiers sur {0} : partagez le reste ensuite.
+« {0} »
+C’est trop long : seul le début est envoyé ({0} caractères sur {1}). Pour tout envoyer, partagez-le sous forme de fichier.
+Envoyer à « {0} » ?
+Envoi vers votre PC…
+L’autre application n’a pas laissé lire cela. Enregistrez-le sur le téléphone et partagez-le de là.
+votre PC
+Ce téléphone n’a pas pu ouvrir la clé enregistrée. Réessayez ou redémarrez-le.
+Vérifiez que le code est celui qui s’affiche maintenant sur votre PC et touchez « Associer ».
+Associer à un autre PC ?
+Ce mobile est déjà associé à « {0} ». Il ne peut l’être qu’à un seul.
+Laisser tel quel
+Il manque une mise à jour
+Le navigateur interne de ce téléphone est trop ancien pour Nidus. Mettez à jour « Android System WebView » (ou Chrome) dans le Play Store et revenez.
+Ouvrir le Play Store
+C’est fait
+La fenêtre se ferme toute seule
+Le téléphone manque de mémoire ou son navigateur interne échoue. Fermez d’autres applications, mettez à jour « Android System WebView » (ou Chrome) dans le Play Store et réessayez.
+Réessayer
+Ce mobile n’est plus associé à « {0} ».
+Impossible de joindre votre PC
+Vérifiez que « {0} » est allumé, avec Nidus ouvert, et que les deux sont sur le même wifi (ou sur votre VPN).
+Recherche sur le réseau…
+Associer à un autre PC
+Il n’apparaît pas sur ce réseau. La recherche continue…
+Le téléphone n’ouvre pas la clé
+La clé avec laquelle ce mobile accède à « {0} » est enregistrée, mais le téléphone ne l’ouvre pas pour l’instant. Réessayez ou redémarrez-le. Si rien ne change, associez-le à nouveau.
+Associer à nouveau
+Sur le PC, ouvrez Nidus et allez dans « Votre mobile ». Cliquez sur « Associer un mobile » et saisissez ici ce qui s’affiche. Les deux doivent être sur le même wifi.
+Adresse du PC
+Mon Android
+Saisissez l’adresse affichée sur le PC, par exemple 192.168.1.20:8767.
+Association…
+Impossible de joindre ce PC. Vérifiez l’adresse, que Nidus est ouvert et que les deux sont sur le même wifi. Sous Windows, vérifiez aussi que le pare-feu laisse passer Nidus.
+Revenir à « {0} »
+Faites-le sur le wifi de votre domicile ou sur un réseau de confiance.
+Recherche de votre PC sur ce wifi…
+Aucun PC trouvé : saisissez l’adresse affichée sur le PC.
+Chercher à nouveau
+La clé de cet appareil n’est pas celle de votre PC.
+Ce mobile n’est pas associé.
+Votre PC n’a pas accepté la demande ({0}).
+Le code comporte 12 lettres et chiffres. Il s’affiche sur le PC, dans « Votre mobile ».
+Cet appareil n’a pas prouvé qu’il est votre PC. Ne continuez pas sur ce réseau.
+Votre PC a répondu quelque chose que je ne comprends pas. Mettez Nidus à jour sur le PC.
+Ce téléphone ne peut pas conserver la clé de façon sûre.
+Envoi de {0}
+Fichiers en cours d’envoi ou de réception
+Téléchargement impossible
+« {0} » : {1}
+Le texte
+Impossible de tout envoyer à votre PC
+Envoyé à votre PC
+{0} fichiers envoyés à votre PC
+Android ne laisse pas lire ce fichier.
+La connexion avec votre PC a été coupée. Vérifiez qu’il est allumé et sur le même wifi.
+Ce fichier n’attend plus. Demandez-le à nouveau.
+Android ne laisse pas enregistrer dans Téléchargements.
+Android a arrêté le téléchargement.
+Téléchargement de {0}
+Enregistré dans Téléchargements/Nidus
+L’autre application ne laisse pas le lire.
+Android a arrêté l’envoi.
+Ouverture impossible. Réessayez avec Internet.
+Dans votre pays, il n’y a pas besoin de choisir. Dans les paramètres d’Android, « Google → Annonces », vous pouvez supprimer votre identifiant publicitaire.
+Dans votre pays, il n’y a pas besoin de choisir. Cette application ne demande pas à vous suivre : Apple ne donne pas à Google votre identifiant publicitaire.
+Cet appareil ne peut pas conserver la clé de façon sûre.
+Mon iPad
+Mon iPhone
+Aucun PC trouvé : saisissez l’adresse affichée sur le PC. Si l’iPhone pose une question sur le réseau local, répondez oui (Réglages → Confidentialité et sécurité → Réseau local).
+OK
+Le téléphone manque de mémoire. Fermez d’autres applications et réessayez.
+Impossible d’enregistrer le fichier. Vérifiez qu’il reste de la place sur cet appareil.
+Le téléchargement a été interrompu. Laissez l’application ouverte jusqu’à la fin et réessayez.
+L’iPhone n’ouvre pas la clé
+La clé avec laquelle ce mobile accède à « {0} » est enregistrée, mais l’iPhone ne l’ouvre pas pour l’instant. Déverrouillez-le et réessayez.
+Cette adresse n’est pas valide.
+Envoyer à mon PC
+Nidus cherche votre PC sur ce wifi et ne communique qu’avec lui.
+Pour prendre une photo et l’envoyer à votre PC, seulement quand vous le choisissez.
+Pour enregistrer une vidéo avec le son et l’envoyer à votre PC, seulement quand vous le choisissez.

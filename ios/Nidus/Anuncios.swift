@@ -46,6 +46,7 @@ import UserMessagingPlatform
         guard !encendido, ConsentInformation.shared.canRequestAds else { return }
         encendido = true
         MobileAds.shared.requestConfiguration.maxAdContentRating = .parentalGuidance
+        MobileAds.shared.requestConfiguration.publisherPrivacyPersonalizationState = .disabled     // sin personalizar: en la App Store se declara que no hay seguimiento
         MobileAds.shared.isApplicationMuted = true
         MobileAds.shared.disableSDKCrashReporting()
         MobileAds.shared.start { _ in
@@ -150,8 +151,8 @@ import UserMessagingPlatform
     func privacidad() async -> String? {
         guard !codigoBanner.isEmpty else { return nil }
         guard ConsentInformation.shared.privacyOptionsRequirementStatus == .required
-        else { return "En tu país no hace falta elegir. Esta app no pide permiso para seguirte: Apple no le da a Google tu identificador de publicidad." }
-        do { try await ConsentForm.presentPrivacyOptionsForm(from: app) } catch { return "No se pudo abrir. Prueba otra vez con internet." }
+        else { return t("En tu país no hace falta elegir. Esta app no pide permiso para seguirte: Apple no le da a Google tu identificador de publicidad.") }
+        do { try await ConsentForm.presentPrivacyOptionsForm(from: app) } catch { return t("No se pudo abrir. Prueba otra vez con internet.") }
         encender()
         return nil
     }

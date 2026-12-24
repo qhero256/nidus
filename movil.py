@@ -28,6 +28,7 @@ from pathlib import Path
 
 import canal
 import escritorio
+import idiomas
 import localsend
 import servidor
 import sistema
@@ -356,7 +357,7 @@ class Movil:
             raise ValueError("No cabe en el disco del PC.")
         destino = guardar_flujo(carpeta.joinpath(*partes_seguras(nombre)), trozos, tam)
         self.app.ls.recibidos.appendleft({"de": movil["nombre"], "nombre": destino.name, "ruta": str(destino), "tam": destino.stat().st_size, "hora": time.time()})
-        sistema.notificar("Nidus · recibido", f"{destino.name} de {movil['nombre']}")
+        sistema.notificar("Nidus · recibido", f"Un archivo de {movil['nombre']}: {destino.name}")
         return {"nombre": destino.name}
 
     def texto(self, movil, texto):
@@ -366,7 +367,7 @@ class Movil:
         if len(texto) > localsend.TEXTO:
             raise ValueError("Es demasiado largo para un mensaje. Guárdalo en un archivo y mándalo así.")
         self.app.ls.recibidos.appendleft({"de": movil["nombre"], "texto": texto, "hora": time.time()})
-        sistema.notificar(f"Mensaje de {movil['nombre']}", texto[:200])
+        sistema.notificar(f"Mensaje de {movil['nombre']}", texto[:200], ajeno=True)
 
     def subir_nube(self, nube, ruta, nombre, trozos, tam):
         """Del móvil a la nube sin pasar por el disco de este PC. Nunca pisa nada: si el nombre existe, busca otro."""
@@ -448,7 +449,7 @@ class Movil:
 
 # ---------------------------------------------------------------- lo que puede pedir un móvil
 PERMITIDAS = {("GET", r) for r in ("ping", "nubes", "omitidos", "chat/estado", "chat/mensajes", "chat/persona", "chat/imagen", "escritorio/flujo")} | {("POST", r) for r in (
-    "pausa", "velocidad", "trabajo/revisar", "problema/reintentar", "tarea/cancelar", "enviar/buscar", "enviar/responder", "enviar/preparar",
+    "pausa", "velocidad", "trabajo/revisar", "trabajo/seguir", "problema/reintentar", "tarea/cancelar", "enviar/buscar", "enviar/responder", "enviar/preparar",
     "chat/iniciar", "chat/enviar", "chat/descargar", "chat/parar", "chat/visto", "chat/escribiendo", "chat/borrar", "chat/aceptar", "chat/bloquear", "chat/persona",
     "escritorio/orden", "escritorio/cerrar", "escritorio/cortar")}
 
@@ -524,7 +525,7 @@ class Peticion(servidor.Panel):
 
     def _negado(self, api):
         que = "Entra con la dirección que sale en «Tu móvil», en el Nidus de tu PC."
-        return self._json({"error": que}, 403) if api else self.send_error(403, explain=que)
+        return self._json({"error": que}, 403) if api else self.send_error(403, explain=idiomas.t(que))
 
     def _identificar(self):
         """El móvil de esta petición, o None. Se comprueba en cada una: quitarlo tiene efecto inmediato."""
@@ -559,16 +560,16 @@ class Peticion(servidor.Panel):
         if yo and ruta.startswith("/descargar/"):
             return self._descargar(ruta[11:])
         if ruta in ("/", "/index.html"):
-            pagina = (servidor.WEB / ("index.html" if yo else "vincular.html")).read_text(encoding="utf-8")
-            return self._bytes("text/html; charset=utf-8", pagina.replace('<html lang="es"', f'<html lang="es" class="movil{" con-apk" if APK.is_file() else ""}"', 1).encode())
+            pagina = idiomas.pagina("index.html" if yo else "vincular.html").decode()
+            return self._bytes("text/html; charset=utf-8", pagina.replace('<html ', f'<html class="movil{" con-apk" if APK.is_file() else ""}"', 1).encode())
         if yo:
             return super().do_GET()
         if ruta.startswith("/api/"):
             return self._json({"error": "Vincula este móvil otra vez."}, 401)
         if ruta in PUBLICOS:
             f = servidor.WEB / PUBLICOS[ruta]
-            return self._bytes(servidor.TIPOS[f.suffix], f.read_bytes())
-        self.send_error(404, explain="Aquí no hay nada.")
+            return self._bytes(servidor.TIPOS[f.suffix], idiomas.pagina(f.name) if f.suffix == ".js" else f.read_bytes())
+        self.send_error(404, explain=idiomas.t("Aquí no hay nada."))
 
     def do_POST(self):
         u = urllib.parse.urlparse(self.path)

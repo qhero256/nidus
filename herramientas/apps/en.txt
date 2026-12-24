@@ -1,0 +1,94 @@
+Nidus is no longer linked to your PC
+Open the app to link it again.
+You have 1 unread message
+You have {0} unread messages
+Your PC has sent you something
+Your PC has sent you {0} items
+Someone wants to send you files
+{0} devices want to send you files
+Your PC's backup needs your attention
+Messages and news from your PC
+First link this phone to your PC.
+Nidus cannot send that.
+1 file
+These are the first of {0}: share the rest later.
+“{0}”
+It is too long: only the beginning is sent ({0} of {1} characters). To send all of it, share it as a file.
+Send to “{0}”?
+Sending to your PC…
+The other app did not let Nidus read that. Save it on your phone and share it from there.
+your PC
+This phone could not open the saved key. Try again or restart it.
+Check that the code is the one your PC shows right now and tap “Link”.
+Link to another PC?
+This phone is already linked to “{0}”. It can only be linked to one.
+Leave it as it is
+An update is missing
+This phone's built-in browser is too old for Nidus. Update “Android System WebView” (or Chrome) in the Play Store and come back.
+Open Play Store
+Done
+The window keeps closing
+The phone is low on memory or its built-in browser is failing. Close other apps, update “Android System WebView” (or Chrome) in the Play Store and try again.
+Try again
+This phone is no longer linked to “{0}”.
+I cannot reach your PC
+Check that “{0}” is on, with Nidus open, and that both are on the same Wi-Fi (or on your VPN).
+Looking for it on the network…
+Link to another PC
+It is not on this network. Still looking…
+The phone cannot open the key
+The key this phone uses to enter “{0}” is saved, but the phone cannot open it right now. Try again or restart it. If nothing changes, link it again.
+Link again
+On the PC, open Nidus and go to “Your phone”. Press “Link a phone” and type here what it shows. Both have to be on the same Wi-Fi.
+PC address
+My Android
+Type the address shown on the PC, for example 192.168.1.20:8767.
+Linking…
+I cannot reach that PC. Check the address, that Nidus is open and that both are on the same Wi-Fi. On Windows, also check that the firewall lets Nidus through.
+Back to “{0}”
+Do it on your home Wi-Fi or on one you trust.
+Looking for your PC on this Wi-Fi…
+None found: type the address shown on the PC.
+Search again
+That device's key is not your PC's key.
+This phone is not linked.
+Your PC did not accept the request ({0}).
+The code has 12 letters and numbers. You can see it on the PC, in “Your phone”.
+That device has not proved that it is your PC. Do not go on in this network.
+Your PC answered something I do not understand. Update Nidus on the PC.
+This phone cannot store the key securely.
+Sending {0}
+Files being sent or received
+Could not download it
+“{0}”: {1}
+The text
+Could not send everything to your PC
+Sent to your PC
+{0} files sent to your PC
+Android does not let Nidus read that file.
+The connection to your PC was lost. Check that it is on and on the same Wi-Fi.
+That file is no longer waiting. Ask for it again.
+Android does not let Nidus save to Downloads.
+Android stopped the download.
+Downloading {0}
+Saved in Downloads/Nidus
+The other app does not let Nidus read it.
+Android stopped the transfer.
+Could not open it. Try again with internet.
+You do not need to choose in your country. In Android's settings, under “Google → Ads”, you can delete your advertising ID.
+You do not need to choose in your country. This app does not ask to track you: Apple does not give Google your advertising identifier.
+This device cannot store the key securely.
+My iPad
+My iPhone
+None found: type the address shown on the PC. If iPhone asks about the local network, say yes (Settings → Privacy & Security → Local Network).
+OK
+The phone is low on memory. Close other apps and try again.
+Could not save the file. Check whether there is space left on this device.
+The download was interrupted. Keep the app open until it finishes and try again.
+The iPhone cannot open the key
+The key this phone uses to enter “{0}” is saved, but the iPhone cannot open it right now. Unlock it and try again.
+That address is not valid.
+Send to my PC
+Nidus looks for your PC on this Wi-Fi and talks only to it.
+To take a photo and send it to your PC, only when you choose to.
+To record a video with sound and send it to your PC, only when you choose to.

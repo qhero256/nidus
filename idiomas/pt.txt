@@ -1,0 +1,1343 @@
+Seus arquivos, a salvo
+Início
+Enviar
+Enviar e receber
+Chat
+Recuperar
+Nuvem
+Seu celular
+Desktop
+Nuvens
+Atividade
+Ajustes
+Ajuda
+Apoiar o Qhero
+Relatar um erro
+© 2026 <1>Qhero · qhero.net</1>
+Aviso legal e privacidade
+O que você está protegendo
+Salvar um relatório em PDF
+Relatório PDF
++ Proteger discos, pastas ou arquivos
+Conecte Google Drive, OneDrive, Dropbox, MEGA, FTP… e mais de 70 serviços. Você pode combinar vários para somar o espaço deles.
++ Conectar uma nuvem
+Combinar nuvens
+Nuvem criptografada
+Traga seus arquivos de volta, neste PC ou em um novo. Nada do que você fizer aqui apaga sua cópia.
+Sua nuvem
+Toque em um arquivo para baixá-lo no celular, ou envie fotos e arquivos daqui. Nada do que você fizer apaga sua cópia.
+Restaurar uma cópia completa
+Ideal para um PC novo ou um disco novo.
+Explorar a nuvem
+Procure um arquivo específico, recupere algo que você excluiu ou envie arquivos (também servidores FTP).
+Para um celular ou PC da sua rede (compatível com o app LocalSend) ou para qualquer PC do mundo com o Nidus: criptografado de ponta a ponta e direto sempre que possível.
+Enviar para
+Procurar dispositivos
++ Contato
+Arraste os arquivos para cá
+ou <1>escolha arquivos</1> · <2>uma pasta</2>
+Escolher fotos ou arquivos
+Escreva uma mensagem…
+Recebidos
+Recebidos no PC
+Ajustes do chat
+Novo chat
+Enviar um arquivo
+Emoji
+Mensagem
+Veja e controle outro PC com o Nidus, ou deixe que alguém ajude você neste.
+Veja e controle outro PC com o Nidus.
+Criptografado de ponta a ponta e direto sempre que possível.
+Use o Nidus no seu celular Android ou iPhone: o chat, seus arquivos, a nuvem e este PC, pelo seu Wi-Fi e sem nenhum servidor no meio.
+Restaurações, downloads e envios em andamento.
+O Nidus funciona sozinho. Aqui você pode ajustá-lo, se quiser.
+Velocidade de envio
+Quanto mais lenta, menos você percebe na sua internet. As restaurações vão sempre na velocidade máxima.
+Não copiar
+Um por linha. Vale em qualquer pasta. Exemplos: <code>node_modules</code>, <code>*.tmp</code>, <code>Videos/Rascunhos</code> (só essa pasta dentro de Videos). As chaves do Nidus e das suas nuvens (<code>rclone.conf</code>) nunca são enviadas.
+O que não é copiado, um por linha
+Salvar
+O essencial, em palavras simples.
+Como funciona a cópia?
+O Nidus mantém na nuvem uma <b>cópia exata</b> (espelho) do que você escolher: um disco ou partição inteira, pastas ou arquivos avulsos (você pode escolher vários de uma vez). Cada vez que você cria, altera ou exclui algo, isso sobe em segundos. O que você exclui, e as versões anteriores do que altera, não se perdem: vão para a pasta de <b>excluídos e versões</b>, com a data no nome. Se você apagar essa pasta na nuvem, o Nidus a cria de novo.
+Eu já tinha arquivos na nuvem. Eles vão se repetir?
+Não. Antes de começar, o Nidus calcula quanto há no seu PC, quanto já está na nuvem e quanto falta, e avisa se cabe. Depois compara arquivo por arquivo e envia só o que falta ou mudou.
+E se um arquivo não puder ser copiado?
+A cópia continua com todo o resto. Se houver solução, o Nidus tenta de novo sozinho ou diz o que fazer em Início. Se não houver jeito (o disco não o abre, a nuvem não aceita o nome ou o tamanho…), ele vai para <b>Ignorados</b>, com o motivo e se você já tinha cópia na nuvem. Não pergunta de novo e, se um dia for possível, copia sozinho. Se o disco não consegue lê-lo inteiro (setor danificado), recupera <b>a parte legível</b>: lê uma única vez e o que não dá para ler é preenchido com zeros. Se seu usuário não tem permissão, você pode <b>copiá-lo como administrador</b>. Os <b>links simbólicos</b> não são copiados nem aparecem na lista: proteja também a pasta ou o arquivo para onde apontam.
+Vou perceber no PC ou na internet?
+Não deveria. O Nidus trabalha com a prioridade mais baixa de disco e processador, envia só o que muda e limita a velocidade (você pode ajustá-la). Se precisar de toda a sua conexão, pause a cópia no ícone ao lado do relógio.
+Meu disco tem setores danificados
+O Nidus lê cada arquivo uma única vez e não insiste se o disco falhar: separa os que não conseguiu ler (em Início, <b>Ignorados</b>) e continua com o resto. Se o disco for desconectado, não mexe em nada na nuvem.
+Como recupero meus arquivos em um PC novo?
+Instale o Nidus e, em Início, clique em <b>Trazer meus arquivos da nuvem</b>. Escolha a cópia e onde deixá-la: se o PC desligar no meio, continua sozinho. Ao terminar, clique em <b>Continuar com a cópia ao vivo</b> e o Nidus segue na mesma pasta da nuvem, sem enviar tudo de novo. Antes, remova o backup no PC antigo se ainda o usa.
+Posso ter um relatório do que está copiado?
+Em Início, clique em <b>Relatório PDF</b> e escolha “Salvar como PDF” (ou “Imprimir em arquivo”) na janela que se abre.
+O que é “Combinar nuvens”?
+Une várias contas (por exemplo, dois Google Drive e um OneDrive) em uma só nuvem com o espaço de todas. Cada arquivo novo vai para a que tiver mais espaço livre.
+Como envio arquivos para alguém em outro país?
+Os dois precisam do Nidus com <b>Pela internet (Nidus Conecta)</b> ativado. Passe seu <b>usuário completo</b> (algo como <code>@ana#ybndrfg8</code>), ou peça o da outra pessoa, e adicione-o como contato: o Nidus a encontra e confere com uma assinatura que é mesmo o dispositivo dela. O <b>link de contato</b> também serve. Se alguém ocupar seu código no diretório, o Nidus avisa e dá outro a você, e seus contatos continuam encontrando você. Ao enviar algo, a outra pessoa vê um aviso para aceitar ou recusar. Os arquivos viajam criptografados de PC a PC e não ficam em nenhum servidor; se não houver caminho direto, passam por um intermediário que não consegue lê-los. Se vocês estão na mesma rede, o Nidus detecta e envia pela rede local, que é mais rápida.
+Como funciona o chat? O que é meu @usuário?
+O chat vai do seu PC para o da outra pessoa, criptografado de ponta a ponta: sem contas, sem número de telefone e sem servidor que guarde as mensagens. Se a outra pessoa não está conectada, a mensagem espera no seu PC e sai sozinha quando ela voltar.
+Seu usuário tem duas partes: <code>@ana</code> é o nome que você escolhe e <code>#ybndrfg8</code> é um código que sai da chave secreta do seu PC. <b>O código é o que identifica você</b>: pode haver muitos “ana”, mas ninguém mais pode ter o seu. Por isso, passe sempre o usuário completo. Se alguém escrever só o nome, o Nidus mostra o usuário completo e pede que confirme com você.
+Quem não está nos seus contatos chega como <b>solicitação</b>: não pode enviar arquivos nem saber se você leu até você aceitar, e você pode bloquear. Para ter certeza total de com quem está falando, abra as opções da conversa e compare o <b>código de segurança</b>.
+E se a internet cair?
+O Nidus avisa e pausa a cópia. Continua anotando o que você altera, verifica a cada poucos segundos se a conexão voltou e então segue sozinho de onde estava. Você não precisa fazer nada.
+E compartilhar por link?
+Em <b>Compartilhar por link</b> você escolhe um arquivo e o Nidus dá um link <code>nidus:…</code>. Quem o tiver pode baixá-lo com o Nidus dele enquanto o seu estiver ligado. Você pode deixar de compartilhar quando quiser.
+E com o celular?
+Entre em <b>Seu celular</b>, ative e aponte a câmera do celular para o código. No Android você pode instalar o app; no iPhone, use pelo Safari. Você terá o chat, sua nuvem, os envios e a área de trabalho deste PC. Funciona no mesmo Wi-Fi que o PC, com o Nidus aberto. Fora de casa, só se os dois usarem uma VPN. Se perder o celular, remova-o da lista e ele perde o acesso na hora. Para receber um arquivo avulso de alguém sem o Nidus, basta o app gratuito <b>LocalSend</b>.
+Como removo o Nidus por completo?
+Ele sai com seus ajustes, suas chaves, o início automático e tudo o que colocou neste PC. Seus arquivos, o que você recebeu e o que já está na nuvem ficam.
+<b>Windows:</b> Configurações → Aplicativos → Nidus → Desinstalar. Se você o usa em uma pasta descompactada, dois cliques em <code>Desinstalar.bat</code>.
+<b>macOS:</b> dois cliques em <code>Desinstalar.command</code>, na pasta do Nidus.
+<b>Linux:</b> abra um terminal na pasta do Nidus e digite <code>./Nidus.sh --desinstalar</code>.
+Abrir a pasta do Nidus
+Algo está errado. Como aviso?
+Clique em <b>Relatar um erro</b>, no menu: a página de contato do Qhero se abre no seu navegador. Conte o que estava fazendo, o que aconteceu e qual sistema usa. O Nidus não envia nada por conta própria: só chega o que você escrever. Não coloque senhas nem chaves.
+De quem é o Nidus? É legal, é privado?
+O Nidus é do <b>Qhero</b> (<1>qhero.net</1>). É gratuito e de código aberto (GPL-3.0), não pede cadastro e não envia nada ao Qhero. Leia o <2>aviso legal e de privacidade</2> e as <3>licenças de terceiros</3>.
+Não encontro seu PC. Veja se está ligado, com o Nidus aberto e no mesmo Wi-Fi.
+Nidus · Permissão recebida
+Nidus · Não foi conectada
+Pronto! Permissão recebida
+Volte ao Nidus: em alguns segundos você verá sua nuvem ali, pronta para usar.
+Você já pode fechar esta aba.
+Sua nuvem não foi conectada
+O mais comum é a permissão não ter sido dada ou ter sido cancelada no meio. Nada mudou: seus arquivos continuam a salvo.
+Volte à janela do Nidus.
+Clique em “Tentar de novo”.
+Escolha sua conta e clique em “Permitir”.
+Detalhe do erro
+Nidus · vincular este celular
+Vincular este celular
+No PC, abra o Nidus e entre em <b>Seu celular</b>. Clique em “Vincular um celular” e digite aqui o código que aparece.
+Código
+Nome deste celular
+Vincular
+Melhor com o app
+Avisa das mensagens, encontra seu PC mesmo que o endereço mude e confere sozinho que não há ninguém no meio.
+<1>Baixar o app</1><2>Já tenho: abrir</2>
+Depois, no Safari, toque em <b>Compartilhar → Adicionar à Tela de Início</b> para ter o Nidus junto dos seus apps. Já tem o app do Nidus? <1>Abra-o</1>.
+Faça isso só no Wi-Fi da sua casa ou em um de confiança. © 2026 Qhero · qhero.net
+Erro
+há {0} min
+há {0} h
+há {0} d
+{0} min
+{0} h {1} min
+em {0} min
+às {0}
+{0} de {1}
+faltam {0}
+{0} e mais {1}
+OK
+Cancelar
+Não foi possível copiar
+Copiado
+Baixando no celular…
+Em dia
+Enviando
+Verificando
+Preparando
+Com avisos
+Sem internet
+Nuvem cheia
+Reconectar
+Sem cópias
+Sair da área de trabalho?
+A conexão com esse dispositivo será encerrada.
+Sair
+<b>Esta janela não tem permissão</b>Feche-a e abra o Nidus pelo ícone dele: assim ninguém mais neste PC pode controlá-lo.
+<b>O Nidus está fechado</b>Abra-o de novo pelo menu de aplicativos.
+Verificado
+Ainda sem cópias
+Seu PC ainda não protege nada
+Comece protegendo seus arquivos
+Escolha no PC: discos, pastas ou arquivos.
+Escolha discos, pastas ou arquivos:
+O Nidus manterá uma cópia exata na nuvem e a atualizará na hora.
+Reconectar “{0}”
+Proteger agora
+Trazer meus arquivos da nuvem
+PC novo? Primeiro traga os que você já tinha na nuvem.
+Antes, conecte “{0}” de novo: a sessão expirou.
+Sua cópia está em dia
+Tudo protegido
+Exceto um arquivo que não pode ser copiado: abaixo está o motivo.
+Exceto {0} arquivos que não podem ser copiados: abaixo está o motivo.
+Última verificação {0}
+1 cópia ao vivo
+1 cópia
+{0} cópias ao vivo
+{0} cópias
+Cópia em pausa
+Até você retomar. As alterações serão enviadas ao continuar.
+Será retomada sozinha {0}.
+Conecte “{0}” de novo
+Conecte sua nuvem de novo
+A sessão da nuvem expirou. Suas alterações esperam a salvo no PC.
+Você não precisa fazer nada: assim que voltar, o Nidus continua sozinho. O que você alterar fica anotado.
+Sua nuvem está cheia: cópia em pausa
+Nada se perde: o que já foi enviado continua a salvo e o que você alterar fica anotado.
+Compre mais espaço, ou adicione outra nuvem pelo PC, e o Nidus continua sozinho.
+Assim que houver espaço, o Nidus continua sozinho.
+Conseguir mais espaço
+Verificar agora
+Não encontro um disco
+Enquanto isso, nada muda na nuvem. Estou tentando montá-lo e, assim que voltar, procurarei o que mudou e continuarei sozinho.
+Quase tudo protegido
+Alguns arquivos não puderam ser copiados. Abaixo você vê o que há com eles e como copiá-los.
+Algo precisa da sua atenção
+Tentar de novo agora
+Preparando o Nidus…
+Um instante.
+Primeira cópia: comparando e enviando o que falta…
+Verificando sua cópia…
+Enviando suas alterações…
+{0} arquivos comparados com a nuvem
+Serão enviadas em alguns segundos.
+O Nidus está verificando se tudo está na nuvem.
+Pausar
+Sincronizar
+Trazendo seus arquivos da nuvem…
+{0} O Nidus continua tentando sozinho.
+Vendo o que há na nuvem…
+Seus arquivos já estão aqui
+Falta um passo: que o Nidus continue copiando-os deste PC, na mesma pasta da nuvem. Nada é enviado de novo.
+Quase todos os seus arquivos chegaram
+Alguns não puderam ser trazidos: {0}
+Você pode usar o PC normalmente. Se ele desligar ou a internet cair, continua sozinho.
+Continuar com a cópia ao vivo
+Agora não
+Tentar de novo
+Aqui aparecerá o que você proteger no PC.
+Você ainda não protege nada.
+{0} comparados
+1 arquivo precisa de atenção (abaixo)
+{0} arquivos precisam de atenção (abaixo)
+Verificado {0}
+1 ignorado (abaixo)
+{0} ignorados (abaixo)
+Opções
+1 item
+{0} itens
+{0} (pede sua senha)
+Ativar a cópia ao vivo
+Vigiar todas as pastas
+Montar o disco
+Ilegível no disco (setor danificado?)
+O Nidus envia só o que consegue ler, em uma única passada para não danificar mais o disco. Você também pode pedir isso agora.
+Seu usuário não tem permissão para lê-lo
+Você pode copiá-lo como administrador.
+Outro programa está usando
+O Nidus tentará de novo sozinho. Se puder, feche esse programa.
+Estava mudando enquanto era copiado
+O Nidus tentará de novo sozinho e, se continuar mudando, vai copiá-lo como estiver naquele momento.
+O disco não deixa abrir este arquivo
+O nome dele continua na pasta, mas o índice do disco está danificado nesse ponto. O Nidus o separa, conserva a cópia da nuvem e continua com todo o resto. A solução é reparar o disco.
+O Nidus tentará de novo sozinho.
+Resolvido
+O disco não deixa abri-los
+O nome deles continua na pasta, mas essa parte do índice do disco está danificada e nenhum programa consegue abri-los. Seria preciso reparar ou trocar o disco.
+O disco não consegue lê-los
+Estão em uma área danificada. O Nidus já tentou e não insiste, para não danificar mais o disco.
+A nuvem não aceita o nome deles
+É longo demais ou tem algum caractere que essa nuvem não aceita. Renomeie e serão copiados sozinhos.
+São maiores do que a nuvem permite
+Essa nuvem tem um tamanho máximo por arquivo. Guarde-os em outra nuvem ou divida-os.
+Seu usuário não consegue lê-los
+Você pediu para ignorá-los. Se der permissão de leitura, serão copiados sozinhos.
+Outro programa não os solta
+Estão em uso há mais de um dia. Assim que esse programa os fechar, serão copiados sozinhos.
+Não param de mudar
+Há mais de um dia são escritos sem pausa. Assim que pararem por alguns segundos, serão copiados sozinhos.
+A nuvem os recusou várias vezes
+O Nidus tentou várias vezes. Ao ver os arquivos, aparece o motivo exato de cada um.
+A última cópia dele está a salvo na nuvem.
+{0} têm a última cópia a salvo na nuvem.
+Todos têm a última cópia a salvo na nuvem.
+{0} com cópia na nuvem e {1} sem nenhuma cópia.
+{0} sem nenhuma cópia.
+Ignorados ({0})
+O Nidus não consegue copiá-los, então os separa e continua com todo o resto. Você não precisa fazer nada: se um dia for possível, copia sozinho.
+Ver os arquivos
+Fechar
+Com cópia na nuvem
+Sem cópia na nuvem
+Recuperar o legível
+Copiar como administrador
+E mais {0}. O relatório PDF, em Início, traz todos.
+Verificar de novo
+Verificando…
+Arquivos que precisam de atenção ({0})
+Tentar todos de novo
+O resto dos seus arquivos já está a salvo. Com estes você pode ajudar; se não importarem, ignore-os e o Nidus não perguntará mais.
+Tentar de novo
+Remover da lista
+Ignorar
+Restaurar neste PC…
+Ver a cópia na nuvem
+Ver excluídos e versões
+Abrir a pasta
+Deixar de proteger
+O Nidus deixará de copiar “{0}”. <b>O que já está na nuvem não é apagado.</b>
+Pausar a cópia
+As alterações ficam guardadas e serão enviadas ao continuar.
+Excluídos: {0}
+Verificado {0}
+{0} usados de {1} · {2} livres
+· com cópia na nuvem
+· <b>sem cópia na nuvem</b>
+Relatório de backup
+{0} · {1} · gerado pelo Nidus
+O que está protegido
+O quê
+Onde
+Estado
+Arquivos que precisam de atenção
+Nada ainda.
+Sem nuvens conectadas.
+Nenhum.
+Arquivos ignorados: não podem ser copiados
+Escolher esta pasta
+Carregando…
+Pasta vazia
+Entre antes em uma pasta.
+Escolha o que proteger
+Marque discos, pastas ou arquivos (você pode entrar nas pastas e marcar em várias).
+Pronto
+1 escolhido
+{0} escolhidos
+Pasta · clique para entrar
+Procurando suas cópias na nuvem…
+Qual cópia você quer trazer?
+Estas são as cópias completas que o Nidus encontra na sua nuvem. Trazê-las não apaga nem muda nada ali.
++ Conectar outra nuvem
+Está em outra pasta…
+Não encontro nenhuma cópia feita com o Nidus.
+Onde as deixamos neste PC?
+Meus arquivos
+Trazer meus arquivos
+<b>{0} › {1}</b> será copiado para <b>{2}</b>. Nada do que você já tem ali é apagado. Pode demorar bastante: se o PC desligar, continua sozinho ao ligar.
+Trazer
+Preparando o cálculo…
+Contando o que há no seu PC e o que já está na nuvem… ({0} s)
+Não foi possível calcular: {0}. Você pode proteger mesmo assim: o Nidus compara e envia só o que falta.
+No seu PC: <b>{0}</b> ({1} arquivos)
+Já está na nuvem: <b>{0}</b> ({1})
+Falta enviar: <b>≈ {0}</b>
+Aqui faltam <b>{0}</b> arquivos que estão na nuvem. Se continuar, lá eles irão para “Excluídos e versões” (não são apagados).
+Na nuvem há bem mais do que no seu PC. O que faltar aqui irá para “Excluídos e versões”. Se este disco é novo ou está vazio, baixe antes sua cópia (Recuperar).
+Cabe: {0} livres na nuvem.
+Não cabe: faltam {0} de espaço. Libere espaço ou combine várias nuvens (Nuvens → Combinar).
+O que você quer proteger?
+Um disco ou partição inteira, pastas ou arquivos avulsos. Você pode escolher vários.
+Escolher pastas ou arquivos…
+Avançar
+Em qual nuvem guardamos?
+Você pode usar uma nuvem combinada para somar espaço.
+Voltar
+· é preciso reconectá-la
+{0} livres
+Você ainda não conectou nenhuma nuvem.
+A sessão de “{0}” expirou: reconecte-a para que o Nidus possa comparar e enviar. <1>Reconectar agora</1>
+Confira e comece
+O Nidus compara com o que já houver na nuvem e envia só o que falta: nada se repete nem se perde.
+Não é preciso esperar o cálculo. A primeira cópia trabalha devagar e com prioridade baixa para você não perceber nada. Os links simbólicos não são copiados: proteja também a pasta para onde levam.
+Proteger
+Em “{0}” já existe uma cópia em {1}. De qual PC é?
+Se for de outro PC e você continuar aqui, os dois se misturariam.
+Deste: continuar de onde parou
+De outro: guardar este à parte
+Cópia exata: {0} › {1}
+Excluídos e versões: {0} › {1}
+Mudar as pastas da nuvem
+Cópia exata
+Excluídos e versões
+<b>O PC antigo ainda usa o Nidus?</b> Remova lá este backup primeiro: senão, os dois mudariam a mesma cópia.
+Pronto! O Nidus já está protegendo seus arquivos.
+E-mail
+Senha
+Usuário
+Código 2FA (se você usa)
+Senha de aplicativo
+Nextcloud / WebDAV
+Endereço WebDAV (https://…/remote.php/dav/files/usuario)
+Servidor FTP
+Servidor
+Porta
+Pasta de rede (SMB)
+Outro serviço
+Combinada:
+Criptografada, dentro de
+Crie um projeto
+Dê qualquer nome. Use a mesma conta do Google do seu Drive.
+Ative a “Google Drive API”
+Faça isso nesse mesmo projeto.
+Configure a tela de permissões
+Clique em “Começar”, dê um nome e seu e-mail, e escolha o público <b>Externo</b>.
+Clique em “Publicar app”
+Está em “Público”. Se deixá-la em teste, o Google cortará a conexão a cada 7 dias.
+Crie um cliente
+Do tipo <b>App para computador</b>. Copie aqui embaixo o ID e a chave secreta.
+ID do cliente
+Chave secreta do cliente
+Ao autorizar, o Google dirá que não verificou o app: é o seu. Clique em “Avançado” e continue.
+“{0}” está conectada
+Você já pode guardar nela a cópia dos seus arquivos.
+A cópia continua sozinha, de onde estava.
+Outra autorização foi iniciada.
+Não foi conectada
+Tentar de novo
+Seu navegador foi aberto: entre na sua conta e clique em <b>Permitir</b>. Esta janela se atualizará sozinha.
+Não abriu? <1>Abrir a página de autorização</1>
+Pede isso toda semana? Seu app do Google está em teste: <1>clique em “Publicar app”</1> e conecte de novo.
+Chave própria para “{0}”
+O Google vai desligar a chave compartilhada por todos os apps que usam o rclone, como o Nidus. Com a sua, que é gratuita, a cópia não é interrompida e costuma ser mais rápida. Enquanto você faz isso, tudo continua como está.
+Salvar e autorizar
+Esperando…
+Conectar uma nuvem
+Escolha seu serviço. Suas senhas ficam guardadas só neste PC, em um arquivo que só o seu usuário pode abrir.
+Nome para reconhecê-la
+Conectar
+Serviço
+Parâmetros (um por linha: chave=valor)
+Autorizado no navegador (Google, Microsoft…)
+Sua chave do Google (muito recomendável)
+O Google vai desligar a chave compartilhada por todos os apps que usam o rclone. Você pode deixar em branco, mas a cópia seria interrompida nesse dia.
+Ao clicar em “Conectar”, seu navegador se abrirá para você entrar na conta e dar permissão. O Nidus nunca vê sua senha.
+Conectando…
+{0}Escolha o que for melhor para você:
+“{0}” está cheia
+Mais espaço para “{0}”
+A cópia está em pausa e nada se perde: o que já foi enviado continua a salvo e o que você alterar fica anotado.
+Já há espaço: verificar agora
+Adicionar outra nuvem
+O Nidus usará as duas como se fossem uma. Nada é enviado de novo: o que você já tem fica onde está e o novo vai para a que tiver mais espaço.
+Conectar outra nuvem
+Comprar mais espaço
+No site da sua nuvem. O Nidus verifica a cada dez minutos se já há espaço e continua sozinho.
+Liberar espaço
+Esvazie a lixeira da sua nuvem: o que foi apagado ocupa espaço até lá. Você também pode apagar no site dela o que não quiser mais de “Respaldo PC”, onde estão as versões anteriores.
+Usar “{0}”
+Ver os planos de {0}
+Juntando as duas…
+Você já tem mais espaço
+{0}“{1}” e “{2}” agora funcionam como uma só nuvem{3}. Sua cópia está dividida entre as duas: não remova nenhuma.
+A cópia continua sozinha.
+Ainda não há nuvens conectadas.
+A sessão com esta nuvem expirou. Clique em “Reconectar” para autorizá-la de novo; seus arquivos continuam lá.
+Não foi possível consultar: {0}
+Este serviço não informa o espaço
+Medindo o espaço…
+O Google vai desligar a chave compartilhada que esta nuvem usa. Coloque a sua, gratuita, para a cópia não ser interrompida.
+Explorar
+Remover
+Cheia
+Colocar minha chave
+Ver a chave dela
+Conecte pelo menos duas nuvens para combiná-las.
+Escolha as nuvens que quer unir. Você verá uma só nuvem com a soma do espaço delas; cada arquivo novo irá para a que tiver mais espaço livre.
+Nome da nuvem combinada
+Combinar
+Nuvens combinadas
+Sem ela ninguém pode ler sua cópia, <b>nem você</b>. Se este PC se perder, é a única coisa que a abre. Guarde-a fora dele: em um gerenciador de senhas ou no papel.
+Copiar
+Guarde esta chave
+Chave da cópia criptografada
+Já guardei
+Conecte antes uma nuvem.
+Tudo é criptografado neste PC antes de subir: nem o serviço nem quem entrar na sua conta pode ler os arquivos nem os nomes deles. Ocupa uma pasta da sua nuvem e depois você a escolhe como destino de uma cópia.
+Dentro de
+Nome
+Já tenho uma cópia criptografada e quero abri-la aqui
+A chave dela
+Só se você a criou com o rclone
+Segunda senha
+O que você já enviou sem criptografia continua como está. Para criptografá-lo é preciso fazer uma cópia nova nesta nuvem, que envia tudo de novo, e depois apagar a antiga.
+Continuar
+Um instante…
+Cópia criptografada aberta
+Escolher outra pasta da nuvem…
+Restaurar…
+Trazer a cópia de outro PC
+Conecte uma nuvem no PC para explorá-la.
+Conecte uma nuvem para explorá-la.
+Onde deixamos “{0}”?
+Restaurar
+<b>{0} › {1}</b> será copiado para <b>{2}</b>. Nada do que você já tem ali é apagado e, se tiver uma versão mais recente de um arquivo, a sua é mantida.
+Restauração em andamento
+Cópia de {0}
+Excluídos de {0}
+Baixar selecionados…
+Enviar para cá…
+Restaurar esta pasta…
+Pasta
+Recusar
+Provou que é seu contato
+Seu contato
+O nome é escrito por quem envia: aceite só se esperava estes arquivos
+Não verificado
+Quer enviar 1 arquivo para o seu PC
+Quer enviar 1 arquivo para você
+Quer enviar {0} arquivos para o seu PC
+Quer enviar {0} arquivos para você
+pela internet
+da sua rede
+Remover contato
+Mesma rede
+Internet
+Esse dispositivo não usa HTTPS: o que você enviar pode ser lido por outra pessoa da sua rede. Atualize o Nidus dele ou ative a criptografia no LocalSend dele.
+Sem criptografia
+Procurando dispositivos… Abra o Nidus ou o LocalSend no outro dispositivo, ou adicione um contato pelo usuário.
+(seu contato)
+Baixar
+Abrir
+O que enviarem ao seu PC aparecerá aqui.
+O que enviarem a você aparecerá aqui.
+Seu PC enviou a você
+Baixado
+Conectando à rede segura…
+Baixando o componente seguro (3 MB)…
+Seu dispositivo
+Nome que os outros veem
+Rede local
+Pela internet (Nidus Conecta)
+Direto de PC a PC, criptografado de ponta a ponta.
+Pasta de recebidos
+Mudar
+Aceitar sem perguntar
+Só da sua rede local. Pela internet sempre pergunta.
+Visível na sua rede ({0})
+Desativado
+Seu usuário (passe-o completo a quem quiser escrever ou enviar algo a você):
+Escolher nome
+Publicado no diretório: podem encontrar você.
+Publicando no diretório…
+Alguém ocupou seu código no diretório. Não pode se passar por você, e seus contatos atuais não são afetados. <1>Quero um código novo</1>
+Seu <b>link de contato</b>: funciona sempre, ninguém pode bloqueá-lo.
+Copiar link
+Outra pessoa também usa o nome “{0}”. Não tem problema: passe sempre seu usuário completo, com o código.
+Número e código longo (avançado)
+Seu número, para quem tem um Nidus anterior: <1>{0}</1>
+Copiar código
+Compartilhar por link
+Passaram um link a você?
+Baixar
+Quem tiver o link poderá baixá-lo com o Nidus dele enquanto o seu estiver ligado. Cada link vale 7 dias.
+Escolher arquivo…
+Link
+Parar
+Até {0}
+O arquivo não existe mais
+Ative “Pela internet (Nidus Conecta)” para compartilhar arquivos por link.
+Compartilhar uma pasta por SFTP ou FTP
+Para dispositivos, TVs ou apps da sua rede. Para se conectar a um servidor, adicione-o em <1>Nuvens</1>.
+Usuário e senha
+Endereço (criptografado)
+Endereço (sem criptografia)
+Pasta (somente leitura)
+Conexão criptografada (SFTP)
+Desative só para um aparelho que não a entenda, como algumas TVs: por FTP, a senha e os arquivos viajam à vista da sua rede.
+Somente leitura
+Os outros podem baixar, mas não enviar nem apagar.
+Não escolhida
+Escolher
+Erro ao enviar
+Escolha primeiro para quem enviar.
+Salvo em “{0}”
+Conectando com {0} e esperando que aceite…
+Esperando que {0} aceite…
+Enviando “{0}” ({1} de {2}) para {3}
+Enviado para {0}
+Enviando…
+Deixe esta tela aberta até terminar.
+“{0}” ({1} de {2})
+{0} arquivos
+…e mais {0}
+É {0}?
+Você escreveu só o nome, e qualquer pessoa pode usar um nome. Neste momento “{0}” é <b>{1}</b>: pergunte a essa pessoa se esse é o usuário completo dela.
+Sim, é o usuário dela
+Seu usuário
+Escolha um nome curto: letras, números, pontos ou hifens. Depois dele vai sempre um código que sai da chave do seu PC: por isso ninguém pode se passar por você, mesmo usando o mesmo nome.
+Por exemplo: ana
+Agora você é {0}
+Adicionar contato
+Escreva o <b>usuário completo</b> da pessoa ou cole o <b>link de contato</b> dela. O Nidus a encontra onde estiver e confere que é mesmo o dispositivo dela.
+Por exemplo: {0}
+Usuário, número ou link
+Por exemplo: Ana
+Como você quer chamá-lo (opcional)
+Adicionar
+Procurando…
+{0} adicionado · identidade verificada
+{0} adicionado · será verificado quando estiver conectado
+Terminado
+Não foi concluído: {0}
+Feito
+Conectando com o outro PC…
+Baixado
+Nada em andamento. Aqui você verá restaurações, downloads e envios.
+Apoie o Qhero
+{0}. Sua doação paga servidores, melhorias e horas de trabalho. Cada contribuição conta, por menor que seja.
+PayPal ou cartão
+Com sua conta do PayPal ou com cartão. Você escolhe o valor na página do PayPal.
+Doar com PayPal
+Cripto
+Envie só a moeda e a rede indicadas em cada linha: senão, ela se perde.
+Sem taxas entre contas da Binance. Escaneie o código com o app ou copie o Pay ID.
+Código QR do Binance Pay do Qhero (nickname qhero256)
+Não mostrar mais
+(o botão “Apoiar” continua aqui)
+O Nidus é gratuito
+O Nidus é gratuito e não tem publicidade
+Binance Pay ID
+Não foi possível abrir o texto. Está na pasta do Nidus.
+Licenças de terceiros
+Silenciosa
+0,5 MB/s · quase imperceptível
+Equilibrada
+2 MB/s · recomendada
+Rápida
+8 MB/s
+Sem limite
+Toda a sua conexão
+Este celular
+Vinculado a “{0}”. Funciona no mesmo Wi-Fi que o PC.
+Desvincular
+Dúvidas?
+Ver a ajuda
+Privacidade dos anúncios
+Este app tem anúncios do Google. Eles não recebem nada do que você faz no Nidus. Aqui você muda o que escolheu.
+Há uma versão nova do app
+Baixe-a, toque na notificação, entre na pasta “Nidus” e abra “Nidus.apk”. Ela é instalada por cima, sem perder nada.
+Geral
+Iniciar o Nidus ao ligar o PC
+Recomendado: assim a cópia nunca para.
+Nome deste PC na nuvem
+Pasta principal para as cópias novas: “Mi PC” e o seu sistema (por exemplo, “Mi PC Linux”).
+Verificação completa
+Além da cópia ao vivo, o Nidus verifica tudo de tempos em tempos.
+Idioma
+O desta janela, dos avisos e do seu celular.
+O do seu sistema
+A cada 6 horas
+A cada 12 horas
+Uma vez por dia
+A cada 3 dias
+Uma vez por semana
+Salvo
+Sobre
+Criado por Qhero
+<1>qhero.net</1> · © 2026 Qhero · software livre (GPL-3.0)
+Aviso legal
+Licenças
+Gratuito e de código aberto. Como removê-lo por completo: na Ajuda.
+Algo está errado?
+Conte na página de contato do Qhero. O Nidus não envia nada por conta própria.
+Motor: rclone {0}
+Funcionando
+Baixando…
+Iniciando…
+Parado
+Configuração das nuvens
+Em breve
+Acesso pelo celular
+Desligado, ninguém consegue nem tentar.
+Nas lojas de apps: {0} · {1}
+Vincule seu celular uma vez. Os dois precisam estar no mesmo Wi-Fi.
+Vincular um celular
+Código QR para vincular o celular
+Aponte a <b>câmera do celular</b> para este código e abra o endereço.
+O navegador avisará que a conexão não é particular. É normal: o certificado é feito por este PC. Toque em <b>Avançado → Continuar</b> (no iPhone, <b>Mostrar Detalhes → visitar este site</b>).
+Sem câmera: digite <1>https://{0}</1> no navegador e este código:
+Vale para um só celular, até as {0}
+Outro código
+Faça isso no Wi-Fi da sua casa, não em um público. Não mostre este código a ninguém.
+No Android, baixe o app e abra-o; no iPhone, toque em <b>Vincular</b>.
+Toque em <b>Vincular</b>.
+Celulares vinculados
+O que um celular vinculado pode fazer?
+Conversar no chat, enviar e receber arquivos, ver e baixar sua nuvem, enviar para ela, ver o estado das cópias, pausá-las e entrar neste PC com a chave da área de trabalho remota. Não pode apagar cópias, remover nuvens, ver chaves nem percorrer seus discos.
+Se perder um celular, remova-o: ele deixa de ter acesso na hora. Os que passam 90 dias sem uso são removidos sozinhos.
+Enviar a ele…
+Remover este celular
+App para Android
+Navegador
+Conectado
+visto {0}
+1 envio para buscar
+{0} envios para buscar
+Ainda não há nenhum.
+Pronto: “{0}” verá em “Enviar”
+Enviar para “{0}”
+É recebido no celular, em “Enviar”. Espera um dia ou até você fechar o Nidus.
+Um texto ou um link
+Escolher arquivos…
+Enviar o texto
+Escolha os arquivos
+Marque os arquivos que quer enviar. Pastas inteiras não podem ser enviadas.
+“{0}” deixará de ter acesso ao Nidus agora mesmo. Para usá-lo de novo será preciso vinculá-lo outra vez.
+Desvincular este celular
+Deixará de ter acesso ao seu PC. Você poderá vinculá-lo de novo quando quiser.
+Parar de trazer
+O que já foi baixado fica neste PC. Se começar de novo na mesma pasta, continua de onde parou.
+Seus arquivos ficam neste PC, mas o que você alterar não será copiado para a nuvem até que os proteja.
+Entendi
+Verificando agora…
+Verificando se já há espaço…
+Montando… se o sistema pedir, digite sua senha.
+Disco montado: continuo em alguns segundos
+Digite sua senha na janela do sistema…
+Feito: a cópia ao vivo está se ativando sozinha
+Tentando de novo…
+O Nidus lerá o arquivo <b>uma única vez</b>, pulando as áreas danificadas (preenchidas com zeros), e enviará o resultado. A versão que havia na nuvem fica guardada em excluídos e versões.
+Recuperar
+O Nidus esquecerá “{0}”. Seus arquivos nessa nuvem não são apagados.
+Está <b>criptografada</b>: sem a chave dela ninguém poderá ler essa cópia de novo, <b>nem você</b>.
+Guarde-a antes fora deste PC:
+Não foi criptografada neste Nidus: confira se você tem a chave antes de continuar.
+Remover nuvem
+Tenho a chave: remover
+Conecte primeiro uma nuvem.
+Escolha a pasta de “{0}” a restaurar
+Marque primeiro o que quer baixar.
+Onde salvamos?
+Download em andamento
+Enviado para a nuvem
+Escolha um arquivo ou uma pasta para enviar
+Envio em andamento
+Procurando dispositivos na sua rede…
+Você poderá adicioná-lo de novo pelo usuário.
+Mensagem enviada
+Código novo
+Seu usuário terá outro código na hora. Seus contatos atuais continuam encontrando você; aos novos, passe o usuário novo ou seu link de contato.
+Quero um código novo
+Seu usuário novo:
+Pasta para o que você receber
+Escolha o arquivo a compartilhar
+Link criado e copiado
+Cole primeiro o link.
+Pasta que você quer compartilhar
+Conectado na sua rede
+Conectado pela internet
+Conectado por Bluetooth
+Hoje
+Ontem
+Sairá assim que essa pessoa estiver disponível
+Lida
+Entregue
+Ligar
+Para que escrevam a você de fora da sua rede, ligue “Pela internet” no PC.
+Para que escrevam a você de fora da sua rede, ligue “Pela internet”.
+Mudar seu nome
+Copiar seu usuário
+Preparando seu usuário…
+O chat está desligado.{0}
+Ligue-o no PC.
+escrevendo…
+Quer falar com você
+Bloqueado
+Você:
+Mensagem apagada
+Ainda sem mensagens
+Fale de PC a PC: sem contas e criptografado de ponta a ponta.
+Começar um chat
+Escolha uma conversa.
+Sem conexão: suas mensagens sairão quando ela voltar
+Voltar
+Mais opções
+Não está nos seus contatos
+Ver ou controlar o PC dessa pessoa
+Ver mensagens anteriores
+Ainda não há mensagens. Diga oi!
+Você está falando com {0}?
+Não está nos seus contatos. Não saberá nada de você, nem se você leu, até você aceitar, e não pode enviar arquivos. O nome foi escolhido por essa pessoa: se diz ser alguém que você conhece, confira por outro meio.
+Apagar
+Bloquear
+Você não recebe nada desta pessoa.
+Desbloquear
+{0}% · <1>Cancelar</1>
+Não está mais no lugar: não poderá baixá-lo.
+Salvar no celular
+<1>Abrir</1> ·
+Ver na pasta
+Baixar no PC
+Foto
+Abra primeiro uma conversa.
+Preparando “{0}” · {1}%
+Adicionar outro PC
+Escolha o PC em que quer entrar. Ele precisa estar com o Nidus aberto e a área de trabalho remota ligada.
+A outra pessoa precisa do Nidus aberto. Se não estiver agora, a mensagem espera e sai sozinha.
+O usuário desse PC
+Escreva o usuário da pessoa
+Falar
+Para encontrar alguém pelo usuário, ligue “Pela internet” no PC.
+Para encontrar alguém pelo usuário, ligue “Pela internet”.
+Na sua rede
+Dispositivo com Nidus
+Seus contatos
+Pela internet
+Por Bluetooth
+Emparelhado com este dispositivo
+Ainda não vejo ninguém. Abra o Nidus no outro dispositivo da sua rede ou escreva o usuário dele.
+Ainda não vejo ninguém. Abra o Nidus no outro dispositivo da sua rede.
+Conferir que é {0}
+Comparem este código por telefone ou pessoalmente. Se aparecer igual para os dois, não há ninguém no meio nem se passando pelo outro.
+Confere
+Chama a si mesmo de “{0}”.
+Remover a marca
+Como você quer chamá-lo
+Nome (só você vê)
+As mensagens ficam guardadas só neste PC e no da outra pessoa, em um arquivo que só o seu usuário pode ler.
+Chat ligado
+Desligado, ninguém pode escrever a você.
+Avisar que li
+Os outros veem quando você lê as mensagens deles.
+Receber solicitações
+Quem você não conhece pode pedir para falar com você. Você decide.
+Bluetooth, se não houver rede
+Com dispositivos emparelhados e próximos. É lento: para texto e arquivos pequenos.
+Este dispositivo não pode usar Bluetooth no chat.
+Escolha o arquivo que quer enviar
+Apagar para os dois
+Apagar só aqui
+Conferir a identidade
+Mudar nome
+Esvaziar conversa
+As mensagens do seu PC são apagadas. A outra pessoa conserva as dela.
+Esvaziar
+Remover do chat
+A conversa e a pessoa são apagadas deste PC. Se ela escrever de novo, chegará como solicitação.
+Pelo chat vão arquivos avulsos. Para uma pasta inteira, use “Enviar”.
+Tecla Windows / Super
+Ctrl + Shift + Esc
+Del
+Print Screen
+Cortar agora
+<b>{0}</b> está controlando o PC desde {1}
+<b>{0}</b> está vendo o PC desde {1}
+Seu PC. Clique para vê-lo e controlá-lo
+Seu PC. Para entrar, ligue antes a “Área de trabalho remota” nele
+Entrar em outro PC
++ Outro PC
+Precisa estar com o Nidus aberto e a área de trabalho remota ligada. Você precisa da chave que aparece lá.
+Clique para procurá-lo
+Adicione primeiro o outro PC: escolha-o se estiver na sua rede, ou pelo usuário do Nidus dele.
+Deixar entrar neste PC
+Área de trabalho remota ligada
+Chave para entrar
+Sua chave própria
+Chave para entrar (muda após cada visita)
+Usar uma aleatória
+Mudar
+Outra
+Colocar a minha
+Permitir mouse e teclado
+Desligado, só poderão olhar.
+Entrar sem ninguém na frente
+Para seus próprios PCs. As pessoas do seu chat que souberem sua chave entram sem que ninguém aceite.
+Últimas conexões a este PC
+com mouse e teclado
+só olhando
+{0} Você poderá cortar quando quiser.
+Não
+Só olhar
+{0} quer controlar este PC
+{0} quer ver este PC
+Poderá usar o mouse e o teclado, abrir seus arquivos e ver tudo o que estiver na tela.
+Verá tudo o que estiver na tela.
+<b>Não está nos seus contatos.</b> O nome foi escolhido por essa pessoa. Se você não esperava esta conexão, ou alguém ligou pedindo isso, diga não: é o golpe mais comum.
+Deixar controlar
+Sua chave para entrar
+Pelo menos 10 caracteres. Melhor uma frase que você não use em nenhum outro lugar. O Nidus não a guarda: só o necessário para conferi-la.
+Chave
+Repita
+As duas não são iguais.
+Escreva uma chave.
+Chave salva
+A chave aparece no Nidus dele, em “Área de trabalho remota”. {0}
+Por exemplo: k7m-p92-xqa
+Só olhar, sem tocar em nada
+Entrar em {0}
+Entrar no PC de {0}
+Seu PC a usa só para provar que você a sabe e não a guarda.
+Não sai deste PC: só se prova que você a sabe.
+Tela
+Qualidade
+Mais fluida
+Mais nítida
+Ampliar
+Teclado
+Teclas especiais
+Copiar e colar
+Tela cheia
+Desconectar
+Procurando {0}…
+Tela {0}
+Todas
+Escrever ou colar um texto lá
+Trazer o que está copiado lá
+Levar para lá o que eu copiei
+Enviar um arquivo para {0}
+Salvo no seu PC
+Está no chat dele, pronto para baixar
+Colar um texto em {0}
+Texto
+Deixar na área de transferência dele
+Copiado em {0}
+Desconectado
+Esperando que aceitem no outro PC…
+Só olhando
+Já está na área de transferência dele: cole lá.
+Qualquer pessoa do seu chat que souber sua chave poderá usar este PC a qualquer hora, sem que ninguém aceite. Use só para seus próprios dispositivos.
+Ativar
+Meu navegador
+Dê um nome para reconhecê-lo no PC e toque em “Vincular”.
+Não foi possível vincular.
+Não consigo chegar ao PC. Veja se está ligado e se os dois estão no mesmo Wi-Fi.
+== PROGRAMA ==
+“{0}” está cheia. A cópia está em pausa e espera: compre mais espaço, adicione outra nuvem ou libere espaço, e o Nidus continua sozinho. O que já foi enviado está a salvo, e o que você alterar fica anotado.
+Sem internet: a cópia está em pausa. O Nidus verifica a cada poucos segundos e continua sozinho assim que ela voltar.
+Nome inválido: use de 2 a 40 letras, números, - ou _.
+“{0}” deixaria de fora todos os seus arquivos.
+“{0}”: basta um “*”, que vale por qualquer parte de um nome.
+Baixando o motor de cópia (rclone, ~25 MB)…
+Iniciando o motor…
+O rclone não iniciou: {0}
+Preparando…
+Procurando alterações desde a última vez (só no seu disco)…
+O Linux não deixa vigiar mais pastas: as novas são verificadas a cada hora.
+É preciso conectar “{0}” de novo (a sessão expirou).
+Sem conexão com a nuvem. Tentará de novo sozinho.
+Reiniciando o motor…
+Alguns arquivos não puderam ser lidos do disco. O resto está a salvo.
+A nuvem pede para ir mais devagar (limite de velocidade ou diário). O Nidus continua sozinho em alguns minutos.
+Erro: {0}
+Copiado com permissão de administrador.
+A autorização foi cancelada.
+Outro programa está usando a porta 53682 (pode ser outra autorização do rclone inacabada). Feche-o e tente de novo.
+A permissão não foi dada no navegador.
+O rclone se fechou sem dizer por quê.
+Restaurar “{0}” em {1}
+Baixar “{0}”
+Enviar “{0}”
+Cópia ao vivo ativa
+motor não disponível
+A sessão com a nuvem expirou: reconecte-a em “Nuvens”.
+Sem conexão com a nuvem. Verifique sua internet.
+A nuvem pede para ir mais devagar. Tente em alguns minutos.
+A nuvem está cheia: compre mais espaço, libere espaço ou adicione outra nuvem.
+O motor ainda está iniciando. Espere alguns segundos.
+motor não disponível: ainda está sendo preparado
+Nidus · configuração danificada
+Em pausa
+Nidus · sem internet
+A cópia está em pausa. Continuará sozinha assim que a internet voltar.
+A internet voltou: continuo com a cópia…
+Nidus · a internet voltou
+A cópia continua de onde estava.
+Velocidade desconhecida
+Essa pasta guarda as chaves do Nidus: não é copiada nem compartilhada.
+Alterações em {0} pasta(s) desde a última vez: enviando…
+Um disco mudou durante a cópia: verificando de novo…
+Nidus · disco desconectado
+Não encontro “{0}”. Nada muda na nuvem; o Nidus continuará sozinho quando ele voltar.
+Não encontro o disco ou a pasta. Nada muda na nuvem; continuarei sozinho quando voltar.
+Não sei qual é o disco: conecte-o ou abra-o no seu gerenciador de arquivos.
+Não foi possível montá-lo. O disco está conectado?
+Só é necessário (e só é possível) no Linux.
+{0}: não está conectado; a cópia dele na nuvem não é alterada.
+item danificado: {0}
+O disco não está conectado.
+Nidus · já há espaço na nuvem
+A cópia continuou sozinha e seus arquivos estão sendo enviados.
+Enviando alterações…
+O Nidus precisa da sua ajuda
+Conecte “{0}” de novo no Nidus para continuar protegendo seus arquivos.
+Primeira cópia: comparando com a nuvem e enviando o que falta…
+Verificando se tudo está na nuvem…
+Preparando o motor de cópia…
+Nidus · arquivos ignorados
+Esse arquivo não está mais na lista.
+Esse arquivo já está sendo copiado.
+Copiado inteiro: o disco já o leu bem.
+Recuperado. {0} KB ilegíveis foram preenchidos com zeros; o resto está a salvo.
+É uma pasta: dê permissão de leitura ao seu usuário sobre ela e clique em “Tentar todos de novo”.
+Dê permissão de leitura ao seu usuário sobre esse arquivo e clique em “Tentar de novo”.
+Disco {0}
+Escolha pelo menos uma pasta, um disco ou um arquivo.
+Essa pasta não existe.
+A pasta espelho e a de excluídos devem ser diferentes e não estar uma dentro da outra.
+Esse backup não existe.
+Passaram 10 minutos sem resposta.
+O motor ainda está sendo preparado. Espere alguns segundos.
+O ID do cliente não está correto: termina em “.apps.googleusercontent.com”.
+Falta a chave secreta do cliente, ou não está correta: costuma começar por “GOCSPX-”.
+Essa nuvem não é do Google.
+Escreva os dois dados: o ID e a chave secreta.
+Já existe uma nuvem com esse nome.
+Essa nuvem não existe mais.
+Reconecte “{0}”: “{1}” depende dela.
+Um backup usa essa nuvem. Remova primeiro o backup.
+“{0}” depende dessa nuvem. Remova antes “{1}”.
+Essa nuvem está criptografada: guarde antes a chave dela. Sem ela, ninguém poderá ler essa cópia.
+Escolha a nuvem onde será guardada.
+Em “{0}” já existe uma cópia criptografada. Escreva a chave dela para abri-la.
+Em “{0}” não há nenhuma cópia criptografada para abrir.
+Essa nuvem não foi criptografada neste Nidus: a chave está com quem a criou.
+Escolha pelo menos duas nuvens.
+Alguma dessas nuvens não existe mais.
+“{0}” e “{1}” usam o mesmo espaço: escolha outra nuvem.
+“{0}” não sabe mover arquivos dentro dela, e sem isso não dá para guardar as versões. Escolha outra nuvem.
+“{0}” não guarda a data dos arquivos e o Nidus poderia não ver alguma alteração. Escolha outra nuvem.
+Já há arquivos sendo trazidos da nuvem. Espere terminar ou cancele.
+Não encontro o disco onde estavam sendo deixados. Assim que voltar, continuo.
+Escolha antes a pasta que quer compartilhar.
+A pasta a compartilhar não existe.
+Não foi possível compartilhar a pasta: {0}
+Ativando a cópia ao vivo: o Nidus está registrando suas pastas. Pode demorar alguns minutos.
+Cópia ao vivo não ativada
+Cópia ao vivo em pausa: o Nidus anota as alterações e as envia ao continuar
+Cópia ao vivo ativa, exceto nas pastas novas
+não é uma configuração
+motor não disponível: {0}
+Alterações detectadas, serão enviadas em alguns segundos
+A anterior foi recuperada.
+Não foi possível lê-la e o Nidus começa do zero: confira seus backups. A danificada fica em datos/config.json.danado.
+Não foi possível preparar o motor de cópia (rclone). Se é a primeira vez, é preciso internet para baixá-lo. Tenta de novo sozinho a cada 5 minutos. [{0}]
+No lugar do seu disco há outro diferente. Nada muda na nuvem; continuarei sozinho quando o de sempre voltar. Se é o seu disco novo, remova este backup e crie-o de novo: o que já foi enviado não se repete.
+O disco desta pasta não está montado. Nada muda na nuvem; continuarei sozinho quando voltar. Se você a passou para outro disco, remova este backup e crie-o de novo: o que já foi enviado não se repete.
+Sem vigilância ao vivo (falta “watchdog”): verifica-se a cada hora.
+O Linux não deixa vigiar tantas pastas de uma vez: enquanto isso, verifica-se a cada hora.
+Sem vigilância ao vivo ({0}): verifica-se a cada hora.
+A permissão não foi concedida.
+Ninguém respondeu ao pedido de senha.
+Ativando a cópia ao vivo…
+Nidus · nuvem cheia: cópia em pausa
+“{0}” não tem espaço. Compre mais espaço, adicione outra nuvem ou libere espaço, e o Nidus continua sozinho.
+Já há espaço na nuvem: continuo com a cópia…
+Verificando se já há espaço na nuvem…
+{0} arquivos não podem ser copiados e não têm cópia na nuvem. Abra o Nidus para ver por quê.
+Um arquivo não pode ser copiado e não tem cópia na nuvem. Abra o Nidus para ver por quê.
+A permissão de administrador não foi concedida.
+Não foi possível ver o que há na nuvem: {0}
+“{0}” não existe mais.
+“{0}” não está em {1}.
+“{0}” é um link, e links não são copiados. Escolha {1}.
+Parte do que você escolheu já está protegida em “{0}”. Remova esse backup primeiro para não enviar a mesma coisa duas vezes.
+Outro backup já usa essas pastas da nuvem.
+Os arquivos da nuvem ainda estão sendo trazidos para essa pasta. Espere terminar ou cancele.
+Este serviço precisa de mais dados: use “Outro serviço” ou `rclone config`.
+Não foi possível conectar: {0}
+Essa não é a chave da cópia criptografada.
+“{0}” não pode ser ampliada: não está dentro de outra nuvem.
+Não foi possível ampliar: ao juntá-las não aparecia toda a cópia. Nada foi alterado.
+“{0}” adicionada: continuo com a cópia…
+Em “{0}” já existe uma cópia em “{1}”. As duas se misturariam: escolha outra nuvem.
+Essa pasta ou essa cópia já é usada em “{0}”. Para recuperar algo dela, use “Restaurar”.
+Outro programa está usando a porta {0}. Escolha outra.
+Áreas ilegíveis demais: a recuperação para, para não danificar mais o disco
+Nidus · o disco deste PC está cheio
+Libere um pouco de espaço: enquanto isso, o Nidus não consegue salvar seus ajustes. A cópia continua.
+O disco voltou: procurando alterações…
+erro desconhecido
+Algo falhou e o Nidus tentará de novo sozinho: {0}
+o rclone rcat falhou
+Não foi possível: {0}
+Nidus · seus arquivos já estão aqui
+Abra o Nidus para continuar com a cópia ao vivo deste PC.
+Não há mais espaço no disco deste PC. Assim que houver, continuo de onde estava.
+O disco deste PC está cheio. Libere espaço e repita: o que já chegou não é baixado de novo.
+Um disco mudou: procurando alterações…
+Nidus · a cópia não termina
+“{0}” está há {1} dias sem uma verificação completa. Abra o Nidus para ver o motivo.
+Parei de trazer seus arquivos. Libere espaço e continuo sozinho, de onde estava.
+A vigilância ao vivo é interrompida várias vezes: enquanto isso, verifica-se a cada hora.
+Recuperando… {0}%
+Recuperando a cópia ao vivo…
+{0} arquivos precisam de atenção
+1 arquivo precisa de atenção
+Caminho inválido
+Abra o Nidus pelo ícone dele.
+Escreva um nome para a pasta deste PC na nuvem.
+esperava-se um objeto
+Não existe
+Pedido inválido
+Algo falhou dentro do Nidus. Já ficou anotado: tente de novo.
+A sessão com essa nuvem expirou: clique em “Reconectar”.
+Dados incompletos
+Entre pelo endereço que aparece em “Seu celular”, no Nidus do seu PC.
+Nidus · celular vinculado
+“{0}” já pode usar o Nidus neste PC. Se não foi você, remova-o em “Seu celular”.
+Nidus · recebido
+Um arquivo de {0}: {1}
+Mensagem de {0}
+Longo demais para o código QR.
+Ligue antes o acesso pelo celular.
+Já há {0} celulares. Remova algum que não use.
+Este PC não está conectado a nenhuma rede. Conecte-o ao Wi-Fi ou ao roteador e tente de novo.
+Celular
+Esse celular não está mais vinculado.
+Essa nuvem não está conectada no PC.
+Não cabe no disco do PC.
+Escreva algo.
+É longo demais para uma mensagem. Salve em um arquivo e envie assim.
+Há outros arquivos a caminho. Tente daqui a pouco.
+Não foi possível abrir a porta {0}: {1}.
+Esse código não vale mais. Peça outro no Nidus, no PC.
+Esse código não está correto. Veja se é o que aparece agora no PC.
+Há arquivos demais esperando. Baixe ou descarte algum.
+Escolha arquivos avulsos: pastas inteiras não podem ser enviadas ao celular.
+Esse arquivo não está mais no PC.
+A nuvem não aceitou: {0}
+Vincule este celular de novo.
+Aqui não há nada.
+Falta o tamanho do arquivo.
+Esse arquivo não está mais pronto para baixar. Peça-o de novo.
+Não foi possível ler o arquivo. Tente de novo.
+Esse arquivo não está mais na nuvem.
+Entre na pasta e escolha os arquivos.
+tente de novo.
+Seu PC
+Foi interrompido. Ao clicar de novo em “Baixar”, continua de onde estava.
+Foi interrompido. O Nidus tenta de novo sozinho…
+Não é possível abrir seu histórico do chat (disco cheio ou danificado?). Reinicie o Nidus; enquanto isso, não se recebem mensagens.
+Nidus · chat
+Esse Nidus não recebe mensagens agora.
+Esse Nidus só recebe mensagens dos contatos dele.
+Sem nome
+Enviados
+Chegou incompleto ou danificado. Clique de novo em “Baixar”.
+Esse arquivo não está mais no chat.
+Sem pré-visualização.
+Esse arquivo não está no PC. Baixe-o primeiro.
+Primeiro aceite essa pessoa.
+Longo demais (máximo de {0} caracteres): envie como arquivo.
+Escolha um arquivo.
+Essa conversa não existe mais.
+Essa pessoa não está mais aí.
+Alguém que você não conhece quer falar com você. Veja em Chat.
+O outro dispositivo está enviando muitos arquivos de uma vez. Tente daqui a pouco.
+Não está mais disponível no outro dispositivo.
+mais do que o anunciado
+Não foi possível salvar (disco cheio?).
+Não foi possível salvar na pasta de downloads.
+Não cabe no disco da sua pasta de downloads.
+Esse contato não existe mais.
+Mensagens demais seguidas.
+Oferece um arquivo a você: {0}
+Esse dispositivo não está mais disponível. Clique em “Procurar”.
+{0} não usa o Nidus: você pode enviar mensagens e arquivos em “Enviar e receber”.
+Destino inválido.
+Não responde. Está com o Nidus aberto?
+o arquivo mudou
+Agora não há como chegar a essa pessoa: não está na sua rede.
+Agora não há como chegar a essa pessoa: não está na sua rede e “Pela internet” está desligado (Enviar e receber).
+Peça o link de contato dela: esse não pode ser bloqueado.
+Esse link não é um link válido do Nidus.
+Alguém baixou “{0}” com o seu link.
+O túnel se fechou; tentando de novo…
+Esse código não é válido.
+Esse código é o seu.
+Ative primeiro “Pela internet (Nidus Conecta)”.
+Esse dispositivo não tem um Nidus atualizado.
+A assinatura do outro dispositivo não é válida: pode ser alguém se passando por ele.
+Esse código não pertence a esse dispositivo: pode ser alguém se passando por ele.
+Esse dispositivo não é o do seu contato (a identidade dele mudou).
+Use de 3 a 40 letras, números, pontos ou hifens (sem espaços nem acentos).
+Não encontro a ficha dessa pessoa. Está com o Nidus aberto e “Pela internet” ativado?
+A ficha dessa pessoa não tem um código válido.
+A ficha dessa pessoa aponta para outro dispositivo: pode ser alguém se passando por ela.
+Escreva o usuário completo (@nome#código), o número de 12 dígitos ou o link de contato.
+Não encontro essa pessoa. Está com o Nidus aberto e “Pela internet” ativado? Se sim, talvez alguém o tenha bloqueado. {0}
+Esse usuário ou número não corresponde ao dono: está bloqueado ou falsificado. {0}
+Esse usuário ou número não corresponde à ficha dele: está bloqueado ou falsificado. {0}
+seu contato
+Esse é você.
+Contato
+Desafio inválido
+Pedidos demais
+Não foi possível ativar o Nidus Conecta: {0}
+Aviso: o formato do código do iroh mudou; a verificação extra de identidade fica reduzida à assinatura. Atualize o Nidus.
+Sem conexão com a internet por enquanto: tentará de novo sozinho.
+A ficha dessa pessoa está danificada.
+Esse usuário ou número está bloqueado ou danificado no diretório. {0}
+A identidade desse contato mudou: nada é enviado.
+Esse link não é mais compartilhado
+Cancelada
+Não foi possível abrir o túnel com esse código.
+Esse link de contato não é válido.
+Não foi possível conectar com {0} (está com o Nidus aberto?).
+O outro PC não diz o tamanho do arquivo: não é baixado.
+Não há espaço no disco para esse arquivo.
+Esse link não é mais compartilhado.
+O outro PC respondeu {0}.
+O download foi interrompido; tente de novo.
+Cancelada.
+Não foi possível salvar: {0}.
+Não foi possível conectar com o outro PC (está com o Nidus aberto e o Conecta ativado?).
+ponto inválido
+Os dados desse dispositivo não são válidos: pode ser alguém se passando por ele.
+Esse usuário está mal escrito. É assim: @nome#código, com 8 letras ou números no código.
+O código desse usuário está mal escrito: confira com essa pessoa.
+Texto z-base-32 inválido
+Registro grande demais
+Resposta curta
+Assinatura inválida
+Registro com data futura: não é confiável
+Pacote malformado: {0}
+Resposta inválida do intermediário: {0}
+Arquivos demais com o mesmo nome
+A conexão foi interrompida
+Corpo grande demais
+Quem responde na rede não é {0}: o certificado não corresponde. Nada foi enviado.
+A porta 53317 está ocupada (o app LocalSend está aberto neste dispositivo?).
+Sem descoberta automática na rede: {0}
+Nidus · arquivos chegando
+Essa solicitação não está mais pendente.
+Arquivos de {0}: {1}, em {2}
+Sessão de envio inválida.
+Não permitido
+Não encontrado
+Sem arquivos
+rede local
+Recusado
+Cancelado
+Não foi possível contatar {0}: {1}
+{0} respondeu com o erro {1}.
+O outro dispositivo respondeu {0}.
+Recebido mais do que o anunciado
+Pedidos demais seguidos
+Ocupado com outro envio
+{0} quer enviar {1} arquivos a você pela internet.
+{0} quer enviar {1} arquivos a você.
+{0} quer enviar um arquivo a você pela internet.
+{0} quer enviar um arquivo a você.
+{0} pede um PIN: peça que o desative no LocalSend dele.
+{0} recusou o envio.
+{0} está ocupado com outro envio.
+{0} está recebendo pedidos demais.
+O canal está fechado.
+A conexão foi interrompida.
+Saudação inválida.
+O outro dispositivo não fala como um Nidus.
+Esse Nidus não oferece essa função.
+O outro dispositivo fechou a conexão.
+Mensagem grande demais.
+Quem responde não é seu contato: a identidade não corresponde. Nada foi enviado.
+Assinatura inválida.
+Esse dispositivo não tem um Nidus com chat: precisa ser atualizado.
+Esse Nidus está ocupado. Tente daqui a pouco.
+Quadro inválido.
+Saudações demais de uma vez.
+Esse dispositivo não permite entrar.
+Chave incorreta.
+O outro dispositivo não aceitou a conexão.
+Este dispositivo não tem Bluetooth disponível para o Nidus.
+O Bluetooth não responde (está ligado?): {0}
+Esta sessão usa Wayland, que não deixa outro app ver a tela. Encerre a sessão e, ao entrar, escolha “Xorg” ou “X11”.
+Este dispositivo não tem nenhuma tela aberta.
+A peça que captura a tela (Pillow) não serve para este sistema.
+Falta a peça que captura a tela (Pillow). Feche o Nidus e abra-o pelo lançador dele: ele a instala sozinho.
+Falta a biblioteca libXtst (pacote libxtst6).
+A área de transferência está ocupada.
+Para usar a área de transferência, instale o “xclip” nesse PC.
+Esse PC não está com a área de trabalho remota ligada.
+Esse PC não pode compartilhar a tela.
+Já há outra pessoa conectada a esse PC.
+Tentativas demais. Tente daqui a {0} min.
+Não há tela neste dispositivo.
+A área de transferência não responde.
+Use pelo menos 10 caracteres. Uma frase curta é fácil de lembrar e difícil de adivinhar.
+Essa chave se adivinha rápido. Misture mais letras ou números.
+Área de trabalho remota
+{0} não está mais conectado a este PC.
+Esse pedido não está mais aí.
+Há alguém conectado a este PC. Corte a conexão antes de mudar isto.
+Para entrar sem ninguém na frente, coloque antes uma chave própria.
+Essa pessoa não está no seu chat.
+Escreva a chave que aparece no outro PC.
+Você já tem quatro PCs abertos.
+Essa conexão não está mais aberta.
+Essa conexão já está sendo vista.
+Alguém
+{0} está controlando este PC. Você pode cortar no Nidus.
+{0} está vendo este PC. Você pode cortar no Nidus.
+{0} quer controlar este PC. Abra o Nidus para decidir.
+{0} quer ver este PC. Abra o Nidus para decidir.
+Tentativas demais. Espere um pouco.
+Não aceitaram a conexão.
+Esse PC mudou as permissões. Conecte de novo.
+Copiado: já pode colar aqui.
+Esse PC não deixa capturar a tela neste momento.
+o que foi baixado de {0} não é o arquivo oficial esperado (a soma não corresponde); não foi instalado
+não há uma versão verificada de {0} para este dispositivo ({1} {2})
+O Nidus está se fechando.
+Cópia ao vivo das suas pastas na nuvem
+Pasta pessoal
+{0} foi baixado, mas não funciona neste dispositivo
+Disco {0}:
+Todo o sistema
+Cópia de segurança na nuvem
+O Nidus precisa do Python 3.10 ou mais novo. Baixe em https://www.python.org/downloads/
+ainda não
+agora há pouco
+Abra o Nidus para proteger suas pastas
+Enviando… {0}%
+Tudo protegido
+Alterações detectadas
+Verificando a cópia…
+É preciso reconectar uma nuvem
+Sem internet: cópia em pausa
+Nuvem cheia: cópia em pausa
+Disco desconectado
+Alguns arquivos precisam de atenção
+Precisa da sua atenção
+Preparando o Nidus (alguns componentes pequenos)…
+O Nidus está funcionando, mas este Windows não tem navegador para mostrar a janela dele.
+Instale o Edge, o Chrome ou o Firefox e abra o Nidus de novo pelo ícone dele.
+Em dia, com um arquivo ignorado
+Em dia, com {0} arquivos ignorados
+Abrir o Nidus
+Enviar arquivos…
+Sincronizar agora
+Iniciar ao ligar o PC
+Sair do Nidus
+O Nidus fica se fechando sozinho
+Ele continua tentando abrir. O motivo está em datos/errores.log.
+O Nidus não consegue abrir
+Não tem permissão para salvar seus ajustes em {0}. Mova a pasta dele para outro lugar (por exemplo, seus Documentos) e abra-o de lá.
+Outro programa está usando a porta {0} deste PC. Feche-o e abra o Nidus de novo.
+Aviso: não foi possível instalá-los; o Nidus funcionará sem ícone na bandeja ou sem cópia ao vivo.
+Aviso: não foi possível atualizá-los; o Nidus continua com os que tinha.
+Nidus funcionando sem ícone na bandeja. Janela: {0}
+Cortar {0}
+Retomar cópia
+Pausar cópia
+Retomar
+30 minutos
+2 horas
+Até amanhã às 8:00
+Até eu retomar
+{0} está neste PC
+O Nidus continua aberto e não foi possível fechá-lo. Feche-o pelo ícone dele (“Sair do Nidus”) e repita o comando. Nada foi alterado.
+O Nidus {0} está em {1}
+A pasta dele, já vazia, é apagada sozinha ao fechar esta janela.
+O Nidus será removido de {0}, com seus ajustes, as nuvens conectadas, os contatos e o histórico do chat.
+Fica: tudo o que você já enviou para a nuvem, seus arquivos e o que recebeu de outros dispositivos.
+Esta pasta não é uma cópia do Nidus pronta para instalar.
+Escolha outra pasta para instalar o Nidus.
+{0} já existe e não é o Nidus: não será alterada.
+Execute com o seu usuário, não como administrador (root).
+Nada foi alterado.
+O Nidus não inicia mais sozinho nem está no menu. Esta pasta é de código, então ela fica: apague-a você se não a quiser mais ({0}).
+IMPORTANTE: sua nuvem criptografada só se abre com a chave dela. Ficou guardada em {0}: conserve-a em um lugar seguro.
+Isto não pôde ser removido; apague à mão:
+Pronto: o Nidus não está mais neste PC.
+O Linux pedirá sua senha para remover o ajuste de pastas vigiadas.
+Aviso: o Nidus foi instalado, mas sem o atalho dele ({0}).
+Remover o Nidus?
+O Nidus instalou o Python {0} neste PC. Removê-lo também? (Não, se outro programa o usa)
+há arquivos que não são do Nidus
+está vazia, mas outro programa a tem aberta

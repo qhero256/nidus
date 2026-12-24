@@ -1,0 +1,94 @@
+Hindi na naka-link ang Nidus sa PC mo
+Buksan ang app para i-link ulit ito.
+May 1 mensahe kang hindi pa nababasa
+May {0} mensahe kang hindi pa nababasa
+May ipinadala sa iyo ang PC mo
+May {0} bagay na ipinadala sa iyo ang PC mo
+May gustong magpadala sa iyo ng mga file
+{0} device ang gustong magpadala sa iyo ng mga file
+Kailangan mong tingnan ang backup ng PC mo
+Mga mensahe at balita mula sa PC mo
+I-link muna ang teleponong ito sa PC mo.
+Hindi iyan maipapadala ng Nidus.
+1 file
+Ito ang mga una sa {0}: ibahagi ang iba pagkatapos.
+“{0}”
+Masyadong mahaba: ang simula lang ang ipapadala ({0} sa {1} character). Para maipadala nang buo, ibahagi ito bilang file.
+Ipadala sa “{0}”?
+Ipinapadala sa PC mo…
+Hindi pinayagan ng kabilang app na mabasa iyan. I-save ito sa telepono at doon ibahagi.
+ang PC mo
+Hindi nabuksan ng teleponong ito ang naka-save na key. Subukan ulit o i-restart ito.
+Tiyaking ang code ay ang nakikita ngayon sa PC mo at i-tap ang “I-link”.
+I-link sa ibang PC?
+Naka-link na ang teleponong ito sa “{0}”. Sa isa lang ito puwedeng i-link.
+Hayaan na lang
+May kulang na update
+Masyadong luma ang built-in na browser ng teleponong ito para sa Nidus. I-update ang “Android System WebView” (o Chrome) sa Play Store at bumalik.
+Buksan ang Play Store
+Tapos na
+Kusang nagsasara ang window
+Kulang sa memory ang telepono o pumapalya ang built-in na browser nito. Isara ang ibang app, i-update ang “Android System WebView” (o Chrome) sa Play Store at subukan ulit.
+Subukan ulit
+Hindi na naka-link ang teleponong ito sa “{0}”.
+Hindi ko maabot ang PC mo
+Tiyaking naka-on ang “{0}”, bukas ang Nidus, at nasa parehong Wi-Fi kayo (o nasa VPN mo).
+Hinahanap ito sa network…
+I-link sa ibang PC
+Hindi ito makita sa network na ito. Naghahanap pa rin…
+Hindi mabuksan ng telepono ang key
+Naka-save ang key na ginagamit ng teleponong ito para makapasok sa “{0}”, pero hindi ito mabuksan ng telepono ngayon. Subukan ulit o i-restart ito. Kung ganoon pa rin, i-link ulit ito.
+I-link ulit
+Sa PC, buksan ang Nidus at pumunta sa “Telepono mo”. Pindutin ang “Mag-link ng telepono” at isulat dito ang lalabas. Dapat nasa parehong Wi-Fi ang dalawa.
+Address ng PC
+Android ko
+Isulat ang address na nakikita sa PC, halimbawa 192.168.1.20:8767.
+Nagli-link…
+Hindi ko maabot ang PC na iyon. Tingnan ang address, kung bukas ang Nidus, at kung nasa parehong Wi-Fi ang dalawa. Sa Windows, tiyakin ding pinapayagan ng firewall ang Nidus.
+Bumalik sa “{0}”
+Gawin ito sa Wi-Fi ng bahay mo o sa pinagkakatiwalaan mo.
+Hinahanap ang PC mo sa Wi-Fi na ito…
+Walang makita: isulat ang address na nakikita sa PC.
+Maghanap ulit
+Hindi sa PC mo ang key ng device na iyon.
+Hindi naka-link ang teleponong ito.
+Hindi tinanggap ng PC mo ang hiling ({0}).
+May 12 titik at numero ang code. Makikita mo ito sa PC, sa “Telepono mo”.
+Hindi napatunayan ng device na iyon na ito ang PC mo. Huwag magpatuloy sa network na ito.
+May isinagot ang PC mo na hindi ko maintindihan. I-update ang Nidus sa PC.
+Hindi kayang itago nang ligtas ng teleponong ito ang key.
+Ipinapadala ang {0}
+Mga file na ipinapadala o tinatanggap
+Hindi na-download
+“{0}”: {1}
+Ang text
+Hindi naipadala ang lahat sa PC mo
+Naipadala sa PC mo
+{0} file ang naipadala sa PC mo
+Hindi pinapayagan ng Android na mabasa ang file na iyon.
+Naputol ang koneksyon sa PC mo. Tiyaking naka-on ito at nasa parehong Wi-Fi.
+Hindi na naghihintay ang file na iyon. Hingin ulit ito.
+Hindi pinapayagan ng Android na mag-save sa Downloads.
+Itinigil ng Android ang pag-download.
+Dina-download ang {0}
+Naka-save sa Downloads/Nidus
+Hindi pinapayagan ng kabilang app na mabasa ito.
+Itinigil ng Android ang pagpapadala.
+Hindi nabuksan. Subukan ulit kapag may internet.
+Hindi kailangang pumili sa bansa mo. Sa mga setting ng Android, sa “Google → Mga Ad”, puwede mong burahin ang advertising ID mo.
+Hindi kailangang pumili sa bansa mo. Hindi humihingi ng pahintulot ang app na ito para i-track ka: hindi ibinibigay ng Apple sa Google ang advertising identifier mo.
+Hindi kayang itago nang ligtas ng device na ito ang key.
+iPad ko
+iPhone ko
+Walang makita: isulat ang address na nakikita sa PC. Kung magtanong ang iPhone tungkol sa local network, pumayag (Settings → Privacy & Security → Local Network).
+OK
+Kulang sa memory ang telepono. Isara ang ibang app at subukan ulit.
+Hindi na-save ang file. Tingnan kung may espasyo pa sa device na ito.
+Naputol ang pag-download. Hayaang bukas ang app hanggang matapos at subukan ulit.
+Hindi mabuksan ng iPhone ang key
+Naka-save ang key na ginagamit ng teleponong ito para makapasok sa “{0}”, pero hindi ito mabuksan ng iPhone ngayon. I-unlock ito at subukan ulit.
+Hindi wasto ang address na iyan.
+Ipadala sa PC ko
+Hinahanap ng Nidus ang PC mo sa Wi-Fi na ito at doon lang ito nakikipag-usap.
+Para kumuha ng litrato at ipadala ito sa PC mo, kapag pinili mo lang.
+Para mag-record ng video na may tunog at ipadala ito sa PC mo, kapag pinili mo lang.

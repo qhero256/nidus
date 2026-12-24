@@ -6,17 +6,17 @@ const CH = { clave: '', datos: null, rev: -1, st: null, borradores: {}, fotos: n
 const EMOJIS = '😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😴 😢 😭 😡 😱 🥳 🤗 🙃 😉 👍 👎 👏 🙏 💪 👌 ✌️ 🤝 👋 ❤️ 💚 💙 🔥 ✨ 🎉 🎂 ⭐ ✅ ⚠️ 💡 📷 📎 📞 ⏰ 🚀 ☕ 🍕 🌙 ☀️'.split(' ');
 const SEGUROS = /\.(jpe?g|png|gif|webp|bmp|heic|pdf|txt|md|csv|mp3|ogg|opus|m4a|wav|flac|mp4|mkv|webm|avi|mov|docx?|xlsx?|pptx?|od[tsp]|zip|7z|rar)$/i;
 const COLORES = ['#0e9f6e', '#2563eb', '#c2410c', '#7c3aed', '#be185d', '#0e7490', '#a16207', '#4d7c0f'];
-const VIAS = { red: 'en tu red', internet: 'por internet', bluetooth: 'por Bluetooth' };
+const VIAS = { red: 'Conectado en tu red', internet: 'Conectado por internet', bluetooth: 'Conectado por Bluetooth' };
 
 const inicial = n => ([...String(n).trim()][0] || '?').toUpperCase();
 const cara = p => `<span class="cara" style="background:${COLORES[parseInt(p.clave.slice(0, 2), 16) % COLORES.length]}">${esc(inicial(p.nombre))}${p.en_linea ? '<i></i>' : ''}</span>`;
-const reloj = t => new Date(t * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const reloj = t => new Date(t * 1000).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
 function dia(t) {
   const d = new Date(t * 1000), hoy = new Date(), ayer = new Date(Date.now() - 864e5);
   return d.toDateString() === hoy.toDateString() ? 'Hoy' : d.toDateString() === ayer.toDateString() ? 'Ayer'
-    : d.toLocaleDateString([], { day: 'numeric', month: 'long', ...(d.getFullYear() === hoy.getFullYear() ? {} : { year: 'numeric' }) });
+    : d.toLocaleDateString(LOC, { day: 'numeric', month: 'long', ...(d.getFullYear() === hoy.getFullYear() ? {} : { year: 'numeric' }) });
 }
-const cuando = t => new Date(t * 1000).toDateString() === new Date().toDateString() ? reloj(t) : new Date(t * 1000).toLocaleDateString([], { day: 'numeric', month: 'short' });
+const cuando = t => new Date(t * 1000).toDateString() === new Date().toDateString() ? reloj(t) : new Date(t * 1000).toLocaleDateString(LOC, { day: 'numeric', month: 'short' });
 const conEnlaces = t => esc(t).replace(/https?:\/\/(?:(?!&(?:lt|gt|quot|#39);)[^\s<>"'])+/g, u => {   // ya escapado: la dirección se enseña entera, sin disfraz
   let n = u.length; while ('.,:!?)]'.includes(u[n - 1])) n--;        // el punto o el paréntesis final no es de la dirección
   const a = u.slice(0, n);
@@ -59,7 +59,7 @@ function pintarChat() {
   $('#chat').classList.toggle('con-persona', !!p);
   const co = E.conecta;
   $('#ch-yo').hidden = !!s.roto || !s.activo;
-  pon($('#ch-yo'), !co.activo ? `<small>Para que te escriban desde fuera de tu red, enciende «Por internet»${ES_MOVIL ? ' en el PC' : ''}.</small><button class="boton chico solo-pc" data-accion="conecta-si">Encender</button>`
+  pon($('#ch-yo'), !co.activo ? `<small>${ES_MOVIL ? 'Para que te escriban desde fuera de tu red, enciende «Por internet» en el PC.' : 'Para que te escriban desde fuera de tu red, enciende «Por internet».'}</small><button class="boton chico solo-pc" data-accion="conecta-si">Encender</button>`
     : co.usuario ? `<div class="nombre"><small>Tu usuario</small><b class="usuario seleccionable">${esc(co.usuario)}</b></div><button class="boton chico icono solo-pc" data-accion="mi-usuario" title="Cambiar tu nombre">${ico('lapiz')}</button><button class="boton chico icono" data-accion="copiar" data-t="${esc(co.usuario)}" title="Copiar tu usuario">${ico('copiar')}</button>`
     : '<small>Preparando tu usuario…</small>');
   pon($('#ch-lista'), s.roto ? `<div class="vacio">${ico('mensaje')}<p>${esc(s.roto)}</p></div>` : !s.activo ? `<div class="vacio">${ico('mensaje')}<p>El chat está apagado.${ES_MOVIL ? ' Enciéndelo en el PC.' : ''}</p><button class="boton primario solo-pc" data-accion="ch-encender">Encender</button></div>`
@@ -70,7 +70,7 @@ function pintarChat() {
       : `<div class="vacio">${ico('mensaje')}<p>Habla de PC a PC: sin cuentas y cifrado de extremo a extremo.</p><button class="boton primario" data-accion="ch-nuevo">Empezar un chat</button></div>`);
   if (!p) { pon($('#ch-cabeza'), ''); pon($('#ch-mensajes'), `<div class="vacio">${ico('mensaje')}<p>Elige una conversación.</p></div>`); $('#ch-pie').hidden = true; return; }
 
-  const estado = p.escribiendo ? 'escribiendo…' : p.en_linea ? `Conectado ${VIAS[p.via] || ''}` : 'Sin conexión: tus mensajes saldrán cuando vuelva';
+  const estado = p.escribiendo ? 'escribiendo…' : p.en_linea ? VIAS[p.via] || 'Conectado' : 'Sin conexión: tus mensajes saldrán cuando vuelva';
   pon($('#ch-cabeza'), `<button class="boton icono volver" data-accion="ch-volver" title="Volver">${ico('atras')}</button>${cara(p)}
     <div class="nombre"><b>${esc(p.nombre)}${p.comprobada ? ico('escudo') : ''}</b><small class="suave">${p.estado === 'ok' ? estado : p.estado === 'solicitud' ? 'No está en tus contactos' : 'Bloqueado'}</small></div>
     ${p.estado === 'ok' ? `<button class="boton icono" data-accion="ch-escritorio" title="Ver o controlar su PC">${ico('pc')}</button>` : ''}<button class="boton icono" data-accion="ch-menu" title="Más opciones">${ico('mas')}</button>`);
@@ -103,7 +103,7 @@ function burbuja(m) {
       : m.mio ? (m.ruta ? '' : '<small class="nota">Ya no está en su sitio: no podrá descargarlo.</small>')
         : m.ruta && ES_MOVIL ? `<button class="boton chico" data-accion="mov-chat" data-id="${m.id}">${ico('bajar')}Guardar en el móvil</button>`
         : m.ruta ? (SEGUROS.test(m.ruta) ? `<a data-accion="abrir" data-r="${esc(m.ruta)}">Abrir</a> · ` : '') + `<a data-accion="ch-carpeta">Ver en la carpeta</a>`
-          : `<button class="boton chico" data-accion="ch-bajar" data-id="${m.id}">${ico('bajar')}Descargar${ES_MOVIL ? ' en el PC' : ''}</button>${m.error ? `<small class="nota">${esc(m.error)}</small>` : ''}`;
+          : `<button class="boton chico" data-accion="ch-bajar" data-id="${m.id}">${ico('bajar')}${ES_MOVIL ? 'Descargar en el PC' : 'Descargar'}</button>${m.error ? `<small class="nota">${esc(m.error)}</small>` : ''}`;
     c = `${foto}<div class="adjunto">${ico('archivo')}<div><b>${esc(m.texto)}</b><small>${tam(m.tam)}</small></div></div>${bot}`;
   } else c = conEnlaces(m.texto);
   return `<div class="burbuja ${m.mio ? 'mia' : ''}" data-id="${m.id}"><div class="cuerpo seleccionable">${c}</div><div class="sello"><a data-accion="ch-opciones" data-id="${m.id}" title="Opciones">${ico('mas')}</a>${reloj(m.hora)}${marcaDe(m)}</div></div>`;
@@ -171,10 +171,10 @@ async function nuevoChat(escritorio) {      // con «escritorio», lo mismo para
   const pinta = () => {
     const red = E.destinos.filter(d => d.id.startsWith('r:') && d.modelo === 'Nidus'), con = E.destinos.filter(d => d.contacto);
     pon($('[data-r=u]', m), E.conecta.activo ? `<label class="campo">${escritorio ? 'El usuario de ese PC' : 'Escribe su usuario'}<div class="fila"><input id="ch-usuario" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Por ejemplo: ${EJEMPLO_USUARIO}"><button class="boton primario" data-m="usuario">${escritorio ? 'Añadir' : 'Hablar'}</button></div></label>`
-      : `<div class="nota fila"><span style="flex:1">Para encontrar a alguien por su usuario, enciende «Por internet»${ES_MOVIL ? ' en el PC' : ''}.</span><button class="boton chico solo-pc" data-accion="conecta-si">Encender</button></div>`);
+      : `<div class="nota fila"><span style="flex:1">${ES_MOVIL ? 'Para encontrar a alguien por su usuario, enciende «Por internet» en el PC.' : 'Para encontrar a alguien por su usuario, enciende «Por internet».'}</span><button class="boton chico solo-pc" data-accion="conecta-si">Encender</button></div>`);
     pon($('[data-r=c]', m), `${filas('En tu red', red.map(d => fila(d.id, 'red', d.nombre, 'Equipo con Nidus')))}${filas('Tus contactos', con.map(d => fila(d.id, 'mundo', d.nombre, d.usuario || 'Por internet')))}
       ${filas('Por Bluetooth', bt.map(b => fila('b:' + b.mac, 'bluetooth', b.nombre, 'Emparejado con este equipo')))}
-      ${red.length || con.length || bt.length ? '' : `<div class="vacio">Todavía no veo a nadie. Abre Nidus en el otro equipo de tu red${E.conecta.activo ? ' o escribe su usuario' : ''}.</div>`}`);
+      ${red.length || con.length || bt.length ? '' : `<div class="vacio">${E.conecta.activo ? 'Todavía no veo a nadie. Abre Nidus en el otro equipo de tu red o escribe su usuario.' : 'Todavía no veo a nadie. Abre Nidus en el otro equipo de tu red.'}</div>`}`);
   };
   pinta(); api('enviar/buscar', {}).catch(() => {}); conIntro(m, () => $('[data-m=usuario]', m).click());
   if (CH.st.ajustes.bluetooth) api('chat/bluetooth').then(r => { bt = r.equipos; pinta(); }).catch(() => {});
@@ -265,7 +265,7 @@ const A_CHAT = {
   'ch-menu': b => {
     const p = personaChat();
     menu(b, [...(p.estado === 'ok' ? [{ ico: 'escudo', texto: 'Comprobar su identidad', hacer: () => verSeguridad().catch(fallo) }] : []), { ico: 'archivo', texto: 'Cambiar nombre', hacer: () => renombrar(p) },
-      { ico: 'papelera', texto: 'Vaciar conversación', peligro: true, hacer: async () => { if (await confirmar('Vaciar conversación', `Se borran los mensajes de ${ES_MOVIL ? 'tu' : 'este'} PC. La otra persona conserva los suyos.`, 'Vaciar', true)) conClave('borrar'); } },
+      { ico: 'papelera', texto: 'Vaciar conversación', peligro: true, hacer: async () => { if (await confirmar('Vaciar conversación', 'Se borran los mensajes de tu PC. La otra persona conserva los suyos.', 'Vaciar', true)) conClave('borrar'); } },
       { ico: 'x', texto: p.estado === 'bloqueado' ? 'Desbloquear' : 'Bloquear', peligro: true, hacer: () => conClave('bloquear', { si: p.estado !== 'bloqueado' }) },
       { ico: 'x', pc: true, texto: 'Quitar del chat', peligro: true, hacer: async () => { if (await confirmar('Quitar del chat', 'Se borran la conversación y la persona de este PC. Si vuelve a escribirte, llegará como solicitud.', 'Quitar', true)) conClave('quitar'); } }]);
   },

@@ -36,9 +36,9 @@ async function api(ruta, datos) {
 /* ---------- formato */
 function tam(b) {
   if (b == null || b < 0) return '';
-  const u = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']; let i = 0;
+  const u = IDIOMA === 'fr' ? ['o', 'Ko', 'Mo', 'Go', 'To', 'Po'] : ['B', 'KB', 'MB', 'GB', 'TB', 'PB']; let i = 0;
   while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
-  return (i ? b.toFixed(b < 10 ? 1 : 0) : b) + ' ' + u[i];
+  return (document.dir === 'rtl' ? '\u200e' : '') + (i ? b.toFixed(b < 10 ? 1 : 0) : b) + ' ' + u[i];   // la marca: en árabe, «38 GB» y no «GB 38»
 }
 function hace(t) {
   if (!t) return 'aún no';
@@ -48,8 +48,11 @@ function hace(t) {
 const dur = s => s == null ? '' : s < 60 ? `${Math.round(s)} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`;
 const pct = p => p && p.total ? Math.min(100, Math.round(100 * p.bytes / p.total)) : null;
 const nombreDe = r => String(r).split(/[\\/]/).filter(Boolean).pop() || r;
-const cifra = n => Number(n || 0).toLocaleString();
-const enCuanto = t => { const m = Math.round((t - Date.now() / 1000) / 60); return m < 60 ? `en ${m} min` : `a las ${new Date(t * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`; };
+const IDIOMA = document.documentElement.lang || 'es';
+const LOC = new Intl.Locale((navigator.languages || []).find(l => l.split('-')[0] === IDIOMA) || IDIOMA, { numberingSystem: 'latn' }).toString();   // el idioma de Nidus, con las costumbres de su región
+const cifra = n => Number(n || 0).toLocaleString(LOC);
+const enCuanto = t => { const m = Math.round((t - Date.now() / 1000) / 60); return m < 60 ? `en ${m} min` : `a las ${new Date(t * 1000).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' })}`; };
+const avance = p => [`${tam(p.bytes)} de ${tam(p.total)}`, p.velocidad ? tam(p.velocidad) + '/s' : '', p.eta ? `quedan ${dur(p.eta)}` : ''].filter(Boolean).join(' · ');
 function segmentos(ruta) {
   const win = /^[A-Za-z]:\\/.test(ruta), out = []; let acc = '';
   ruta.split(/[\\/]/).filter(Boolean).forEach((p, i) => { acc = win ? (i ? acc.replace(/\\?$/, '\\') + p : p + '\\') : acc + '/' + p; out.push([p, acc]); });
@@ -159,7 +162,7 @@ function menu(boton, items) {       // «pc»: lo que solo se puede hacer en el 
   document.body.appendChild(d);
   const r = boton.getBoundingClientRect();
   d.style.top = Math.min(r.bottom + 6, innerHeight - d.offsetHeight - 10) + 'px';
-  d.style.left = Math.max(10, r.right - d.offsetWidth) + 'px';
+  d.style.left = (document.dir === 'rtl' ? Math.min(r.left, innerWidth - d.offsetWidth - 10) : Math.max(10, r.right - d.offsetWidth)) + 'px';
   d.boton = boton; accesible(d); if (!ES_MOVIL) $('a', d).focus({ preventScroll: true });
   d.addEventListener('click', e => { const a = e.target.closest('[data-i]'); if (a) { d.remove(); items[a.dataset.i].hacer(); } });
   setTimeout(() => document.addEventListener('mousedown', function f(e) { if (!d.contains(e.target)) { d.remove(); document.removeEventListener('mousedown', f); } }), 0);
@@ -193,7 +196,8 @@ let E = null, fallos = 0, destinoSel = ES_MOVIL ? 'pc' : '', NUBES = [], AJ = nu
 const ESTADOS = {
   al_dia: ['ok', 'check', 'Al día'], pendiente: ['activo', 'subir', 'Cambios detectados'], subiendo: ['activo', 'subir', 'Subiendo'],
   revisando: ['activo', 'refrescar', 'Comprobando'], preparando: ['activo', 'refrescar', 'Preparando'], pausado: ['pausa', 'pausa', 'En pausa'],
-  problemas: ['aviso', 'alerta', 'Con avisos'], sin_conexion: ['aviso', 'sinred', 'Sin internet'], desconectado: ['aviso', 'disco', 'Disco desconectado'],
+  problemas: ['aviso', 'alerta', 'Con avisos'], sin_conexion: ['aviso', 'sinred', 'Sin internet'], llena: ['aviso', 'nube', 'Nube llena'],
+  desconectado: ['aviso', 'disco', 'Disco desconectado'],
   error: ['error', 'alerta', 'Error'], reconectar: ['error', 'nube', 'Reconectar'], sin_trabajos: ['pausa', 'nube', 'Sin copias'],
 };
 const meta = e => ESTADOS[e] || ['activo', 'refrescar', e];
@@ -273,16 +277,25 @@ function pintarHero() {
     acc += '<button class="boton primario" data-accion="proteger">Proteger ahora</button>';
     if (!ES_MOVIL && !E.traer) { acc += `<button class="boton" data-accion="traer">${ico('nube')}Traer mis archivos de la nube</button>`; sub += ' ¿PC nuevo? Trae primero los que ya tenías en la nube.'; }
     if (nubeMal) sub += ` Antes, vuelve a conectar «${esc(nubeMal)}»: su sesión caducó.`;
-  } else if (g === 'al_dia') { const om = cuantosOmitidos(); tit = om ? 'Tu copia está al día' : 'Todo está protegido'; sub = `${om ? `Menos ${om === 1 ? 'un archivo que no se puede' : cifra(om) + ' archivos que no se pueden'} copiar: abajo tienes la razón. ` : ''}Última comprobación ${hace(ult)} · ${ts.length} ${ts.length === 1 ? 'copia' : 'copias'}${ts.every(t => t.viva && t.viva[0] === 'activa') ? ' en vivo' : ''}`; }
+  } else if (g === 'al_dia') {
+    const om = cuantosOmitidos(), vivas = ts.every(t => t.viva && t.viva[0] === 'activa');
+    tit = om ? 'Tu copia está al día' : 'Todo está protegido';
+    sub = om === 1 ? 'Menos un archivo que no se puede copiar: abajo tienes la razón. ' : om ? `Menos ${cifra(om)} archivos que no se pueden copiar: abajo tienes la razón. ` : '';
+    sub += `Última comprobación ${hace(ult)}` + ' · ' + (ts.length === 1 ? (vivas ? '1 copia en vivo' : '1 copia') : vivas ? `${ts.length} copias en vivo` : `${ts.length} copias`);
+  }
   else if (g === 'pausado') {
     tit = 'Copia en pausa';
     sub = E.pausa_hasta > 1e15 ? 'Hasta que la reanudes. Los cambios se subirán al reanudar.' : `Se reanuda sola ${enCuanto(E.pausa_hasta)}.`;
     acc = '<button class="boton primario" data-accion="reanudar">Reanudar</button>';
   } else if (g === 'reconectar') {
-    tit = `Vuelve a conectar «${esc(nubeMal || 'tu nube')}»`; sub = 'La sesión con la nube caducó. Tus cambios esperan a salvo en el PC.';
+    tit = nubeMal ? `Vuelve a conectar «${esc(nubeMal)}»` : 'Vuelve a conectar tu nube'; sub = 'La sesión con la nube caducó. Tus cambios esperan a salvo en el PC.';
     if (nubeMal) acc = `<button class="boton primario" data-accion="reconectar" data-nube="${esc(nubeMal)}">Reconectar</button>`;
   } else if (g === 'sin_conexion') { tit = 'Sin internet: copia en pausa'; sub = 'No tienes que hacer nada: en cuanto vuelva, Nidus sigue solo. Tus cambios quedan apuntados.'; }
-  else if (g === 'desconectado') { tit = 'No encuentro un disco'; sub = 'Mientras tanto no se toca nada en la nube. Intento montarlo solo y, en cuanto vuelva, busco lo que haya cambiado y sigo.'; }
+  else if (g === 'llena') {
+    const t = ts.find(t => t.estado === 'llena');
+    tit = 'Tu nube está llena: copia en pausa'; sub = 'No se pierde nada: lo subido sigue a salvo y lo que cambies queda apuntado. ' + (ES_MOVIL ? 'Compra más espacio, o añade otra nube desde el PC, y Nidus sigue solo.' : 'En cuanto haya sitio, Nidus sigue solo.');
+    acc = (ES_MOVIL ? '' : `<button class="boton primario" data-accion="dar-sitio" data-nube="${esc(t.nube)}">${ico('nube')}Conseguir más espacio</button>`) + `<button class="boton" data-accion="seguir">${ico('refrescar')}Comprobar ahora</button>`;
+  } else if (g === 'desconectado') { tit = 'No encuentro un disco'; sub = 'Mientras tanto no se toca nada en la nube. Intento montarlo solo y, en cuanto vuelva, busco lo que haya cambiado y sigo.'; }
   else if (g === 'problemas') { tit = 'Casi todo protegido'; sub = 'Algunos archivos no se pudieron copiar. Mira abajo qué les pasa y cómo copiarlos.'; }
   else if (g === 'error') {
     const t = ts.find(t => t.estado === 'error'), mo = E.motor.estado === 'error';
@@ -293,9 +306,9 @@ function pintarHero() {
   else if (activo) {
     const p = activo.progreso;
     tit = activo.estado === 'revisando' && !activo.ultima_revision ? 'Primera copia: comparando y subiendo lo que falta…' : activo.estado === 'revisando' ? 'Comprobando tu copia…' : 'Subiendo tus cambios…';
-    sub = p.total ? `${tam(p.bytes)} de ${tam(p.total)}${p.velocidad ? ' · ' + tam(p.velocidad) + '/s' : ''}${p.eta ? ' · quedan ' + dur(p.eta) : ''}` : `${cifra(p.comprobados)} archivos comparados con la nube`;
+    sub = p.total ? avance(p) : `${cifra(p.comprobados)} archivos comparados con la nube`;
   } else { tit = g === 'pendiente' ? 'Cambios detectados' : 'Comprobando tu copia…'; sub = g === 'pendiente' ? 'Se subirán en unos segundos.' : 'Nidus revisa que todo esté en la nube.'; }
-  if (ts.length && !pausado) acc += ` <button class="boton" data-accion="sincronizar">${ico('refrescar')}Sincronizar</button><button class="boton" data-accion="pausar">${ico('pausa')}Pausar</button>`;
+  if (ts.length && !pausado) acc += ` ${g === 'llena' ? '' : `<button class="boton" data-accion="sincronizar">${ico('refrescar')}Sincronizar</button>`}<button class="boton" data-accion="pausar">${ico('pausa')}Pausar</button>`;
   const anim = tono === 'activo' ? (ic === 'refrescar' ? 'girar' : 'latir') : '';
   pon($('#hero'), `<div class="hero"><div class="circulo tono-${tono}">${ico(ic, anim)}</div><div><h1>${tit}</h1><p>${sub}</p></div><div class="acciones">${acc}</div></div>`);
 }
@@ -305,7 +318,7 @@ function pintarTraer() {
   const tr = E.traer;
   if (!tr) return pon($('#traer'), '');
   const p = (E.tareas.find(t => t.id === tr.tarea) || {}).progreso, x = pct(p), viva = tr.estado === 'trayendo';
-  const [ic, tit, sub] = viva ? ['bajar', 'Trayendo tus archivos de la nube…', tr.error ? `${esc(tr.error)} Nidus lo sigue intentando solo.` : p && p.total ? `${tam(p.bytes)} de ${tam(p.total)}${p.velocidad ? ' · ' + tam(p.velocidad) + '/s' : ''}${p.eta ? ' · quedan ' + dur(p.eta) : ''}` : 'Mirando qué hay en la nube…']
+  const [ic, tit, sub] = viva ? ['bajar', 'Trayendo tus archivos de la nube…', tr.error ? `${esc(tr.error)} Nidus lo sigue intentando solo.` : p && p.total ? avance(p) : 'Mirando qué hay en la nube…']
     : tr.estado === 'listo' ? ['check', 'Tus archivos ya están aquí', 'Falta un paso: que Nidus los siga copiando desde este PC, en la misma carpeta de la nube. No se vuelve a subir nada.']
       : ['alerta', 'Han llegado casi todos tus archivos', `Algunos no se pudieron traer: ${esc(tr.error)}`];
   pon($('#traer'), `<div class="tarjeta"><div class="t-titulo">${ico(ic)} ${tit}</div><p class="suave">${sub}</p>
@@ -324,13 +337,15 @@ function pintarTrabajos() {
     const icono = t.solo.length && t.solo.every(s => /\.[^.]+$/.test(s)) ? 'archivo' : (/Datos PC$/.test(t.espejo) && !t.solo.length) || /^[A-Za-z]:\\?$/.test(t.origen) ? 'disco' : 'carpeta';
     const prog = p && /subiendo|revisando/.test(t.estado) ? `<div class="barra ${x == null ? 'indef' : ''}"><i style="width:${x ?? 0}%"></i></div>
       <div class="cifras"><span>${p.total ? `${tam(p.bytes)} / ${tam(p.total)}` : `${cifra(p.comprobados)} comparados`}</span>${p.velocidad ? `<span>${tam(p.velocidad)}/s</span>` : ''}${p.eta ? `<span>quedan ${dur(p.eta)}</span>` : ''}${p.archivos.length ? `<span>${esc(nombreDe(p.archivos[0]))}</span>` : ''}</div>` : '';
-    const detalle = t.detalle || (t.omitidos && !t.problemas ? `Comprobada ${hace(t.ultimo_ok)} · ${cifra(t.omitidos)} omitido${t.omitidos > 1 ? 's' : ''} (abajo)` : t.problemas ? `${t.problemas} archivo(s) necesitan atención (abajo)` : `Comprobada ${hace(t.ultimo_ok)}`);
+    const detalle = t.detalle || (t.problemas ? (t.problemas === 1 ? '1 archivo necesita atención (abajo)' : `${t.problemas} archivos necesitan atención (abajo)`)
+      : `Comprobada ${hace(t.ultimo_ok)}` + (!t.omitidos ? '' : ' · ' + (t.omitidos === 1 ? '1 omitido (abajo)' : `${cifra(t.omitidos)} omitidos (abajo)`)));
     const [viva, frase] = t.viva || ['', ''];   // el único sitio donde se dice cómo va la copia en vivo
     return `<div class="tarjeta trabajo"><div class="t-ico tono-${tono}">${ico(icono)}</div><div class="t-info">
       <div class="t-titulo">${esc(tituloTrabajo(t))}<span class="pill tono-${tono}">${etiqueta}</span></div>
-      <div class="t-ruta">${esc(t.origen)}${t.solo.length ? ` · ${t.solo.length} elemento${t.solo.length > 1 ? 's' : ''}` : ''}</div><div class="t-destino">${ico('nube')}${esc(t.nube)} › ${esc(t.espejo)}</div>${prog}
+      <div class="t-ruta">${esc(t.origen)}${t.solo.length ? ' · ' + (t.solo.length === 1 ? '1 elemento' : `${t.solo.length} elementos`) : ''}</div><div class="t-destino">${ico('nube')}${esc(t.nube)} › ${esc(t.espejo)}</div>${prog}
       <div class="t-detalle">${esc(detalle)}</div>${viva ? `<div class="viva v-${viva}">${esc(frase)}</div>` : ''}${t.nota ? `<div class="nota">${esc(t.nota)}${t.ampliar && !ES_MOVIL ? ` <a data-accion="ampliar">${viva === 'no' ? 'Activar la copia en vivo' : 'Vigilar todas las carpetas'} (pide tu contraseña)</a>` : ''}</div>` : ''}</div>
       <div class="t-acciones">${t.estado === 'reconectar' ? `<button class="boton chico primario" data-accion="reconectar" data-nube="${esc(t.nube)}">Reconectar</button>` : ''}
+      ${t.estado === 'llena' && !ES_MOVIL ? `<button class="boton chico primario" data-accion="dar-sitio" data-nube="${esc(t.nube)}">Conseguir más espacio</button>` : ''}
       ${t.estado === 'desconectado' && t.dispositivo && t.dispositivo.uuid ? `<button class="boton chico primario" data-accion="montar" data-id="${t.id}">${ico('disco')}Montar el disco</button>` : ''}
       <button class="boton icono" title="Opciones" data-accion="menu-trabajo" data-id="${t.id}">${ico('mas')}</button></div></div>`;
   }).join(''));
@@ -356,8 +371,8 @@ const OMITIDO = {
   otro: ['La nube los rechazó varias veces', 'Nidus lo intentó varias veces. Al ver los archivos sale el motivo exacto de cada uno.'],
 };
 const cuantosOmitidos = () => (E.omitidos || []).reduce((n, g) => n + g.n, 0);
-const enLaNube = g => !g.en_nube && !g.sin_copia ? '' : !g.sin_copia ? (g.n === 1 ? 'Su última copia está a salvo en la nube.' : `${g.en_nube < g.n ? cifra(g.en_nube) : 'Todos'} tienen su última copia a salvo en la nube.`)
-  : `${g.en_nube ? `${cifra(g.en_nube)} con copia en la nube y ` : ''}${cifra(g.sin_copia)} sin ninguna copia.`;
+const enLaNube = g => !g.en_nube && !g.sin_copia ? '' : !g.sin_copia ? (g.n === 1 ? 'Su última copia está a salvo en la nube.' : g.en_nube < g.n ? `${cifra(g.en_nube)} tienen su última copia a salvo en la nube.` : 'Todos tienen su última copia a salvo en la nube.')
+  : g.en_nube ? `${cifra(g.en_nube)} con copia en la nube y ${cifra(g.sin_copia)} sin ninguna copia.` : `${cifra(g.sin_copia)} sin ninguna copia.`;
 function pintarOmitidos() {
   const gs = E.omitidos || [];
   pon($('#omitidos'), !gs.length ? '' : `<div class="tarjeta"><h3 style="margin:0 0 6px">${ico('info')} Omitidos (${cifra(cuantosOmitidos())})</h3>
@@ -398,7 +413,7 @@ function pintarProblemas() {
 function menuTrabajo(b) {
   const t = E.trabajos.find(x => x.id === b.dataset.id);
   menu(b, [
-    { ico: 'refrescar', texto: 'Comprobar ahora', hacer: () => api('trabajo/revisar', { id: t.id }).then(() => aviso('Comprobando…')) },
+    { ico: 'refrescar', texto: 'Comprobar ahora', hacer: () => api(t.estado === 'llena' ? 'trabajo/seguir' : 'trabajo/revisar', { id: t.id }).then(() => aviso('Comprobando…')) },
     { ico: 'restaurar', pc: true, texto: 'Restaurar en este PC…', hacer: () => restaurarDesde(t.nube, t.espejo) },
     { ico: 'nube', texto: 'Ver la copia en la nube', hacer: () => { location.hash = 'recuperar'; explorar(t.nube, t.espejo); } },
     { ico: 'papelera', texto: 'Ver eliminados y versiones', hacer: () => { location.hash = 'recuperar'; explorar(t.nube, t.historial); } },
@@ -424,7 +439,7 @@ function elegirPausa() {
 /* ---------- informe en PDF (se guarda con «Imprimir → Guardar como PDF») */
 async function informe() {
   try { NUBES = (await api('nubes')).nubes; } catch { /* sin nubes */ }
-  const f = new Date().toLocaleString();
+  const f = new Date().toLocaleString(LOC);
   const filas = E.trabajos.map(t => `<tr><td><b>${esc(tituloTrabajo(t))}</b><br><small>${esc(t.origen)}${t.solo.length ? '<br>' + t.solo.map(esc).join(', ') : ''}</small></td>
     <td>${esc(t.nube)} › ${esc(t.espejo)}<br><small>Eliminados: ${esc(t.historial)}</small></td><td>${esc(meta(t.estado)[2])}<br><small>Comprobado ${hace(t.ultimo_ok)}</small></td></tr>`).join('');
   const nubes = NUBES.map(n => `<tr><td><b>${esc(n.nombre)}</b> · ${esc(tipoNube(n))}</td><td colspan="2">${n.espacio && n.espacio.total ? `${tam(n.espacio.usado)} usados de ${tam(n.espacio.total)} · ${tam(n.espacio.libre)} libres` : '—'}</td></tr>`).join('');
@@ -485,7 +500,7 @@ function elegirVarios(previos = [], titulo = 'Elige qué proteger', texto = 'Mar
       <div class="pie"><span class="suave" data-r="cuenta" style="margin-right:auto"></span><button class="boton" data-m="cancelar">Cancelar</button><button class="boton primario" data-m="ok">Listo</button></div>`, true);
     let hecho = false;
     m.addEventListener('cerrado', () => { if (!hecho) res(null); });
-    const cuenta = () => { $('[data-r=cuenta]', m).textContent = sel.size ? `${sel.size} elegido${sel.size > 1 ? 's' : ''}` : ''; };
+    const cuenta = () => { $('[data-r=cuenta]', m).textContent = sel.size === 1 ? '1 elegido' : sel.size ? `${sel.size} elegidos` : ''; };
     let pedida;
     async function cargar(r) {
       const esta = pedida = {};
@@ -585,7 +600,7 @@ async function asistente(ya) {
         <div class="pie"><button class="boton" data-m="cerrar">Cancelar</button><button class="boton primario" data-m="sig" ${st.sel.length ? '' : 'disabled'}>Siguiente</button></div>`;
     } else if (st.paso === 2) {
       m.innerHTML = `<h2>¿En qué nube lo guardamos?</h2><p class="suave">Puedes usar una nube combinada para sumar espacio.</p>${pasos()}
-        ${NUBES.length ? `<div class="lista caja-lista">${NUBES.map(n => `<div class="item clic ${st.nube === n.nombre ? 'elegido' : ''}" data-m="nube" data-n="${esc(n.nombre)}">${avatar(n)}<div class="nombre"><b>${esc(n.nombre)}</b><small>${esc(tipoNube(n))}${n.estado === 'reconectar' ? ' · hay que reconectarla' : n.espacio && n.espacio.libre != null ? ' · ' + tam(n.espacio.libre) + ' libres' : ''}</small></div>${st.nube === n.nombre ? ico('check') : ''}</div>`).join('')}</div>`
+        ${NUBES.length ? `<div class="lista caja-lista">${NUBES.map(n => `<div class="item clic ${st.nube === n.nombre ? 'elegido' : ''}" data-m="nube" data-n="${esc(n.nombre)}">${avatar(n)}<div class="nombre"><b>${esc(n.nombre)}</b><small>${esc(tipoNube(n))}${n.estado === 'reconectar' ? ' · hay que reconectarla' : n.espacio && n.espacio.libre != null ? ' · ' + `${tam(n.espacio.libre)} libres` : ''}</small></div>${st.nube === n.nombre ? ico('check') : ''}</div>`).join('')}</div>`
           : '<div class="vacio">Aún no has conectado ninguna nube.</div>'}
         ${(NUBES.find(n => n.nombre === st.nube) || {}).estado === 'reconectar' ? `<p class="nota">La sesión de «${esc(st.nube)}» caducó: reconéctala para que Nidus pueda comparar y subir. <a data-m="reconectar">Reconectar ahora</a></p>` : ''}
         <div class="fila-botones"><button class="boton" data-m="conectar">+ Conectar una nube</button></div>
@@ -656,15 +671,15 @@ async function asistente(ya) {
 
 /* ---------- nubes */
 const PROV = [
-  { t: 'drive', n: 'Google Drive', c: '#1a73e8', l: 'G', oauth: true, nombre: 'gdrive', params: { scope: 'drive' } },
-  { t: 'onedrive', n: 'OneDrive', c: '#0364b8', l: 'O', oauth: true, nombre: 'onedrive' },
-  { t: 'dropbox', n: 'Dropbox', c: '#0061fe', l: 'D', oauth: true, nombre: 'dropbox' },
+  { t: 'drive', n: 'Google Drive', c: '#1a73e8', l: 'G', oauth: true, mas: 'https://one.google.com/about/plans', nombre: 'gdrive', params: { scope: 'drive' } },
+  { t: 'onedrive', n: 'OneDrive', c: '#0364b8', l: 'O', oauth: true, mas: 'https://www.microsoft.com/microsoft-365/onedrive/compare-onedrive-plans', nombre: 'onedrive' },
+  { t: 'dropbox', n: 'Dropbox', c: '#0061fe', l: 'D', oauth: true, mas: 'https://www.dropbox.com/plans', nombre: 'dropbox' },
   { t: 'box', n: 'Box', c: '#0061d5', l: 'B', oauth: true, nombre: 'box' },
-  { t: 'pcloud', n: 'pCloud', c: '#0b7c88', l: 'P', oauth: true, nombre: 'pcloud' },
-  { t: 'yandex', n: 'Yandex Disk', c: '#d3300f', l: 'Y', oauth: true, nombre: 'yandex' },
-  { t: 'mega', n: 'MEGA', c: '#d9272e', l: 'M', nombre: 'mega', campos: [['user', 'Correo'], ['pass', 'Contraseña', 'password']] },
-  { t: 'protondrive', n: 'Proton Drive', c: '#6d4aff', l: 'P', nombre: 'proton', campos: [['username', 'Usuario'], ['password', 'Contraseña', 'password'], ['2fa', 'Código 2FA (si lo usas)']] },
-  { t: 'koofr', n: 'Koofr', c: '#1f7a45', l: 'K', nombre: 'koofr', campos: [['user', 'Correo'], ['password', 'Contraseña de aplicación', 'password']] },
+  { t: 'pcloud', n: 'pCloud', c: '#0b7c88', l: 'P', oauth: true, mas: 'https://www.pcloud.com/cloud-storage-pricing-plans.html', nombre: 'pcloud' },
+  { t: 'yandex', n: 'Yandex Disk', c: '#d3300f', l: 'Y', oauth: true, mas: 'https://360.yandex.com/premium-plans/', nombre: 'yandex' },
+  { t: 'mega', n: 'MEGA', c: '#d9272e', l: 'M', mas: 'https://mega.io/pricing', nombre: 'mega', campos: [['user', 'Correo'], ['pass', 'Contraseña', 'password']] },
+  { t: 'protondrive', n: 'Proton Drive', c: '#6d4aff', l: 'P', mas: 'https://proton.me/drive/pricing', nombre: 'proton', campos: [['username', 'Usuario'], ['password', 'Contraseña', 'password'], ['2fa', 'Código 2FA (si lo usas)']] },
+  { t: 'koofr', n: 'Koofr', c: '#1f7a45', l: 'K', mas: 'https://koofr.eu/pricing/', nombre: 'koofr', campos: [['user', 'Correo'], ['password', 'Contraseña de aplicación', 'password']] },
   { t: 'webdav', n: 'Nextcloud / WebDAV', c: '#0072b1', l: 'N', nombre: 'nextcloud', params: { vendor: 'nextcloud' }, campos: [['url', 'Dirección WebDAV (https://…/remote.php/dav/files/usuario)'], ['user', 'Usuario'], ['pass', 'Contraseña', 'password']] },
   { t: 'ftp', n: 'Servidor FTP', c: '#64748b', l: 'FTP', nombre: 'ftp', campos: [['host', 'Servidor'], ['port', 'Puerto', 'text', '21'], ['user', 'Usuario'], ['pass', 'Contraseña', 'password']] },
   { t: 'sftp', n: 'SFTP / SSH', c: '#475569', l: 'SSH', nombre: 'sftp', campos: [['host', 'Servidor'], ['port', 'Puerto', 'text', '22'], ['user', 'Usuario'], ['pass', 'Contraseña', 'password']] },
@@ -678,16 +693,23 @@ const nombreLibre = base => { let n = base, i = 2; while (NUBES.some(x => x.nomb
 
 const GOOGLE = 'https://console.cloud.google.com/';
 const PASOS_GOOGLE = [
-  ['projectcreate', 'Crea un proyecto', 'con cualquier nombre. Usa la misma cuenta de Google de tu Drive.'],
-  ['apis/library/drive.googleapis.com', 'Activa «Google Drive API»', 'en ese proyecto.'],
-  ['auth/overview', 'Configura la pantalla de permisos', '(«Comenzar»): ponle un nombre, tu correo y el público <b>Externo</b>.'],
-  ['auth/audience', 'Pulsa «Publicar la app»', 'en «Público». Si la dejas en pruebas, Google cortará la conexión cada 7 días.'],
-  ['auth/clients', 'Crea un cliente', 'de tipo <b>App de escritorio</b> y copia aquí abajo su ID y su secreto.'],
+  ['projectcreate', 'Crea un proyecto', 'Ponle cualquier nombre. Usa la misma cuenta de Google de tu Drive.'],
+  ['apis/library/drive.googleapis.com', 'Activa «Google Drive API»', 'Hazlo en ese mismo proyecto.'],
+  ['auth/overview', 'Configura la pantalla de permisos', 'Pulsa «Comenzar», ponle un nombre y tu correo, y elige el público <b>Externo</b>.'],
+  ['auth/audience', 'Pulsa «Publicar la app»', 'Está en «Público». Si la dejas en pruebas, Google cortará la conexión cada 7 días.'],
+  ['auth/clients', 'Crea un cliente', 'De tipo <b>App de escritorio</b>. Copia aquí abajo su ID y su secreto.'],
 ];
-const claveGoogle = () => `<ol class="pasos-qr">${PASOS_GOOGLE.map(([r, t, d]) => `<li><a data-m="url" data-url="${GOOGLE}${r}">${t}</a> ${d}</li>`).join('')}</ol>
+const claveGoogle = () => `<ol class="pasos-qr">${PASOS_GOOGLE.map(([r, t, d]) => `<li><a data-m="url" data-url="${GOOGLE}${r}">${t}</a>. ${d}</li>`).join('')}</ol>
   <label class="campo">ID de cliente<input data-k="client_id" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com"></label>
   <label class="campo">Secreto del cliente<input data-k="client_secret" type="password" autocomplete="off" placeholder="GOCSPX-…"></label>
   <p class="suave">Al autorizar, Google dirá que no ha verificado la app: es la tuya. Pulsa «Configuración avanzada» y continúa.</p>`;
+/* Cómo acabó de conectarse una nube: igual de claro si sale bien que si no */
+const resultado = (bien, titulo, texto) => `<div class="final" role="status"><div class="circulo tono-${bien ? 'ok' : 'error'}">${ico(bien ? 'check' : 'x')}</div><h2>${titulo}</h2><p class="suave">${texto}</p></div>`;
+function conectada(m, nombre, nueva) {
+  m.innerHTML = resultado(true, `«${esc(nombre)}» está conectada`, nueva ? 'Ya puedes guardar en ella la copia de tus archivos.' : 'La copia sigue sola, por donde iba.')
+    + '<div class="pie centro"><button class="boton primario" data-m="cerrar">Listo</button></div>';
+  $('[data-m=cerrar]', m).focus();
+}
 const abrirEnlaces = m => m.addEventListener('click', e => { const b = e.target.closest('[data-m=url]'); if (b) api('abrir', { ruta: b.dataset.url }); });
 
 // Pide autorizar una nube y espera el resultado de ESTE intento: el de uno anterior puede seguir en el estado de Nidus
@@ -700,10 +722,10 @@ async function autorizar(m, nombre, ruta, datos, alTerminar) {
     if (o.inicio < intento.inicio) o = intento;
     else if (o.inicio > intento.inicio) o = { estado: 'error', error: 'Se empezó otra autorización.' };
     if (o.estado !== 'esperando') { esperando = false; clearInterval(t); }
-    if (o.estado === 'ok') { alTerminar(nombre); m.cerrar(); aviso(`«${nombre}» conectada`, 'ok'); return; }
+    if (o.estado === 'ok') { alTerminar(nombre); conectada(m, nombre, ruta === 'nube/conectar'); return; }
     if (o.estado === 'error') {
-      hueco.innerHTML = `<p class="nota">No se completó: ${esc(o.error)}</p>`;
-      const b = $('[data-m=ir]', m); if (b) { b.disabled = false; b.textContent = 'Intentar de nuevo'; }
+      hueco.innerHTML = resultado(false, 'No se ha conectado', esc(o.error));
+      const b = $('[data-m=ir]', m); if (b) { b.hidden = b.disabled = false; b.textContent = 'Intentar de nuevo'; b.focus(); hueco.scrollIntoView({ block: 'nearest' }); }
       return;
     }
     hueco.innerHTML = `<div class="barra indef"><i></i></div><p>Se ha abierto tu navegador: inicia sesión y pulsa <b>Permitir</b>. Esta ventana se actualizará sola.</p>
@@ -719,11 +741,11 @@ function reconectar(nombre, alTerminar = cargarNubes) {
   const propia = (NUBES.find(n => n.nombre === nombre) || {}).clave === 'propia';
   const m = modal(`<h2>Reconectar «${esc(nombre)}»</h2><div data-r="espera"></div>
     ${propia ? `<p class="suave">¿Te lo pide cada semana? Tu app de Google está en pruebas: <a data-m="url" data-url="${GOOGLE}auth/audience">pulsa «Publicar la app»</a> y vuelve a conectar.</p>` : ''}
-    <div class="pie"><button class="boton" data-m="cerrar">Cancelar</button></div>`);
+    <div class="pie"><button class="boton" data-m="cerrar">Cancelar</button><button class="boton primario" data-m="ir" hidden>Intentar de nuevo</button></div>`);
+  const empezar = () => { $('[data-m=ir]', m).hidden = true; autorizar(m, nombre, 'nube/reconectar', { nombre }, () => { refrescar(); alTerminar(); }).catch(e => { m.cerrar(); aviso(e.message, 'error'); }); };
   abrirEnlaces(m);
-  m.addEventListener('click', e => { if (e.target.closest('[data-m=cerrar]')) m.cerrar(); });
-  autorizar(m, nombre, 'nube/reconectar', { nombre }, () => { refrescar(); alTerminar(); })
-    .catch(e => { m.cerrar(); aviso(e.message, 'error'); });
+  m.addEventListener('click', e => { if (e.target.closest('[data-m=cerrar]')) m.cerrar(); else if (e.target.closest('[data-m=ir]')) empezar(); });
+  empezar();
 }
 
 function cambiarClave(nombre) {
@@ -790,11 +812,48 @@ function conectarNube() {
       try {
         const datos = { nombre, tipo, params, oauth };
         if (oauth) await autorizar(m, nombre, 'nube/conectar', datos, fin);
-        else { await api('nube/conectar', datos); fin(nombre); m.cerrar(); aviso(`«${nombre}» conectada`, 'ok'); }
+        else { await api('nube/conectar', datos); fin(nombre); conectada(m, nombre, true); }
       } catch (er) { b.disabled = false; b.textContent = 'Conectar'; aviso(er.message, 'error'); }
     });
     inicio();
   });
+}
+
+/* Nube llena (o casi): las salidas. Las dos nubes pasan a ser una y la copia sigue en las mismas carpetas */
+const debajo = n => !n ? [] : (n.partes || []).length ? n.partes.flatMap(p => debajo(NUBES.find(x => x.nombre === p))) : [n];
+async function darSitio(nube) {
+  try { NUBES = (await api('nubes')).nubes; } catch (e) { return aviso(e.message, 'error'); }
+  const llena = E.trabajos.some(t => t.nube === nube && t.estado === 'llena'), suyas = debajo(NUBES.find(n => n.nombre === nube));
+  const m = modal(`<h2>${llena ? `«${esc(nube)}» está llena` : `Más espacio para «${esc(nube)}»`}</h2>
+    <p class="suave">${llena ? 'La copia está en pausa y no se pierde nada: lo subido sigue a salvo y lo que cambies queda apuntado. ' : ''}Elige lo que te venga mejor:</p><div data-r="salidas"></div>
+    <div class="pie"><button class="boton" data-m="cerrar">${llena ? 'Ahora no' : 'Cerrar'}</button>${llena ? '<button class="boton" data-m="seguir">Ya hay sitio: comprobar ahora</button>' : ''}</div>`);
+  const pintar = () => {
+    const libres = NUBES.filter(n => n.tipo !== 'crypt' && n.tipo !== 'union' && !suyas.some(s => s.nombre === n.nombre));
+    $('[data-r=salidas]', m).innerHTML = `<div class="salida">${ico('nube')}<div><b>Añadir otra nube</b><p class="suave">Nidus usará las dos como si fueran una. No se sube nada otra vez: lo que ya tienes se queda donde está y lo nuevo va a la que tenga más sitio.</p>
+        <div class="fila-botones">${libres.map(n => `<button class="boton chico" data-m="sumar" data-n="${esc(n.nombre)}">Usar «${esc(n.nombre)}»</button>`).join('')}<button class="boton chico primario" data-m="nueva">Conectar otra nube</button></div></div></div>
+      <div class="salida">${ico('subir')}<div><b>Comprar más espacio</b><p class="suave">En la web de tu nube. Nidus mira cada diez minutos si ya hay sitio y sigue solo.</p>
+        <div class="fila-botones">${suyas.filter(s => (provDe(s) || {}).mas).map(s => `<button class="boton chico" data-m="url" data-url="${provDe(s).mas}">Ver los planes de ${esc(provDe(s).n)}</button>`).join('')}</div></div></div>
+      <div class="salida">${ico('papelera')}<div><b>Liberar sitio</b><p class="suave">Vacía la papelera de tu nube: lo borrado sigue ocupando hasta entonces. También puedes borrar en su web lo que ya no quieras de «Respaldo PC», donde están las versiones anteriores.</p></div></div>`;
+  };
+  const sumar = async (otra, b) => {
+    $$('button', m).forEach(x => { x.disabled = true; });
+    if (b) b.textContent = 'Juntándolas…';
+    try {
+      const r = await api('nube/ampliar', { nombre: nube, otra });
+      m.innerHTML = resultado(true, 'Ya tienes más espacio', `${llena ? 'La copia sigue sola. ' : ''}«${esc(nube)}» y «${esc(otra)}» funcionan ahora como una sola nube${r.nube === nube ? '' : `, «${esc(r.nube)}»`}. Tu copia está repartida entre las dos: no quites ninguna.`)
+        + '<div class="pie centro"><button class="boton primario" data-m="cerrar">Listo</button></div>';
+      $('[data-m=cerrar]', m).focus(); refrescar(); cargarNubes();
+    } catch (e) { $$('button', m).forEach(x => { x.disabled = false; }); pintar(); aviso(e.message, 'error'); }
+  };
+  abrirEnlaces(m);
+  m.addEventListener('click', async e => {
+    const b = e.target.closest('[data-m]'), a = b && b.dataset.m;
+    if (a === 'cerrar') m.cerrar();
+    else if (a === 'seguir') { m.cerrar(); A.seguir(); }
+    else if (a === 'sumar') sumar(b.dataset.n, b);
+    else if (a === 'nueva') { const n = await conectarNube(); if (n && m.isConnected) { NUBES = (await api('nubes')).nubes; pintar(); sumar(n, $(`[data-n="${CSS.escape(n)}"]`, m)); } }
+  });
+  pintar();
 }
 
 async function cargarNubes(medir = true) {
@@ -816,10 +875,11 @@ function pintarNubes() {
       : s.error ? `<div class="nota">No se pudo consultar: ${esc(s.error.slice(0, 120))}</div>`
       : s.total ? `<div class="barra verde"><i style="width:${x}%"></i></div><div class="cifras"><span>${tam(s.usado)} de ${tam(s.total)}</span><span><b>${tam(s.libre)} libres</b></span></div>`
       : `<div class="cifras"><span>${s.hora ? 'Este servicio no informa del espacio' : 'Midiendo espacio…'}</span></div>`;
+    const llena = E.trabajos.some(t => t.nube === n.nombre && t.estado === 'llena'), poco = llena || (x >= 90 && E.trabajos.some(t => t.nube === n.nombre));
     const clave = n.clave !== 'compartida' ? '' : `<div class="nota solo-pc">Google va a apagar la clave compartida que usa esta nube. Pon la tuya, gratis, para que la copia no se corte.</div>`;
     return `<div class="tarjeta nube"><div class="cab">${avatar(n)}<div class="nombre"><b>${esc(n.nombre)}</b><div class="suave">${esc(tipoNube(n))}</div></div>
-      ${n.estado === 'reconectar' ? '<span class="pill tono-error">Reconectar</span>' : ''}</div>${espacio}${clave}
-      <div class="fila-botones" style="margin:0"><button class="boton chico" data-accion="nube-explorar" data-n="${esc(n.nombre)}">Explorar</button>
+      ${n.estado === 'reconectar' ? '<span class="pill tono-error">Reconectar</span>' : llena ? '<span class="pill tono-aviso">Llena</span>' : ''}</div>${espacio}${clave}
+      <div class="fila-botones" style="margin:0">${poco ? `<button class="boton chico primario" data-accion="dar-sitio" data-nube="${esc(n.nombre)}">Conseguir más espacio</button>` : ''}<button class="boton chico" data-accion="nube-explorar" data-n="${esc(n.nombre)}">Explorar</button>
       ${clave ? `<button class="boton chico primario solo-pc" data-accion="nube-clave" data-n="${esc(n.nombre)}">Poner mi clave</button>` : ''}
       ${provDe(n) && provDe(n).oauth ? `<button class="boton chico" data-accion="reconectar" data-nube="${esc(n.nombre)}">Reconectar</button>` : ''}
       ${n.tipo === 'crypt' ? `<button class="boton chico solo-pc" data-accion="nube-ver-clave" data-n="${esc(n.nombre)}">Ver su clave</button>` : ''}
@@ -885,7 +945,7 @@ async function cargarRecuperar() {
       <button class="boton chico primario" data-accion="restaurar" data-n="${esc(t.nube)}" data-r="${esc(t.espejo)}">Restaurar…</button></div>`).join('')}
     </div><div class="fila-botones"><button class="boton" data-accion="restaurar-otra">${ico('nube')}Elegir otra carpeta de la nube…</button>${E && E.traer ? '' : `<button class="boton" data-accion="traer">${ico('bajar')}Traer la copia de otro PC</button>`}</div>`);
   if (!EXP.nube && NUBES.length) EXP.nube = NUBES[0].nombre;
-  if (EXP.nube) explorar(EXP.nube, EXP.ruta); else pon($('#explorador'), fallo ? `<div class="vacio">${esc(fallo)}</div>` : `<div class="vacio">Conecta una nube${ES_MOVIL ? ' en el PC' : ''} para explorarla.</div>`);
+  if (EXP.nube) explorar(EXP.nube, EXP.ruta); else pon($('#explorador'), fallo ? `<div class="vacio">${esc(fallo)}</div>` : `<div class="vacio">${ES_MOVIL ? 'Conecta una nube en el PC para explorarla.' : 'Conecta una nube para explorarla.'}</div>`);
 }
 
 async function restaurarDesde(nube, ruta) {
@@ -915,7 +975,7 @@ function pintarExplorador(cargando = false) {
     <div class="miga">${migas.map(([t, r]) => `<a data-accion="exp-ir" data-n="${esc(EXP.nube)}" data-r="${esc(r)}">${esc(t)}</a>`).join('<span>›</span>')}</div>
     <div class="caja-lista">${cargando ? '<div class="vacio">Cargando…</div>' : err ? `<div class="vacio">${esc(err)}</div>` : EXP.items.length ? EXP.items.map((i, k) => `<div class="item">
       <label class="interruptor solo-pc" style="transform:scale(.8)"><input type="checkbox" data-sel="${k}" ${EXP.sel.has(k) ? 'checked' : ''}><span></span></label>${ico(i.dir ? 'carpeta' : 'archivo')}
-      <div class="nombre ${i.dir ? 'clic' : ''}" ${i.dir ? `data-accion="exp-ir" data-n="${esc(EXP.nube)}" data-r="${esc(i.ruta)}" style="cursor:pointer"` : ES_MOVIL ? `data-accion="mov-nube" data-r="${esc(i.ruta)}"` : ''}>${esc(i.nombre)}<small>${i.dir ? 'Carpeta' : tam(i.tam)}${i.fecha ? ' · ' + new Date(i.fecha).toLocaleString() : ''}</small></div></div>`).join('') : '<div class="vacio">Carpeta vacía</div>'}</div>
+      <div class="nombre ${i.dir ? 'clic' : ''}" ${i.dir ? `data-accion="exp-ir" data-n="${esc(EXP.nube)}" data-r="${esc(i.ruta)}" style="cursor:pointer"` : ES_MOVIL ? `data-accion="mov-nube" data-r="${esc(i.ruta)}"` : ''}>${esc(i.nombre)}<small style="unicode-bidi:isolate"><bdi>${i.dir ? 'Carpeta' : tam(i.tam)}</bdi>${i.fecha ? ` · <bdi>${new Date(i.fecha).toLocaleString(LOC)}</bdi>` : ''}</small></div></div>`).join('') : '<div class="vacio">Carpeta vacía</div>'}</div>
     <div class="fila-botones"><button class="boton primario solo-pc" data-accion="exp-bajar">${ico('bajar')}Descargar seleccionados…</button><button class="boton" data-accion="exp-subir">${ico('subir')}Subir aquí…</button>
       <button class="boton" data-accion="exp-restaurar">${ico('restaurar')}Restaurar esta carpeta…</button></div>`;
   $('#exp-nube').onchange = e => explorar(e.target.value, '');
@@ -926,7 +986,8 @@ function pintarExplorador(cargando = false) {
 function pintarEnviar() {
   const en = E.enviar, co = E.conecta;
   pon($('#solicitudes'), en.solicitudes.map(s => `<div class="tarjeta solicitud">${ico(s.via === 'internet' ? 'mundo' : 'red', 'grande')}
-    <div class="nombre"><b>${esc(s.de)}</b> ${s.contacto ? '<span class="pill tono-ok" title="Ha demostrado que es tu contacto">Tu contacto</span>' : '<span class="pill tono-aviso" title="El nombre lo escribe quien envía: acepta solo si esperabas estos archivos">Sin comprobar</span>'} quiere ${ES_MOVIL ? 'enviar a tu PC' : 'enviarte'} ${s.archivos.length} archivo${s.archivos.length > 1 ? 's' : ''} ${s.via === 'internet' ? '(por internet)' : '(desde tu red)'}
+    <div class="nombre"><b>${esc(s.de)}</b> ${s.contacto ? '<span class="pill tono-ok" title="Ha demostrado que es tu contacto">Tu contacto</span>' : '<span class="pill tono-aviso" title="El nombre lo escribe quien envía: acepta solo si esperabas estos archivos">Sin comprobar</span>'}
+    <div>${s.archivos.length === 1 ? (ES_MOVIL ? 'Quiere enviar 1 archivo a tu PC' : 'Quiere enviarte 1 archivo') : ES_MOVIL ? `Quiere enviar ${s.archivos.length} archivos a tu PC` : `Quiere enviarte ${s.archivos.length} archivos`} · ${s.via === 'internet' ? 'por internet' : 'desde tu red'}</div>
     <div class="suave">${s.archivos.slice(0, 4).map(a => esc(a.nombre) + ' · ' + tam(a.tam)).join('<br>')}${s.archivos.length > 4 ? '<br>…' : ''}</div></div>
     <button class="boton" data-accion="responder" data-s="${s.sesion}" data-si="0">Rechazar</button><button class="boton primario" data-accion="responder" data-s="${s.sesion}" data-si="1">Aceptar</button></div>`).join(''));
   if (destinoSel && !E.destinos.some(d => d.id === destinoSel)) destinoSel = '';
@@ -968,16 +1029,16 @@ function pintarEnviar() {
   pon($('#compartir'), `<h3>${ico('enlace')} Compartir por enlace</h3>
     ${co.activo && co.codigo ? `<p class="suave">Quien tenga el enlace podrá descargarlo desde su Nidus mientras el tuyo esté encendido. Cada enlace vale 7 días.</p>
       <div class="fila-botones"><button class="boton primario" data-accion="compartir-archivo">Elegir archivo…</button></div>
-      <div class="lista">${co.compartidos.map(c => `<div class="item">${ico('archivo')}<div class="nombre">${esc(c.nombre)}<small>${c.existe ? 'Hasta el ' + new Date(c.caduca * 1000).toLocaleDateString() : 'El archivo ya no existe'}</small></div>
+      <div class="lista">${co.compartidos.map(c => `<div class="item">${ico('archivo')}<div class="nombre">${esc(c.nombre)}<small>${c.existe ? `Hasta el ${new Date(c.caduca * 1000).toLocaleDateString(LOC)}` : 'El archivo ya no existe'}</small></div>
         <button class="boton chico" data-accion="copiar" data-t="${esc(c.enlace)}">${ico('copiar')}Enlace</button><button class="boton chico peligro" data-accion="dejar" data-t="${c.token}">Dejar</button></div>`).join('')}</div>`
       : '<p class="suave">Activa «Por internet (Nidus Conecta)» para compartir archivos con un enlace.</p>'}
     <label class="campo">¿Te han pasado un enlace?<div class="fila"><input id="enlace" placeholder="nidus:…"><button class="boton" data-accion="bajar-enlace">Descargar</button></div></label>`);
   const f = E.ftp;
   pon($('#ftp'), `<div class="titulo-lista"><div><h3>Compartir una carpeta por SFTP o FTP</h3><p class="suave" style="margin:0">Para equipos, televisores o apps de tu red. Para conectarte a un servidor, añádelo en <a href="#nubes">Nubes</a>.</p></div>
       <label class="interruptor"><input type="checkbox" data-accion="ftp" ${f.activo ? 'checked' : ''}><span></span></label></div>
-    ${f.activo ? `<div class="lista"><div class="item"><div class="nombre">Dirección${f.cifrado ? ' (cifrada)' : ' (sin cifrar)'}<small class="seleccionable">${esc(f.direccion)}</small></div><button class="boton chico" data-accion="copiar" data-t="${esc(f.direccion)}">${ico('copiar')}</button></div>
+    ${f.activo ? `<div class="lista"><div class="item"><div class="nombre">${f.cifrado ? 'Dirección (cifrada)' : 'Dirección (sin cifrar)'}<small class="seleccionable">${esc(f.direccion)}</small></div><button class="boton chico" data-accion="copiar" data-t="${esc(f.direccion)}">${ico('copiar')}</button></div>
       <div class="item"><div class="nombre">Usuario y contraseña<small class="seleccionable">${esc(f.usuario)} · ${esc(f.clave)}</small></div></div>
-      <div class="item"><div class="nombre">Carpeta${f.solo_lectura ? ' (solo lectura)' : ''}<small>${esc(f.carpeta)}</small></div></div></div>`
+      <div class="item"><div class="nombre">${f.solo_lectura ? 'Carpeta (solo lectura)' : 'Carpeta'}<small>${esc(f.carpeta)}</small></div></div></div>`
       : `<div class="ajuste"><div>Carpeta<small>${esc(f.carpeta || 'Sin elegir')}</small></div><button class="boton chico" data-accion="ftp-carpeta">${f.carpeta ? 'Cambiar' : 'Elegir'}</button></div>
       <div class="ajuste"><div>Conexión cifrada (SFTP)<small>Quítala solo para un aparato que no la entienda, como algunos televisores: por FTP, la contraseña y los archivos viajan a la vista de tu red.</small></div><label class="interruptor"><input type="checkbox" id="ftp-cif" ${f.cifrado ? 'checked' : ''}><span></span></label></div>
       <div class="ajuste"><div>Solo lectura<small>Los demás pueden descargar pero no subir ni borrar.</small></div><label class="interruptor"><input type="checkbox" id="ftp-ro" ${f.solo_lectura ? 'checked' : ''}><span></span></label></div>`}
@@ -1052,8 +1113,8 @@ async function alPC(lista, url, bien) {
     try { await subirXHR(url(f), f, pinta); hechos++; } catch (e) { malos.push(`${f.name}: ${e.message}`); }
   }
   m.cerrar(); refrescar();
-  if (hechos) aviso(hechos > 1 ? `${bien} · ${hechos} archivos` : bien, 'ok');
-  if (malos.length) aviso(malos.slice(0, 3).join('\n') + (malos.length > 3 ? `\n…y ${malos.length - 3} más` : ''), 'error');
+  if (hechos) aviso(hechos > 1 ? bien + ' · ' + `${hechos} archivos` : bien, 'ok');
+  if (malos.length) aviso(malos.slice(0, 3).join('\n') + (malos.length > 3 ? '\n' + `…y ${malos.length - 3} más` : ''), 'error');
 }
 
 const EJEMPLO_USUARIO = '@ana#ybndrfg8';
@@ -1092,7 +1153,7 @@ function nuevoContacto() {
       const r = await altaContacto($('#k-entrada', m).value, $('#k-nombre', m).value);
       if (!r) { b.disabled = false; b.textContent = 'Añadir'; return; }
       m.cerrar(); refrescar();
-      aviso(`${r.nombre} añadido · ${r.verificado ? 'identidad comprobada' : 'se comprobará cuando esté conectado'}`, 'ok');
+      aviso(r.verificado ? `${r.nombre} añadido · identidad comprobada` : `${r.nombre} añadido · se comprobará cuando esté conectado`, 'ok');
     } catch (er) { b.disabled = false; b.textContent = 'Añadir'; aviso(er.message, 'error'); }
   });
 }
@@ -1102,7 +1163,7 @@ function pintarActividad() {
   const filas = E.tareas.map(t => {
     const p = t.progreso, x = pct(p), viva = t.estado === 'en_curso';
     return `<div class="tarjeta"><div class="titulo-lista" style="margin:0"><div><b>${esc(t.etiqueta)}</b>
-      <div class="suave">${viva ? (p && p.total ? `${tam(p.bytes)} de ${tam(p.total)}${p.velocidad ? ' · ' + tam(p.velocidad) + '/s' : ''}${p.eta ? ' · quedan ' + dur(p.eta) : ''}` : 'Preparando…') : t.estado === 'ok' ? 'Terminado' : 'No se completó: ' + esc(t.error)}</div></div>
+      <div class="suave">${viva ? (p && p.total ? avance(p) : 'Preparando…') : t.estado === 'ok' ? 'Terminado' : `No se completó: ${esc(t.error)}`}</div></div>
       ${viva ? `<button class="boton chico" data-accion="cancelar-tarea" data-id="${t.id}">Cancelar</button>` : `<span class="pill ${t.estado === 'ok' ? 'tono-ok' : 'tono-error'}">${t.estado === 'ok' ? 'Hecho' : 'Error'}</span>`}</div>
       ${viva ? `<div class="barra ${x == null ? 'indef' : ''}"><i style="width:${x ?? 0}%"></i></div>` : ''}</div>`;
   }).concat(E.conecta.descargas.map(d => {
@@ -1166,12 +1227,15 @@ function pintarAjustes() {
       <button class="boton chico peligro" data-accion="mov-salir">Desvincular</button></div>${DE_TIENDA ? `<div class="ajuste"><div>Privacidad de los anuncios<small>Esta app lleva anuncios de Google. No reciben nada de lo que haces en Nidus. Aquí cambias lo que elegiste.</small></div><a class="boton chico" href="nidus://privacidad">Cambiar</a></div>` : VER_APP && E.movil.app > VER_APP ? `<div class="ajuste"><div>Hay una versión nueva de la app<small>Descárgala, toca la notificación, entra en la carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.</small></div><button class="boton chico primario" data-accion="mov-app">Descargar</button></div>` : ''}<div class="ajuste"><div>¿Dudas?<small>Lo esencial, sin tecnicismos.</small></div><a class="boton chico" href="#ayuda">Ver la ayuda</a></div>`);
   const horas = AJ ? AJ.revision_horas : 24;
   if (!ES_MOVIL) pon($('#ajustes-generales'), `<h3>General</h3>
+    ${AJ ? `<div class="ajuste"><div>Idioma<small>El de esta ventana, los avisos y tu móvil.</small></div><select id="idioma" style="width:auto"><option value="auto">El de tu sistema</option>${Object.entries(AJ.idiomas).map(([k, v]) => `<option value="${k}" lang="${k}" ${k === AJ.idioma ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>` : ''}
     <div class="ajuste"><div>Iniciar Nidus al encender el PC<small>Recomendado: así la copia nunca se detiene.</small></div><label class="interruptor"><input type="checkbox" data-accion="autoarranque" ${E.autoarranque ? 'checked' : ''}><span></span></label></div>
     <div class="ajuste"><div>Nombre de este PC en la nube<small>Carpeta principal para las copias nuevas: «Mi PC» y tu sistema (p. ej. «Mi PC Linux»).</small></div><div class="fila"><input id="equipo" style="min-width:0;width:210px;flex:1" value="${esc(E.equipo)}"><button class="boton chico" data-accion="guardar-equipo">Guardar</button></div></div>
     <div class="ajuste"><div>Revisión completa<small>Además de la copia en vivo, Nidus comprueba todo cada cierto tiempo.</small></div>
       <select id="revision" style="width:auto">${[[6, 'Cada 6 horas'], [12, 'Cada 12 horas'], [24, 'Una vez al día'], [72, 'Cada 3 días'], [168, 'Una vez por semana']].map(([v, t]) => `<option value="${v}" ${v === horas ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`);
   const sel = $('#revision');
   if (sel) sel.onchange = () => api('ajustes', { revision_horas: +sel.value }).then(() => { if (AJ) AJ.revision_horas = +sel.value; aviso('Guardado', 'ok'); });
+  const idi = $('#idioma');
+  if (idi) idi.onchange = () => api('ajustes', { idioma: idi.value }).then(() => location.reload()).catch(e => aviso(e.message, 'error'));
   const mo = E.motor;
   pon($('#motor-info'), `<h3>Acerca de</h3><div class="lista"><div class="item"><div class="nombre">Creado por Qhero<small><a href="https://qhero.net" target="_blank" rel="noopener noreferrer">qhero.net</a> · © 2026 Qhero · software libre (GPL-3.0)</small></div><div class="fila"><button class="boton chico" data-accion="legal">Aviso legal</button><button class="boton chico" data-accion="licencias">Licencias</button></div></div><div class="item"><div class="nombre">Nidus ${esc(E.version || '')}<small>Gratis y de código abierto. Cómo quitarlo del todo: en la Ayuda.</small></div></div>
     <div class="item"><div class="nombre">¿Algo falla?<small>Cuéntalo en la página de contacto de Qhero. Nidus no envía nada por su cuenta.</small></div><a class="boton chico" href="https://qhero.net/contactanos/" target="_blank" rel="noopener noreferrer">Reportar un error</a></div>
@@ -1200,7 +1264,7 @@ function pintarMovil() {
       <p class="nota">Hazlo en la wifi de tu casa, no en una pública. No le enseñes este código a nadie.</p>`}
     <p class="suave" id="mov-tiendas">En las tiendas de apps: ${tienda('Android', TIENDAS.android)} · ${tienda('iPhone', TIENDAS.iphone)}</p>`);
   pon($('#mov-lista'), `<h3>Móviles vinculados</h3>${m.moviles.length ? `<div class="lista">${m.moviles.map(x => `<div class="item">${ico('movil')}<div class="nombre"><b>${esc(x.nombre)}</b>
-      <small>${x.tipo === 'app' ? 'App de Android' : 'Navegador'} · ${x.dentro ? '<span class="pill tono-ok">Conectado</span>' : 'visto ' + hace(x.visto)}</small>${x.esperan ? `<small>${x.esperan} envío${x.esperan > 1 ? 's' : ''} por recoger</small>` : ''}</div>
+      <small>${x.tipo === 'app' ? 'App de Android' : 'Navegador'} · ${x.dentro ? '<span class="pill tono-ok">Conectado</span>' : `visto ${hace(x.visto)}`}</small>${x.esperan ? `<small>${x.esperan === 1 ? '1 envío por recoger' : `${x.esperan} envíos por recoger`}</small>` : ''}</div>
       <button class="boton chico" data-accion="mov-enviar" data-id="${x.id}">Enviarle…</button><button class="boton chico icono peligro" title="Quitar este móvil" data-accion="mov-quitar" data-id="${x.id}">${ico('x')}</button></div>`).join('')}</div>
       <p class="suave" style="margin-top:12px">Si pierdes un móvil, quítalo: deja de tener acceso en el acto. Los que pasan 90 días sin usarse se quitan solos.</p>`
     : `<div class="vacio">${ico('movil')}<p>Todavía no hay ninguno.</p></div>`}
@@ -1260,6 +1324,8 @@ const A = {
   'motor-reintentar': () => api('motor/reintentar', {}).then(refrescar),
   sincronizar: () => api('trabajo/revisar', {}).then(() => aviso('Comprobando ahora…')),
   reconectar: b => reconectar(b.dataset.nube),
+  'dar-sitio': b => darSitio(b.dataset.nube),
+  seguir: () => api('trabajo/seguir', {}).then(() => aviso('Comprobando si ya hay sitio…')).then(refrescar).catch(e => aviso(e.message, 'error')),
   'menu-trabajo': b => menuTrabajo(b),
   montar: b => { aviso('Montando… si el sistema lo pide, escribe tu contraseña.'); api('trabajo/montar', { id: b.dataset.id }).then(() => aviso('Disco montado: sigo en unos segundos', 'ok')).catch(e => aviso(e.message, 'error')); },
   ampliar: () => { aviso('Introduce tu contraseña en la ventana del sistema…'); api('vigilancia/ampliar', {}).then(() => aviso('Hecho: la copia en vivo se está activando sola', 'ok')).catch(e => aviso(e.message, 'error')); },

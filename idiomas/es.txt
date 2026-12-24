@@ -1,0 +1,1343 @@
+Tus archivos, a salvo
+Inicio
+Enviar
+Enviar y recibir
+Chat
+Recuperar
+Nube
+Tu móvil
+Escritorio
+Nubes
+Actividad
+Ajustes
+Ayuda
+Apoyar a Qhero
+Reportar un error
+© 2026 <1>Qhero · qhero.net</1>
+Aviso legal y privacidad
+Lo que estás protegiendo
+Guardar un informe en PDF
+Informe PDF
++ Proteger discos, carpetas o archivos
+Conecta Google Drive, OneDrive, Dropbox, MEGA, FTP… y más de 70 servicios. Puedes combinar varias para sumar su espacio.
++ Conectar una nube
+Combinar nubes
+Nube cifrada
+Trae tus archivos de vuelta: en este PC o en uno nuevo. Nada de lo que hagas aquí borra tu copia.
+Tu nube
+Toca un archivo para bajarlo al móvil, o sube fotos y archivos desde aquí. Nada de lo que hagas borra tu copia.
+Restaurar una copia completa
+Ideal para un PC nuevo o un disco nuevo.
+Explorar la nube
+Busca un archivo concreto, recupera algo que borraste o sube archivos (también a servidores FTP).
+A un móvil o PC de tu red (compatible con la app LocalSend) o a cualquier PC del mundo con Nidus: cifrado de extremo a extremo y directo siempre que se puede.
+Enviar a
+Buscar equipos
++ Contacto
+Arrastra archivos aquí
+o <1>elige archivos</1> · <2>una carpeta</2>
+Elegir fotos o archivos
+Escribe un mensaje…
+Recibido
+Recibido en el PC
+Ajustes del chat
+Nuevo chat
+Enviar un archivo
+Emoticonos
+Mensaje
+Mira y maneja otro PC con Nidus, o deja que te ayuden en este.
+Mira y maneja otro PC con Nidus.
+Cifrado de extremo a extremo y directo siempre que se puede.
+Usa Nidus desde tu Android o tu iPhone: el chat, tus archivos, la nube y este PC, en tu wifi y sin pasar por ningún servidor.
+Restauraciones, descargas y subidas en curso.
+Nidus funciona solo. Aquí puedes afinarlo si quieres.
+Velocidad de subida
+Cuanto más lenta, menos se nota en tu internet. Las restauraciones siempre van a toda velocidad.
+No copiar
+Uno por línea. Se aplica en cualquier carpeta. Ejemplos: <code>node_modules</code>, <code>*.tmp</code>, <code>Videos/Borradores</code> (solo esa carpeta dentro de Videos). Las claves de Nidus y de tus nubes (<code>rclone.conf</code>) nunca se suben.
+Lo que no se copia, uno por línea
+Guardar
+Lo esencial, sin tecnicismos.
+¿Cómo funciona la copia?
+Nidus mantiene en la nube una <b>copia exacta</b> (espejo) de lo que eliges: un disco o partición entera, carpetas o archivos sueltos (puedes elegir varios a la vez). Cada vez que creas, cambias o borras algo, lo sube en segundos. Lo que borras y las versiones anteriores de lo que cambias no se pierden: van a la carpeta de <b>eliminados y versiones</b>, con la fecha en el nombre. Si borras esa carpeta en la nube, Nidus la vuelve a crear.
+Ya había subido archivos antes. ¿Se repetirán?
+No. Antes de empezar, Nidus calcula cuánto hay en tu PC, cuánto ya está en la nube y cuánto falta, y te dice si cabe. Luego compara archivo por archivo y sube solo lo que falta o cambió.
+¿Qué pasa si un archivo no se puede copiar?
+La copia sigue con todo lo demás. Si se puede arreglar, Nidus lo reintenta solo o te dice en Inicio qué hacer. Si no hay manera (el disco no lo deja abrir, la nube no admite su nombre o su tamaño…), lo pone en <b>Omitidos</b>, con la razón y si ya tenías una copia en la nube. No vuelve a preguntarte y, si un día se puede, lo copia solo. Si el disco no puede leerlo entero (sector dañado), rescata <b>lo legible</b>: se lee una sola vez y lo ilegible se rellena con ceros. Si tu usuario no tiene permiso, puedes <b>copiarlo como administrador</b>. Los <b>enlaces simbólicos</b> no se copian ni salen en la lista: protege también la carpeta o el archivo al que llevan.
+¿Se nota en mi PC o en mi internet?
+No debería. Nidus trabaja con la prioridad más baja de disco y procesador, sube solo lo que cambia y limita su velocidad (puedes ajustarla). Si necesitas toda tu conexión, pausa la copia desde el icono junto al reloj.
+Mi disco tiene sectores dañados
+Nidus lee cada archivo una sola vez y no insiste si el disco falla: aparta los que no pudo leer (en Inicio, <b>Omitidos</b>) y sigue con el resto. Si el disco se desconecta, no toca nada en la nube.
+¿Cómo recupero mis archivos en un PC nuevo?
+Instala Nidus y, en Inicio, pulsa <b>Traer mis archivos de la nube</b>. Elige la copia y dónde dejarla: si el PC se apaga a mitad, sigue solo. Al acabar, pulsa <b>Seguir con la copia en vivo</b> y Nidus continúa en la misma carpeta de la nube, sin volver a subirlo todo. Antes, quita el respaldo en el PC viejo si aún lo usas.
+¿Puedo tener un informe de lo que está copiado?
+En Inicio, pulsa <b>Informe PDF</b> y elige «Guardar como PDF» (o «Imprimir en un archivo») en la ventana que aparece.
+¿Qué es «Combinar nubes»?
+Une varias cuentas (por ejemplo dos Google Drive y un OneDrive) en una sola nube cuyo espacio es la suma de todas. Cada archivo nuevo va a la que tenga más espacio libre.
+¿Cómo envío archivos a alguien en otro país?
+Los dos necesitáis Nidus con <b>Por internet (Nidus Conecta)</b> activado. Pásale tu <b>usuario completo</b> (algo como <code>@ana#ybndrfg8</code>), o pide el suyo, y añádelo como contacto: Nidus lo encuentra y comprueba con una firma que de verdad es su equipo. También vale el <b>enlace de contacto</b>. Si alguien ocupa tu código en el directorio, Nidus te avisa y te da uno nuevo, y tus contactos te siguen encontrando. Al enviar, a la otra persona le aparece un aviso para aceptar o rechazar. Los archivos van cifrados de PC a PC y no se guardan en ningún servidor; si no hay camino directo, pasan por uno de paso que no puede leerlos. Si estáis en la misma red, Nidus lo detecta y lo envía por la red local, que es más rápido.
+¿Cómo funciona el chat? ¿Qué es mi @usuario?
+El chat va de tu PC al de la otra persona, cifrado de extremo a extremo: sin cuentas, sin teléfono y sin ningún servidor que guarde los mensajes. Si la otra persona no está conectada, el mensaje espera en tu PC y sale solo cuando vuelve.
+Tu usuario tiene dos partes: <code>@ana</code> es el nombre que eliges y <code>#ybndrfg8</code> es un código que sale de la clave secreta de tu PC. <b>Lo que te identifica es el código</b>: puede haber muchas «ana», pero nadie más puede tener el tuyo. Por eso conviene dar siempre el usuario completo. Si alguien escribe solo el nombre, Nidus le enseña el usuario entero y le pide que lo confirme contigo.
+Quien no está en tus contactos te llega como <b>solicitud</b>: no puede mandarte archivos ni saber si lo has leído hasta que lo aceptes, y puedes bloquearlo. Para estar del todo seguro de con quién hablas, abre las opciones de la conversación y comparad el <b>código de seguridad</b>.
+¿Y si se va internet?
+Nidus te avisa y pone la copia en pausa. Sigue apuntando lo que cambias, mira cada pocos segundos si internet ha vuelto y entonces sigue solo por donde iba. No tienes que hacer nada.
+¿Y compartir por enlace?
+En <b>Compartir por enlace</b> eliges un archivo y Nidus te da un enlace <code>nidus:…</code>. Quien lo tenga puede descargarlo desde su Nidus mientras el tuyo esté encendido. Puedes dejar de compartir cuando quieras.
+¿Y con el móvil?
+Entra en <b>Tu móvil</b>, enciéndelo y apunta la cámara del teléfono al código. En Android puedes instalar la app; en el iPhone se usa desde Safari. Tendrás el chat, tu nube, los envíos y el escritorio de este PC. Funciona en la misma wifi que el PC, con Nidus abierto. Fuera de casa, solo si los dos usan una VPN. Si pierdes el móvil, quítalo de la lista y deja de tener acceso en el acto. Para recibir algo suelto de quien no tiene Nidus, sirve la app gratuita <b>LocalSend</b>.
+¿Cómo quito Nidus del todo?
+Se va con sus ajustes, sus claves, el inicio automático y todo lo que puso en este PC. Se quedan tus archivos, lo que recibiste y lo que ya está en la nube.
+<b>Windows:</b> Configuración → Aplicaciones → Nidus → Desinstalar. Si lo usas desde una carpeta descomprimida, doble clic en <code>Desinstalar.bat</code>.
+<b>macOS:</b> doble clic en <code>Desinstalar.command</code>, en la carpeta de Nidus.
+<b>Linux:</b> abre una terminal en la carpeta de Nidus y escribe <code>./Nidus.sh --desinstalar</code>.
+Abrir la carpeta de Nidus
+Algo falla. ¿Cómo aviso?
+Pulsa <b>Reportar un error</b>, en el menú: se abre la página de contacto de Qhero en tu navegador. Cuenta qué hacías, qué pasó y qué sistema usas. Nidus no envía nada por su cuenta: solo llega lo que tú escribas. No pongas contraseñas ni claves.
+¿De quién es Nidus? ¿Es legal, es privado?
+Nidus es de <b>Qhero</b> (<1>qhero.net</1>). Es gratis, de código abierto (GPL-3.0), no pide registrarse y no envía nada a Qhero. Lee el <2>aviso legal y de privacidad</2> y las <3>licencias de terceros</3>.
+No encuentro tu PC. Mira que esté encendido, con Nidus abierto y en la misma wifi.
+Nidus · Permiso recibido
+Nidus · No se ha conectado
+¡Listo! Permiso recibido
+Vuelve a Nidus: en unos segundos verás ahí tu nube, preparada para usarla.
+Ya puedes cerrar esta pestaña.
+Tu nube no se ha conectado
+Lo normal es que no se diera el permiso o que se cancelara a medias. No ha cambiado nada: tus archivos siguen a salvo.
+Vuelve a la ventana de Nidus.
+Pulsa «Intentar de nuevo».
+Elige tu cuenta y pulsa «Permitir».
+Detalle del error
+Nidus · vincular este móvil
+Vincula este móvil
+En el PC, abre Nidus y entra en <b>Tu móvil</b>. Pulsa «Vincular un móvil» y escribe aquí el código que sale.
+Código
+Nombre de este móvil
+Vincular
+Mejor con la app
+Avisa de los mensajes, encuentra tu PC aunque cambie de dirección y comprueba sola que nadie se ha puesto en medio.
+<1>Descargar la app</1><2>Ya la tengo: abrirla</2>
+Después, en Safari, pulsa <b>Compartir → Añadir a pantalla de inicio</b> para tener Nidus junto a tus apps. ¿Ya tienes la app de Nidus? <1>Ábrela</1>.
+Hazlo solo en la wifi de tu casa o en una de confianza. © 2026 Qhero · qhero.net
+Error
+hace {0} min
+hace {0} h
+hace {0} d
+{0} min
+{0} h {1} min
+en {0} min
+a las {0}
+{0} de {1}
+quedan {0}
+{0} y {1} más
+Aceptar
+Cancelar
+No se pudo copiar
+Copiado
+Descargando en el móvil…
+Al día
+Subiendo
+Comprobando
+Preparando
+Con avisos
+Sin internet
+Nube llena
+Reconectar
+Sin copias
+¿Salir del escritorio?
+Se corta la conexión con ese equipo.
+Salir
+<b>Esta ventana no tiene permiso</b>Ciérrala y abre Nidus desde su icono: así nadie más de este PC puede manejarlo.
+<b>Nidus está cerrado</b>Ábrelo de nuevo desde el menú de aplicaciones.
+Comprobado
+Sin copias todavía
+Tu PC no protege nada todavía
+Empieza protegiendo tus archivos
+Elígelo en el PC: discos, carpetas o archivos.
+Elige discos, carpetas o archivos:
+Nidus guardará una copia exacta en la nube y la mantendrá al día al instante.
+Reconectar «{0}»
+Proteger ahora
+Traer mis archivos de la nube
+¿PC nuevo? Trae primero los que ya tenías en la nube.
+Antes, vuelve a conectar «{0}»: su sesión caducó.
+Tu copia está al día
+Todo está protegido
+Menos un archivo que no se puede copiar: abajo tienes la razón.
+Menos {0} archivos que no se pueden copiar: abajo tienes la razón.
+Última comprobación {0}
+1 copia en vivo
+1 copia
+{0} copias en vivo
+{0} copias
+Copia en pausa
+Hasta que la reanudes. Los cambios se subirán al reanudar.
+Se reanuda sola {0}.
+Vuelve a conectar «{0}»
+Vuelve a conectar tu nube
+La sesión con la nube caducó. Tus cambios esperan a salvo en el PC.
+No tienes que hacer nada: en cuanto vuelva, Nidus sigue solo. Tus cambios quedan apuntados.
+Tu nube está llena: copia en pausa
+No se pierde nada: lo subido sigue a salvo y lo que cambies queda apuntado.
+Compra más espacio, o añade otra nube desde el PC, y Nidus sigue solo.
+En cuanto haya sitio, Nidus sigue solo.
+Conseguir más espacio
+Comprobar ahora
+No encuentro un disco
+Mientras tanto no se toca nada en la nube. Intento montarlo solo y, en cuanto vuelva, busco lo que haya cambiado y sigo.
+Casi todo protegido
+Algunos archivos no se pudieron copiar. Mira abajo qué les pasa y cómo copiarlos.
+Algo necesita tu atención
+Reintentar ahora
+Preparando Nidus…
+Un momento.
+Primera copia: comparando y subiendo lo que falta…
+Comprobando tu copia…
+Subiendo tus cambios…
+{0} archivos comparados con la nube
+Se subirán en unos segundos.
+Nidus revisa que todo esté en la nube.
+Pausar
+Sincronizar
+Trayendo tus archivos de la nube…
+{0} Nidus lo sigue intentando solo.
+Mirando qué hay en la nube…
+Tus archivos ya están aquí
+Falta un paso: que Nidus los siga copiando desde este PC, en la misma carpeta de la nube. No se vuelve a subir nada.
+Han llegado casi todos tus archivos
+Algunos no se pudieron traer: {0}
+Puedes usar el PC con normalidad. Si se apaga o se va internet, sigue solo.
+Seguir con la copia en vivo
+Ahora no
+Volver a intentarlo
+Lo que protejas en el PC se verá aquí.
+Aún no proteges nada.
+{0} comparados
+1 archivo necesita atención (abajo)
+{0} archivos necesitan atención (abajo)
+Comprobada {0}
+1 omitido (abajo)
+{0} omitidos (abajo)
+Opciones
+1 elemento
+{0} elementos
+{0} (pide tu contraseña)
+Activar la copia en vivo
+Vigilar todas las carpetas
+Montar el disco
+Ilegible en el disco (¿sector dañado?)
+Nidus sube solo lo que se pueda leer, con una única lectura para no dañar más el disco. También puedes pedirlo ahora.
+Tu usuario no tiene permiso para leerlo
+Puedes copiarlo como administrador.
+Lo está usando otro programa
+Nidus lo reintentará solo. Si puedes, cierra ese programa.
+Cambiaba mientras se copiaba
+Nidus lo reintentará solo y, si sigue cambiando, copiará cómo esté en ese momento.
+El disco no deja abrir este archivo
+Su nombre sigue en la carpeta, pero el índice del disco está dañado ahí. Nidus lo aparta, conserva la copia de la nube y sigue con todo lo demás. Se arregla reparando el disco.
+Nidus lo reintentará solo.
+Resuelto
+El disco no deja abrirlos
+Sus nombres siguen en la carpeta, pero esa parte del índice del disco está dañada y ningún programa puede abrirlos. Haría falta reparar o cambiar el disco.
+El disco no deja leerlos
+Están en una zona dañada. Nidus ya lo intentó y no insiste, para no dañar más el disco.
+La nube no admite su nombre
+Es demasiado largo o tiene algún carácter que esa nube no acepta. Cámbiale el nombre y se copiará solo.
+Pesan más de lo que admite la nube
+Esa nube tiene un tamaño máximo por archivo. Guárdalos en otra nube o divídelos.
+Tu usuario no puede leerlos
+Pediste omitirlos. Si les das permiso de lectura, se copiarán solos.
+Otro programa no los suelta
+Llevan más de un día en uso. En cuanto ese programa los cierre, se copiarán solos.
+No paran de cambiar
+Llevan más de un día escribiéndose sin pausa. En cuanto paren unos segundos, se copiarán solos.
+La nube los rechazó varias veces
+Nidus lo intentó varias veces. Al ver los archivos sale el motivo exacto de cada uno.
+Su última copia está a salvo en la nube.
+{0} tienen su última copia a salvo en la nube.
+Todos tienen su última copia a salvo en la nube.
+{0} con copia en la nube y {1} sin ninguna copia.
+{0} sin ninguna copia.
+Omitidos ({0})
+Nidus no puede copiarlos, así que los deja aparte y sigue con todo lo demás. No tienes que hacer nada: si un día se puede, los copia solo.
+Ver archivos
+Cerrar
+Con copia en la nube
+Sin copia en la nube
+Rescatar lo legible
+Copiar como administrador
+Y {0} más. El informe en PDF de «Inicio» los trae todos.
+Comprobar de nuevo
+Comprobando…
+Archivos que necesitan atención ({0})
+Reintentar todos
+El resto de tus archivos ya está a salvo. Con estos puedes ayudar tú; si no te importan, omítelos y Nidus no preguntará más.
+Reintentar
+Quitar de la lista
+Omitir
+Restaurar en este PC…
+Ver la copia en la nube
+Ver eliminados y versiones
+Abrir la carpeta
+Dejar de proteger
+Nidus dejará de copiar «{0}». <b>Lo que ya está en la nube no se borra.</b>
+Pausar la copia
+Los cambios se guardan y se subirán al reanudar.
+Eliminados: {0}
+Comprobado {0}
+{0} usados de {1} · {2} libres
+· con copia en la nube
+· <b>sin copia en la nube</b>
+Informe de copia de seguridad
+{0} · {1} · generado por Nidus
+Lo que se protege
+Qué
+Dónde
+Estado
+Archivos que necesitan atención
+Nada todavía.
+Sin nubes conectadas.
+Ninguno.
+Archivos omitidos: no se pueden copiar
+Elegir esta carpeta
+Cargando…
+Carpeta vacía
+Entra primero en una carpeta.
+Elige qué proteger
+Marca discos, carpetas o archivos (puedes entrar en las carpetas y marcar en varias).
+Listo
+1 elegido
+{0} elegidos
+Carpeta · pulsa para entrar
+Buscando tus copias en la nube…
+¿Qué copia quieres traer?
+Estas son las copias completas que Nidus encuentra en tu nube. Traerlas no borra ni cambia nada allí.
++ Conectar otra nube
+Está en otra carpeta…
+No encuentro ninguna copia hecha con Nidus.
+¿Dónde los dejamos en este PC?
+Mis archivos
+Traer mis archivos
+Se copiará <b>{0} › {1}</b> en <b>{2}</b>. No se borra nada de lo que ya tengas ahí. Puede tardar bastante: si el PC se apaga, sigue solo al encenderlo.
+Traer
+Preparando el cálculo…
+Contando lo que hay en tu PC y lo que ya está en la nube… ({0} s)
+No se pudo calcular: {0}. Puedes proteger igualmente: Nidus compara y sube solo lo que falta.
+En tu PC: <b>{0}</b> ({1} archivos)
+Ya en la nube: <b>{0}</b> ({1})
+Falta subir: <b>≈ {0}</b>
+Aquí faltan <b>{0}</b> archivos que sí están en la nube. Si sigues, allí pasarán a «Eliminados y versiones» (no se borran).
+En la nube hay bastante más que en tu PC. Lo que aquí falte pasará a «Eliminados y versiones». Si es un disco nuevo o vacío, descarga antes tu copia (Restaurar).
+Cabe: quedan {0} libres en la nube.
+No cabe: faltan {0} de espacio. Libera espacio o combina varias nubes (Nubes → Combinar).
+¿Qué quieres proteger?
+Un disco o partición entera, carpetas o archivos sueltos. Puedes elegir varios.
+Elegir carpetas o archivos…
+Siguiente
+¿En qué nube lo guardamos?
+Puedes usar una nube combinada para sumar espacio.
+Atrás
+· hay que reconectarla
+{0} libres
+Aún no has conectado ninguna nube.
+La sesión de «{0}» caducó: reconéctala para que Nidus pueda comparar y subir. <1>Reconectar ahora</1>
+Revisa y empieza
+Nidus compara con lo que ya haya en la nube y sube solo lo que falta: nada se repite ni se pierde.
+No hace falta esperar al cálculo. La primera copia trabaja despacio y con prioridad baja para que no notes nada. Los enlaces simbólicos no se copian: protege también la carpeta a la que llevan.
+Proteger
+En «{0}» ya hay una copia en {1}. ¿De qué PC es?
+Si es de otro PC y sigues aquí, los dos se mezclarían.
+De este: seguir donde quedó
+De otro: guardar este aparte
+Copia exacta: {0} › {1}
+Eliminados y versiones: {0} › {1}
+Cambiar las carpetas de la nube
+Copia exacta
+Eliminados y versiones
+<b>¿El PC de antes sigue usando Nidus?</b> Quita allí este respaldo primero: si no, los dos cambiarían la misma copia.
+¡Listo! Nidus ya está protegiendo tus archivos.
+Correo
+Contraseña
+Usuario
+Código 2FA (si lo usas)
+Contraseña de aplicación
+Nextcloud / WebDAV
+Dirección WebDAV (https://…/remote.php/dav/files/usuario)
+Servidor FTP
+Servidor
+Puerto
+Carpeta de red (SMB)
+Otro servicio
+Combinada:
+Cifrada, dentro de
+Crea un proyecto
+Ponle cualquier nombre. Usa la misma cuenta de Google de tu Drive.
+Activa «Google Drive API»
+Hazlo en ese mismo proyecto.
+Configura la pantalla de permisos
+Pulsa «Comenzar», ponle un nombre y tu correo, y elige el público <b>Externo</b>.
+Pulsa «Publicar la app»
+Está en «Público». Si la dejas en pruebas, Google cortará la conexión cada 7 días.
+Crea un cliente
+De tipo <b>App de escritorio</b>. Copia aquí abajo su ID y su secreto.
+ID de cliente
+Secreto del cliente
+Al autorizar, Google dirá que no ha verificado la app: es la tuya. Pulsa «Configuración avanzada» y continúa.
+«{0}» está conectada
+Ya puedes guardar en ella la copia de tus archivos.
+La copia sigue sola, por donde iba.
+Se empezó otra autorización.
+No se ha conectado
+Intentar de nuevo
+Se ha abierto tu navegador: inicia sesión y pulsa <b>Permitir</b>. Esta ventana se actualizará sola.
+¿No se abrió? <1>Abrir la página de autorización</1>
+¿Te lo pide cada semana? Tu app de Google está en pruebas: <1>pulsa «Publicar la app»</1> y vuelve a conectar.
+Clave propia para «{0}»
+Google va a apagar la clave que comparten todas las apps que usan rclone, como Nidus. Con la tuya, que es gratis, la copia no se corta y suele ir más rápida. Mientras lo haces, todo sigue como está.
+Guardar y autorizar
+Esperando…
+Conectar una nube
+Elige tu servicio. Tus contraseñas se guardan solo en este PC, en un archivo que solo puede abrir tu usuario.
+Nombre para reconocerla
+Conectar
+Servicio
+Parámetros (uno por línea: clave=valor)
+Se autoriza en el navegador (Google, Microsoft…)
+Tu clave de Google (muy recomendable)
+Google va a apagar la que comparten todas las apps que usan rclone. Puedes dejarlo en blanco, pero la copia se cortaría ese día.
+Al pulsar «Conectar» se abrirá tu navegador para que inicies sesión y des permiso. Nidus nunca ve tu contraseña.
+Conectando…
+{0}Elige lo que te venga mejor:
+«{0}» está llena
+Más espacio para «{0}»
+La copia está en pausa y no se pierde nada: lo subido sigue a salvo y lo que cambies queda apuntado.
+Ya hay sitio: comprobar ahora
+Añadir otra nube
+Nidus usará las dos como si fueran una. No se sube nada otra vez: lo que ya tienes se queda donde está y lo nuevo va a la que tenga más sitio.
+Conectar otra nube
+Comprar más espacio
+En la web de tu nube. Nidus mira cada diez minutos si ya hay sitio y sigue solo.
+Liberar sitio
+Vacía la papelera de tu nube: lo borrado sigue ocupando hasta entonces. También puedes borrar en su web lo que ya no quieras de «Respaldo PC», donde están las versiones anteriores.
+Usar «{0}»
+Ver los planes de {0}
+Juntándolas…
+Ya tienes más espacio
+{0}«{1}» y «{2}» funcionan ahora como una sola nube{3}. Tu copia está repartida entre las dos: no quites ninguna.
+La copia sigue sola.
+Aún no hay nubes conectadas.
+La sesión con esta nube caducó. Pulsa «Reconectar» para autorizarla de nuevo; tus archivos siguen ahí.
+No se pudo consultar: {0}
+Este servicio no informa del espacio
+Midiendo espacio…
+Google va a apagar la clave compartida que usa esta nube. Pon la tuya, gratis, para que la copia no se corte.
+Explorar
+Quitar
+Llena
+Poner mi clave
+Ver su clave
+Conecta al menos dos nubes para combinarlas.
+Elige las nubes que quieres unir. Verás una sola nube con la suma de su espacio; cada archivo nuevo irá a la que tenga más sitio libre.
+Nombre de la nube combinada
+Combinar
+Nubes combinadas
+Sin ella nadie puede leer tu copia, <b>tampoco tú</b>. Si este PC se pierde, es lo único que la abre. Guárdala fuera de él: en un gestor de contraseñas o en papel.
+Copiar
+Guarda esta clave
+Clave de la copia cifrada
+Ya la he guardado
+Conecta antes una nube.
+Todo se cifra en este PC antes de subir: ni el servicio ni quien entre en tu cuenta puede leer los archivos ni sus nombres. Ocupa una carpeta de tu nube, y después la eliges como destino de una copia.
+Dentro de
+Nombre
+Ya tengo una copia cifrada y quiero abrirla aquí
+Su clave
+Solo si la creaste con rclone
+Segunda contraseña
+Lo que ya subiste sin cifrar sigue como está. Para cifrarlo hay que hacer una copia nueva en esta nube, que sube todo otra vez, y borrar después la antigua.
+Continuar
+Un momento…
+Copia cifrada abierta
+Elegir otra carpeta de la nube…
+Restaurar…
+Traer la copia de otro PC
+Conecta una nube en el PC para explorarla.
+Conecta una nube para explorarla.
+¿Dónde dejamos «{0}»?
+Restaurar
+Se copiará <b>{0} › {1}</b> en <b>{2}</b>. No se borra nada de lo que ya tengas ahí, y si tienes una versión más reciente de un archivo, se conserva la tuya.
+Restauración en marcha
+Copia de {0}
+Eliminados de {0}
+Descargar seleccionados…
+Subir aquí…
+Restaurar esta carpeta…
+Carpeta
+Rechazar
+Ha demostrado que es tu contacto
+Tu contacto
+El nombre lo escribe quien envía: acepta solo si esperabas estos archivos
+Sin comprobar
+Quiere enviar 1 archivo a tu PC
+Quiere enviarte 1 archivo
+Quiere enviar {0} archivos a tu PC
+Quiere enviarte {0} archivos
+por internet
+desde tu red
+Quitar contacto
+Misma red
+Internet
+Ese equipo no usa HTTPS: lo que le envíes puede leerlo otra persona de tu red. Actualiza su Nidus o activa el cifrado en su LocalSend.
+Sin cifrar
+Buscando equipos… Abre Nidus o LocalSend en el otro equipo, o añade un contacto con su usuario.
+(tu contacto)
+Bajar
+Abrir
+Lo que le envíen a tu PC aparecerá aquí.
+Lo que te envíen aparecerá aquí.
+Tu PC te ha enviado
+Bajado
+Conectando con la red segura…
+Descargando el componente seguro (3 MB)…
+Tu equipo
+Nombre que ven los demás
+Red local
+Por internet (Nidus Conecta)
+Directo de PC a PC, cifrado de extremo a extremo.
+Carpeta de recibidos
+Cambiar
+Aceptar sin preguntar
+Solo desde tu red local. Por internet siempre se pregunta.
+Visible en tu red ({0})
+Desactivado
+Tu usuario (dáselo completo a quien quiera escribirte o enviarte algo):
+Elegir nombre
+Publicado en el directorio: te pueden encontrar.
+Publicando en el directorio…
+Alguien ha ocupado tu código en el directorio. No puede hacerse pasar por ti y tus contactos actuales no se ven afectados. <1>Darme un código nuevo</1>
+Tu <b>enlace de contacto</b>: funciona siempre, nadie puede bloquearlo.
+Copiar enlace
+Otra persona usa también el nombre «{0}». No pasa nada: da siempre tu usuario completo, con su código.
+Número y código largo (avanzado)
+Tu número, para quien tenga un Nidus anterior: <1>{0}</1>
+Copiar código
+Compartir por enlace
+¿Te han pasado un enlace?
+Descargar
+Quien tenga el enlace podrá descargarlo desde su Nidus mientras el tuyo esté encendido. Cada enlace vale 7 días.
+Elegir archivo…
+Enlace
+Dejar
+Hasta el {0}
+El archivo ya no existe
+Activa «Por internet (Nidus Conecta)» para compartir archivos con un enlace.
+Compartir una carpeta por SFTP o FTP
+Para equipos, televisores o apps de tu red. Para conectarte a un servidor, añádelo en <1>Nubes</1>.
+Usuario y contraseña
+Dirección (cifrada)
+Dirección (sin cifrar)
+Carpeta (solo lectura)
+Conexión cifrada (SFTP)
+Quítala solo para un aparato que no la entienda, como algunos televisores: por FTP, la contraseña y los archivos viajan a la vista de tu red.
+Solo lectura
+Los demás pueden descargar pero no subir ni borrar.
+Sin elegir
+Elegir
+Error al enviar
+Elige primero a quién enviarlo.
+Guardado en «{0}»
+Conectando con {0} y esperando a que acepte…
+Esperando a que {0} acepte…
+Enviando «{0}» ({1} de {2}) a {3}
+Enviado a {0}
+Enviando…
+Deja esta pantalla abierta hasta que termine.
+«{0}» ({1} de {2})
+{0} archivos
+…y {0} más
+¿Es {0}?
+Has escrito solo el nombre, y los nombres los puede usar cualquiera. Ahora mismo «{0}» es <b>{1}</b>: pregúntale a esa persona si ese es su usuario completo.
+Sí, es su usuario
+Tu usuario
+Elige un nombre corto: letras, números, puntos o guiones. Detrás va siempre un código que sale de la clave de tu PC: por eso nadie puede hacerse pasar por ti, aunque use tu mismo nombre.
+Por ejemplo: ana
+Ahora eres {0}
+Añadir contacto
+Escribe su <b>usuario completo</b> o pega su <b>enlace de contacto</b>. Nidus lo encuentra esté donde esté y comprueba que de verdad es su equipo.
+Por ejemplo: {0}
+Usuario, número o enlace
+Por ejemplo: Ana
+Cómo quieres llamarle (opcional)
+Añadir
+Buscando…
+{0} añadido · identidad comprobada
+{0} añadido · se comprobará cuando esté conectado
+Terminado
+No se completó: {0}
+Hecho
+Conectando con el otro PC…
+Descargado
+Nada en curso. Aquí verás restauraciones, descargas y subidas.
+Apoya a Qhero
+{0}. Tu donación paga servidores, mejoras y horas de trabajo. Cada aporte, por pequeño que sea, cuenta.
+PayPal o tarjeta
+Con tu cuenta de PayPal o con tarjeta. Eliges el importe en la página de PayPal.
+Donar con PayPal
+Cripto
+Envía solo la moneda y la red que dice cada línea: si no, se pierde.
+Sin comisiones entre cuentas de Binance. Escanea el código con la app o copia el Pay ID.
+Código QR de Binance Pay de Qhero (nickname qhero256)
+No mostrar más
+(el botón «Apoyar» sigue aquí)
+Nidus es gratis
+Nidus es gratis y no tiene publicidad
+Binance Pay ID
+No se pudo abrir el texto. Está en la carpeta de Nidus.
+Licencias de terceros
+Silenciosa
+0,5 MB/s · casi imperceptible
+Equilibrada
+2 MB/s · recomendada
+Rápida
+8 MB/s
+Sin límite
+Toda tu conexión
+Este móvil
+Vinculado con «{0}». Funciona en la misma wifi que el PC.
+Desvincular
+¿Dudas?
+Ver la ayuda
+Privacidad de los anuncios
+Esta app lleva anuncios de Google. No reciben nada de lo que haces en Nidus. Aquí cambias lo que elegiste.
+Hay una versión nueva de la app
+Descárgala, toca la notificación, entra en la carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.
+General
+Iniciar Nidus al encender el PC
+Recomendado: así la copia nunca se detiene.
+Nombre de este PC en la nube
+Carpeta principal para las copias nuevas: «Mi PC» y tu sistema (p. ej. «Mi PC Linux»).
+Revisión completa
+Además de la copia en vivo, Nidus comprueba todo cada cierto tiempo.
+Idioma
+El de esta ventana, los avisos y tu móvil.
+El de tu sistema
+Cada 6 horas
+Cada 12 horas
+Una vez al día
+Cada 3 días
+Una vez por semana
+Guardado
+Acerca de
+Creado por Qhero
+<1>qhero.net</1> · © 2026 Qhero · software libre (GPL-3.0)
+Aviso legal
+Licencias
+Gratis y de código abierto. Cómo quitarlo del todo: en la Ayuda.
+¿Algo falla?
+Cuéntalo en la página de contacto de Qhero. Nidus no envía nada por su cuenta.
+Motor: rclone {0}
+Funcionando
+Descargando…
+Iniciando…
+Parado
+Configuración de nubes
+Muy pronto
+Acceso desde el móvil
+Apagado, nadie puede ni intentarlo.
+En las tiendas de apps: {0} · {1}
+Vincula tu teléfono una vez. Los dos tienen que estar en la misma wifi.
+Vincular un móvil
+Código QR para vincular el móvil
+Apunta la <b>cámara del móvil</b> a este código y abre la dirección.
+El navegador avisará de que la conexión no es privada. Es normal: el certificado lo hace este PC. Pulsa <b>Avanzado → Continuar</b> (en iPhone, <b>Mostrar detalles → visitar este sitio web</b>).
+Sin cámara: escribe <1>https://{0}</1> en el navegador y este código:
+Vale para un solo móvil, hasta las {0}
+Otro código
+Hazlo en la wifi de tu casa, no en una pública. No le enseñes este código a nadie.
+En Android, descarga la app y ábrela; en iPhone, pulsa <b>Vincular</b>.
+Pulsa <b>Vincular</b>.
+Móviles vinculados
+¿Qué puede hacer un móvil vinculado?
+Hablar por el chat, enviar y recibir archivos, ver y descargar tu nube, subir a ella, ver el estado de las copias, pausarlas, y entrar en este PC con la clave del escritorio remoto. No puede borrar copias, quitar nubes, ver claves ni recorrer tus discos.
+Si pierdes un móvil, quítalo: deja de tener acceso en el acto. Los que pasan 90 días sin usarse se quitan solos.
+Enviarle…
+Quitar este móvil
+App de Android
+Navegador
+Conectado
+visto {0}
+1 envío por recoger
+{0} envíos por recoger
+Todavía no hay ninguno.
+Listo: «{0}» lo verá en «Enviar»
+Enviar a «{0}»
+Lo recoge en el móvil, en «Enviar». Espera un día o hasta que cierres Nidus.
+Un texto o un enlace
+Elegir archivos…
+Enviar el texto
+Elige los archivos
+Marca los archivos que quieres enviar. Las carpetas no se pueden mandar enteras.
+«{0}» dejará de tener acceso a Nidus ahora mismo. Para volver a usarlo habrá que vincularlo otra vez.
+Desvincular este móvil
+Dejará de tener acceso a tu PC. Podrás vincularlo otra vez cuando quieras.
+Dejar de traer
+Lo que ya ha bajado se queda en este PC. Si vuelves a empezar en la misma carpeta, sigue donde quedó.
+Tus archivos se quedan en este PC, pero lo que cambies no se copiará a la nube hasta que los protejas.
+Entendido
+Comprobando ahora…
+Comprobando si ya hay sitio…
+Montando… si el sistema lo pide, escribe tu contraseña.
+Disco montado: sigo en unos segundos
+Introduce tu contraseña en la ventana del sistema…
+Hecho: la copia en vivo se está activando sola
+Reintentando…
+Nidus leerá el archivo <b>una sola vez</b>, saltando las zonas dañadas (se rellenan con ceros), y subirá el resultado. La versión que hubiera en la nube se guarda en eliminados y versiones.
+Rescatar
+Nidus olvidará «{0}». Tus archivos en esa nube no se borran.
+Está <b>cifrada</b>: sin su clave nadie podrá volver a leer esa copia, <b>tampoco tú</b>.
+Guárdala antes fuera de este PC:
+No se cifró desde este Nidus: comprueba que la tienes antes de seguir.
+Quitar nube
+Tengo la clave: quitar
+Conecta primero una nube.
+Elige la carpeta de «{0}» a restaurar
+Marca primero lo que quieres descargar.
+¿Dónde lo guardamos?
+Descarga en marcha
+Subido a la nube
+Elige un archivo o una carpeta para subir
+Subida en marcha
+Buscando equipos en tu red…
+Podrás volver a añadirlo con su usuario.
+Mensaje enviado
+Código nuevo
+Tu usuario tendrá otro código al instante. Tus contactos actuales te siguen encontrando; a los nuevos dales el usuario nuevo o tu enlace de contacto.
+Darme un código nuevo
+Tu usuario nuevo:
+Carpeta para lo que recibas
+Elige el archivo a compartir
+Enlace creado y copiado
+Pega primero el enlace.
+Carpeta que quieres compartir
+Conectado en tu red
+Conectado por internet
+Conectado por Bluetooth
+Hoy
+Ayer
+Saldrá en cuanto esa persona esté disponible
+Leído
+Entregado
+Encender
+Para que te escriban desde fuera de tu red, enciende «Por internet» en el PC.
+Para que te escriban desde fuera de tu red, enciende «Por internet».
+Cambiar tu nombre
+Copiar tu usuario
+Preparando tu usuario…
+El chat está apagado.{0}
+Enciéndelo en el PC.
+escribiendo…
+Quiere hablar contigo
+Bloqueado
+Tú:
+Mensaje eliminado
+Sin mensajes todavía
+Habla de PC a PC: sin cuentas y cifrado de extremo a extremo.
+Empezar un chat
+Elige una conversación.
+Sin conexión: tus mensajes saldrán cuando vuelva
+Volver
+Más opciones
+No está en tus contactos
+Ver o controlar su PC
+Ver mensajes anteriores
+Todavía no hay mensajes. ¡Saluda!
+¿Hablas con {0}?
+No está en tus contactos. No sabrá nada de ti ni si lo has leído hasta que aceptes, y no puede enviarte archivos. El nombre lo ha elegido esa persona: si dice ser alguien que conoces, compruébalo por otro medio.
+Borrar
+Bloquear
+No recibes nada de esta persona.
+Desbloquear
+{0} % · <1>Cancelar</1>
+Ya no está en su sitio: no podrá descargarlo.
+Guardar en el móvil
+<1>Abrir</1> ·
+Ver en la carpeta
+Descargar en el PC
+Foto
+Abre primero una conversación.
+Preparando «{0}» · {1} %
+Añadir otro PC
+Elige el PC en el que quieres entrar. Tiene que tener Nidus abierto y el escritorio remoto encendido.
+La otra persona necesita Nidus abierto. Con quien no está ahora, el mensaje espera y sale solo.
+El usuario de ese PC
+Escribe su usuario
+Hablar
+Para encontrar a alguien por su usuario, enciende «Por internet» en el PC.
+Para encontrar a alguien por su usuario, enciende «Por internet».
+En tu red
+Equipo con Nidus
+Tus contactos
+Por internet
+Por Bluetooth
+Emparejado con este equipo
+Todavía no veo a nadie. Abre Nidus en el otro equipo de tu red o escribe su usuario.
+Todavía no veo a nadie. Abre Nidus en el otro equipo de tu red.
+Comprobar que es {0}
+Comparad este código por teléfono o en persona. Si a los dos os sale igual, nadie se ha metido en medio ni se hace pasar por el otro.
+Coincide
+Se llama a sí mismo «{0}».
+Quitar la marca
+Cómo quieres llamarle
+Nombre (solo lo ves tú)
+Los mensajes se guardan solo en este PC y en el de la otra persona, en un archivo que solo puede leer tu usuario.
+Chat encendido
+Apagado, nadie puede escribirte.
+Decir que lo he leído
+Los demás ven cuándo lees sus mensajes.
+Recibir solicitudes
+Quien no conoces puede pedirte hablar. Tú decides.
+Bluetooth, si no hay red
+Con equipos emparejados y cercanos. Es lento: para texto y archivos pequeños.
+Este equipo no puede usar Bluetooth para el chat.
+Elige el archivo que quieres enviar
+Borrar para los dos
+Borrar solo aquí
+Comprobar su identidad
+Cambiar nombre
+Vaciar conversación
+Se borran los mensajes de tu PC. La otra persona conserva los suyos.
+Vaciar
+Quitar del chat
+Se borran la conversación y la persona de este PC. Si vuelve a escribirte, llegará como solicitud.
+Por el chat van archivos sueltos. Para una carpeta entera, usa «Enviar».
+Tecla Windows / Super
+Ctrl + Mayús + Esc
+Supr
+Impr Pant
+Cortar ahora
+<b>{0}</b> está manejando el PC desde las {1}
+<b>{0}</b> está viendo el PC desde las {1}
+Tu PC. Pulsa para verlo y manejarlo
+Tu PC. Para entrar, enciende antes «Escritorio remoto» en él
+Entrar en otro PC
++ Otro PC
+Tiene que tener Nidus abierto y el escritorio remoto encendido. Necesitas la clave que se ve allí.
+Pulsa para buscarlo
+Añade primero el otro PC: elígelo si está en tu red o con su usuario de Nidus.
+Dejar entrar en este PC
+Escritorio remoto encendido
+Clave para entrar
+Tu clave propia
+Clave para entrar (cambia tras cada visita)
+Usar una aleatoria
+Cambiarla
+Otra
+Poner la mía
+Permitir ratón y teclado
+Apagado, solo podrán mirar.
+Entrar sin nadie delante
+Para tus propios PC. Las personas de tu chat que sepan tu clave entran sin que nadie lo acepte.
+Últimas conexiones a este PC
+con ratón y teclado
+solo mirando
+{0} Podrás cortarlo cuando quieras.
+No
+Solo mirar
+{0} quiere manejar este PC
+{0} quiere ver este PC
+Podrá usar el ratón y el teclado, abrir tus archivos y ver todo lo que tengas en pantalla.
+Verá todo lo que tengas en pantalla.
+<b>No está en tus contactos.</b> El nombre lo ha elegido esa persona. Si no esperabas esta conexión, o alguien te ha llamado para pedírtela, di que no: es la estafa más habitual.
+Dejar que lo maneje
+Tu clave para entrar
+Al menos 10 caracteres. Mejor una frase que no uses en ningún otro sitio. Nidus no la guarda: solo lo necesario para comprobarla.
+Clave
+Repítela
+Las dos no son iguales.
+Escribe una clave.
+Clave guardada
+La clave se ve en su Nidus, en «Escritorio remoto». {0}
+Por ejemplo: k7m-p92-xqa
+Solo mirar, sin tocar nada
+Entrar en {0}
+Entrar en el PC de {0}
+Tu PC la usa solo para demostrar que la sabes y no la guarda.
+No sale de este PC: solo se demuestra que la sabes.
+Pantalla
+Calidad
+Más fluida
+Más nítida
+Acercar
+Teclado
+Teclas especiales
+Copiar y pegar
+Pantalla completa
+Desconectar
+Buscando a {0}…
+Pantalla {0}
+Todas
+Escribir o pegar un texto allí
+Traer lo que hay copiado allí
+Llevar allí lo que tengo copiado
+Enviar un archivo a {0}
+Guardado en tu PC
+Lo tiene en el chat, para descargarlo
+Pegar un texto en {0}
+Texto
+Dejarlo en su portapapeles
+Copiado en {0}
+Desconectado
+Esperando a que lo acepten en el otro PC…
+Solo mirando
+Ya está en su portapapeles: pégalo allí.
+Cualquier persona de tu chat que sepa tu clave podrá usar este PC a cualquier hora, sin que nadie lo acepte. Úsalo solo para tus propios equipos.
+Activar
+Mi navegador
+Ponle un nombre para reconocerlo en el PC y pulsa «Vincular».
+No se pudo vincular.
+No llego al PC. Mira que esté encendido y que los dos estéis en la misma wifi.
+== PROGRAMA ==
+«{0}» está llena. La copia está en pausa y espera: compra más espacio, añade otra nube o libera sitio, y Nidus sigue solo. Lo ya subido está a salvo, y lo que cambies queda apuntado.
+Sin internet: la copia está en pausa. Nidus lo mira cada pocos segundos y sigue solo en cuanto vuelva.
+Nombre no válido: usa de 2 a 40 letras, números, - o _.
+«{0}» dejaría fuera todos tus archivos.
+«{0}»: basta con un «*», que vale por cualquier parte de un nombre.
+Descargando el motor de copia (rclone, ~25 MB)…
+Iniciando el motor…
+rclone no arrancó: {0}
+Preparando…
+Buscando cambios desde la última vez (solo en tu disco)…
+Linux no deja vigilar más carpetas: las nuevas se revisan cada hora.
+Hay que volver a conectar «{0}» (la sesión caducó).
+Sin conexión con la nube. Se reintentará solo.
+Reiniciando el motor…
+Algunos archivos no se pudieron leer del disco. El resto está a salvo.
+La nube pide ir más despacio (límite de velocidad o diario). Nidus sigue solo en unos minutos.
+Error: {0}
+Copiado con permiso de administrador.
+La autorización se canceló.
+Otro programa está usando el puerto 53682 (puede ser otra autorización de rclone a medias). Ciérralo e inténtalo de nuevo.
+No se dio permiso en el navegador.
+rclone se cerró sin decir por qué.
+Restaurar «{0}» en {1}
+Descargar «{0}»
+Subir «{0}»
+Copia en vivo activa
+motor no disponible
+La sesión con la nube caducó: reconéctala en «Nubes».
+Sin conexión con la nube. Revisa tu internet.
+La nube pide ir más despacio. Inténtalo en unos minutos.
+La nube está llena: compra más espacio, libera sitio o añade otra nube.
+El motor todavía se está iniciando. Espera unos segundos.
+motor no disponible: todavía se está preparando
+Nidus · configuración dañada
+En pausa
+Nidus · sin internet
+La copia está en pausa. Seguirá sola en cuanto vuelva internet.
+Ha vuelto internet: sigo con la copia…
+Nidus · ha vuelto internet
+La copia sigue por donde iba.
+Velocidad desconocida
+Esa carpeta guarda las claves de Nidus: no se copia ni se comparte.
+Cambios en {0} carpeta(s) desde la última vez: subiéndolos…
+Ha cambiado un disco mientras se copiaba: se vuelve a comprobar…
+Nidus · disco desconectado
+No encuentro «{0}». En la nube no se toca nada; Nidus seguirá solo cuando vuelva.
+No encuentro el disco o la carpeta. En la nube no se toca nada; seguiré solo cuando vuelva.
+No sé qué disco es: conéctalo o ábrelo desde tu gestor de archivos.
+No se pudo montar. ¿Está conectado el disco?
+Solo hace falta (y solo se puede) en Linux.
+{0}: no está conectado; su copia en la nube no se toca.
+entrada dañada: {0}
+El disco no está conectado.
+Nidus · ya hay sitio en la nube
+La copia ha seguido sola y tus archivos se están subiendo.
+Subiendo cambios…
+Nidus necesita tu ayuda
+Vuelve a conectar «{0}» desde Nidus para seguir protegiendo tus archivos.
+Primera copia: comparando con la nube y subiendo lo que falta…
+Comprobando que todo esté en la nube…
+Preparando el motor de copia…
+Nidus · archivos omitidos
+Ese archivo ya no está en la lista.
+Ya se está copiando ese archivo.
+Copiado entero: el disco ya lo leyó bien.
+Rescatado. {0} KB ilegibles se rellenaron con ceros; el resto está a salvo.
+Es una carpeta: da permiso de lectura a tu usuario sobre ella y pulsa «Reintentar todos».
+Da permiso de lectura a tu usuario sobre ese archivo y pulsa «Reintentar».
+Disco {0}
+Elige al menos una carpeta, un disco o un archivo.
+Esa carpeta no existe.
+La carpeta espejo y la de eliminados deben ser distintas y no estar una dentro de otra.
+Ese respaldo no existe.
+Pasaron 10 minutos sin respuesta.
+El motor todavía se está preparando. Espera unos segundos.
+El ID de cliente no es correcto: termina en «.apps.googleusercontent.com».
+Falta el secreto del cliente, o no es correcto: suele empezar por «GOCSPX-».
+Esa nube no es de Google.
+Escribe los dos datos: el ID y el secreto.
+Ya hay una nube con ese nombre.
+Esa nube ya no existe.
+Reconecta «{0}»: «{1}» se apoya en ella.
+Esa nube la usa un respaldo. Quita primero el respaldo.
+«{0}» se apoya en esa nube. Quita antes «{1}».
+Esa nube está cifrada: guarda antes su clave. Sin ella, nadie podrá leer esa copia.
+Elige la nube donde se guardará.
+En «{0}» ya hay una copia cifrada. Escribe su clave para abrirla.
+En «{0}» no hay ninguna copia cifrada que abrir.
+Esa nube no se cifró desde este Nidus: su clave la tiene quien la creó.
+Elige al menos dos nubes.
+Alguna de esas nubes ya no existe.
+«{0}» y «{1}» usan el mismo espacio: elige otra nube.
+«{0}» no sabe mover archivos dentro de ella, y sin eso no se pueden guardar las versiones. Elige otra nube.
+«{0}» no guarda la fecha de los archivos y Nidus podría no ver algún cambio. Elige otra nube.
+Ya se están trayendo archivos de la nube. Espera a que acabe o cancélalo.
+No encuentro el disco donde se estaban dejando. En cuanto vuelva, sigo.
+Elige antes la carpeta que quieres compartir.
+La carpeta a compartir no existe.
+No se pudo compartir la carpeta: {0}
+Activando la copia en vivo: Nidus está registrando tus carpetas. Puede tardar unos minutos.
+Copia en vivo sin activar
+Copia en vivo en pausa: Nidus apunta los cambios y los sube al seguir
+Copia en vivo activa, menos en las carpetas nuevas
+no es una configuración
+motor no disponible: {0}
+Cambios detectados, se subirán en unos segundos
+Se ha recuperado la anterior.
+No se pudo leer y Nidus empieza de cero: revisa tus respaldos. La dañada queda en datos/config.json.danado.
+No se pudo preparar el motor de copia (rclone). Si es la primera vez, hace falta internet para descargarlo. Se reintenta solo cada 5 minutos. [{0}]
+En el sitio de tu disco hay otro distinto. En la nube no se toca nada; seguiré solo cuando vuelva el de siempre. Si es tu disco nuevo, quita este respaldo y créalo otra vez: lo ya subido no se repite.
+El disco de esta carpeta no está montado. En la nube no se toca nada; seguiré solo cuando vuelva. Si la has pasado a otro disco, quita este respaldo y créalo otra vez: lo ya subido no se repite.
+Sin vigilancia en vivo (falta «watchdog»): se revisa cada hora.
+Linux no deja vigilar tantas carpetas a la vez: mientras tanto se revisa cada hora.
+Sin vigilancia en vivo ({0}): se revisa cada hora.
+No se concedió el permiso.
+No se respondió a la petición de contraseña.
+Activando la copia en vivo…
+Nidus · nube llena: copia en pausa
+«{0}» no tiene sitio. Compra más espacio, añade otra nube o libera sitio, y Nidus sigue solo.
+Ya hay sitio en la nube: sigo con la copia…
+Comprobando si ya hay sitio en la nube…
+{0} archivos no se pueden copiar y no tienen copia en la nube. Abre Nidus para ver por qué.
+Un archivo no se puede copiar y no tiene copia en la nube. Abre Nidus para ver por qué.
+No se concedió el permiso de administrador.
+No se pudo mirar qué hay en la nube: {0}
+«{0}» ya no existe.
+«{0}» no está en {1}.
+«{0}» es un enlace, y los enlaces no se copian. Elige {1}.
+Parte de lo elegido ya está protegido en «{0}». Quita ese respaldo primero para no subir dos veces lo mismo.
+Esas carpetas de la nube ya las usa otro respaldo.
+Todavía se están trayendo los archivos de la nube a esa carpeta. Espera a que acabe o cancélalo.
+Este servicio necesita más datos: usa «Otro servicio» o `rclone config`.
+No se pudo conectar: {0}
+Esa no es la clave de la copia cifrada.
+«{0}» no se puede ampliar: no está dentro de otra nube.
+No se pudo ampliar: al juntarlas no se veía toda la copia. No se ha cambiado nada.
+Añadida «{0}»: sigo con la copia…
+En «{0}» ya hay una copia en «{1}». Se mezclarían las dos: elige otra nube.
+Esa carpeta o esa copia ya se usa en «{0}». Para recuperar algo suyo, usa «Restaurar».
+El puerto {0} lo está usando otro programa. Elige otro.
+Demasiadas zonas ilegibles: se detiene el rescate para no dañar más el disco
+Nidus · el disco de este PC está lleno
+Libera un poco de espacio: mientras tanto, Nidus no puede guardar sus ajustes. La copia sigue.
+El disco ha vuelto: buscando cambios…
+error desconocido
+Algo falló y Nidus lo reintentará solo: {0}
+rclone rcat falló
+No se pudo: {0}
+Nidus · tus archivos ya están aquí
+Abre Nidus para seguir con la copia en vivo desde este PC.
+No queda sitio en el disco de este PC. En cuanto lo haya, sigo por donde iba.
+El disco de este PC está lleno. Libera espacio y repítelo: lo que ya llegó no se baja otra vez.
+Ha cambiado un disco: buscando cambios…
+Nidus · la copia no termina
+«{0}» lleva {1} días sin poder comprobarse entero. Abre Nidus para ver el motivo.
+He dejado de traer tus archivos. Libera espacio y sigo solo, por donde iba.
+La vigilancia en vivo se corta una y otra vez: mientras tanto se revisa cada hora.
+Rescatando… {0} %
+Recuperando la copia en vivo…
+{0} archivos necesitan atención
+1 archivo necesita atención
+Ruta no válida
+Abre Nidus desde su icono.
+Escribe un nombre para la carpeta de este PC en la nube.
+se esperaba un objeto
+No existe
+Petición no válida
+Algo falló dentro de Nidus. Ya quedó apuntado: vuelve a intentarlo.
+La sesión con esa nube caducó: pulsa «Reconectar».
+Datos incompletos
+Entra con la dirección que sale en «Tu móvil», en el Nidus de tu PC.
+Nidus · móvil vinculado
+«{0}» ya puede usar Nidus en este PC. Si no has sido tú, quítalo en «Tu móvil».
+Nidus · recibido
+Un archivo de {0}: {1}
+Mensaje de {0}
+Demasiado largo para el código QR.
+Enciende antes el acceso desde el móvil.
+Ya hay {0} móviles. Quita alguno que no uses.
+Este PC no está conectado a ninguna red. Conéctalo a la wifi o al router y prueba otra vez.
+Móvil
+Ese móvil ya no está vinculado.
+Esa nube no está conectada en el PC.
+No cabe en el disco del PC.
+Escribe algo.
+Es demasiado largo para un mensaje. Guárdalo en un archivo y mándalo así.
+Hay otros archivos en camino. Prueba en un momento.
+No se pudo abrir el puerto {0}: {1}.
+Ese código ya no vale. Pide otro en Nidus, en el PC.
+Ese código no es correcto. Mira que sea el que se ve ahora en el PC.
+Hay demasiados archivos esperando. Baja o descarta alguno.
+Elige archivos sueltos: las carpetas no se pueden mandar enteras al móvil.
+Ese archivo ya no está en el PC.
+La nube no lo aceptó: {0}
+Vincula este móvil otra vez.
+Aquí no hay nada.
+Falta el tamaño del archivo.
+Ese archivo ya no está listo para bajar. Pídelo otra vez.
+No se pudo leer el archivo. Prueba otra vez.
+Ese archivo ya no está en la nube.
+Entra en la carpeta y elige los archivos.
+prueba otra vez.
+Tu PC
+Se cortó. Al volver a pulsar «Descargar» sigue por donde iba.
+Se cortó. Nidus lo vuelve a intentar solo…
+No se puede abrir tu historial del chat (¿disco lleno o dañado?). Reinicia Nidus; mientras, no se reciben mensajes.
+Nidus · chat
+Ese Nidus no recibe mensajes ahora.
+Ese Nidus solo recibe mensajes de sus contactos.
+Sin nombre
+Enviados
+Llegó incompleto o dañado. Vuelve a pulsar «Descargar».
+Ese archivo ya no está en el chat.
+Sin vista previa.
+Ese archivo no está en el PC. Descárgalo primero.
+Primero acepta a esa persona.
+Demasiado largo (máximo {0} caracteres): envíalo como archivo.
+Elige un archivo.
+Esa conversación ya no existe.
+Esa persona ya no está.
+Alguien que no conoces quiere hablar contigo. Míralo en Chat.
+El otro equipo está enviando muchos archivos a la vez. Prueba en un momento.
+Ya no está disponible en el otro equipo.
+más de lo anunciado
+No se pudo guardar (¿disco lleno?).
+No se pudo guardar en la carpeta de descargas.
+No cabe en el disco de tu carpeta de descargas.
+Ese contacto ya no existe.
+Demasiados mensajes seguidos.
+Te ofrece un archivo: {0}
+Ese equipo ya no está disponible. Pulsa «Buscar».
+{0} no usa Nidus: puedes enviarle mensajes y archivos desde «Enviar y recibir».
+Destino no válido.
+No contesta. ¿Tiene Nidus abierto?
+el archivo cambió
+Ahora no hay forma de llegar a esa persona: no está en tu red.
+Ahora no hay forma de llegar a esa persona: no está en tu red y «Por internet» está apagado (Enviar y recibir).
+Pídele su enlace de contacto: ese no se puede bloquear.
+Ese enlace no es un enlace de Nidus válido.
+Alguien ha descargado «{0}» con tu enlace.
+El túnel se cerró; reintentando…
+Ese código no es válido.
+Ese código es el tuyo.
+Activa primero «Por internet (Nidus Conecta)».
+Ese equipo no es un Nidus actualizado.
+La firma del otro equipo no es válida: posible suplantación.
+Ese código no pertenece a ese equipo: posible suplantación.
+Ese equipo no es el de tu contacto (su identidad ha cambiado).
+Usa de 3 a 40 letras, números, puntos o guiones (sin espacios ni tildes).
+No encuentro su ficha. ¿Tiene Nidus abierto con «Por internet» activado?
+Su ficha no tiene un código válido.
+Su ficha apunta a otro equipo: posible suplantación.
+Escribe su usuario completo (@nombre#código), su número de 12 cifras o su enlace de contacto.
+No encuentro a esa persona. ¿Tiene Nidus abierto con «Por internet» activado? Si es así, puede que alguien lo haya bloqueado. {0}
+Ese usuario o número no coincide con su dueño: está bloqueado o falsificado. {0}
+Ese usuario o número no coincide con su ficha: está bloqueado o falsificado. {0}
+tu contacto
+Ese eres tú.
+Contacto
+Reto no válido
+Demasiadas peticiones
+No se pudo activar Nidus Conecta: {0}
+Aviso: el formato del código de iroh ha cambiado; la comprobación extra de identidad queda reducida a la firma. Actualiza Nidus.
+Sin conexión a internet por ahora: se reintentará solo.
+Su ficha está dañada.
+Ese usuario o número está bloqueado o dañado en el directorio. {0}
+La identidad de ese contacto ha cambiado: no se envía nada.
+Ese enlace ya no se comparte
+Cancelada
+No se pudo abrir el túnel con ese código.
+Ese enlace de contacto no es válido.
+No se pudo conectar con {0} (¿tiene Nidus abierto?).
+El otro PC no dice cuánto ocupa el archivo: no se descarga.
+No hay sitio en el disco para ese archivo.
+Ese enlace ya no se comparte.
+El otro PC respondió {0}.
+La descarga se cortó; vuelve a intentarlo.
+Cancelada.
+No se pudo guardar: {0}.
+No se pudo conectar con el otro PC (¿tiene Nidus abierto y Conecta activado?).
+punto no válido
+Los datos de ese equipo no son válidos: posible suplantación.
+Ese usuario está mal escrito. Es así: @nombre#código, con 8 letras o números en el código.
+El código de ese usuario está mal escrito: revísalo con esa persona.
+Texto z-base-32 no válido
+Registro demasiado grande
+Respuesta corta
+Firma no válida
+Registro con fecha futura: no es de fiar
+Paquete mal formado: {0}
+Respuesta no válida del relé: {0}
+Demasiados archivos con el mismo nombre
+Se cortó la conexión
+Cuerpo demasiado grande
+Quien contesta en la red no es {0}: su certificado no coincide. No se ha enviado nada.
+El puerto 53317 está ocupado (¿tienes la app LocalSend abierta en este equipo?).
+Sin descubrimiento automático en la red: {0}
+Nidus · archivos entrantes
+Esa solicitud ya no está pendiente.
+Archivos de {0}: {1}, en {2}
+Sesión de envío no válida.
+No permitido
+No encontrado
+Sin archivos
+red local
+Rechazado
+Cancelado
+No se pudo contactar con {0}: {1}
+{0} respondió con error {1}.
+El otro equipo respondió {0}.
+Recibido más de lo anunciado
+Demasiadas peticiones seguidas
+Ocupado con otro envío
+{0} quiere enviarte {1} archivos por internet.
+{0} quiere enviarte {1} archivos.
+{0} quiere enviarte un archivo por internet.
+{0} quiere enviarte un archivo.
+{0} pide un PIN: que lo desactive en su LocalSend.
+{0} ha rechazado el envío.
+{0} está ocupado con otro envío.
+{0} está recibiendo demasiadas peticiones.
+El canal está cerrado.
+Se cortó la conexión.
+Saludo no válido.
+El otro equipo no habla como un Nidus.
+Ese Nidus no ofrece esa función.
+El otro equipo cerró la conexión.
+Mensaje demasiado grande.
+Quien contesta no es tu contacto: su identidad no coincide. No se ha enviado nada.
+Firma no válida.
+Ese equipo no tiene un Nidus con chat: que lo actualice.
+Ese Nidus está ocupado. Prueba en un momento.
+Trama no válida.
+Demasiados saludos a la vez.
+Ese equipo no permite entrar.
+Clave incorrecta.
+El otro equipo no aceptó la conexión.
+Este equipo no tiene Bluetooth disponible para Nidus.
+Bluetooth no responde (¿está encendido?): {0}
+Esta sesión usa Wayland, que no deja que otra app vea la pantalla. Cierra la sesión y, al entrar, elige «Xorg» o «X11».
+Este equipo no tiene pantalla abierta.
+La pieza que captura la pantalla (Pillow) no sirve para este sistema.
+Falta la pieza que captura la pantalla (Pillow). Cierra Nidus y ábrelo con su lanzador: la instala solo.
+Falta la biblioteca libXtst (paquete libxtst6).
+El portapapeles está ocupado.
+Para usar el portapapeles instala «xclip» en ese PC.
+Ese PC no tiene encendido el escritorio remoto.
+Ese PC no puede compartir su pantalla.
+Ya hay otra persona conectada a ese PC.
+Demasiados intentos. Prueba dentro de {0} min.
+No hay pantalla en este equipo.
+El portapapeles no contesta.
+Pon al menos 10 caracteres. Una frase corta es fácil de recordar y difícil de adivinar.
+Esa clave se adivina enseguida. Mezcla más letras o números.
+Escritorio remoto
+{0} ya no está conectado a este PC.
+Esa petición ya no está.
+Hay alguien conectado a este PC. Corta la conexión antes de cambiar esto.
+Para entrar sin nadie delante, pon antes una clave propia.
+Esa persona no está en tu chat.
+Escribe la clave que se ve en el otro PC.
+Ya tienes cuatro PC abiertos.
+Esa conexión ya no está abierta.
+Esa conexión ya se está viendo.
+Alguien
+{0} está manejando este PC. Puedes cortarlo en Nidus.
+{0} está viendo este PC. Puedes cortarlo en Nidus.
+{0} quiere manejar este PC. Ábrelo en Nidus para decidir.
+{0} quiere ver este PC. Ábrelo en Nidus para decidir.
+Demasiados intentos. Espera un poco.
+No han aceptado la conexión.
+Ese PC ha cambiado sus permisos. Vuelve a conectar.
+Copiado: ya puedes pegarlo aquí.
+Ese PC no deja capturar su pantalla ahora mismo.
+lo descargado de {0} no es el archivo oficial esperado (la suma no coincide); no se ha instalado
+no hay una versión comprobada de {0} para este equipo ({1} {2})
+Nidus se está cerrando.
+Copia en vivo de tus carpetas en la nube
+Carpeta personal
+{0} se ha descargado, pero no se ejecuta en este equipo
+Disco {0}:
+Todo el sistema
+Copia de seguridad en la nube
+Nidus necesita Python 3.10 o más nuevo. Descárgalo de https://www.python.org/downloads/
+aún no
+hace un momento
+Abre Nidus para proteger tus carpetas
+Subiendo… {0} %
+Todo protegido
+Cambios detectados
+Comprobando la copia…
+Hay que reconectar una nube
+Sin internet: copia en pausa
+Nube llena: copia en pausa
+Disco desconectado
+Algunos archivos necesitan atención
+Necesita tu atención
+Preparando Nidus (unas dependencias pequeñas)…
+Nidus está funcionando, pero este Windows no tiene navegador para enseñar su ventana.
+Instala Edge, Chrome o Firefox y vuelve a abrir Nidus desde su icono.
+Al día, con un archivo omitido
+Al día, con {0} archivos omitidos
+Abrir Nidus
+Enviar archivos…
+Sincronizar ahora
+Iniciar al encender el PC
+Salir de Nidus
+Nidus se está cerrando solo
+Sigue intentando abrirse. El motivo está en datos/errores.log.
+Nidus no puede abrirse
+No tiene permiso para guardar sus ajustes en {0}. Mueve su carpeta a otro sitio (por ejemplo, a tus Documentos) y ábrelo desde ahí.
+Otro programa está usando el puerto {0} de este PC. Ciérralo y abre Nidus otra vez.
+Aviso: no se pudieron instalar; Nidus funcionará sin icono en la bandeja o sin copia en vivo.
+Aviso: no se pudieron renovar; Nidus sigue con las que tenía.
+Nidus funcionando sin icono de bandeja. Ventana: {0}
+Cortar a {0}
+Reanudar copia
+Pausar copia
+Reanudar
+30 minutos
+2 horas
+Hasta mañana a las 8:00
+Hasta que la reanude
+{0} está en este PC
+Nidus sigue abierto y no se pudo cerrar. Ciérralo desde su icono («Salir de Nidus») y repite la orden. No se ha cambiado nada.
+Nidus {0} está en {1}
+Su carpeta, ya vacía, se borra sola al cerrar esta ventana.
+Se va a quitar Nidus de {0}, con sus ajustes, las nubes conectadas, los contactos y el historial del chat.
+Se queda: todo lo que ya subiste a la nube, tus archivos y lo que recibiste de otros equipos.
+Esta carpeta no es una copia de Nidus lista para instalar.
+Elige otra carpeta para instalar Nidus.
+{0} ya existe y no es Nidus: no se toca.
+Ejecútalo con tu usuario, no como administrador (root).
+No se ha cambiado nada.
+Nidus ya no arranca solo ni está en el menú. Esta carpeta es de código, así que se queda: bórrala tú si ya no la quieres ({0}).
+IMPORTANTE: tu nube cifrada solo se abre con su clave. Queda guardada en {0}: consérvala en un lugar seguro.
+Esto no se pudo quitar; bórralo a mano:
+Listo: Nidus ya no está en este PC.
+Linux te pedirá la contraseña para quitar el ajuste de carpetas vigiladas.
+Aviso: Nidus quedó instalado, pero sin su acceso directo ({0}).
+¿Quitar Nidus?
+Nidus instaló Python {0} en este PC. ¿Quitarlo también? (No, si lo usa otro programa)
+hay archivos que no son de Nidus
+está vacía, pero otro programa la tiene abierta

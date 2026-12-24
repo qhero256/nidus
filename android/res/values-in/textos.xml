@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe herramientas/frases_apps.py: no se toca a mano. -->
+<resources>
+    <string name="enviar">Kirim ke PC saya</string>
+    <string-array name="textos">
+        <item>Nidus tidak lagi tertaut dengan PC Anda</item>
+        <item>Buka aplikasi untuk menautkannya lagi.</item>
+        <item>Ada 1 pesan belum dibaca</item>
+        <item>Ada {0} pesan belum dibaca</item>
+        <item>PC Anda mengirimkan sesuatu</item>
+        <item>PC Anda mengirimkan {0} item</item>
+        <item>Seseorang ingin mengirimi Anda file</item>
+        <item>{0} perangkat ingin mengirimi Anda file</item>
+        <item>Cadangan PC Anda perlu diperiksa</item>
+        <item>Pesan dan kabar dari PC Anda</item>
+        <item>Tautkan dulu ponsel ini dengan PC Anda.</item>
+        <item>Nidus tidak bisa mengirim itu.</item>
+        <item>1 file</item>
+        <item>{0} file</item>
+        <item>Ini yang pertama dari {0}: bagikan sisanya nanti.</item>
+        <item>“{0}”</item>
+        <item>Terlalu panjang: hanya bagian awal yang dikirim ({0} dari {1} karakter). Untuk mengirim semuanya, bagikan sebagai file.</item>
+        <item>Kirim ke “{0}”?</item>
+        <item>Kirim</item>
+        <item>Mengirim ke PC Anda…</item>
+        <item>Aplikasi lain itu tidak mengizinkan isinya dibaca. Simpan di ponsel, lalu bagikan dari sana.</item>
+        <item>Batal</item>
+        <item>PC Anda</item>
+        <item>Ponsel ini tidak bisa membuka kunci yang tersimpan. Coba lagi atau mulai ulang ponsel.</item>
+        <item>Pastikan kodenya sama dengan yang sekarang terlihat di PC Anda, lalu ketuk “Tautkan”.</item>
+        <item>Tautkan dengan PC lain?</item>
+        <item>Ponsel ini sudah tertaut dengan “{0}”. Ponsel hanya bisa tertaut dengan satu PC.</item>
+        <item>Ubah</item>
+        <item>Biarkan seperti ini</item>
+        <item>Ada pembaruan yang kurang</item>
+        <item>Peramban bawaan ponsel ini terlalu lama untuk Nidus. Perbarui “Android System WebView” (atau Chrome) di Play Store, lalu kembali ke sini.</item>
+        <item>Buka Play Store</item>
+        <item>Selesai</item>
+        <item>Jendelanya tertutup sendiri</item>
+        <item>Memori ponsel kurang atau peramban bawaannya bermasalah. Tutup aplikasi lain, perbarui “Android System WebView” (atau Chrome) di Play Store, lalu coba lagi.</item>
+        <item>Coba lagi</item>
+        <item>Ponsel ini tidak lagi tertaut dengan “{0}”.</item>
+        <item>PC Anda tidak terjangkau</item>
+        <item>Pastikan “{0}” menyala, Nidus terbuka, dan keduanya berada di wifi yang sama (atau di VPN Anda).</item>
+        <item>Mencarinya di jaringan…</item>
+        <item>Tautkan dengan PC lain</item>
+        <item>Tidak terlihat di jaringan ini. Masih mencari…</item>
+        <item>Ponsel tidak membuka kuncinya</item>
+        <item>Kunci yang dipakai ponsel ini untuk masuk ke “{0}” tersimpan, tetapi ponsel tidak bisa membukanya sekarang. Coba lagi atau mulai ulang ponsel. Jika tetap sama, tautkan lagi.</item>
+        <item>Tautkan lagi</item>
+        <item>Tautkan ponsel ini</item>
+        <item>Di PC, buka Nidus dan masuk ke “Ponsel Anda”. Tekan “Tautkan ponsel” dan tulis di sini apa yang muncul. Keduanya harus berada di wifi yang sama.</item>
+        <item>Alamat PC</item>
+        <item>Kode</item>
+        <item>Nama ponsel ini</item>
+        <item>Android saya</item>
+        <item>Tautkan</item>
+        <item>Tulis alamat yang terlihat di PC, misalnya 192.168.1.20:8767.</item>
+        <item>Menautkan…</item>
+        <item>PC itu tidak terjangkau. Periksa alamatnya, pastikan Nidus terbuka dan keduanya berada di wifi yang sama. Di Windows, pastikan juga firewall mengizinkan Nidus.</item>
+        <item>Kembali ke “{0}”</item>
+        <item>Laporkan kesalahan</item>
+        <item>Lakukan ini di wifi rumah Anda atau di wifi yang tepercaya.</item>
+        <item>Mencari PC Anda di wifi ini…</item>
+        <item>Tidak ada yang terlihat: tulis alamat yang terlihat di PC.</item>
+        <item>Cari lagi</item>
+        <item>Kunci perangkat itu bukan kunci PC Anda.</item>
+        <item>Ponsel ini belum tertaut.</item>
+        <item>PC Anda tidak menerima permintaan ({0}).</item>
+        <item>Kodenya terdiri dari 12 huruf dan angka. Lihat di PC, di “Ponsel Anda”.</item>
+        <item>Perangkat itu tidak membuktikan bahwa ia PC Anda. Jangan lanjutkan di jaringan ini.</item>
+        <item>PC Anda membalas sesuatu yang tidak saya mengerti. Perbarui Nidus di PC.</item>
+        <item>Ponsel ini tidak bisa menyimpan kunci dengan aman.</item>
+        <item>Mengirim {0}</item>
+        <item>File yang sedang dikirim atau diterima</item>
+        <item>Menyiapkan…</item>
+        <item>Tidak bisa diunduh</item>
+        <item>“{0}”: {1}</item>
+        <item>Teks</item>
+        <item>Tidak semuanya bisa dikirim ke PC Anda</item>
+        <item>Terkirim ke PC Anda</item>
+        <item>{0} file terkirim ke PC Anda</item>
+        <item>Android tidak mengizinkan file itu dibaca.</item>
+        <item>Koneksi dengan PC Anda terputus. Pastikan PC menyala dan berada di wifi yang sama.</item>
+        <item>File itu sudah tidak menunggu. Minta lagi.</item>
+        <item>Android tidak mengizinkan penyimpanan di Download.</item>
+        <item>Android menghentikan unduhan.</item>
+        <item>Mengunduh {0}</item>
+        <item>Tersimpan di Download/Nidus</item>
+        <item>Aplikasi lain itu tidak mengizinkannya dibaca.</item>
+        <item>Android menghentikan pengiriman.</item>
+        <item>Tidak bisa dibuka. Coba lagi saat ada internet.</item>
+        <item>Di negara Anda tidak perlu memilih. Di setelan Android, “Google → Iklan”, Anda bisa menghapus ID iklan Anda.</item>
+    </string-array>
+</resources>

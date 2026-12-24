@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe herramientas/frases_apps.py: no se toca a mano. -->
+<resources>
+    <string name="enviar">自分のPCに送信</string>
+    <string-array name="textos">
+        <item>NidusとPCのペアリングが解除されました</item>
+        <item>アプリを開いて、もう一度ペアリングしてください。</item>
+        <item>未読メッセージが1件あります</item>
+        <item>未読メッセージが{0}件あります</item>
+        <item>PCから何か届きました</item>
+        <item>PCから{0}件届きました</item>
+        <item>ファイルを送りたい人がいます</item>
+        <item>{0}台の機器がファイルを送ろうとしています</item>
+        <item>PCのバックアップを確認してください</item>
+        <item>PCからのメッセージとお知らせ</item>
+        <item>先にこのスマホをPCとペアリングしてください。</item>
+        <item>Nidusではそれを送れません。</item>
+        <item>1個のファイル</item>
+        <item>{0}個のファイル</item>
+        <item>これは{0}個のうちの最初の分です。残りは後で共有してください。</item>
+        <item>「{0}」</item>
+        <item>長すぎるため、最初の部分だけを送ります（{1}文字中{0}文字）。全部送るには、ファイルとして共有してください。</item>
+        <item>「{0}」に送信しますか？</item>
+        <item>送信</item>
+        <item>PCに送信しています…</item>
+        <item>相手のアプリが読み取りを許可しませんでした。スマホに保存して、そこから共有してください。</item>
+        <item>キャンセル</item>
+        <item>PC</item>
+        <item>このスマホは保存した鍵を開けませんでした。もう一度試すか、再起動してください。</item>
+        <item>コードがいまPCに表示されているものと同じか確認し、「ペアリング」をタップしてください。</item>
+        <item>別のPCとペアリングしますか？</item>
+        <item>このスマホはすでに「{0}」とペアリングされています。ペアリングできるPCは1台だけです。</item>
+        <item>変更</item>
+        <item>このままにする</item>
+        <item>更新が必要です</item>
+        <item>このスマホの内蔵ブラウザーはNidusには古すぎます。Play ストアで「Android System WebView」（またはChrome）を更新してから戻ってください。</item>
+        <item>Play ストアを開く</item>
+        <item>完了</item>
+        <item>ウィンドウが勝手に閉じます</item>
+        <item>スマホのメモリが足りないか、内蔵ブラウザーに問題があります。ほかのアプリを閉じ、Play ストアで「Android System WebView」（またはChrome）を更新してから、もう一度試してください。</item>
+        <item>もう一度試す</item>
+        <item>このスマホと「{0}」のペアリングは解除されています。</item>
+        <item>PCにつながりません</item>
+        <item>「{0}」の電源が入っていて、Nidusが開いていて、両方が同じWi-Fi（またはお使いのVPN）にあるか確認してください。</item>
+        <item>ネットワークで探しています…</item>
+        <item>別のPCとペアリング</item>
+        <item>このネットワークには見つかりません。引き続き探しています…</item>
+        <item>スマホが鍵を開けません</item>
+        <item>このスマホが「{0}」に入るための鍵は保存されていますが、いまは開けません。もう一度試すか、再起動してください。それでも変わらない場合は、もう一度ペアリングしてください。</item>
+        <item>もう一度ペアリング</item>
+        <item>このスマホをペアリング</item>
+        <item>PCでNidusを開き、「スマホ」に入ります。「スマホをペアリング」を押し、表示された内容をここに入力してください。両方が同じWi-Fiにある必要があります。</item>
+        <item>PCのアドレス</item>
+        <item>コード</item>
+        <item>このスマホの名前</item>
+        <item>私のAndroid</item>
+        <item>ペアリング</item>
+        <item>PCに表示されているアドレスを入力してください（例：192.168.1.20:8767）。</item>
+        <item>ペアリングしています…</item>
+        <item>そのPCにつながりません。アドレス、Nidusが開いているか、両方が同じWi-Fiにあるかを確認してください。Windowsでは、ファイアウォールがNidusを通しているかも確認してください。</item>
+        <item>「{0}」に戻る</item>
+        <item>不具合を報告</item>
+        <item>自宅のWi-Fiか、信頼できるWi-Fiで行ってください。</item>
+        <item>このWi-FiでPCを探しています…</item>
+        <item>見つかりません。PCに表示されているアドレスを入力してください。</item>
+        <item>もう一度探す</item>
+        <item>その機器の鍵は、あなたのPCのものではありません。</item>
+        <item>このスマホはペアリングされていません。</item>
+        <item>PCが要求を受け付けませんでした（{0}）。</item>
+        <item>コードは12文字の英数字です。PCの「スマホ」に表示されます。</item>
+        <item>その機器は、あなたのPCであることを証明できませんでした。このネットワークでは続けないでください。</item>
+        <item>PCから理解できない応答がありました。PCのNidusを更新してください。</item>
+        <item>このスマホでは鍵を安全に保存できません。</item>
+        <item>{0}を送信しています</item>
+        <item>送受信中のファイル</item>
+        <item>準備中…</item>
+        <item>ダウンロードできませんでした</item>
+        <item>「{0}」：{1}</item>
+        <item>テキスト</item>
+        <item>すべてをPCに送ることはできませんでした</item>
+        <item>PCに送信しました</item>
+        <item>{0}個のファイルをPCに送信しました</item>
+        <item>Androidがそのファイルの読み取りを許可していません。</item>
+        <item>PCとの接続が切れました。電源が入っていて、同じWi-Fiにあるか確認してください。</item>
+        <item>そのファイルはもう待機していません。もう一度頼んでください。</item>
+        <item>Androidがダウンロードへの保存を許可していません。</item>
+        <item>Androidがダウンロードを止めました。</item>
+        <item>{0}をダウンロードしています</item>
+        <item>ダウンロード/Nidusに保存しました</item>
+        <item>相手のアプリが読み取りを許可していません。</item>
+        <item>Androidが送信を止めました。</item>
+        <item>開けませんでした。インターネットにつないで、もう一度試してください。</item>
+        <item>お住まいの国では選ぶ必要はありません。Androidの設定の「Google → 広告」で、広告IDを削除できます。</item>
+    </string-array>
+</resources>

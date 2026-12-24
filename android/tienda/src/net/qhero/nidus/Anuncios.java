@@ -1,5 +1,7 @@
 package net.qhero.nidus;
 
+import static net.qhero.nidus.Textos.t;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -167,10 +169,10 @@ final class Anuncios {
         if (BuildConfig.ADMOB_BANNER.isEmpty()) return;
         if (UserMessagingPlatform.getConsentInformation(app).getPrivacyOptionsRequirementStatus() == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED)
             UserMessagingPlatform.showPrivacyOptionsForm(app, e -> {
-                if (e != null) Toast.makeText(app, "No se pudo abrir. Prueba otra vez con internet.", Toast.LENGTH_LONG).show();
+                if (e != null) Toast.makeText(app, t("No se pudo abrir. Prueba otra vez con internet."), Toast.LENGTH_LONG).show();
                 else encender();
             });
-        else Toast.makeText(app, "En tu país no hace falta elegir. En los ajustes de Android, «Google → Anuncios», puedes borrar tu identificador de publicidad.", Toast.LENGTH_LONG).show();
+        else Toast.makeText(app, t("En tu país no hace falta elegir. En los ajustes de Android, «Google → Anuncios», puedes borrar tu identificador de publicidad."), Toast.LENGTH_LONG).show();
     }
 
     void destruir() {

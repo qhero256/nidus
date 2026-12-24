@@ -410,31 +410,30 @@ class Conecta:
         nombre = None if num else directorio.normalizar_nombre(entrada.removeprefix("@"))
         if not num and not nombre:
             raise ValueError("Escribe su usuario completo (@nombre#código), su número de 12 cifras o su enlace de contacto.")
-        que = "usuario" if usuario else "número" if num else "nombre"
         pide = "Pídele su enlace de contacto: ese no se puede bloquear."
         r = directorio.resolver("n:" + num if num else "a:" + nombre)
         if not r:
-            raise ValueError(f"No encuentro ese {que}. ¿Tiene Nidus abierto con «Por internet» activado? "
+            raise ValueError(f"No encuentro a esa persona. ¿Tiene Nidus abierto con «Por internet» activado? "
                              f"Si es así, puede que alguien lo haya bloqueado. {pide}")
         p = r[0]
         if p.get("v") == "1" and "q" not in p:   # entrada de la versión anterior: apunta directo al código
             try:
                 k = bytes.fromhex(p["k"])
             except (KeyError, ValueError):
-                raise ValueError(f"Ese {que} está bloqueado o dañado en el directorio. {pide}") from None
+                raise ValueError(f"Ese usuario o número está bloqueado o dañado en el directorio. {pide}") from None
             if (num and directorio.numero(k) != num) or not valido(p.get("t", "")) or (
                     self.formato_ok is not False and not directorio.clave_en_ticket(p["t"], k)):
-                raise ValueError(f"Ese {que} no coincide con su dueño: está bloqueado o falsificado. {pide}")
+                raise ValueError(f"Ese usuario o número no coincide con su dueño: está bloqueado o falsificado. {pide}")
             return {"codigo": p["t"], "clave": k.hex(), "numero": directorio.numero(k), "ficha": "", "nombre": nombre}
         try:
             k, sal, q = bytes.fromhex(p["k"]), bytes.fromhex(p.get("s", "")), bytes.fromhex(p["q"])
         except (KeyError, ValueError):
-            raise ValueError(f"Ese {que} está bloqueado o dañado en el directorio. {pide}") from None
+            raise ValueError(f"Ese usuario o número está bloqueado o dañado en el directorio. {pide}") from None
         if directorio.numero(k, sal) != num and num:
-            raise ValueError(f"Ese {que} no coincide con su dueño: está bloqueado o falsificado. {pide}")
+            raise ValueError(f"Ese usuario o número no coincide con su dueño: está bloqueado o falsificado. {pide}")
         info = self._ficha(q)
         if info["clave"] != k.hex():
-            raise ValueError(f"Ese {que} no coincide con su ficha: está bloqueado o falsificado. {pide}")
+            raise ValueError(f"Ese usuario o número no coincide con su ficha: está bloqueado o falsificado. {pide}")
         return {**info, "nombre": nombre}
 
     # ---------- contactos

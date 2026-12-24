@@ -61,8 +61,8 @@ them: anyone who can open your files on that PC can read them. rclone keeps the 
   the terms and privacy policy of that service.
 - On your local network, Nidus announces the name of this PC so that others can find it. Between two Nidus, everything travels encrypted: files, chat
   and remote desktop. The only things that travel unencrypted are files you send to another application that does not use encryption (Nidus marks it
-  «Sin cifrar») and files you share over FTP: do that only on networks you trust.
-- If you turn on «Por internet» (over the internet), your Nidus username (the code and, if you choose one, the name) and your connection code are published in a public
+  «Not encrypted») and files you share over FTP: do that only on networks you trust.
+- If you turn on «Over the internet», your Nidus username (the code and, if you choose one, the name) and your connection code are published in a public
   directory, and other people can look them up. Files, messages and the desktop are encrypted all the way to the other computer. When there is no
   direct path, the data goes, encrypted, through third-party relay servers, which cannot read it.
 - The person you connect with can see the internet address (IP) of your connection.
@@ -78,10 +78,9 @@ free and show ads from Google AdMob, a banner on some screens and, now and then,
   app, which ads you see or tap and, on Android, the advertising identifier. Google explains it in
   [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
 - Google receives nothing from Nidus: not your files, not your messages, and not the name, address or key of your PC.
-- Where the law requires it, the app asks you before requesting the first ad. You can change your choice in «Ajustes» (settings), «Este móvil» (this
-  phone).
-- On iPhone, the app does not ask for permission to track you and does not use Apple's advertising identifier. On Android you can delete yours in the
-  phone's settings, under «Google», «Ads».
+- Where the law requires it, the app asks you before requesting the first ad. You can change your choice in «Settings», «This phone».
+- On iPhone, ads are not personalized: the app does not ask for permission to track you and does not use Apple's advertising identifier. On Android
+  you can delete yours in the phone's settings, under «Google», «Ads».
 
 ## 7. Donations
 

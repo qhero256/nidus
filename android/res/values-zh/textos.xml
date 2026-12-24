@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe herramientas/frases_apps.py: no se toca a mano. -->
+<resources>
+    <string name="enviar">发送到我的电脑</string>
+    <string-array name="textos">
+        <item>Nidus 已不再与你的电脑关联</item>
+        <item>打开应用即可重新关联。</item>
+        <item>你有 1 条未读消息</item>
+        <item>你有 {0} 条未读消息</item>
+        <item>你的电脑给你发来了内容</item>
+        <item>你的电脑给你发来了 {0} 项内容</item>
+        <item>有人想给你发送文件</item>
+        <item>{0} 台设备想给你发送文件</item>
+        <item>你的电脑备份需要你查看</item>
+        <item>来自电脑的消息和动态</item>
+        <item>请先将这部手机与你的电脑关联。</item>
+        <item>Nidus 无法发送该内容。</item>
+        <item>1 个文件</item>
+        <item>{0} 个文件</item>
+        <item>这是 {0} 个中的前一部分：其余的请稍后再分享。</item>
+        <item>“{0}”</item>
+        <item>内容太长：只发送开头部分（{1} 个字符中的 {0} 个）。要完整发送，请以文件形式分享。</item>
+        <item>发送到“{0}”？</item>
+        <item>发送</item>
+        <item>正在发送到你的电脑…</item>
+        <item>另一个应用不允许读取该内容。请先保存到手机，再从那里分享。</item>
+        <item>取消</item>
+        <item>你的电脑</item>
+        <item>这部手机无法打开已保存的密钥。请重试或重启手机。</item>
+        <item>请确认代码就是电脑上现在显示的那个，然后点按“关联”。</item>
+        <item>要与另一台电脑关联吗？</item>
+        <item>这部手机已与“{0}”关联。只能与一台电脑关联。</item>
+        <item>更改</item>
+        <item>保持不变</item>
+        <item>缺少一个更新</item>
+        <item>这部手机的内置浏览器对 Nidus 来说太旧了。请在 Play 商店更新“Android System WebView”（或 Chrome），然后再回来。</item>
+        <item>打开 Play 商店</item>
+        <item>完成</item>
+        <item>窗口会自己关闭</item>
+        <item>手机内存不足，或内置浏览器出错。请关闭其他应用，在 Play 商店更新“Android System WebView”（或 Chrome），然后重试。</item>
+        <item>重试</item>
+        <item>这部手机已不再与“{0}”关联。</item>
+        <item>无法连接到你的电脑</item>
+        <item>请确认“{0}”已开机、Nidus 已打开，并且两台设备在同一个 Wi-Fi 中（或在你的 VPN 中）。</item>
+        <item>正在网络中查找…</item>
+        <item>与另一台电脑关联</item>
+        <item>在这个网络中没有找到。正在继续查找…</item>
+        <item>手机无法打开密钥</item>
+        <item>这部手机用来进入“{0}”的密钥已保存，但手机现在无法打开它。请重试或重启手机。如果仍然不行，请重新关联。</item>
+        <item>重新关联</item>
+        <item>关联这部手机</item>
+        <item>在电脑上打开 Nidus，进入“你的手机”。点击“关联手机”，然后把显示的内容填在这里。两台设备必须在同一个 Wi-Fi 中。</item>
+        <item>电脑地址</item>
+        <item>代码</item>
+        <item>这部手机的名称</item>
+        <item>我的 Android</item>
+        <item>关联</item>
+        <item>请输入电脑上显示的地址，例如 192.168.1.20:8767。</item>
+        <item>正在关联…</item>
+        <item>无法连接到那台电脑。请检查地址，确认 Nidus 已打开，并且两台设备在同一个 Wi-Fi 中。在 Windows 上，还要确认防火墙允许 Nidus 通过。</item>
+        <item>返回“{0}”</item>
+        <item>报告错误</item>
+        <item>请在家里的 Wi-Fi 或你信任的 Wi-Fi 中操作。</item>
+        <item>正在这个 Wi-Fi 中查找你的电脑…</item>
+        <item>没有找到：请输入电脑上显示的地址。</item>
+        <item>重新查找</item>
+        <item>那台设备的密钥不是你电脑的密钥。</item>
+        <item>这部手机尚未关联。</item>
+        <item>你的电脑没有接受请求（{0}）。</item>
+        <item>代码由 12 个字母和数字组成。你可以在电脑的“你的手机”中看到它。</item>
+        <item>那台设备没有证明自己是你的电脑。请不要在这个网络中继续。</item>
+        <item>你的电脑返回了无法识别的内容。请更新电脑上的 Nidus。</item>
+        <item>这部手机无法安全地保存密钥。</item>
+        <item>正在发送 {0}</item>
+        <item>正在发送或接收的文件</item>
+        <item>正在准备…</item>
+        <item>无法下载</item>
+        <item>“{0}”：{1}</item>
+        <item>文本</item>
+        <item>无法将全部内容发送到你的电脑</item>
+        <item>已发送到你的电脑</item>
+        <item>已将 {0} 个文件发送到你的电脑</item>
+        <item>Android 不允许读取该文件。</item>
+        <item>与电脑的连接已中断。请确认它已开机，并且在同一个 Wi-Fi 中。</item>
+        <item>该文件已不在等待中。请重新请求。</item>
+        <item>Android 不允许保存到“下载”。</item>
+        <item>Android 停止了下载。</item>
+        <item>正在下载 {0}</item>
+        <item>已保存到“下载/Nidus”</item>
+        <item>另一个应用不允许读取。</item>
+        <item>Android 停止了发送。</item>
+        <item>无法打开。请在联网后重试。</item>
+        <item>在你所在的国家/地区无需选择。你可以在 Android 设置的“Google → 广告”中删除你的广告 ID。</item>
+    </string-array>
+</resources>

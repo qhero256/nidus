@@ -45,6 +45,7 @@ import chat  # noqa: E402
 import directorio  # noqa: E402
 import escritorio  # noqa: E402
 import localsend  # noqa: E402
+import idiomas  # noqa: E402
 import motor  # noqa: E402
 import movil  # noqa: E402
 import nidus  # noqa: E402
@@ -55,7 +56,7 @@ import sistema  # noqa: E402
 motor.Motor._ruta_conf = lambda self: self.datos / "rclone.conf"      # ninguna prueba puede tocar las nubes de verdad de este equipo
 
 NOTIFICAR_REAL = sistema.notificar
-sistema.notificar = lambda *a: None          # sin notificaciones durante los tests
+sistema.notificar = lambda *a, **k: None          # sin notificaciones durante los tests
 localsend.sistema.notificar = sistema.notificar
 RAPIDO = os.environ.get("NIDUS_RAPIDO") == "1"
 if sistema.MAC:      # de un disco a sí mismo, rclone clona al instante y sin límite de velocidad; a una nube de verdad, nunca
@@ -598,7 +599,7 @@ class Identidad(unittest.TestCase):
         self.assertEqual(len(self.yo.cfg["contactos"]), 1)
         self.assertEqual(self.yo.contacto("", a.usuario.replace("@ana", ""))["nombre"], "Ana")     # solo el código: el nombre lo dice su equipo
         otro = directorio.usuario("ana", "1111-2222-3333")
-        with self.assertRaisesRegex(ValueError, "usuario no coincide.*falsificado"):
+        with self.assertRaisesRegex(ValueError, "no coincide con su dueño.*falsificado"):
             self.yo.contacto("", otro)
         with self.assertRaisesRegex(ValueError, "mal escrito"):
             self.yo.contacto("", "@ana#corto")
@@ -1852,6 +1853,267 @@ class CopiaVigilada(unittest.TestCase):
         self.assertEqual((self.t.reintento, self.t.fallos, self.m.nubes_estado), (0.0, 0, {"x": "reconectar"}))
 
 
+class NubeLlena(unittest.TestCase):
+    """P28: con la nube llena se para, se dice una vez y se espera; al haber sitio, sigue sola."""
+
+    def setUp(self):
+        CopiaVigilada.setUp(self)
+        self.t.vivo, self.t.estado, self.m.rc.estado, self.ahora = True, "al_dia", "listo", time.time()
+        self.t.c.update(ultima_revision=self.ahora, al_dia_hasta=self.ahora)
+        self.libre = 5_000
+        self.m.rc.llamar = lambda cmd, **_k: {"total": 10 ** 10, "used": 1, "free": self.libre} if cmd == "operations/about" and self.libre is not None else {}
+        for donde, nombre, valor in ((motor.time, "time", lambda: self.ahora), (self.m, "_aparte", lambda _n, f, *a, **_k: f(*a)), (self.m, "_seguir_trayendo", lambda: None),
+                                     (self.m, "_revisar", lambda _t: self.fail("no toca repasar todo el disco"))):
+            p = mock.patch.object(donde, nombre, valor)
+            p.start()
+            self.addCleanup(p.stop)
+        p = mock.patch.object(sistema, "notificar")
+        self.avisos = p.start()
+        self.addCleanup(p.stop)
+
+    def llenar(self):
+        self.m._fallo(self.t, motor.RcError("googleapi: Error 403: The user's Drive storage quota has been exceeded., storageQuotaExceeded"))
+
+    def vuelta(self, segundos):
+        self.ahora += segundos
+        self.m._vuelta_revision()
+
+    def test_las_frases_de_cada_nube(self):
+        for m in ("googleapi: Error 403: The user's Drive storage quota has been exceeded., storageQuotaExceeded", "insufficientStorage: Insufficient Space Available",
+                  "path/insufficient_space/..", "Over quota", "quotaLimitReached: the quota limit reached", "storage_limit_exceeded", "write x: no space left on device",
+                  "preallocate: file too big for remaining disk space", "There is not enough space on the disk."):
+            self.assertEqual(motor.clasificar(m), "llena", m)
+        for m in ("googleapi: Error 403: User Rate Limit Exceeded", "Quota exceeded for quota metric 'Queries'", "too many requests"):
+            self.assertEqual(motor.clasificar(m), "ritmo", m)
+
+    def test_para_avisa_una_vez_y_sigue_cuando_crece_de_verdad(self):
+        t = self.t
+        self.llenar()
+        self.assertEqual((t.estado, self.m.estado()["general"], self.m.estado()["trabajos"][0]["viva"][0]), ("llena", "llena", "pausa"))
+        self.assertIn("otra nube", t.detalle)
+        self.vuelta(1)
+        self.assertEqual((t.libre, self.m.espacio["n"]["libre"]), (5_000, 5_000), "se mide ya, y «Nubes» lo enseña")
+        self.assertGreater(t.reintento, self.ahora + 5 * 3600, "sabiendo el sitio que hay, no se insiste subiendo")
+        self.libre += motor.SITIO_NUEVO - 1
+        self.vuelta(300)
+        self.assertEqual(t.estado, "llena")
+        self.vuelta(600)
+        self.assertEqual(t.estado, "llena", "un hueco pequeño no es más espacio")
+        self.libre += 1
+        self.vuelta(600)
+        self.assertNotEqual(t.estado, "llena")
+        self.assertEqual(self.avisos.call_count, 1)
+        self.llenar()                                          # aún no cabía: no se repite el aviso
+        self.assertEqual(self.avisos.call_count, 1)
+        self.m.seguir_ya("a")
+        self.m._cerrar(t)
+        self.assertEqual(self.avisos.call_count, 2)
+        self.assertIn("ya hay sitio", self.avisos.call_args[0][0])
+        self.m._cerrar(t)
+        self.assertEqual(self.avisos.call_count, 2)
+
+    def test_si_la_nube_no_dice_su_espacio_prueba_cada_media_hora(self):
+        self.libre = None
+        self.llenar()
+        self.llenar()
+        self.vuelta(1)
+        self.assertAlmostEqual(self.t.reintento, self.ahora + 1800, delta=5)
+
+    def test_comprobar_ahora_no_repasa_el_disco(self):
+        self.llenar()
+        otro = motor.Trabajo({"id": "b", "origen": str(self.base), "nube": "m", "espejo": "e2", "historial": "h2"})
+        otro.fijar("al_dia")
+        self.m.trabajos.append(otro)
+        self.m.seguir_ya()
+        self.assertNotEqual(self.t.estado, "llena")
+        self.assertEqual((self.t.forzar, self.t.reintento, otro.estado), (False, 0.0, "al_dia"))
+
+    def test_el_icono_y_la_gravedad(self):
+        g = motor.GRAVEDAD
+        self.assertLess(g.index("desconectado"), g.index("llena"))
+        self.assertLess(g.index("llena"), g.index("error"))
+        self.assertIn("llena", nidus.TONO)
+
+    def test_sin_sitio_para_los_ajustes_no_se_cae_ni_se_pierden(self):
+        self.m.guardar()
+        antes, real = self.m.cfg_path.read_text("utf-8"), os.fsync
+        self.m.cfg["excluir"] = ["nuevo"]
+        with mock.patch.object(motor.os, "fsync", side_effect=OSError(errno.ENOSPC, "No space left on device")):
+            self.m.guardar()
+            self.m.guardar()
+        self.assertEqual((self.m.cfg_path.read_text("utf-8"), self.m.por_guardar, self.avisos.call_count), (antes, True, 1))
+        self.assertFalse(self.m.cfg_path.with_suffix(".tmp").exists())
+        self.assertIs(os.fsync, real)
+        self.vuelta(61)
+        self.assertIn("nuevo", self.m.cfg_path.read_text("utf-8"))
+        self.assertFalse(self.m.por_guardar)
+        with mock.patch.object(motor.os, "fsync", side_effect=OSError(errno.EIO, "Input/output error")):
+            self.assertRaises(OSError, self.m.guardar)
+
+
+@unittest.skipUnless(shutil.which("rclone"), "necesita rclone")
+class AmpliarNube(unittest.TestCase):
+    """P28, con rclone de verdad: se suma otra nube a la que se llenó, sin subir nada otra vez ni perder nada de vista."""
+
+    def setUp(self):
+        self.base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.base, True)
+        for d in ("datos", "llena", "otra", "tercera", "pc/a"):
+            (self.base / d).mkdir(parents=True)
+        for i in range(6):
+            (self.base / "pc" / "a" / f"{i}.txt").write_text(f"número {i}")
+        (self.base / "datos" / "rclone.conf").write_text("".join(f"[{n}]\ntype = alias\nremote = {self.base / n}\n" for n in ("llena", "otra", "tercera"))
+                                                         + "[dentro]\ntype = alias\nremote = llena:dentro\n")
+        self.m = motor.Motor(datos=self.base / "datos")
+        self.addCleanup(self.m.detener)
+        self.m.rc.iniciar(self.m._flags())
+        for donde, nombre in ((sistema, "notificar"), (self.m, "_preparar")):
+            p = mock.patch.object(donde, nombre)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def respaldo(self, nube="llena"):
+        self.m.crear_trabajo(str(self.base / "pc"), nube, "Mi PC/Datos", "Mi PC/Respaldo")
+        t = self.m.trabajos[-1]
+        self.m._revisar(t)
+        return t
+
+    def archivos(self, n):
+        return sorted(str(f.relative_to(self.base / n)).replace(os.sep, "/") for f in (self.base / n).rglob("*") if f.is_file())
+
+    def conf(self):
+        return self.m.rc.llamar("config/dump")
+
+    def test_sigue_con_las_dos_y_no_sube_nada_otra_vez(self):
+        t = self.respaldo()
+        antes = self.archivos("llena")
+        self.assertEqual(len(antes), 6)
+        t.fijar("llena")
+        # las dos están en el mismo disco (mismo espacio libre): «nc» hace de llena, como con una nube que no dice su espacio
+        with mock.patch.object(self.m, "_sin_llenar", lambda p: p + ":nc"):
+            self.assertEqual(self.m.ampliar("llena", "otra"), {"nube": "llena-ampliada"})
+        self.assertEqual((t.c["nube"], t.estado != "llena"), ("llena-ampliada", True))
+        self.assertIn("llena-ampliada", (self.base / "datos" / "config.json").read_text("utf-8"))
+        self.assertEqual(self.conf()["llena-ampliada"]["upstreams"], "llena::nc otra:")
+        self.m._revisar(t)
+        self.assertEqual((self.archivos("llena"), self.archivos("otra")), (antes, []), "nada se sube dos veces")
+        (self.base / "pc" / "a" / "0.txt").write_text("cambiado y más largo")
+        (self.base / "pc" / "a" / "nuevo.txt").write_text("nuevo")
+        self.m._revisar(t)
+        self.assertEqual(self.archivos("otra"), ["Mi PC/Datos/a/0.txt", "Mi PC/Datos/a/nuevo.txt"])
+        self.assertEqual([f.split(" (")[0] for f in self.archivos("llena") if "Respaldo" in f], ["Mi PC/Respaldo/a/0"], "la versión anterior se guarda")
+        with mock.patch.object(self.m, "_sin_llenar", lambda p: p):   # se llenó también la segunda: se suma una más a la misma
+            self.assertEqual(self.m.ampliar("llena-ampliada", "tercera"), {"nube": "llena-ampliada"})
+        self.assertEqual(self.conf()["llena-ampliada"]["upstreams"], "llena::nc otra: tercera:")
+        self.assertRaisesRegex(ValueError, "mismo espacio", self.m.ampliar, "llena-ampliada", "otra")
+
+    def test_si_esta_cifrada_lo_nuevo_tambien_va_cifrado(self):
+        self.m.cifrar("secreta", "llena")
+        t = self.respaldo("secreta")
+        clave = self.conf()["secreta"]["password"]
+        with mock.patch.object(self.m, "_sin_llenar", lambda p: p + ":nc"):
+            self.m.ampliar("secreta", "otra")
+        c = self.conf()["secreta"]
+        self.assertEqual((t.c["nube"], c["password"], c["remote"]), ("secreta", clave, "llena-ampliada:" + motor.CARPETA_CIFRADA))
+        (self.base / "pc" / "a" / "nuevo.txt").write_text("nuevo")
+        self.m._revisar(t)
+        self.assertEqual(len(self.archivos("otra")), 1)
+        self.assertNotIn("nuevo", self.archivos("otra")[0])
+        self.assertEqual(len(self.m._nombres("secreta", "Mi PC/Datos/a")), 7)
+
+    def test_lo_que_no_sirve_se_rechaza_sin_cambiar_nada(self):
+        t = self.respaldo()
+        antes = self.conf()
+        (self.base / "otra" / "Mi PC" / "Datos").mkdir(parents=True)
+        (self.base / "otra" / "Mi PC" / "Datos" / "x").write_text("de otra copia")
+        real = self.m.rc.llamar
+
+        def con(**es):
+            return lambda cmd, **p: {"Features": {"Move": True}, "Precision": 1, **es} if cmd == "operations/fsinfo" else real(cmd, **p)
+        for otra, llamar, por in (("llena", real, "mismo espacio"), ("noexiste", real, "ya no existe"), ("otra", real, "ya hay una copia"),
+                                  ("tercera", con(Precision=motor.SIN_FECHAS), "fecha"), ("tercera", con(Features={}), "mover")):
+            with mock.patch.object(self.m.rc, "llamar", llamar):
+                self.assertRaisesRegex(ValueError, por, self.m.ampliar, "llena", otra)
+        with mock.patch.object(self.m, "_nombres", side_effect=lambda n, _r: {"a"} if n == "llena" else set()):   # al juntarlas falta algo
+            self.assertRaisesRegex(ValueError, "No se ha cambiado nada", self.m.ampliar, "llena", "tercera")
+        self.assertEqual((self.conf(), t.c["nube"]), (antes, "llena"))
+
+    def test_una_nube_que_no_dice_su_espacio_no_recibe_lo_nuevo(self):
+        real = self.m.rc.llamar
+
+        def mudo(cmd, **p):
+            if cmd == "operations/about":
+                raise motor.RcError(self.dice)
+            return real(cmd, **p)
+        with mock.patch.object(self.m.rc, "llamar", mudo):
+            self.dice = "about not supported"
+            self.assertEqual([self.m._sin_llenar(p) for p in ("a:", "a::nc", "a::ro")], ["a::nc", "a::nc", "a::ro"])
+            self.dice = "dial tcp: no such host"
+            self.assertRaises(motor.RcError, self.m._sin_llenar, "a:")
+
+    def test_dos_respaldos_no_se_pisan_a_traves_de_una_combinada(self):
+        self.respaldo()
+        self.m.combinar("juntas", ["llena", "otra"])
+        self.assertEqual(self.m._comparten("juntas"), {"juntas", "llena", "otra"})
+        (self.base / "mas").mkdir()
+        self.assertRaisesRegex(ValueError, "ya las usa otro respaldo", self.m.crear_trabajo, str(self.base / "mas"), "juntas", "Mi PC/Datos", "Mi PC/Respaldo 2")
+
+    def test_nombres_con_espacios_en_una_combinada(self):
+        for partes in (["a:", "b:"], ["Mi nube:", "b::nc"], ['con "comillas" y espacio:', "c:"]):
+            self.assertEqual(motor.trozos(motor.juntar(partes)), partes)
+        self.assertEqual(motor.partes_de({"type": "union", "upstreams": '"Mi nube:" b::nc'}), ["Mi nube", "b"])
+
+
+class NombreDeNube(unittest.TestCase):
+    def test_una_sola_letra_seria_un_disco_de_windows(self):
+        """rclone lee «d:» como el disco D: la copia «en la nube» se quedaba en el propio PC."""
+        for mal in ("d", "", None, "-x", "mi nube", "a:b", "ñandú", "x" * 41):
+            with self.assertRaises(ValueError, msg=mal):
+                motor.nombre_de_nube(mal)
+        for bien in ("gd", "gdrive", "Mi_nube-2", "x" * 40):
+            motor.nombre_de_nube(bien)
+
+
+class NubeSinFecha(unittest.TestCase):
+    """MEGA o un WebDAV corriente no guardan la fecha: un archivo que cambiaba sin cambiar de tamaño no se subía. Con rclone de verdad."""
+
+    def test_lo_cambiado_con_el_mismo_tamano_se_sube_una_vez_y_deja_su_version(self):
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        for d in ("datos", "nube", "pc/a"):
+            (base / d).mkdir(parents=True)
+        puerto = puerto_libre()
+        (base / "datos" / "rclone.conf").write_text(f"[dav]\ntype = webdav\nurl = http://127.0.0.1:{puerto}\nvendor = other\n")
+        m = motor.Motor(datos=base / "datos")
+        self.addCleanup(m.detener)
+        m.rc.iniciar(m._flags())
+        nube = subprocess.Popen([m.rc.bin, "serve", "webdav", str(base / "nube"), "--addr", f"127.0.0.1:{puerto}"],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=sistema.FLAGS_HIJO)
+        self.addCleanup(nube.wait)
+        self.addCleanup(nube.kill)
+        self.assertTrue(esperar(lambda: not socket.socket().connect_ex(("127.0.0.1", puerto))))
+        pc, espejo, hist = base / "pc" / "a", base / "nube" / "Mi PC" / "Datos" / "a", base / "nube" / "Mi PC" / "Respaldo" / "a"
+        for n in ("igual", "edita", "futuro", "borra"):
+            (pc / f"{n}.txt").write_text("1111")
+        with mock.patch.object(sistema, "notificar"), mock.patch.object(m, "_preparar"):
+            with mock.patch.object(sistema, "WIN", True), self.assertRaisesRegex(ValueError, "de 2 a 40 letras"):
+                m.crear_trabajo(str(base / "pc"), "d", "Mi PC/Datos", "Mi PC/Respaldo")
+            m.crear_trabajo(str(base / "pc"), "dav", "Mi PC/Datos", "Mi PC/Respaldo")
+            t = m.trabajos[-1]
+            m._revisar(t)
+            self.assertTrue(espejo.is_dir(), (t.estado, t.detalle, t.nota, m.problemas, t.mal))
+            self.assertEqual(sorted(f.name for f in espejo.iterdir()), ["borra.txt", "edita.txt", "futuro.txt", "igual.txt"])
+            time.sleep(1.5)   # la nube solo sabe cuándo llegó cada uno, al segundo
+            (pc / "edita.txt").write_text("2222")
+            (pc / "futuro.txt").write_text("2222")
+            os.utime(pc / "futuro.txt", (time.time() + 9e6,) * 2)   # se subiría en cada pasada
+            (pc / "borra.txt").unlink()
+            for _ in range(2):   # la segunda no sube nada ni ensucia el historial
+                m._revisar(t)
+                self.assertEqual({f.name: f.read_text() for f in espejo.iterdir()}, {"edita.txt": "2222", "futuro.txt": "1111", "igual.txt": "1111"})
+                self.assertEqual([(f.name.split(" (")[0], f.read_text()) for f in sorted(hist.iterdir())], [("borra", "1111"), ("edita", "1111")])
+
+
 class SinInternet(unittest.TestCase):
     """P21: se dice una sola cosa de la copia en vivo; sin internet se avisa, se pausa y se sigue sola al volver."""
 
@@ -2331,6 +2593,16 @@ class PcNuevo(unittest.TestCase):
         c = self.m.copias("prueba")[0]
         self.m.traer(c["nube"], c["espejo"], c["historial"], str(self.destino))
 
+    def sin_copiar(self, error):
+        """La copia acaba enseguida con ese error y sin tocar la carpeta: de verdad, las de cada intento se pisarían unas a otras."""
+        real, n = self.m.rc.llamar, iter(range(9000, 9999))
+
+        def llamar(cmd, **p):
+            if cmd == "job/status":
+                return {"finished": True, "success": False, "error": error}
+            return {"jobid": next(n)} if cmd == "sync/copy" else real(cmd, **p)
+        return mock.patch.object(self.m.rc, "llamar", llamar)
+
     def vueltas(self, listo):
         def una():
             self.m._traer_luego = 0
@@ -2368,32 +2640,45 @@ class PcNuevo(unittest.TestCase):
         otra.assert_not_called()
 
     def test_sigue_solo_tras_un_corte_y_tras_reiniciar(self):
-        real = self.m.rc.llamar
-
-        def cortado(cmd, **p):
-            return {"finished": True, "success": False, "error": "dial tcp: no such host"} if cmd == "job/status" else real(cmd, **p)
-        with mock.patch.object(self.m.rc, "llamar", cortado):
+        with self.sin_copiar("dial tcp: no such host"):
             self.traer()
             for _ in range(motor.INTENTOS_TRAER * 2 + 2):
                 self.m._traer_luego = 0
                 self.m._vuelta_revision()
         self.assertEqual(self.m.cfg["traer"]["estado"], "trayendo", "sin internet no se rinde nunca")
-        otro = motor.Motor(datos=self.m.datos)                 # se apagó el PC: al abrir Nidus sigue solo
+        self.m.detener()                                       # se apagó el PC: al abrir Nidus sigue solo
+        otro = motor.Motor(datos=self.m.datos)
         self.addCleanup(otro.detener)
         otro.rc.iniciar(otro._flags())
         self.m = otro
         self.vueltas(lambda: otro.estado()["traer"]["estado"] == "listo")
         self.assertEqual(len(list((self.destino / "fotos").iterdir())), 12)
 
+    def test_con_el_disco_del_pc_lleno_se_espera_y_se_sigue(self):
+        """P28: sin sitio en el PC no se rinde ni insiste; avisa una vez y sigue por donde iba cuando lo hay."""
+        libre, tr = [10 ** 6], lambda: self.m.cfg["traer"]
+        uso = lambda _r: types.SimpleNamespace(total=10 ** 9, used=0, free=libre[0])  # noqa: E731
+        with mock.patch.object(motor.shutil, "disk_usage", uso):
+            with self.sin_copiar("x.jpg: preallocate: file too big for remaining disk space"):
+                self.traer()
+                self.vueltas(lambda: "No queda sitio" in tr()["error"])
+                self.assertIn("El disco de este PC está lleno", next(iter(self.m.tareas.values()))["error"])
+            antes = len(self.m.tareas)
+            for _ in range(2 * motor.INTENTOS_TRAER):
+                self.m._traer_luego = 0
+                self.m._vuelta_revision()
+            self.assertEqual((tr()["estado"], tr()["fallos"], len(self.m.tareas)), ("trayendo", 0, antes), "sin sitio no se lanza nada")
+            self.assertEqual([a[0][0] for a in self.avisos.call_args_list], ["Nidus · el disco de este PC está lleno"])
+            libre[0] += 2 * motor.SITIO_NUEVO
+            self.vueltas(lambda: tr()["estado"] == "listo")
+        self.assertEqual(len(list((self.destino / "fotos").iterdir())), 12)
+
     def test_un_fallo_que_no_se_va_se_cuenta_y_el_disco_ausente_se_espera(self):
         real = self.m.rc.llamar
-
-        def roto(cmd, **p):
-            return {"finished": True, "success": False, "error": "x.jpg: no space left on device"} if cmd == "job/status" else real(cmd, **p)
-        with mock.patch.object(self.m.rc, "llamar", roto):
+        with self.sin_copiar("x.jpg: algo raro"):
             self.traer()
             self.vueltas(lambda: self.m.cfg["traer"]["estado"] == "incompleto")
-        self.assertIn("No queda sitio en el disco", self.m.cfg["traer"]["error"])
+        self.assertIn("algo raro", self.m.cfg["traer"]["error"])
         self.traer()                                           # «Volver a intentarlo»
         self.vueltas(lambda: self.m.cfg["traer"]["estado"] == "listo")
         self.traer()
@@ -2402,7 +2687,7 @@ class PcNuevo(unittest.TestCase):
         self.assertTrue(self.destino.exists(), "lo que ya bajó se queda")
         self.traer()
         self.m._trayendo = None
-        parado = lambda j: real("job/status", jobid=j)["finished"]  # noqa: E731
+        parado = lambda j: j >= 9000 or real("job/status", jobid=j)["finished"]  # noqa: E731
         self.assertTrue(esperar(lambda: all(map(parado, self.m.tareas)), 30, 0.1), "si rclone aún escribe, la carpeta no se deja borrar")
         shutil.rmtree(self.destino.parent)
         self.m._seguir_trayendo()
@@ -2566,10 +2851,11 @@ for _ in range(200):
                              "[ftp]\ntype = ftp\nhost = x\n")
         self.m = motor.Motor(datos=self.base)
         self.m.medir_espacio = lambda n: None
-        self.ordenes, lanzar = [], sistema.lanzar_motor
+        self.ordenes, self.entornos, lanzar = [], [], sistema.lanzar_motor
 
         def lanza(cmd, **k):
             self.ordenes.append(cmd)
+            self.entornos.append(k.get("env") or {})
             if "reconnect" in cmd:
                 cmd = [sys.executable, "-c", self.NAVEGADOR, cmd[cmd.index("reconnect") + 1].rstrip(":")]
             return lanzar(cmd, **k)
@@ -2603,6 +2889,9 @@ for _ in range(200):
         self.assertEqual((g["type"], g["scope"], g["client_id"], g["client_secret"], g["token"]),
                          ("drive", "drive", self.CID, self.SECRETO, '{"access_token":"nuevo"}'))
         self.assertNotIn(self.SECRETO, str(self.ordenes), "el secreto no puede verse en la lista de procesos")
+        pagina = self.entornos[-1][f"RCLONE_CONFIG_{motor.AUTORIZANDO.upper()}_CONFIG_TEMPLATE"]     # P28: lo que se ve al volver de la nube
+        self.assertEqual(pagina, (sistema.APP_DIR / "web" / "nube.html").read_text("utf-8"))
+        self.assertNotIn("config_template", g, "es solo para esa vez")
         self.assertEqual({n["nombre"]: n["clave"] for n in self.m.nubes()}, {"ftp": "", "mia": "compartida", "nueva": "propia"})
 
     def test_cancelar_no_deja_nada_a_medias(self):
@@ -2630,6 +2919,15 @@ for _ in range(200):
         self.assertEqual(self.responder("mia", "si"), "ok")
         self.assertEqual(self.guardado("mia"), dict(antes, client_id=self.CID, client_secret=self.SECRETO,
                                                     token='{"access_token":"nuevo"}'))
+
+    def test_la_pagina_del_navegador_se_basta_sola(self):
+        """La sirve rclone, sin Nidus detrás: bien y mal en el mismo archivo, sin pedir nada de fuera y con el error escapado por Go."""
+        h = (sistema.APP_DIR / "web" / "nube.html").read_text("utf-8")
+        bien, mal = h.split("{{if .OK}}")[-1].split("{{else}}")[:2]
+        self.assertIn("Permiso recibido", bien)
+        self.assertIn("Intentar de nuevo", mal)
+        self.assertIn("{{.Description}}", mal)
+        self.assertNotRegex(h, r"(?:src|href)=|https?://(?!www\.w3\.org)|<script|safeHTML|url\(")
 
     def test_el_motivo_se_entiende(self):
         f = motor.Motor._motivo_oauth
@@ -3452,7 +3750,6 @@ class InstalarYQuitar(unittest.TestCase):
             self.addCleanup(os.chdir, donde)
             with mock.patch.object(instalar, "APP_DIR", carpeta), mock.patch.object(sistema, "WIN", True), \
                     mock.patch.object(Path, "rmdir", ocupada), mock.patch.object(instalar.time, "sleep"), \
-                    mock.patch.object(instalar, "T", lambda es, en: es), \
                     mock.patch.object(instalar.subprocess, "Popen", side_effect=OSError) as luego:
                 quedan = instalar._quitar_carpeta()
             self.assertEqual((len(quedan), carpeta.exists(), luego.called), (queda, bool(queda), bool(queda)))
@@ -3649,6 +3946,137 @@ class Menu(unittest.TestCase):
         self.assertEqual(sorted(nav), sorted(re.findall(r'<section id="(\w+)"', html)))
 
 
+class ChatEstrecho(unittest.TestCase):
+    def test_lista_o_conversacion_donde_no_caben_las_dos(self):
+        """P22: en un iPad de pie, y en la ventana del PC a su tamaño mínimo (820), el chat quedaba aplastado: la lista (300) y la conversación solo van
+        juntas si, con el menú al lado, a la conversación le queda sitio."""
+        css = (idiomas.RAIZ / "web/estilo.css").read_text(encoding="utf-8")
+        tope = max(int(m[1]) for m in re.finditer(r"^@media \(max-width: (\d+)px\) \{(?: */\*.*?\*/)?\n(.*?)\n\}", css, re.S | re.M) if "#chat.con-persona .ch-personas { display: none; }" in m[2])
+        menu = int(re.search(r"body \{[^}]*grid-template-columns: (\d+)px", css)[1])
+        self.assertGreaterEqual(tope - menu - 300, 400)
+
+
+@unittest.skipUnless((idiomas.RAIZ / "tiendas").is_dir(), "las fichas de las tiendas no salen en la copia pública")
+class FichasDeTiendas(unittest.TestCase):
+    """P22: lo que se pega en Google Play y en App Store, en todos los idiomas y dentro de los límites de cada una."""
+
+    def setUp(self):
+        sys.path.insert(0, str(idiomas.RAIZ / "herramientas"))
+        self.addCleanup(sys.path.remove, str(idiomas.RAIZ / "herramientas"))
+        import tiendas
+        self.t = tiendas
+
+    def test_dentro_de_los_limites_y_en_todos_los_idiomas(self):
+        self.assertEqual(set(self.t.PLAY), set(idiomas.IDIOMAS))
+        self.assertEqual(set(idiomas.IDIOMAS) - set(self.t.APPLE), {"fa", "fil"})   # la App Store no los admite
+        self.assertEqual(self.t.fallos(), [])
+
+    def test_los_documentos_son_los_de_estos_textos(self):
+        """Si se cambia una ficha: python3 herramientas/tiendas.py"""
+        for nombre, texto in self.t.documentos().items():
+            self.assertEqual((self.t.TIENDAS / nombre).read_text(encoding="utf-8"), texto, nombre)
+
+    def test_la_lista_de_cambios_va_en_todos_los_idiomas(self):
+        import publicar
+        for f in (self.t.TIENDAS / "cambios").glob("*.md"):
+            partes = re.split(r"^(?:## |<details>)", f.read_text(encoding="utf-8"), flags=re.M)[1:]
+            self.assertEqual(len(partes), len(idiomas.IDIOMAS), f.name)
+            self.assertEqual(len({p.count("\n- ") for p in partes}), 1, f.name)
+        with self.assertRaisesRegex(SystemExit, "lista de cambios"):
+            publicar.cambios("0.0.0")
+
+    def test_un_texto_demasiado_largo_se_ve(self):
+        with mock.patch.dict(self.t.LIMITES["play"], titulo=5):
+            self.assertTrue(any("titulo" in f for f in self.t.fallos()))
+
+
+class Idiomas(unittest.TestCase):
+    """P25: los 14 idiomas de Tremo, al día con el código. Se traduce al salir: ninguna decisión del programa depende del idioma."""
+
+    def setUp(self):
+        self.addCleanup(idiomas.poner)
+        self.es = idiomas.leer("es")
+
+    def poner(self, c):
+        with mock.patch.dict(os.environ, NIDUS_IDIOMA=c):
+            idiomas.poner()
+
+    def test_todas_las_frases_del_codigo_estan_en_los_catorce(self):
+        sys.path.insert(0, str(idiomas.RAIZ / "herramientas"))
+        self.addCleanup(sys.path.remove, str(idiomas.RAIZ / "herramientas"))
+        import frases
+        self.assertEqual(self.es, frases.todas(), "falta: python3 herramientas/frases.py, y traducir lo que diga")
+        self.assertEqual(list(idiomas.IDIOMAS), "es en pt fr it tr el ar fa hi id fil ja zh".split())
+        self.assertEqual({p.stem for p in (idiomas.RAIZ / "idiomas").iterdir()}, set(idiomas.IDIOMAS))
+        partes = lambda s: (sorted(set(re.findall(r"\{\d+\}", s))), sorted(re.findall(r"</?\w+>", s)))  # noqa: E731
+        for c in idiomas.IDIOMAS:
+            otro = idiomas.leer(c)
+            self.assertEqual(len(otro), len(self.es), c)
+            self.assertEqual(otro.index(idiomas.CORTE), self.es.index(idiomas.CORTE), c)
+            for e, o in zip(self.es, otro):
+                self.assertTrue(o.strip(), f"{c}: sin traducir: {e}")
+                self.assertEqual(partes(e), partes(o), f"{c}: {e} → {o}")
+                if c != "es":   # acaba dentro de HTML y de JavaScript
+                    self.assertNotRegex(re.sub(r"</?\w+>|`rclone config`", "", o), r"[<>&\"\\\\`$]", f"{c}: {o}")
+                    self.assertFalse(re.search(r"\b(Datos|Respaldo) PC\b", e) and not re.search(r"(Datos|Respaldo) PC", o), f"{c}: es el nombre de una carpeta: {o}")
+
+    def test_la_ventana_entera_sale_en_cada_idioma(self):
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        for c in idiomas.IDIOMAS:
+            self.poner(c)
+            html = idiomas.pagina("index.html").decode()
+            self.assertIn(f'<html lang="{c}"' + (' dir="rtl"' if c in ("ar", "fa") else ""), html)
+            for f in ("app.js", "chat.js", "escritorio.js", "vincular.js"):
+                js = idiomas.pagina(f).decode()
+                self.assertEqual(js.count("esc("), (idiomas.RAIZ / "web" / f).read_text(encoding="utf-8").count("esc("), "lo ajeno sigue escapado")
+                (base / f"{c}-{f}").write_text(js, encoding="utf-8")
+        if shutil.which("node"):
+            r = subprocess.run(["node", "-e", "const f=require('fs'),d=process.argv[1];for(const x of f.readdirSync(d))new(require('vm').Script)(f.readFileSync(d+'/'+x,'utf8'),{filename:x})", str(base)],
+                               capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual((r.returncode, r.stderr[:600]), (0, ""))
+
+    def test_las_fechas_y_los_mensajes_salen_como_los_lee_cada_idioma(self):
+        """En árabe, las fechas de la nube salían con otras cifras y los mensajes del chat, de izquierda a derecha."""
+        web = idiomas.RAIZ / "web"
+        for f in web.glob("*.js"):
+            self.assertNotRegex(f.read_text(encoding="utf-8"), r"\.toLocale\w*\((?!LOC\b)", f.name)
+        css = (web / "estilo.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.burbuja \.cuerpo \{[^}]*unicode-bidi: plaintext")
+        self.assertIn(".seleccionable:not(.cuerpo, .nombre)", css)
+        self.assertIn("<bdi>${new Date(i.fecha)", (web / "app.js").read_text(encoding="utf-8"))      # si no, el día se mezcla con el tamaño
+
+    @unittest.skipUnless(shutil.which("node"), "hace falta node")
+    def test_las_preferencias_regionales_del_navegador_no_rompen_las_fechas(self):
+        """Un idioma como «ar-EG-u-nu-latn» o «en-US-u-hc-h23» daba una etiqueta imposible: el chat salía vacío."""
+        linea = next(x for x in (idiomas.RAIZ / "web" / "app.js").read_text(encoding="utf-8").splitlines() if x.startswith("const LOC ="))
+        for c, suyos in (("ar", ["ar-EG-u-nu-latn"]), ("ar", ["ar-u-ca-islamic-nu-arab"]), ("en", ["fr", "en-US-u-hc-h23"]), ("fa", ["fa-IR"]), ("es", [])):
+            r = subprocess.run(["node", "-e", f"const IDIOMA={json.dumps(c)}, navigator={{languages:{json.dumps(suyos)}}};{linea}\n"
+                                "console.log(LOC, new Date(0).toLocaleTimeString(LOC), (1234).toLocaleString(LOC))"], capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 0, r.stderr[-300:])
+            self.assertTrue(r.stdout.startswith(c) and "nu-latn" in r.stdout and re.search("[0-9]", r.stdout.split(" ", 1)[1]), r.stdout)
+
+    def test_los_mensajes_se_traducen_y_lo_ajeno_no(self):
+        self.poner("en")
+        self.assertEqual(idiomas.t("Nidus se está cerrando."), "Nidus is closing.")
+        self.assertIn("“Fotos”", idiomas.t("Alguien ha descargado «Fotos» con tu enlace."))
+        self.assertEqual(idiomas.t("un texto cualquiera"), "un texto cualquiera")
+        r = idiomas.salida({"error": "Cancelada.", "nombre": "Cancelada.", "mensajes": [{"texto": "Cancelada."}]})
+        self.assertNotEqual(r["error"], "Cancelada.")
+        self.assertEqual((r["nombre"], r["mensajes"]), ("Cancelada.", [{"texto": "Cancelada."}]), "ni nombres de archivo ni lo que escriben las personas")
+        self.poner("ar")   # de derecha a izquierda: cada dato, aislado, y las cifras con su unidad detrás
+        self.assertIn("\u2068Fotos\u2069", idiomas.t("Alguien ha descargado «Fotos» con tu enlace."))
+        self.assertIn("\u200e25 MB", idiomas.t("Descargando el motor de copia (rclone, ~25 MB)…"))
+        self.poner("es")
+        self.assertEqual(idiomas.t("Cancelada."), "Cancelada.")
+
+    def test_el_del_sistema_o_ingles_si_no_esta(self):
+        for sistema_, espera in (("pt_BR.UTF-8", "pt"), ("tl_PH", "fil"), ("de_DE.UTF-8", "en"), ("C", "en"), ("zh_TW", "zh")):
+            with mock.patch.object(idiomas.os, "name", "posix"), mock.patch.object(idiomas.sys, "platform", "linux"), \
+                    mock.patch.dict(os.environ, LC_ALL=sistema_):
+                self.assertEqual(idiomas.del_sistema(), espera)
+
+
 class TiendasDeApps(unittest.TestCase):
     def test_sin_enlace_dicen_muy_pronto_en_todas_partes(self):
         """El dueño dará los enlaces de Android y iPhone más adelante: hasta entonces, «Muy pronto» en la ventana y en los README."""
@@ -3680,6 +4108,25 @@ class AppAndroid(unittest.TestCase):
         self.assertEqual([f for f in apk.ANDROID.rglob("*") if f.suffix in (".p12", ".jks", ".keystore", ".clave")], [])
 
 
+    def test_los_textos_de_las_apps_en_todos_los_idiomas(self):
+        """P25: cada texto de las apps está en los 14 idiomas, con los mismos datos, y los archivos que leen Android y iPhone están al día."""
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+        import frases_apps
+        self.assertEqual(frases_apps.lista("es"), frases_apps.propias(), "Cambió un texto: ejecuta python3 herramientas/frases_apps.py")
+        for c in idiomas.IDIOMAS:
+            for es, otro in zip(frases_apps.lista("es"), frases_apps.lista(c), strict=True):
+                self.assertTrue(otro.strip(), (c, es))
+                self.assertEqual(sorted(re.findall(r"\{\d\}", es)), sorted(re.findall(r"\{\d\}", otro)), (c, es))
+        for p, texto in frases_apps.generados().items():
+            self.assertEqual(p.read_text(encoding="utf-8"), texto, f"{p}: ejecuta python3 herramientas/frases_apps.py")
+        # ningún texto se queda sin traducir en el código: todo lo que parece una frase va dentro de t("…")
+        raiz = frases_apps.RAIZ
+        for f in [*(raiz / "android").rglob("*.java"), *(raiz / "ios" / "Nidus").glob("*.swift")]:
+            for linea in f.read_text(encoding="utf-8").splitlines():
+                if not linea.strip().startswith(("//", "*", "/*")):
+                    sueltas = [x for x in re.findall(r'(?<!\bt\()"([^"\\]*)"', re.sub(r'\bt\("[^"\\]*"', "t(", linea)) if re.search(r"[áéíóúñ¿¡«]|^[A-ZÁÉÍÓÚ][a-z]+ [a-z]{2,} ", x)]
+                    self.assertEqual(sueltas, [], f"{f.name}: falta t()")
+
     def test_la_app_que_da_el_pc_no_lleva_anuncios(self):
         """P17: los anuncios solo van en las apps de las tiendas. Ni bibliotecas ni códigos ni permisos de publicidad en la otra."""
         import zipfile
@@ -3708,6 +4155,33 @@ class AppAndroid(unittest.TestCase):
         proyecto = (raiz / "ios/Nidus.xcodeproj/project.pbxproj").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r'ADMOB_(\w+) = "(.*)";', proyecto), [("APP", ejemplo), ("BANNER", ""), ("COMPLETO", "")] * 2)
         self.assertIn("for k in ('app','banner','completo') if d[k]", (raiz / ".github/workflows/apps.yml").read_text(encoding="utf-8"))
+
+    def test_en_el_iphone_las_descargas_las_hace_la_app(self):
+        """Visto en el simulador: tras tocar «Bajar», el navegador interno (WKDownload) no llegó a pedir el archivo y no avisó de nada.
+        Que baja de verdad, y que lo repite si se corta, lo prueba ios/Pruebas/Recorrido.swift contra un Nidus abierto con «pc corta»."""
+        raiz = Path(__file__).resolve().parent.parent
+        app = (raiz / "ios/Nidus/Principal.swift").read_text(encoding="utf-8")
+        self.assertNotIn("WKDownload", app)
+        self.assertNotRegex(app, r"decisionHandler\([^)]*\.download")
+        self.assertIn("Red.bajar(u, huella: Datos.huella, llave: llave)", app)
+        flujo = (raiz / ".github/workflows/apps.yml").read_text(encoding="utf-8")
+        self.assertIn("tests/apps.py pc corta", flujo)
+        self.assertIn("simctl keychain booted reset", flujo)        # la llave sobrevive a quitar la app: el segundo recorrido entraba ya vinculado
+
+    def test_en_el_iphone_los_anuncios_van_sin_personalizar(self):
+        """Es lo que se declara a Apple (sin seguimiento) y lo que dice LEGAL.md."""
+        ios = Path(__file__).resolve().parent.parent / "ios/Nidus"
+        anuncios = (ios / "Anuncios.swift").read_text(encoding="utf-8")
+        self.assertLess(anuncios.index("publisherPrivacyPersonalizationState = .disabled"), anuncios.index("MobileAds.shared.start"))
+        self.assertIn("<key>NSPrivacyTracking</key><false/>", (ios / "PrivacyInfo.xcprivacy").read_text(encoding="utf-8"))
+
+    def test_la_clave_de_apple_solo_se_usa_a_mano_y_desde_main(self):
+        flujo = (Path(__file__).resolve().parent.parent / ".github/workflows/iphone-tienda.yml").read_text(encoding="utf-8")
+        self.assertRegex(flujo, r"\non:\n  workflow_dispatch:\n\npermissions:\n  contents: read\n")     # ni con un envío ni con una petición de otra persona
+        self.assertIn("if: github.ref == 'refs/heads/main'", flujo)
+        self.assertIn("environment: tienda", flujo)
+        self.assertEqual(set(re.findall(r"uses: (\S+?)@", flujo)), {"actions/checkout"})                 # nada de terceros junto a la clave
+        self.assertNotIn("set -x", flujo)
 
     def test_solo_se_firma_la_app_de_verdad(self):
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
@@ -3747,8 +4221,10 @@ class AppAndroid(unittest.TestCase):
         texto = lambda v: str(v).lower() if isinstance(v, bool) else str(v)       # noqa: E731
         with tempfile.TemporaryDirectory() as t:
             (Path(t) / "Casos.java").write_text(prueba, encoding="utf-8")
+            (Path(t) / "R.java").write_text("package net.qhero.nidus; class R { static class array { static int claves, textos; } }", encoding="utf-8")
             comunes = apk.ANDROID / "src" / "net" / "qhero" / "nidus"
-            r = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-cp", str(android[-1]), "-d", t, str(Path(t) / "Casos.java"), str(comunes / "Red.java"),
+            r = subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-cp", str(android[-1]), "-d", t, str(Path(t) / "Casos.java"), str(Path(t) / "R.java"),
+                                str(comunes / "Red.java"), str(comunes / "Textos.java"),
                                 str(comunes / "Datos.java"), str(apk.ANDROID / "tienda" / "src" / "net" / "qhero" / "nidus" / "Ritmo.java")], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr[-1500:])
             r = subprocess.run(["java", "-cp", t + os.pathsep + str(android[-1]), "net.qhero.nidus.Casos"], input="\n".join("\t".join(urllib.parse.quote(texto(v)) for v in f) for f in filas),
@@ -4254,7 +4730,7 @@ class DosNidus(unittest.TestCase):
         self.puerto_viejo, self.avisos = localsend.PUERTO, []
         self.dir = Path(tempfile.mkdtemp())
         self.viejo = sistema.notificar
-        sistema.notificar = lambda *a: self.avisos.append(a)
+        sistema.notificar = lambda *a, **k: self.avisos.append(a)
         self.ana, self.beto = self._nidus("Ana"), self._nidus("Beto")
         self._presentar()
 
@@ -4364,8 +4840,10 @@ class ChatDirecto(DosNidus):
         self.assertEqual(self._textos(self.ana, b)[1][0], "¡Hola!\nTodo bien")
         self.beto.chat.visto(a)
         self.assertTrue(esperar(lambda: self._textos(self.ana, b)[0][1] == "leido", 10, 0.05))
+        # si los dos se llamaron a la vez, el canal que sobra se cierra y el otro queda: con el PC cargado puede tardar un instante
+        self.assertTrue(esperar(lambda: self.ana.chat.estado()["personas"][0]["en_linea"], 10, 0.05))
         e = self.ana.chat.estado()
-        self.assertEqual((e["nuevos"], e["personas"][0]["en_linea"], e["personas"][0]["via"]), (1, True, "red"))
+        self.assertEqual((e["nuevos"], e["personas"][0]["via"]), (1, "red"))
         llegada = e["llegada"]
         self.ana.chat._cambia("INSERT INTO mensajes(clave,id,mio,tipo,texto,tam,hora,estado) VALUES(?,'tarde',0,'texto','escrito ayer',0,?,'nuevo')",
                               b, time.time() - 86400)

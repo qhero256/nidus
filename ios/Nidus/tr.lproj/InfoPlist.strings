@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "Nidus PC’nizi bu Wi-Fi ağında arar ve yalnızca onunla konuşur.";
+"NSCameraUsageDescription" = "Yalnızca siz seçtiğinizde fotoğraf çekip PC’nize göndermek için.";
+"NSMicrophoneUsageDescription" = "Yalnızca siz seçtiğinizde sesli video kaydedip PC’nize göndermek için.";

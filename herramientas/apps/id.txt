@@ -1,0 +1,94 @@
+Nidus tidak lagi tertaut dengan PC Anda
+Buka aplikasi untuk menautkannya lagi.
+Ada 1 pesan belum dibaca
+Ada {0} pesan belum dibaca
+PC Anda mengirimkan sesuatu
+PC Anda mengirimkan {0} item
+Seseorang ingin mengirimi Anda file
+{0} perangkat ingin mengirimi Anda file
+Cadangan PC Anda perlu diperiksa
+Pesan dan kabar dari PC Anda
+Tautkan dulu ponsel ini dengan PC Anda.
+Nidus tidak bisa mengirim itu.
+1 file
+Ini yang pertama dari {0}: bagikan sisanya nanti.
+“{0}”
+Terlalu panjang: hanya bagian awal yang dikirim ({0} dari {1} karakter). Untuk mengirim semuanya, bagikan sebagai file.
+Kirim ke “{0}”?
+Mengirim ke PC Anda…
+Aplikasi lain itu tidak mengizinkan isinya dibaca. Simpan di ponsel, lalu bagikan dari sana.
+PC Anda
+Ponsel ini tidak bisa membuka kunci yang tersimpan. Coba lagi atau mulai ulang ponsel.
+Pastikan kodenya sama dengan yang sekarang terlihat di PC Anda, lalu ketuk “Tautkan”.
+Tautkan dengan PC lain?
+Ponsel ini sudah tertaut dengan “{0}”. Ponsel hanya bisa tertaut dengan satu PC.
+Biarkan seperti ini
+Ada pembaruan yang kurang
+Peramban bawaan ponsel ini terlalu lama untuk Nidus. Perbarui “Android System WebView” (atau Chrome) di Play Store, lalu kembali ke sini.
+Buka Play Store
+Selesai
+Jendelanya tertutup sendiri
+Memori ponsel kurang atau peramban bawaannya bermasalah. Tutup aplikasi lain, perbarui “Android System WebView” (atau Chrome) di Play Store, lalu coba lagi.
+Coba lagi
+Ponsel ini tidak lagi tertaut dengan “{0}”.
+PC Anda tidak terjangkau
+Pastikan “{0}” menyala, Nidus terbuka, dan keduanya berada di wifi yang sama (atau di VPN Anda).
+Mencarinya di jaringan…
+Tautkan dengan PC lain
+Tidak terlihat di jaringan ini. Masih mencari…
+Ponsel tidak membuka kuncinya
+Kunci yang dipakai ponsel ini untuk masuk ke “{0}” tersimpan, tetapi ponsel tidak bisa membukanya sekarang. Coba lagi atau mulai ulang ponsel. Jika tetap sama, tautkan lagi.
+Tautkan lagi
+Di PC, buka Nidus dan masuk ke “Ponsel Anda”. Tekan “Tautkan ponsel” dan tulis di sini apa yang muncul. Keduanya harus berada di wifi yang sama.
+Alamat PC
+Android saya
+Tulis alamat yang terlihat di PC, misalnya 192.168.1.20:8767.
+Menautkan…
+PC itu tidak terjangkau. Periksa alamatnya, pastikan Nidus terbuka dan keduanya berada di wifi yang sama. Di Windows, pastikan juga firewall mengizinkan Nidus.
+Kembali ke “{0}”
+Lakukan ini di wifi rumah Anda atau di wifi yang tepercaya.
+Mencari PC Anda di wifi ini…
+Tidak ada yang terlihat: tulis alamat yang terlihat di PC.
+Cari lagi
+Kunci perangkat itu bukan kunci PC Anda.
+Ponsel ini belum tertaut.
+PC Anda tidak menerima permintaan ({0}).
+Kodenya terdiri dari 12 huruf dan angka. Lihat di PC, di “Ponsel Anda”.
+Perangkat itu tidak membuktikan bahwa ia PC Anda. Jangan lanjutkan di jaringan ini.
+PC Anda membalas sesuatu yang tidak saya mengerti. Perbarui Nidus di PC.
+Ponsel ini tidak bisa menyimpan kunci dengan aman.
+Mengirim {0}
+File yang sedang dikirim atau diterima
+Tidak bisa diunduh
+“{0}”: {1}
+Teks
+Tidak semuanya bisa dikirim ke PC Anda
+Terkirim ke PC Anda
+{0} file terkirim ke PC Anda
+Android tidak mengizinkan file itu dibaca.
+Koneksi dengan PC Anda terputus. Pastikan PC menyala dan berada di wifi yang sama.
+File itu sudah tidak menunggu. Minta lagi.
+Android tidak mengizinkan penyimpanan di Download.
+Android menghentikan unduhan.
+Mengunduh {0}
+Tersimpan di Download/Nidus
+Aplikasi lain itu tidak mengizinkannya dibaca.
+Android menghentikan pengiriman.
+Tidak bisa dibuka. Coba lagi saat ada internet.
+Di negara Anda tidak perlu memilih. Di setelan Android, “Google → Iklan”, Anda bisa menghapus ID iklan Anda.
+Di negara Anda tidak perlu memilih. Aplikasi ini tidak meminta izin untuk melacak Anda: Apple tidak memberikan pengenal iklan Anda kepada Google.
+Perangkat ini tidak bisa menyimpan kunci dengan aman.
+iPad saya
+iPhone saya
+Tidak ada yang terlihat: tulis alamat yang terlihat di PC. Jika iPhone bertanya tentang jaringan lokal, izinkan (Pengaturan → Privasi & Keamanan → Jaringan Lokal).
+OK
+Memori ponsel kurang. Tutup aplikasi lain, lalu coba lagi.
+File tidak bisa disimpan. Periksa apakah masih ada ruang di perangkat ini.
+Unduhan terputus. Biarkan aplikasi terbuka sampai selesai, lalu coba lagi.
+iPhone tidak membuka kuncinya
+Kunci yang dipakai ponsel ini untuk masuk ke “{0}” tersimpan, tetapi iPhone tidak bisa membukanya sekarang. Buka kunci iPhone, lalu coba lagi.
+Alamat itu tidak valid.
+Kirim ke PC saya
+Nidus mencari PC Anda di wifi ini dan hanya berbicara dengannya.
+Untuk mengambil foto dan mengirimkannya ke PC Anda, hanya saat Anda memilihnya.
+Untuk merekam video dengan suara dan mengirimkannya ke PC Anda, hanya saat Anda memilihnya.

@@ -16,6 +16,8 @@ que no tienes permiso para leer se pueden copiar como administrador.
 """
 import base64
 import contextlib
+import csv
+import errno
 import fnmatch
 import http.client
 import json
@@ -37,6 +39,7 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
+import idiomas
 import sistema
 
 APP_DIR = sistema.APP_DIR
@@ -68,14 +71,18 @@ SIN_REMEDIO = "danada", "nombre", "grande"     # repetirlo daría lo mismo hasta
 RESCATE_TROZO, RESCATE_FINO = 1024 * 1024, 64 * 1024
 RESCATE_MAX_MALO = 64 * 1024 * 1024   # si hay más ilegible que esto, el rescate se detiene (no castigar el disco)
 NO_PISAR = {"UpdateOlder": True}   # al restaurar, si tu archivo es más reciente, se conserva el tuyo
+SITIO_NUEVO = 100 * 1024 * 1024    # lo que tiene que crecer el espacio libre para volver a intentarlo tras llenarse
+SIN_FECHAS = 100 * 365 * 86400 * 10**9   # así dice rclone que una nube no guarda la fecha de los archivos
 INTENTOS_TRAER = 5      # al traer una copia entera, las veces que se repite sola si algún archivo falla
 CUPO = 1048576          # carpetas que Nidus pide a Linux poder vigilar a la vez
+LLENA = ("«{}» está llena. La copia está en pausa y espera: compra más espacio, añade otra nube o libera sitio, y Nidus sigue solo. "
+         "Lo ya subido está a salvo, y lo que cambies queda apuntado.")
 SIN_RED = "Sin internet: la copia está en pausa. Nidus lo mira cada pocos segundos y sigue solo en cuanto vuelva."
 # Dónde contesta cada nube. Solo se abre y se cierra la conexión, sin enviar nada, para saber si hay internet.
 SERVIDORES = {"drive": "www.googleapis.com", "onedrive": "graph.microsoft.com", "dropbox": "api.dropboxapi.com",
               "mega": "g.api.mega.co.nz", "pcloud": "api.pcloud.com", "box": "api.box.com"}
 GRAVEDAD = ["al_dia", "pausado", "pendiente", "revisando", "subiendo", "preparando", "problemas",
-            "sin_conexion", "desconectado", "error", "reconectar"]
+            "sin_conexion", "desconectado", "llena", "error", "reconectar"]
 TERMINADO = "al_dia", "problemas"       # no queda nada por subir (lo que no se pudo leer está apuntado aparte y no se olvida al cerrar)
 
 
@@ -90,6 +97,12 @@ class Cancelado(Exception):
 # ---------------------------------------------------------------- utilidades puras (con tests)
 def sufijo():
     return time.strftime(" (%Y-%m-%d %H-%M-%S)")
+
+
+def nombre_de_nube(nombre):
+    """Con una sola letra no: en Windows, «d:» es el disco D, y la copia «en la nube» acabaría en él."""
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_-]{1,39}", nombre or ""):
+        raise ValueError("Nombre no válido: usa de 2 a 40 letras, números, - o _.")
 
 
 def unir(base, rel):
@@ -297,7 +310,8 @@ CLASES_ERROR = [(c, re.compile(r, re.I)) for c, r in (
     ("motor", r"motor no disponible"),
     ("ritmo", r"rate ?limit ?exceeded|too many requests|(?:error|status|code|http)[ :=(]*429\b|"
               r"(?:daily|upload) ?limit ?exceeded|quota metric"),
-    ("llena", r"storage ?quota|insufficient[ _]?(?:storage|space)|quota ?exceeded|not enough (?:free )?space|no space left on device"),
+    ("llena", r"storage ?quota|insufficient[ _]?(?:storage|space)|quota ?(?:exceeded|limit ?reached)|\bover ?quota\b|"
+              r"storage[ _](?:limit|cap)[ _](?:exceeded|reached)|not enough (?:free )?space|no space left on device|remaining disk space"),
     ("sin_conexion", r"no such host|dial (?:tcp|udp)|network is unreachable|no route to host|connection (?:refused|reset|timed out)|"
                      r"i/o timeout|tls handshake|unexpected eof|: eof$|client\.timeout|timeout awaiting|deadline exceeded|"
                      r"temporary failure in name|server misbehaving|\bwsa(?:recv|send): "))]
@@ -318,7 +332,7 @@ def mensajes_windows():
     from ctypes import FormatError
     textos = ((FormatError(n).strip(" .\r\n").lower(), t) for n, t in (
         (2, "no such file"), (3, "no such file"), (5, "access is denied"), (32, "sharing violation"), (33, "sharing violation"),
-        (23, "input/output error"), (1117, "input/output error"), (1392, "input/output error"), (1393, "input/output error")))
+        (39, "no space left on device"), (112, "no space left on device"), (23, "input/output error"), (1117, "input/output error"), (1392, "input/output error"), (1393, "input/output error")))
     return tuple((x, t) for x, t in textos if x and x != "<no description>")
 
 
@@ -338,13 +352,13 @@ def amable(msg):
     return {"reconectar": "La sesión con la nube caducó: reconéctala en «Nubes».",
             "sin_conexion": "Sin conexión con la nube. Revisa tu internet.",
             "ritmo": "La nube pide ir más despacio. Inténtalo en unos minutos.",
-            "llena": "La nube está llena: libera espacio o combínala con otra.",
+            "llena": "La nube está llena: compra más espacio, libera sitio o añade otra nube.",
             "motor": "El motor todavía se está iniciando. Espera unos segundos."}.get(clasificar(msg), msg[:300])
 
 
 def sin_sitio(msg):
     m = en_comun(msg).lower()
-    return "no space left" in m or "not enough space" in m
+    return any(x in m for x in ("no space left", "not enough space", "remaining disk space"))   # la última, de rclone al reservar el sitio
 
 
 NOMBRE_MALO = re.compile(r"\b(?:file ?name|name|path)_? ?(?:is )?_?too_? ?long|(?:invalid|illegal) (?:characters?|(?:file ?)?name|byte sequence)|malformed_path|"
@@ -822,6 +836,7 @@ class Trabajo:
         self.avance, self.sin_sonda = 0, 0   # lo que rclone llevaba hecho la última vez, y cuántas veces avanzó «sin internet»
         self.cortar = False          # sin internet: que rclone suelte lo que está haciendo
         self.previo = None           # cómo estaba antes de quedarse sin internet
+        self.libre, self.sitio_visto = None, 0.0   # con la nube llena: el sitio que le quedaba y cuándo se miró
 
     def _vaciar(self):
         self.sucias, self.arboles, self.borradas, self.movidas = set(), set(), set(), []
@@ -994,10 +1009,19 @@ class Trabajo:
 CARPETA_CIFRADA = "Nidus cifrado"
 
 
+def trozos(upstreams):
+    """rclone separa con espacios las nubes de una combinada, y pone entre comillas las que llevan alguno en el nombre."""
+    return [u for u in next(csv.reader([upstreams], delimiter=" "), []) if u]
+
+
+def juntar(partes):
+    return " ".join('"' + p.replace('"', '""') + '"' if " " in p else p for p in partes)
+
+
 def partes_de(remoto):
     """Las nubes en las que se apoya una combinada o una cifrada."""
     if remoto.get("type") == "union":
-        return [u.split(":")[0] for u in remoto.get("upstreams", "").split()]
+        return [u.split(":")[0] for u in trozos(remoto.get("upstreams", ""))]
     return [remoto.get("remote", "").split(":")[0]] if remoto.get("type") == "crypt" else None
 
 
@@ -1030,6 +1054,7 @@ class Motor:
         self.ftp_error = ""
         self.parar_ev = threading.Event()
         self.avisados = set()
+        self.por_guardar, self._guardado = False, 0.0   # el disco de Nidus estaba lleno: falta escribir los ajustes
         self._intento_rc = 0.0
         self._reparado = self._discos = self._cupo = 0.0
         self._hilos = {}
@@ -1040,7 +1065,7 @@ class Motor:
     def _defecto(self):
         return {
             "equipo": f"Mi PC {sistema.NOMBRE_SO}", "trabajos": [], "velocidad": "equilibrada",
-            "revision_horas": 24, "excluir": list(EXCLUIR_DEFECTO),
+            "revision_horas": 24, "excluir": list(EXCLUIR_DEFECTO), "idioma": "auto",
             "localsend": {"activo": True, "alias": (socket.gethostname() or "Nidus")[:30],
                           "huella": "", "auto": False,       # la huella y su certificado los pone LocalSend._identidad
                           "carpeta": str(sistema.carpeta_descargas() / "Nidus")},
@@ -1089,16 +1114,28 @@ class Motor:
             self.cfg["problemas"] = [{**p, "estado": ""} for p in list(self.problemas.values())]
             self._apuntados = set(self.problemas)
             texto, tmp = json.dumps(self.cfg, ensure_ascii=False, indent=1), self.cfg_path.with_suffix(".tmp")
-            if not sistema.WIN:   # guarda la clave de tu código de Nidus Conecta: privado antes de escribir nada
-                tmp.touch(0o600)
-                tmp.chmod(0o600)
-            with open(tmp, "w", encoding="utf-8") as f:
-                f.write(texto)
-                f.flush()
-                os.fsync(f.fileno())
+            try:
+                if not sistema.WIN:   # guarda la clave de tu código de Nidus Conecta: privado antes de escribir nada
+                    tmp.touch(0o600)
+                    tmp.chmod(0o600)
+                with open(tmp, "w", encoding="utf-8") as f:
+                    f.write(texto)
+                    f.flush()
+                    os.fsync(f.fileno())
+            except OSError as e:   # el disco de Nidus, lleno: lo guardado antes sigue entero, la copia no se para y se repite solo
+                if e.errno not in (errno.ENOSPC, getattr(errno, "EDQUOT", None)) and getattr(e, "winerror", None) not in (39, 112):
+                    raise
+                with contextlib.suppress(OSError):
+                    tmp.unlink()
+                self.por_guardar = True
+                self._avisar("disco-lleno", "Nidus · el disco de este PC está lleno",
+                             "Libera un poco de espacio: mientras tanto, Nidus no puede guardar sus ajustes. La copia sigue.")
+                return
             if self.cfg_path.exists():
                 reemplazar(self.cfg_path, self.cfg_anterior)
             reemplazar(tmp, self.cfg_path)
+            self.por_guardar = False
+            self.avisados.discard("disco-lleno")
 
     def _ruta_conf(self):
         """rclone.conf portable (datos/) si existe; si no, el del sistema; si no hay ninguno, portable."""
@@ -1744,9 +1781,14 @@ class Motor:
             raise RcError("El disco no está conectado.")
         for intento in (1, 2):
             desde, aparte = time.time(), self._apartados(t.base_local, rel, fallan)
+            filtro = self._filtro(t.base_local, t.entradas_vivas(), rel, aparte)
             try:
-                self.correr("sync/sync", grupo, srcFs=origen, dstFs=unir(esp, rel), createEmptySrcDirs=True, _config=cfg,
-                            _filter=self._filtro(t.base_local, t.entradas_vivas(), rel, aparte))
+                # una nube sin fechas (MEGA, WebDAV) solo compara el tamaño: antes, se sube lo que aquí es más nuevo que su copia
+                # (sin lo que lleve fecha del futuro, que se subiría siempre)
+                if self.rc.llamar("operations/fsinfo", fs=esp).get("Precision", 0) >= SIN_FECHAS:
+                    self.correr("sync/copy", grupo, srcFs=origen, dstFs=unir(esp, rel), _config={**cfg, "UpdateOlder": True},
+                                _filter={**filtro, "MinAge": "-1h"})
+                self.correr("sync/sync", grupo, srcFs=origen, dstFs=unir(esp, rel), createEmptySrcDirs=True, _config=cfg, _filter=filtro)
             except RcError as e:
                 if clasificar(str(e)) in GENERALES or (no_encontrado(e) and not existe_dir(origen)):
                     raise
@@ -1918,6 +1960,9 @@ class Motor:
     def _cerrar(self, t):
         """Fin de un lote o de una revisión: «al día», o lo que quede por hacer o por atender."""
         t.ok()
+        if "llena-" + t.c["id"] in self.avisados:
+            self.avisados.discard("llena-" + t.c["id"])
+            sistema.notificar("Nidus · ya hay sitio en la nube", "La copia ha seguido sola y tus archivos se están subiendo.")
         if set(self.problemas) != self._apuntados:   # si no, tras reiniciar parecería que está todo protegido
             self.guardar()
         n = self._con_problemas(t)
@@ -1930,7 +1975,7 @@ class Motor:
         elif t.mal:
             t.fijar("error", t.mal[-1])
         elif n:
-            t.fijar("problemas", f"{n} archivo{'s' if n > 1 else ''} necesita{'n' if n > 1 else ''} atención")
+            t.fijar("problemas", f"{n} archivos necesitan atención" if n > 1 else "1 archivo necesita atención")
 
     def _fallo(self, t, e):
         msg = str(e)
@@ -1942,24 +1987,49 @@ class Motor:
             "motor": "Reiniciando el motor…",
             "lectura": "Algunos archivos no se pudieron leer del disco. El resto está a salvo.",
             "ritmo": "La nube pide ir más despacio (límite de velocidad o diario). Nidus sigue solo en unos minutos.",
-            "llena": f"«{t.c['nube']}» está llena: libera espacio o combínala con otra nube. Lo ya subido está a salvo.",
+            "llena": LLENA.format(t.c["nube"]),
             "error": f"Error: {msg[:300]}",
         }
         espera = {"reconectar": 900, "sin_conexion": 60, "motor": 5, "lectura": 600, "ritmo": 600, "llena": 1800,
                   "error": 120}[clase]
-        t.reintento = time.time() + min(espera * t.fallos, 900 if clase == "sin_conexion" else 3600)
-        t.fijar({"motor": "preparando", "lectura": "problemas", "ritmo": "problemas", "llena": "error"}.get(clase, clase), textos[clase])
+        t.reintento = time.time() + (espera if clase == "llena" else min(espera * t.fallos, 900 if clase == "sin_conexion" else 3600))
+        t.fijar({"motor": "preparando", "lectura": "problemas", "ritmo": "problemas"}.get(clase, clase), textos[clase])
         if clase == "reconectar":
             self.nubes_estado[t.c["nube"]] = "reconectar"
             self._avisar("reconectar-" + t.c["nube"], "Nidus necesita tu ayuda",
                          f"Vuelve a conectar «{t.c['nube']}» desde Nidus para seguir protegiendo tus archivos.")
         elif clase == "llena":
-            self._avisar("llena-" + t.c["id"], "Nidus · nube llena", textos["llena"])
+            t.libre, t.sitio_visto = None, 0.0   # se mide ya, para notar después que ha crecido
+            self._avisar("llena-" + t.c["id"], "Nidus · nube llena: copia en pausa",
+                         f"«{t.c['nube']}» no tiene sitio. Compra más espacio, añade otra nube o libera sitio, y Nidus sigue solo.")
         elif t.fallos >= 5 or len(t.mal) >= 3:   # no por un corte de un rato: solo si además la revisión lleva días sin salir
             dias = (time.time() - (t.c.get("ultima_revision") or t.c.get("creado") or time.time())) / 86400
             if dias > 2 + self.cfg["revision_horas"] / 24:
                 self._avisar("atascado-" + t.c["id"], "Nidus · la copia no termina",
                              f"«{t.c['origen']}» lleva {int(dias)} días sin poder comprobarse entero. Abre Nidus para ver el motivo.")
+
+    def _mirar_sitio(self, t):
+        """Con la nube llena no se insiste subiendo: cada diez minutos se le pregunta cuánto sitio tiene y se sigue cuando crece de
+        verdad (puede quedar algo libre y no caber un archivo grande). Si no lo dice, se prueba a subir cada media hora."""
+        libre = self._medir(t.c["nube"])
+        if libre is None or t.estado != "llena":
+            return
+        if t.libre is None:
+            t.libre, t.reintento = libre, time.time() + 6 * 3600
+        elif libre >= t.libre + SITIO_NUEVO:
+            self._hay_sitio(t, "Ya hay sitio en la nube: sigo con la copia…")
+        else:
+            t.libre = min(t.libre, libre)
+
+    def _hay_sitio(self, t, detalle):
+        t.reintento, t.fallos, t.libre = 0.0, 0, None
+        self._retomar(t, detalle)
+
+    def seguir_ya(self, tid=None):
+        """«Comprobar ahora» con la nube llena: prueba a subir lo que esperaba, sin repasar todo el disco."""
+        for t in self.trabajos:
+            if t.estado == "llena" and tid in (None, t.c["id"]):
+                self._hay_sitio(t, "Comprobando si ya hay sitio en la nube…")
 
     def _avisar(self, clave, titulo, msg):
         if clave not in self.avisados:
@@ -2068,7 +2138,7 @@ class Motor:
                 t.forzar = True   # pausa, sin conexión o un fallo inesperado: se retoma en cuanto se pueda
         if terminado:
             t.mal, t.al_dia_pendiente = [], 0.0
-            self.avisados -= {"llena-" + t.c["id"], "atascado-" + t.c["id"]}
+            self.avisados.discard("atascado-" + t.c["id"])
             t.c["ultima_revision"], t.c["pronto"] = time.time(), t.pronto
             self._marcar_al_dia(t, inicio, guardar=True)   # todo lo anterior al inicio de la revisión está en la nube
             self._cerrar(t)
@@ -2126,7 +2196,13 @@ class Motor:
             return
         self._protegido(self._seguir_trayendo)
         ahora = time.time()
+        if self.por_guardar and ahora - self._guardado > 60:
+            self._guardado = ahora
+            self._protegido(self.guardar)
         for t in list(self.trabajos):
+            if t.estado == "llena" and t.c.get("activo", True) and ahora - t.sitio_visto >= 600:
+                t.sitio_visto = ahora
+                self._aparte("sitio-" + t.c["id"], self._mirar_sitio, t)
             if not t.c.get("activo", True) or ahora < t.reintento or t.estado == "desconectado" or t.revisando:
                 continue
             if t.arrancando or (t.vigilando_desde and ahora - t.vigilando_desde < 1800):
@@ -2182,8 +2258,8 @@ class Motor:
             for p in list(self.problemas.values()):
                 if omitido(p) and p.get("en_nube") is False:
                     p["avisado"] = True
-            sistema.notificar("Nidus · archivos omitidos", f"{solos} archivo{'s no se pueden' if solos > 1 else ' no se puede'} copiar y no "
-                         f"tiene{'n' if solos > 1 else ''} copia en la nube. Abre Nidus para ver por qué.")
+            sistema.notificar("Nidus · archivos omitidos", f"{solos} archivos no se pueden copiar y no tienen copia en la nube. Abre Nidus para ver por qué."
+                              if solos > 1 else "Un archivo no se puede copiar y no tiene copia en la nube. Abre Nidus para ver por qué.")
         if carpetas or solos:
             self.guardar()
 
@@ -2376,7 +2452,8 @@ class Motor:
         resp_n = "Respaldo" if "Respaldo" in existentes and "Respaldo PC" not in existentes else "Respaldo PC"
         p = Path(origen)
         nombre = p.name or (f"Disco {p.drive[0]}" if p.drive else "Sistema")
-        usados = [(t.c["espejo"], t.c["historial"], t.c["solo"]) for t in self.trabajos if nube in (None, t.c["nube"])]
+        juntas = self._comparten(nube) if nube else ()
+        usados = [(t.c["espejo"], t.c["historial"], t.c["solo"]) for t in self.trabajos if not nube or t.c["nube"] in juntas]
         usados += [(x["espejo"], x["historial"], x["solo"]) for x in extra]
 
         def libre(esp, hist):
@@ -2496,6 +2573,8 @@ class Motor:
         if not os.path.isdir(origen):
             raise ValueError("Esa carpeta no existe.")
         self._sin_claves(origen)
+        if sistema.WIN and len(nube) == 1:   # una que ya estuviera en su rclone.conf
+            nombre_de_nube(nube)
         for s in solo:
             if s in ("", ".", "..") or "/" in s or os.sep in s or not os.path.exists(os.path.join(origen, s)):
                 raise ValueError(f"«{s}» no está en {origen}.")
@@ -2510,9 +2589,10 @@ class Motor:
         espejo, historial = espejo.strip().strip("/"), historial.strip().strip("/")
         if not espejo or not historial or dentro(espejo, [historial]) or dentro(historial, [espejo]):
             raise ValueError("La carpeta espejo y la de eliminados deben ser distintas y no estar una dentro de otra.")
+        juntas = self._comparten(nube)
         for t in self.trabajos:
             e, h, s = t.c["espejo"], t.c["historial"], t.c["solo"]
-            if t.c["nube"] == nube and (choque(espejo, solo, e, s) or choque(historial, solo, h, s) or dentro(espejo, [h])
+            if t.c["nube"] in juntas and (choque(espejo, solo, e, s) or choque(historial, solo, h, s) or dentro(espejo, [h])
                                         or dentro(h, [espejo]) or dentro(historial, [e]) or dentro(e, [historial])):
                 raise ValueError("Esas carpetas de la nube ya las usa otro respaldo.")
         if ruta_l((self.cfg.get("traer") or {}).get("destino", "")) == ruta_l(origen):
@@ -2565,17 +2645,20 @@ class Motor:
                 for n, v in sorted(d.items())]
 
     def medir_espacio(self, nombre):
-        def medir():
-            try:
-                a = self.rc.llamar("operations/about", fs=nombre + ":", timeout=45)
-                self.espacio[nombre] = {"total": a.get("total"), "usado": a.get("used"), "libre": a.get("free"), "hora": time.time()}
-                if self.nubes_estado.get(nombre) == "reconectar":
-                    self.nubes_estado.pop(nombre, None)
-            except RcError as e:
-                self.espacio[nombre] = {"error": str(e)[:200], "hora": time.time()}
-                if clasificar(str(e)) == "reconectar":
-                    self.nubes_estado[nombre] = "reconectar"
-        threading.Thread(target=medir, daemon=True).start()
+        threading.Thread(target=self._medir, args=(nombre,), daemon=True).start()
+
+    def _medir(self, nombre):
+        """Mide el espacio de una nube, lo apunta para la ventana y devuelve lo libre (None si no se sabe)."""
+        try:
+            a = self.rc.llamar("operations/about", fs=nombre + ":", timeout=45)
+            self.espacio[nombre] = {"total": a.get("total"), "usado": a.get("used"), "libre": a.get("free"), "hora": time.time()}
+            if self.nubes_estado.get(nombre) == "reconectar":
+                self.nubes_estado.pop(nombre, None)
+            return a.get("free")
+        except RcError as e:
+            self.espacio[nombre] = {"error": str(e)[:200], "hora": time.time()}
+            if clasificar(str(e)) == "reconectar":
+                self.nubes_estado[nombre] = "reconectar"
 
     def cancelar_autorizacion(self):
         """rclone usa siempre el puerto 53682: hay una autorización a la vez. Espera a que la anterior recoja lo suyo."""
@@ -2591,7 +2674,10 @@ class Motor:
         self.cancelar_autorizacion()
         st = {"estado": "esperando", "url": "", "error": "", "inicio": time.time()}
         self.oauth[nombre] = st
-        p = sistema.lanzar_motor([self.rc.bin, "config", "reconnect", remoto + ":", "--auto-confirm"], env=self.rc.env(), stdin=subprocess.DEVNULL,
+        env = self.rc.env()
+        with contextlib.suppress(OSError):   # la página que ve en el navegador al acabar; si falta, sale la de rclone
+            env[f"RCLONE_CONFIG_{remoto.upper()}_CONFIG_TEMPLATE"] = idiomas.pagina("nube.html").decode()
+        p = sistema.lanzar_motor([self.rc.bin, "config", "reconnect", remoto + ":", "--auto-confirm"], env=env, stdin=subprocess.DEVNULL,
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                                  errors="replace")
         p.motivo = ""
@@ -2710,8 +2796,7 @@ class Motor:
         return self._autorizar(nombre, tipo, params, nueva=False)
 
     def conectar(self, nombre, tipo, params, oauth):
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", nombre or ""):
-            raise ValueError("Nombre no válido (solo letras, números, - y _).")
+        nombre_de_nube(nombre)
         if any(n["nombre"] == nombre for n in self.nubes()):
             raise ValueError("Ya hay una nube con ese nombre.")
         params = {k: str(v) for k, v in (params or {}).items() if str(v).strip()}
@@ -2758,8 +2843,7 @@ class Motor:
         """Una nube cifrada dentro de otra (`crypt` de rclone): se cifra aquí, así que el servicio no ve ni los nombres. Sin
         `clave` es nueva y Nidus la inventa (160 bits); con `clave` se vuelve a abrir la que ya hay, por ejemplo en otro PC."""
         self._motor_listo()
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", nombre or ""):
-            raise ValueError("Nombre no válido (solo letras, números, - y _).")
+        nombre_de_nube(nombre)
         nubes = {n["nombre"]: n for n in self.nubes()}
         if nombre in nubes:
             raise ValueError("Ya hay una nube con ese nombre.")
@@ -2805,8 +2889,7 @@ class Motor:
     def combinar(self, nombre, partes):
         if len(set(partes)) < 2:
             raise ValueError("Elige al menos dos nubes.")
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", nombre or ""):
-            raise ValueError("Nombre no válido (solo letras, números, - y _).")
+        nombre_de_nube(nombre)
         nubes = {n["nombre"] for n in self.nubes()}
         if nombre in nubes:   # rclone la sustituiría sin avisar, con su cuenta dentro
             raise ValueError("Ya hay una nube con ese nombre.")
@@ -2814,9 +2897,124 @@ class Motor:
             raise ValueError("Alguna de esas nubes ya no existe.")
         # mfs: cada archivo nuevo va a la nube con más espacio libre → el espacio se suma
         self.rc.llamar("config/create", name=nombre, type="union",
-                       parameters={"upstreams": " ".join(p + ":" for p in partes), "create_policy": "mfs"},
+                       parameters={"upstreams": juntar(p + ":" for p in partes), "create_policy": "mfs"},
                        opt={"nonInteractive": True})
         self.medir_espacio(nombre)
+
+    def _comparten(self, nube):
+        """Las nubes cuyos archivos acaban en el mismo sitio que los de esa: ella, las que la forman y las combinadas en las que está."""
+        if all(t.c["nube"] == nube for t in self.trabajos):
+            return {nube}
+        try:
+            conf = self.rc.llamar("config/dump")
+        except RcError:
+            return {nube}
+
+        def sitios(n):
+            d = conf.get(n) or {}
+            return {n}.union(*map(sitios, partes_de(d))) if d.get("type") == "union" else {n}
+        return {nube} | {n for n in conf if sitios(n) & sitios(nube)}
+
+    def ampliar(self, nube, otra):
+        """Suma `otra` a una nube que se llenó. La copia sigue en las mismas carpetas, sin subir nada otra vez: lo que ya estaba se queda
+        en la llena y lo nuevo va a la que tenga más sitio. Si está cifrada, se amplía la de debajo y lo nuevo también va cifrado."""
+        self._motor_listo()
+        conf = self.rc.llamar("config/dump")
+        conf.pop(AUTORIZANDO, None)
+        if nube not in conf or otra not in conf:
+            raise ValueError("Esa nube ya no existe.")
+
+        def apoyos(n):
+            return {n}.union(*map(apoyos, (x for x in partes_de(conf.get(n) or {}) or [] if x in conf)))
+        base, cifrada = nube, None
+        while conf[base].get("type") == "crypt":
+            cifrada, base = base, partes_de(conf[base])[0]
+            if base not in conf:
+                raise ValueError(f"«{nube}» no se puede ampliar: no está dentro de otra nube.")
+        if apoyos(base) & apoyos(otra):
+            raise ValueError(f"«{otra}» y «{nube}» usan el mismo espacio: elige otra nube.")
+        ya = conf[base].get("type") == "union"
+        dentro_de = lambda n: conf[n]["remote"].partition(":")[2]  # noqa: E731
+        suyos = [t for t in self.trabajos if t.c["nube"] == base and (ya or not cifrada)]
+        cifradas = [n for n, v in conf.items() if v.get("type") == "crypt" and partes_de(v)[0] == base and (ya or n == cifrada)]
+        rutas = {r for t in suyos for r in (t.c["espejo"], t.c["historial"])} | set(map(dentro_de, cifradas))
+        self._sirve_para_ampliar(otra, rutas)
+        habia = {r: self._nombres(base, r) for r in rutas}
+        partes = [self._sin_llenar(u) for u in (trozos(conf[base]["upstreams"]) if ya else [base + ":"])] + [otra + ":"]
+        if ya:
+            junta, antes = base, {"upstreams": conf[base]["upstreams"]}
+            self._cambiar_nube(junta, {"upstreams": juntar(partes)})
+        else:
+            raiz = re.sub(r"[^A-Za-z0-9_-]", "-", base)[:28] + "-ampliada"
+            junta = next(n for n in (raiz, *(f"{raiz}-{i}" for i in range(2, 99))) if n not in conf)
+            self.rc.llamar("config/create", name=junta, type="union", parameters={"upstreams": juntar(partes), "create_policy": "mfs"},
+                           opt={"nonInteractive": True})
+            if cifrada:
+                self._cambiar_nube(cifrada, {"remote": f"{junta}:{dentro_de(cifrada)}"})
+        try:    # antes de fiarle la copia: que se abra y que lo que había siga a la vista
+            if any(habia[r] - self._nombres(junta, r) for r in rutas):
+                raise ValueError("No se pudo ampliar: al juntarlas no se veía toda la copia. No se ha cambiado nada.")
+        except (RcError, ValueError):
+            if ya:
+                self._cambiar_nube(junta, antes)
+            else:
+                if cifrada:
+                    self._cambiar_nube(cifrada, {"remote": conf[cifrada]["remote"]})
+                self.rc.llamar("config/delete", name=junta)
+            raise
+        if not ya and not cifrada:
+            with self.lock:
+                for t in suyos:
+                    t.c["nube"] = junta
+                self.guardar()
+        self.nubes_estado.pop(junta, None)
+        self.medir_espacio(junta)
+        cambia = base if ya else cifrada
+        usan = {junta} | {n for n in conf if cambia in apoyos(n)}
+        for t in self.trabajos:
+            if t.estado == "llena" and t.c["nube"] in usan:
+                self._hay_sitio(t, f"Añadida «{otra}»: sigo con la copia…")
+        return {"nube": junta}
+
+    def _cambiar_nube(self, nombre, datos):
+        self.rc.llamar("config/update", name=nombre, parameters=datos, opt={"noObscure": True, "nonInteractive": True})
+        self.rc.llamar("fscache/clear")   # si no, rclone seguiría usando la de antes
+
+    def _nombres(self, nube, ruta):
+        """Lo que hay en una carpeta de la nube; vacío si no existe."""
+        try:
+            return {x["Name"] for x in self.rc.llamar("operations/list", fs=nube + ":", remote=ruta, timeout=120,
+                                                       opt={"noModTime": True, "noMimeType": True}).get("list") or []}
+        except RcError as e:
+            if no_encontrado(e):
+                return set()
+            raise ValueError("No se pudo mirar qué hay en la nube: " + amable(str(e))) from None
+
+    def _sirve_para_ampliar(self, otra, rutas):
+        """La nube que se suma pasa a formar parte de la copia: no puede quitarle nada de lo que ya tenía."""
+        es = self.rc.llamar("operations/fsinfo", fs=otra + ":", timeout=60)
+        if not (es["Features"].get("Move") or es["Features"].get("Copy")):
+            raise ValueError(f"«{otra}» no sabe mover archivos dentro de ella, y sin eso no se pueden guardar las versiones. Elige otra nube.")
+        if es.get("Precision", 0) >= SIN_FECHAS:
+            raise ValueError(f"«{otra}» no guarda la fecha de los archivos y Nidus podría no ver algún cambio. Elige otra nube.")
+        juntas = self._comparten(otra)
+        otras = [x for t in self.trabajos if t.c["nube"] in juntas for x in (t.c["espejo"], t.c["historial"])]
+        for r in rutas:
+            if any(dentro(r, [x]) or dentro(x, [r]) for x in otras) or self._nombres(otra, r):
+                raise ValueError(f"En «{otra}» ya hay una copia en «{r}». Se mezclarían las dos: elige otra nube.")
+
+    def _sin_llenar(self, parte):
+        """Una nube que no dice cuánto sitio le queda (`::nc`: no crear ahí): rclone la tomaría por infinita y lo nuevo iría a la llena."""
+        nombre, _, resto = parte.partition(":")
+        if resto.endswith((":nc", ":ro")):
+            return parte
+        try:
+            libre = self.rc.llamar("operations/about", fs=nombre + ":", timeout=45).get("free")
+        except RcError as e:
+            if clasificar(str(e)) in ("sin_conexion", "reconectar", "motor", "ritmo"):
+                raise
+            libre = None
+        return parte if libre is not None else parte + ":nc"
 
     def tipos(self):
         prov = self.rc.llamar("config/providers").get("providers", [])
@@ -2871,8 +3069,9 @@ class Motor:
         if (self.cfg.get("traer") or {}).get("estado") == "trayendo":
             raise ValueError("Ya se están trayendo archivos de la nube. Espera a que acabe o cancélalo.")
         self._sin_claves(destino)
+        juntas = self._comparten(nube)
         for t in self.trabajos:
-            if choque(ruta_l(destino), [], ruta_l(t.c["origen"]), t.c["solo"]) or (t.c["nube"] == nube and choque(espejo, [], t.c["espejo"], t.c["solo"])):
+            if choque(ruta_l(destino), [], ruta_l(t.c["origen"]), t.c["solo"]) or (t.c["nube"] in juntas and choque(espejo, [], t.c["espejo"], t.c["solo"])):
                 raise ValueError(f"Esa carpeta o esa copia ya se usa en «{t.c['origen']}». Para recuperar algo suyo, usa «Restaurar».")
         os.makedirs(destino, exist_ok=True)
         with self.lock:
@@ -2893,6 +3092,12 @@ class Motor:
             if not os.path.isdir(tr["destino"]) or cual and sistema.identidad(sistema.dispositivo_de(tr["destino"])) != cual:
                 tr["error"] = "No encuentro el disco donde se estaban dejando. En cuanto vuelva, sigo."
                 return
+            libre = shutil.disk_usage(tr["destino"]).free
+            if "libre" in tr and libre < tr["libre"] + 2 * SITIO_NUEVO:   # sin sitio: esperar no cuenta como fallo ni castiga el disco
+                tr["libre"], self._traer_luego = min(tr["libre"], libre), time.time() + 60
+                return
+            tr.pop("libre", None)
+            self.avisados.discard("traer-lleno")
             tr["error"] = ""
             self._trayendo = self.restaurar(tr["nube"], tr["espejo"], tr["destino"])
         elif tarea["estado"] != "en_curso":
@@ -2900,10 +3105,14 @@ class Motor:
             if tarea["estado"] == "ok":
                 tr["estado"] = "listo"
                 sistema.notificar("Nidus · tus archivos ya están aquí", "Abre Nidus para seguir con la copia en vivo desde este PC.")
+            elif tarea.get("lleno"):
+                tr["libre"] = shutil.disk_usage(tr["destino"]).free
+                tr["error"] = "No queda sitio en el disco de este PC. En cuanto lo haya, sigo por donde iba."
+                self._avisar("traer-lleno", "Nidus · el disco de este PC está lleno",
+                             "He dejado de traer tus archivos. Libera espacio y sigo solo, por donde iba.")
             else:
                 tr["fallos"] += 1
-                tr["error"] = ("No queda sitio en el disco de este PC. Libera espacio o elige otro." if sin_sitio(tarea["error"])
-                               else amable(tarea["error"]))
+                tr["error"] = amable(tarea["error"])
                 self._traer_luego = time.time() + min(60 * tr["fallos"], 900)
                 if tr["fallos"] >= INTENTOS_TRAER and clasificar(tarea["error"]) not in ("sin_conexion", "ritmo", "reconectar", "motor"):
                     tr["estado"] = "incompleto"
@@ -2956,7 +3165,9 @@ class Motor:
                 t["progreso"] = resumen_stats(self.rc.llamar("core/stats", group=f"job/{jid}"))
                 if s.get("finished"):
                     t["estado"] = "ok" if s.get("success") else "error"
-                    t["error"] = s.get("error", "")
+                    t["lleno"] = sin_sitio(s.get("error", ""))
+                    t["error"] = ("El disco de este PC está lleno. Libera espacio y repítelo: lo que ya llegó no se baja otra vez."
+                                  if t["lleno"] else s.get("error", ""))
             except RcError as e:
                 if self.rc.vivo() and "motor no disponible" in str(e):
                     continue               # tardó en contestar: sigue trabajando
@@ -3034,7 +3245,7 @@ class Motor:
             return "activando", "Activando la copia en vivo: Nidus está registrando tus carpetas. Puede tardar unos minutos."
         if not t.vivo:
             return "no", "Copia en vivo sin activar"
-        if estado in ("pausado", "sin_conexion"):
+        if estado in ("pausado", "sin_conexion", "llena"):
             return "pausa", "Copia en vivo en pausa: Nidus apunta los cambios y los sube al seguir"
         if t.limite:
             return "parcial", "Copia en vivo activa, menos en las carpetas nuevas"

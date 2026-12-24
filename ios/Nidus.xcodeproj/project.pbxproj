@@ -264,9 +264,9 @@
 			isa = PBXProject;
 			attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2620; LastUpgradeCheck = 2620; TargetAttributes = { 4E1D05000000000000000021 = { TestTargetID = 4E1D0500000000000000000B; }; }; };
 			buildConfigurationList = 4E1D05000000000000000003;
-			developmentRegion = es;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
-			knownRegions = (es, Base);
+			knownRegions = (en, es, pt, fr, it, tr, el, ar, fa, hi, id, fil, ja, "zh-Hans", Base);
 			mainGroup = 4E1D05000000000000000011;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (4E1D05000000000000000012, 4E1D05000000000000000015);

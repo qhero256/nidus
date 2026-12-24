@@ -62,19 +62,29 @@ enum Red {
         }
     }
 
-    /// Una petición por conexión, con TLS 1.3 y sin guardar nada. Devuelve también la clave que se vio.
-    @discardableResult
-    static func pedir(_ direccion: String, _ ruta: String, huella: String?, llave: String? = nil, cuerpo: [String: String]? = nil) async throws -> (json: [String: Any], respuesta: HTTPURLResponse, huella: String) {
-        guard let u = URL(string: "https://\(direccion)\(ruta)") else { throw Fallo(0, "Esa dirección no es válida.") }
+    /// Con TLS 1.3 y sin guardar nada. `espera`: segundos de silencio admitidos; `tope`: lo que puede durar en total.
+    private static func sesion(_ g: Guardia, espera: Double, tope: Double) -> URLSession {
         let c = URLSessionConfiguration.ephemeral
         c.tlsMinimumSupportedProtocolVersion = .TLSv13
         c.httpCookieStorage = nil
         c.httpShouldSetCookies = false
         c.urlCache = nil
-        c.timeoutIntervalForRequest = 8
-        c.timeoutIntervalForResource = 20
+        c.timeoutIntervalForRequest = espera
+        c.timeoutIntervalForResource = tope
         c.allowsCellularAccess = false
-        let g = Guardia(huella), s = URLSession(configuration: c, delegate: g, delegateQueue: nil)
+        return URLSession(configuration: c, delegate: g, delegateQueue: nil)
+    }
+
+    private static func negado(_ codigo: Int, _ d: Data) -> Fallo {
+        let j = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any]
+        return Fallo(codigo, limpio(j?["error"] as? String ?? t("Tu PC no ha aceptado la petición ({0}).", codigo), 300))
+    }
+
+    /// Una petición por conexión. Devuelve también la clave que se vio.
+    @discardableResult
+    static func pedir(_ direccion: String, _ ruta: String, huella: String?, llave: String? = nil, cuerpo: [String: String]? = nil) async throws -> (json: [String: Any], respuesta: HTTPURLResponse, huella: String) {
+        guard let u = URL(string: "https://\(direccion)\(ruta)") else { throw Fallo(0, t("Esa dirección no es válida.")) }
+        let g = Guardia(huella), s = sesion(g, espera: 8, tope: 20)
         defer { s.finishTasksAndInvalidate() }
         var q = URLRequest(url: u)
         q.setValue("1", forHTTPHeaderField: "X-Nidus")
@@ -86,9 +96,29 @@ enum Red {
         }
         let (d, r) = try await s.data(for: q)
         guard let r = r as? HTTPURLResponse, let vista = g.vista else { throw URLError(.badServerResponse) }
-        let j = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] ?? [:]
-        guard r.statusCode == 200 else { throw Fallo(r.statusCode, limpio(j["error"] as? String ?? "Tu PC no ha aceptado la petición (\(r.statusCode)).", 300)) }
-        return (j, r, vista)
+        guard r.statusCode == 200 else { throw negado(r.statusCode, d) }
+        return ((try? JSONSerialization.jsonObject(with: d)) as? [String: Any] ?? [:], r, vista)
+    }
+
+    /// Baja un archivo del PC a un sitio temporal: quien lo pide lo mueve o lo borra. Si la conexión se corta, lo pide otra vez, una sola.
+    static func bajar(_ u: URL, huella: String, llave: String) async throws -> (archivo: URL, nombre: String) {
+        let s = sesion(Guardia(huella), espera: 60, tope: 86400)
+        defer { s.finishTasksAndInvalidate() }
+        var q = URLRequest(url: u), repetida = false
+        q.setValue("__Host-nidus=\(llave)", forHTTPHeaderField: "Cookie")
+        while true {
+            do {
+                let (f, r) = try await s.download(for: q)
+                let codigo = (r as? HTTPURLResponse)?.statusCode ?? 0, tam = (try? f.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? -1
+                if codigo == 200, r.expectedContentLength < 0 || r.expectedContentLength == Int64(tam) { return (f, r.suggestedFilename ?? "") }
+                defer { try? FileManager.default.removeItem(at: f) }
+                if codigo == 200 { throw URLError(.networkConnectionLost) }      // llegó a medias
+                throw negado(codigo, tam < 65536 ? (try? Data(contentsOf: f)) ?? Data() : Data())
+            } catch let e as URLError where !repetida && e.code != .cancelled {
+                repetida = true
+                try await Task.sleep(nanoseconds: 1_000_000_000)
+            }
+        }
     }
 
     // MARK: vincular
@@ -108,17 +138,17 @@ enum Red {
     /// Quien se ponga en medio tiene otra clave: ni le vale la prueba de aquí ni puede hacer la suya.
     static func vincular(_ direccion: String, codigo: String, nombre: String) async throws {
         let codigo = codigo.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber) }
-        guard codigo.count == 12 else { throw Fallo(0, "El código tiene 12 letras y números. Lo ves en el PC, en «Tu móvil».") }
+        guard codigo.count == 12 else { throw Fallo(0, t("El código tiene 12 letras y números. Lo ves en el PC, en «Tu móvil».")) }
         let clave = Task.detached(priority: .userInitiated) { derivada(codigo) }
         let h = try await pedir(direccion, "/estilo.css", huella: nil).huella           // la clave del otro lado: lo que sigue solo admite esa
         let k = await clave.value, reto = hex(azar(32))
         let r = try await pedir(direccion, "/vincular", huella: h, cuerpo: ["prueba": sello(k, "movil", h, reto), "reto": reto, "nombre": nombre])
         // comparar resúmenes de los dos evita que el tiempo de la comparación diga algo
         guard SHA256.hash(data: Data(sello(k, "pc", h, reto).utf8)) == SHA256.hash(data: Data((r.json["prueba"] as? String ?? "").utf8))
-        else { throw Fallo(0, "Ese equipo no ha demostrado ser tu PC. No sigas en esta red.") }
+        else { throw Fallo(0, t("Ese equipo no ha demostrado ser tu PC. No sigas en esta red.")) }
         let galleta = r.respuesta.value(forHTTPHeaderField: "Set-Cookie") ?? ""
         guard let i = galleta.range(of: #"^__Host-nidus=[A-Za-z0-9_-]{20,200}(?=;|\z)"#, options: .regularExpression)
-        else { throw Fallo(0, "Tu PC ha respondido algo que no entiendo. Actualiza Nidus en el PC.") }
+        else { throw Fallo(0, t("Tu PC ha respondido algo que no entiendo. Actualiza Nidus en el PC.")) }
         let pc = limpio(r.json["pc"] as? String ?? "", 40)
         try Datos.vincular(direccion: direccion, huella: h, pc: pc.isEmpty ? "tu PC" : pc, nombre: nombre, llave: String(galleta[i].dropFirst("__Host-nidus=".count)))
     }

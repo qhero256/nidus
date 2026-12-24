@@ -1,0 +1,94 @@
+Nidus non è più associato al tuo PC
+Apri l’app per associarlo di nuovo.
+Hai 1 messaggio non letto
+Hai {0} messaggi non letti
+Il tuo PC ti ha inviato qualcosa
+Il tuo PC ti ha inviato {0} elementi
+Qualcuno vuole inviarti dei file
+{0} dispositivi vogliono inviarti dei file
+La copia del tuo PC richiede la tua attenzione
+Messaggi e novità dal tuo PC
+Prima associa questo telefono al tuo PC.
+Nidus non può inviare questo.
+1 file
+Sono i primi di {0}: condividi il resto dopo.
+«{0}»
+È troppo lungo: viene inviato solo l’inizio ({0} caratteri su {1}). Per mandarlo intero, condividilo come file.
+Inviare a «{0}»?
+Invio al tuo PC…
+L’altra app non ha permesso di leggerlo. Salvalo sul telefono e condividilo da lì.
+il tuo PC
+Questo telefono non è riuscito ad aprire la chiave salvata. Riprova o riavvialo.
+Controlla che il codice sia quello che si vede ora sul tuo PC e tocca «Associa».
+Associare a un altro PC?
+Questo telefono è già associato a «{0}». Può esserlo solo a uno.
+Lascia com’è
+Manca un aggiornamento
+Il browser interno di questo telefono è troppo vecchio per Nidus. Aggiorna «Android System WebView» (o Chrome) nel Play Store e torna qui.
+Apri il Play Store
+Fatto
+La finestra si chiude da sola
+Al telefono manca memoria o il suo browser interno non funziona bene. Chiudi altre app, aggiorna «Android System WebView» (o Chrome) nel Play Store e riprova.
+Riprova
+Questo telefono non è più associato a «{0}».
+Non riesco a raggiungere il tuo PC
+Controlla che «{0}» sia acceso, con Nidus aperto, e che siano entrambi sullo stesso Wi-Fi (o sulla tua VPN).
+Lo cerco nella rete…
+Associa a un altro PC
+Non compare in questa rete. Continuo a cercare…
+Il telefono non apre la chiave
+La chiave con cui questo telefono entra in «{0}» è salvata, ma ora il telefono non la apre. Riprova o riavvialo. Se non cambia nulla, associalo di nuovo.
+Associa di nuovo
+Sul PC, apri Nidus ed entra in «Il tuo telefono». Premi «Associa un telefono» e scrivi qui quello che compare. Devono essere entrambi sullo stesso Wi-Fi.
+Indirizzo del PC
+Il mio Android
+Scrivi l’indirizzo che si vede sul PC, per esempio 192.168.1.20:8767.
+Associazione…
+Non riesco a raggiungere quel PC. Controlla l’indirizzo, che Nidus sia aperto e che siano entrambi sullo stesso Wi-Fi. In Windows, controlla anche che il firewall lasci passare Nidus.
+Torna a «{0}»
+Fallo sul Wi-Fi di casa tua o su uno di fiducia.
+Cerco il tuo PC su questo Wi-Fi…
+Non ne compare nessuno: scrivi l’indirizzo che si vede sul PC.
+Cerca di nuovo
+La chiave di quel dispositivo non è quella del tuo PC.
+Questo telefono non è associato.
+Il tuo PC non ha accettato la richiesta ({0}).
+Il codice ha 12 lettere e numeri. Lo vedi sul PC, in «Il tuo telefono».
+Quel dispositivo non ha dimostrato di essere il tuo PC. Non continuare in questa rete.
+Il tuo PC ha risposto qualcosa che non capisco. Aggiorna Nidus sul PC.
+Questo telefono non può conservare la chiave in modo sicuro.
+Invio di {0}
+File in invio o in ricezione
+Impossibile scaricarlo
+«{0}»: {1}
+Il testo
+Impossibile inviare tutto al tuo PC
+Inviato al tuo PC
+{0} file inviati al tuo PC
+Android non permette di leggere quel file.
+La connessione con il tuo PC si è interrotta. Controlla che sia acceso e sullo stesso Wi-Fi.
+Quel file non è più in attesa. Chiedilo di nuovo.
+Android non permette di salvare in Download.
+Android ha fermato il download.
+Download di {0}
+Salvato in Download/Nidus
+L’altra app non permette di leggerlo.
+Android ha fermato l’invio.
+Impossibile aprirlo. Riprova con internet.
+Nel tuo paese non serve scegliere. Nelle impostazioni di Android, «Google → Annunci», puoi eliminare il tuo ID pubblicità.
+Nel tuo paese non serve scegliere. Questa app non chiede il permesso di tracciarti: Apple non dà a Google il tuo identificatore pubblicitario.
+Questo dispositivo non può conservare la chiave in modo sicuro.
+Il mio iPad
+Il mio iPhone
+Non ne compare nessuno: scrivi l’indirizzo che si vede sul PC. Se l’iPhone chiede della rete locale, rispondi di sì (Impostazioni → Privacy e sicurezza → Rete locale).
+OK
+Al telefono manca memoria. Chiudi altre app e riprova.
+Impossibile salvare il file. Controlla se c’è spazio su questo dispositivo.
+Il download si è interrotto. Lascia l’app aperta finché non finisce e riprova.
+L’iPhone non apre la chiave
+La chiave con cui questo telefono entra in «{0}» è salvata, ma ora l’iPhone non la apre. Sbloccalo e riprova.
+Quell’indirizzo non è valido.
+Invia al mio PC
+Nidus cerca il tuo PC su questo Wi-Fi e parla solo con lui.
+Per scattare una foto e inviarla al tuo PC, solo quando lo scegli tu.
+Per registrare un video con l’audio e inviarlo al tuo PC, solo quando lo scegli tu.

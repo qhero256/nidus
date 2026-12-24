@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe herramientas/frases_apps.py: no se toca a mano. -->
+<resources>
+    <string name="enviar">Ipadala sa PC ko</string>
+    <string-array name="textos">
+        <item>Hindi na naka-link ang Nidus sa PC mo</item>
+        <item>Buksan ang app para i-link ulit ito.</item>
+        <item>May 1 mensahe kang hindi pa nababasa</item>
+        <item>May {0} mensahe kang hindi pa nababasa</item>
+        <item>May ipinadala sa iyo ang PC mo</item>
+        <item>May {0} bagay na ipinadala sa iyo ang PC mo</item>
+        <item>May gustong magpadala sa iyo ng mga file</item>
+        <item>{0} device ang gustong magpadala sa iyo ng mga file</item>
+        <item>Kailangan mong tingnan ang backup ng PC mo</item>
+        <item>Mga mensahe at balita mula sa PC mo</item>
+        <item>I-link muna ang teleponong ito sa PC mo.</item>
+        <item>Hindi iyan maipapadala ng Nidus.</item>
+        <item>1 file</item>
+        <item>{0} file</item>
+        <item>Ito ang mga una sa {0}: ibahagi ang iba pagkatapos.</item>
+        <item>“{0}”</item>
+        <item>Masyadong mahaba: ang simula lang ang ipapadala ({0} sa {1} character). Para maipadala nang buo, ibahagi ito bilang file.</item>
+        <item>Ipadala sa “{0}”?</item>
+        <item>Magpadala</item>
+        <item>Ipinapadala sa PC mo…</item>
+        <item>Hindi pinayagan ng kabilang app na mabasa iyan. I-save ito sa telepono at doon ibahagi.</item>
+        <item>Kanselahin</item>
+        <item>ang PC mo</item>
+        <item>Hindi nabuksan ng teleponong ito ang naka-save na key. Subukan ulit o i-restart ito.</item>
+        <item>Tiyaking ang code ay ang nakikita ngayon sa PC mo at i-tap ang “I-link”.</item>
+        <item>I-link sa ibang PC?</item>
+        <item>Naka-link na ang teleponong ito sa “{0}”. Sa isa lang ito puwedeng i-link.</item>
+        <item>Palitan</item>
+        <item>Hayaan na lang</item>
+        <item>May kulang na update</item>
+        <item>Masyadong luma ang built-in na browser ng teleponong ito para sa Nidus. I-update ang “Android System WebView” (o Chrome) sa Play Store at bumalik.</item>
+        <item>Buksan ang Play Store</item>
+        <item>Tapos na</item>
+        <item>Kusang nagsasara ang window</item>
+        <item>Kulang sa memory ang telepono o pumapalya ang built-in na browser nito. Isara ang ibang app, i-update ang “Android System WebView” (o Chrome) sa Play Store at subukan ulit.</item>
+        <item>Subukan ulit</item>
+        <item>Hindi na naka-link ang teleponong ito sa “{0}”.</item>
+        <item>Hindi ko maabot ang PC mo</item>
+        <item>Tiyaking naka-on ang “{0}”, bukas ang Nidus, at nasa parehong Wi-Fi kayo (o nasa VPN mo).</item>
+        <item>Hinahanap ito sa network…</item>
+        <item>I-link sa ibang PC</item>
+        <item>Hindi ito makita sa network na ito. Naghahanap pa rin…</item>
+        <item>Hindi mabuksan ng telepono ang key</item>
+        <item>Naka-save ang key na ginagamit ng teleponong ito para makapasok sa “{0}”, pero hindi ito mabuksan ng telepono ngayon. Subukan ulit o i-restart ito. Kung ganoon pa rin, i-link ulit ito.</item>
+        <item>I-link ulit</item>
+        <item>I-link ang teleponong ito</item>
+        <item>Sa PC, buksan ang Nidus at pumunta sa “Telepono mo”. Pindutin ang “Mag-link ng telepono” at isulat dito ang lalabas. Dapat nasa parehong Wi-Fi ang dalawa.</item>
+        <item>Address ng PC</item>
+        <item>Code</item>
+        <item>Pangalan ng teleponong ito</item>
+        <item>Android ko</item>
+        <item>I-link</item>
+        <item>Isulat ang address na nakikita sa PC, halimbawa 192.168.1.20:8767.</item>
+        <item>Nagli-link…</item>
+        <item>Hindi ko maabot ang PC na iyon. Tingnan ang address, kung bukas ang Nidus, at kung nasa parehong Wi-Fi ang dalawa. Sa Windows, tiyakin ding pinapayagan ng firewall ang Nidus.</item>
+        <item>Bumalik sa “{0}”</item>
+        <item>Mag-ulat ng error</item>
+        <item>Gawin ito sa Wi-Fi ng bahay mo o sa pinagkakatiwalaan mo.</item>
+        <item>Hinahanap ang PC mo sa Wi-Fi na ito…</item>
+        <item>Walang makita: isulat ang address na nakikita sa PC.</item>
+        <item>Maghanap ulit</item>
+        <item>Hindi sa PC mo ang key ng device na iyon.</item>
+        <item>Hindi naka-link ang teleponong ito.</item>
+        <item>Hindi tinanggap ng PC mo ang hiling ({0}).</item>
+        <item>May 12 titik at numero ang code. Makikita mo ito sa PC, sa “Telepono mo”.</item>
+        <item>Hindi napatunayan ng device na iyon na ito ang PC mo. Huwag magpatuloy sa network na ito.</item>
+        <item>May isinagot ang PC mo na hindi ko maintindihan. I-update ang Nidus sa PC.</item>
+        <item>Hindi kayang itago nang ligtas ng teleponong ito ang key.</item>
+        <item>Ipinapadala ang {0}</item>
+        <item>Mga file na ipinapadala o tinatanggap</item>
+        <item>Naghahanda…</item>
+        <item>Hindi na-download</item>
+        <item>“{0}”: {1}</item>
+        <item>Ang text</item>
+        <item>Hindi naipadala ang lahat sa PC mo</item>
+        <item>Naipadala sa PC mo</item>
+        <item>{0} file ang naipadala sa PC mo</item>
+        <item>Hindi pinapayagan ng Android na mabasa ang file na iyon.</item>
+        <item>Naputol ang koneksyon sa PC mo. Tiyaking naka-on ito at nasa parehong Wi-Fi.</item>
+        <item>Hindi na naghihintay ang file na iyon. Hingin ulit ito.</item>
+        <item>Hindi pinapayagan ng Android na mag-save sa Downloads.</item>
+        <item>Itinigil ng Android ang pag-download.</item>
+        <item>Dina-download ang {0}</item>
+        <item>Naka-save sa Downloads/Nidus</item>
+        <item>Hindi pinapayagan ng kabilang app na mabasa ito.</item>
+        <item>Itinigil ng Android ang pagpapadala.</item>
+        <item>Hindi nabuksan. Subukan ulit kapag may internet.</item>
+        <item>Hindi kailangang pumili sa bansa mo. Sa mga setting ng Android, sa “Google → Mga Ad”, puwede mong burahin ang advertising ID mo.</item>
+    </string-array>
+</resources>

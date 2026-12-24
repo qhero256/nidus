@@ -31,6 +31,7 @@ android {
         for ((nombre, c) in codigos) buildConfigField("String", "ADMOB_${nombre.uppercase()}", "\"$c\"")
     }
     buildFeatures { buildConfig = true }
+    bundle { language { enableSplit = false } }   // todos los idiomas dentro: Android 13 deja elegir uno distinto al del teléfono
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

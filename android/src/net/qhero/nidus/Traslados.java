@@ -1,5 +1,7 @@
 package net.qhero.nidus;
 
+import static net.qhero.nidus.Textos.t;
+
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -77,9 +79,10 @@ public final class Traslados extends Service {
     }
 
     @Override public int onStartCommand(Intent i, int flags, int id) {
+        Textos.poner(this);
         NotificationManager n = getSystemService(NotificationManager.class);
-        n.createNotificationChannel(new NotificationChannel(CANAL, "Archivos que se envían o se reciben", NotificationManager.IMPORTANCE_LOW));
-        startForeground(MARCHA, enMarcha("Preparando…", 0, 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+        n.createNotificationChannel(new NotificationChannel(CANAL, t("Archivos que se envían o se reciben"), NotificationManager.IMPORTANCE_LOW));
+        startForeground(MARCHA, enMarcha(t("Preparando…"), 0, 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
         despierto.acquire(TOPE);         // con la pantalla apagada, el teléfono se dormiría a mitad de un archivo grande
         quedan.incrementAndGet();
         cola.execute(() -> {
@@ -111,7 +114,7 @@ public final class Traslados extends Service {
             try {
                 traer(d, ruta);
             } catch (IOException | RuntimeException e) {
-                contar("No se ha podido descargar", motivo(e), null);
+                contar(t("No se ha podido descargar"), motivo(e), null);
             }
             return;
         }
@@ -125,11 +128,11 @@ public final class Traslados extends Service {
                 llevar(d, u, ultimo);
                 bien++;
             } catch (IOException | RuntimeException e) {
-                fallo = "«" + ultimo + "»: " + motivo(e);
+                fallo = t("«{0}»: {1}", ultimo, motivo(e));
             }
         }
         if (texto != null && !texto.isEmpty()) {
-            ultimo = "El texto";
+            ultimo = t("El texto");
             try {
                 Red.pedir(d, "/api/enviar/texto", new JSONObject().put("destino", "pc").put("texto", texto));
                 bien++;
@@ -137,13 +140,13 @@ public final class Traslados extends Service {
                 fallo = motivo(e);
             }
         }
-        if (fallo != null) contar("No se ha podido enviar todo a tu PC", fallo, null);
-        else if (bien > 0) contar(bien == 1 ? "Enviado a tu PC" : bien + " archivos enviados a tu PC", bien == 1 ? ultimo : d.pc(), null);
+        if (fallo != null) contar(t("No se ha podido enviar todo a tu PC"), fallo, null);
+        else if (bien > 0) contar(bien == 1 ? t("Enviado a tu PC") : t("{0} archivos enviados a tu PC", bien), bien == 1 ? ultimo : d.pc(), null);
     }
 
     private static String motivo(Exception e) {
-        return e instanceof Red.Fallo ? e.getMessage() : e instanceof SecurityException ? "Android no deja leer ese archivo."
-            : "Se cortó la conexión con tu PC. Mira que esté encendido y en la misma wifi.";
+        return e instanceof Red.Fallo ? e.getMessage() : e instanceof SecurityException ? t("Android no deja leer ese archivo.")
+            : t("Se cortó la conexión con tu PC. Mira que esté encendido y en la misma wifi.");
     }
 
     // ---------- del PC al móvil
@@ -153,7 +156,7 @@ public final class Traslados extends Service {
         Uri destino = null;
         boolean bien = false;
         try {
-            if (c.getResponseCode() != 200) throw new Red.Fallo(c.getResponseCode(), "Ese archivo ya no está esperando. Pídelo otra vez.");
+            if (c.getResponseCode() != 200) throw new Red.Fallo(c.getResponseCode(), t("Ese archivo ya no está esperando. Pídelo otra vez."));
             String nombre = deCabecera(c.getHeaderField("Content-Disposition")), tipo = tipo(nombre);
             long tam = c.getContentLengthLong(), van = 0;
             ContentValues v = new ContentValues();
@@ -162,13 +165,13 @@ public final class Traslados extends Service {
             v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/Nidus");
             v.put(MediaStore.MediaColumns.IS_PENDING, 1);
             destino = r.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
-            if (destino == null) throw new Red.Fallo(0, "Android no deja guardar en Descargas.");
+            if (destino == null) throw new Red.Fallo(0, t("Android no deja guardar en Descargas."));
             try (InputStream e = c.getInputStream(); OutputStream s = r.openOutputStream(destino)) {
                 byte[] b = new byte[65536];
                 for (int n; (n = e.read(b)) > 0; ) {
-                    if (cortado) throw new Red.Fallo(0, "Android ha parado la descarga.");
+                    if (cortado) throw new Red.Fallo(0, t("Android ha parado la descarga."));
                     s.write(b, 0, n);
-                    avance("Descargando " + nombre, van += n, tam);
+                    avance(t("Descargando {0}", nombre), van += n, tam);
                 }
             }
             if (tam >= 0 && van != tam) throw new IOException("incompleto");
@@ -179,7 +182,7 @@ public final class Traslados extends Service {
             Intent ver = new Intent(Intent.ACTION_VIEW).setDataAndType(destino, tipo).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             if (nombre.toLowerCase(Locale.ROOT).endsWith(".apk") || ver.resolveActivity(getPackageManager()) == null)
                 ver = new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);        // ninguna app lo abre: al menos, que se vea dónde está
-            contar(nombre, "Guardado en Descargas/Nidus", ver);
+            contar(nombre, t("Guardado en Descargas/Nidus"), ver);
         } finally {
             c.disconnect();
             if (destino != null && !bien) r.delete(destino, null, null);     // nada a medias
@@ -214,7 +217,7 @@ public final class Traslados extends Service {
     private void llevar(Datos d, Uri u, String nombre) throws IOException {
         File copia = null;
         try (AssetFileDescriptor a = getContentResolver().openAssetFileDescriptor(u, "r")) {
-            if (a == null) throw new Red.Fallo(0, "La otra app no lo deja leer.");
+            if (a == null) throw new Red.Fallo(0, t("La otra app no lo deja leer."));
             if (a.getLength() >= 0) {
                 mandar(d, a.createInputStream(), a.getLength(), nombre);
                 return;
@@ -241,9 +244,9 @@ public final class Traslados extends Service {
                 byte[] b = new byte[65536];
                 long van = 0;
                 for (int n; van < tam && (n = e.read(b, 0, (int) Math.min(b.length, tam - van))) > 0; ) {
-                    if (cortado) throw new Red.Fallo(0, "Android ha parado el envío.");
+                    if (cortado) throw new Red.Fallo(0, t("Android ha parado el envío."));
                     s.write(b, 0, n);
-                    avance("Enviando " + nombre, van += n, tam);
+                    avance(t("Enviando {0}", nombre), van += n, tam);
                 }
             } catch (Red.Fallo f) {
                 throw f;

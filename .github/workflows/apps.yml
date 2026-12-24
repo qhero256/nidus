@@ -113,7 +113,7 @@ jobs:
           python-version: "3.14"
       - name: La lógica, con los mismos casos que Android
         run: |
-          swiftc -swift-version 5 ios/Nidus/{Ritmo,Red,Datos}.swift tests/iphone.swift -o "$RUNNER_TEMP/logica"
+          swiftc -swift-version 5 ios/Nidus/{Ritmo,Red,Datos,Textos}.swift tests/iphone.swift -o "$RUNNER_TEMP/logica"
           "$RUNNER_TEMP/logica" tests/apps.json
       - name: Compilar
         working-directory: ios
@@ -133,7 +133,8 @@ jobs:
           mal=0
           for caso in "sin 0 iPhone 17" "con 1 iPhone 17"; do
             read -r cual anuncios aparato <<< "$caso"
-            xcrun simctl uninstall booted net.qhero.nidus 2>/dev/null || true       # cada recorrido, desde cero aunque el anterior fallara
+            xcrun simctl uninstall booted net.qhero.nidus 2>/dev/null || true       # cada recorrido, desde cero aunque el anterior fallara…
+            xcrun simctl keychain booted reset 2>/dev/null || true                  # …y la llave sobrevive a quitar la app
             read -r TEST_RUNNER_NIDUS_DIRECCION TEST_RUNNER_NIDUS_CODIGO <<< "$(python3 -B tests/apps.py codigo)"
             export TEST_RUNNER_NIDUS_DIRECCION TEST_RUNNER_NIDUS_CODIGO TEST_RUNNER_NIDUS_ANUNCIOS="$anuncios"
             python3 -B tests/apps.py archivo &
@@ -144,7 +145,9 @@ jobs:
           done
           exit $mal
       - if: always()
-        run: cp datos/errores.log datos/descargas.log "$RUNNER_TEMP/fotos/" || true
+        run: |
+          cp datos/errores.log datos/descargas.log "$RUNNER_TEMP/fotos/" || true
+          xcrun simctl spawn booted log show --last 20m --info --style compact --predicate 'process == "Nidus" AND (subsystem BEGINSWITH "com.apple.WebKit" OR subsystem == "com.apple.CFNetwork" OR messageType == error OR messageType == fault)' 2>/dev/null | tail -n 20000 > "$RUNNER_TEMP/fotos/app.log" || true
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

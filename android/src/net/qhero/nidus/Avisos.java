@@ -1,5 +1,7 @@
 package net.qhero.nidus;
 
+import static net.qhero.nidus.Textos.t;
+
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -53,13 +55,14 @@ public final class Avisos extends JobService {
     }
 
     private void mirar() {
+        Textos.poner(this);
         Datos d = new Datos(this);
         JSONObject j;
         try {
             j = Red.pedir(d, "/api/avisos", null);
         } catch (Red.Fallo e) {
             if (e.codigo == 401) {
-                avisar("Nidus ya no está vinculado con tu PC", "Abre la app para vincularlo otra vez.");
+                avisar(t("Nidus ya no está vinculado con tu PC"), t("Abre la app para vincularlo otra vez."));
                 getSystemService(JobScheduler.class).cancel(AVISO);
             }
             return;
@@ -74,24 +77,24 @@ public final class Avisos extends JobService {
         List<String> hay = new ArrayList<>();
         JSONObject u = j.optJSONObject("ultimo");
         if (u == null) u = new JSONObject();
-        nuevo(d, hay, "mensajes", j.optInt("mensajes"), u.optLong("mensajes"), "Tienes 1 mensaje sin leer", "Tienes %d mensajes sin leer");
-        nuevo(d, hay, "archivos", j.optInt("archivos"), u.optLong("archivos"), "Tu PC te ha enviado algo", "Tu PC te ha enviado %d cosas");
-        nuevo(d, hay, "solicitudes", j.optInt("solicitudes"), 1, "Alguien quiere enviarte archivos", "%d equipos quieren enviarte archivos");
+        nuevo(d, hay, "mensajes", j.optInt("mensajes"), u.optLong("mensajes"), t("Tienes 1 mensaje sin leer"), t("Tienes {0} mensajes sin leer", j.optInt("mensajes")));
+        nuevo(d, hay, "archivos", j.optInt("archivos"), u.optLong("archivos"), t("Tu PC te ha enviado algo"), t("Tu PC te ha enviado {0} cosas", j.optInt("archivos")));
+        nuevo(d, hay, "solicitudes", j.optInt("solicitudes"), 1, t("Alguien quiere enviarte archivos"), t("{0} equipos quieren enviarte archivos", j.optInt("solicitudes")));
         String copia = j.optString("copia");
-        nuevo(d, hay, "copia", copia.equals("error") || copia.equals("reconectar") ? 1 : 0, 1, "La copia de tu PC necesita que la mires", "");
+        nuevo(d, hay, "copia", copia.equals("error") || copia.equals("reconectar") ? 1 : 0, 1, t("La copia de tu PC necesita que la mires"), "");
         if (!hay.isEmpty()) avisar(hay.get(0), String.join(". ", hay));
     }
 
     /** Avisa si lo último es posterior a lo último avisado; cuando ya no hay nada, la próxima vez es nueva. */
     private static void nuevo(Datos d, List<String> hay, String que, int cuantos, long ultimo, String uno, String varios) {
         long hasta = cuantos > 0 ? ultimo : 0, antes = d.visto(que);
-        if (hasta > antes) hay.add(cuantos == 1 ? uno : String.format(varios, cuantos));
+        if (hasta > antes) hay.add(cuantos == 1 ? uno : varios);
         if (hasta != antes) d.visto(que, hasta);
     }
 
     private void avisar(String titulo, String texto) {
         NotificationManager n = getSystemService(NotificationManager.class);
-        n.createNotificationChannel(new NotificationChannel(CANAL, "Mensajes y novedades de tu PC", NotificationManager.IMPORTANCE_DEFAULT));
+        n.createNotificationChannel(new NotificationChannel(CANAL, t("Mensajes y novedades de tu PC"), NotificationManager.IMPORTANCE_DEFAULT));
         n.notify(AVISO, new Notification.Builder(this, CANAL).setSmallIcon(R.drawable.aviso).setColor(getColor(R.color.nidus)).setContentTitle(titulo)
             .setContentText(texto).setAutoCancel(true)
             .setContentIntent(PendingIntent.getActivity(this, AVISO, new Intent(this, Principal.class), PendingIntent.FLAG_IMMUTABLE)).build());

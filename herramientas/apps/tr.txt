@@ -1,0 +1,94 @@
+Nidus artık PC’nize bağlı değil
+Yeniden bağlamak için uygulamayı açın.
+1 okunmamış mesajınız var
+{0} okunmamış mesajınız var
+PC’niz size bir şey gönderdi
+PC’niz size {0} öğe gönderdi
+Biri size dosya göndermek istiyor
+{0} cihaz size dosya göndermek istiyor
+PC’nizin yedeğine bakmanız gerekiyor
+PC’nizden mesajlar ve haberler
+Önce bu telefonu PC’nize bağlayın.
+Nidus bunu gönderemez.
+1 dosya
+Bunlar {0} dosyanın ilkleri: gerisini sonra paylaşın.
+“{0}”
+Çok uzun: yalnızca başı gönderilir ({1} karakterin {0} tanesi). Tamamını göndermek için dosya olarak paylaşın.
+“{0}” adlı PC’ye gönderilsin mi?
+PC’nize gönderiliyor…
+Diğer uygulama bunun okunmasına izin vermedi. Telefona kaydedin ve oradan paylaşın.
+PC’niz
+Bu telefon kayıtlı anahtarı açamadı. Yeniden deneyin veya telefonu yeniden başlatın.
+Kodun şu anda PC’nizde görünen kod olduğunu kontrol edin ve “Bağla” düğmesine dokunun.
+Başka bir PC’ye bağlansın mı?
+Bu telefon zaten “{0}” adlı PC’ye bağlı. Yalnızca birine bağlı olabilir.
+Olduğu gibi bırak
+Bir güncelleme eksik
+Bu telefonun dahili tarayıcısı Nidus için çok eski. Play Store’da “Android System WebView” (veya Chrome) uygulamasını güncelleyip geri dönün.
+Play Store’u aç
+Tamam
+Pencere kendiliğinden kapanıyor
+Telefonun belleği yetersiz veya dahili tarayıcısı hata veriyor. Diğer uygulamaları kapatın, Play Store’da “Android System WebView” (veya Chrome) uygulamasını güncelleyin ve yeniden deneyin.
+Yeniden dene
+Bu telefon artık “{0}” adlı PC’ye bağlı değil.
+PC’nize ulaşamıyorum
+“{0}” adlı PC’nin açık olduğunu, Nidus’un çalıştığını ve ikisinin aynı Wi-Fi ağında (veya VPN’inizde) olduğunu kontrol edin.
+Ağda aranıyor…
+Başka bir PC’ye bağla
+Bu ağda görünmüyor. Aramaya devam ediyorum…
+Telefon anahtarı açmıyor
+Bu telefonun “{0}” adlı PC’ye girdiği anahtar kayıtlı, ancak telefon onu şu anda açmıyor. Yeniden deneyin veya telefonu yeniden başlatın. Değişmezse yeniden bağlayın.
+Yeniden bağla
+PC’de Nidus’u açın ve “Telefonunuz” bölümüne girin. “Telefon bağla” düğmesine basın ve çıkanı buraya yazın. İkisi de aynı Wi-Fi ağında olmalı.
+PC’nin adresi
+Android telefonum
+PC’de görünen adresi yazın, örneğin 192.168.1.20:8767.
+Bağlanıyor…
+O PC’ye ulaşamıyorum. Adresi, Nidus’un açık olduğunu ve ikisinin aynı Wi-Fi ağında olduğunu kontrol edin. Windows’ta güvenlik duvarının Nidus’a izin verdiğine de bakın.
+“{0}” adlı PC’ye dön
+Bunu evinizin Wi-Fi ağında veya güvendiğiniz bir ağda yapın.
+PC’niz bu Wi-Fi ağında aranıyor…
+Hiçbiri görünmüyor: PC’de görünen adresi yazın.
+Yeniden ara
+O cihazın anahtarı PC’nizinki değil.
+Bu telefon bağlı değil.
+PC’niz isteği kabul etmedi ({0}).
+Kod 12 harf ve rakamdan oluşur. PC’de, “Telefonunuz” bölümünde görünür.
+O cihaz PC’niz olduğunu kanıtlamadı. Bu ağda devam etmeyin.
+PC’niz anlamadığım bir yanıt verdi. PC’deki Nidus’u güncelleyin.
+Bu telefon anahtarı güvenli biçimde saklayamıyor.
+Gönderiliyor: {0}
+Gönderilen veya alınan dosyalar
+İndirilemedi
+“{0}”: {1}
+Metin
+Her şey PC’nize gönderilemedi
+PC’nize gönderildi
+PC’nize {0} dosya gönderildi
+Android bu dosyanın okunmasına izin vermiyor.
+PC’nizle bağlantı kesildi. Açık ve aynı Wi-Fi ağında olduğunu kontrol edin.
+Bu dosya artık beklemiyor. Yeniden isteyin.
+Android, İndirilenler klasörüne kaydetmeye izin vermiyor.
+Android indirmeyi durdurdu.
+İndiriliyor: {0}
+İndirilenler/Nidus klasörüne kaydedildi
+Diğer uygulama okunmasına izin vermiyor.
+Android gönderimi durdurdu.
+Açılamadı. İnternet varken yeniden deneyin.
+Ülkenizde seçim yapmanız gerekmiyor. Android ayarlarında, “Google → Reklamlar” bölümünden reklam kimliğinizi silebilirsiniz.
+Ülkenizde seçim yapmanız gerekmiyor. Bu uygulama sizi takip etmek için izin istemez: Apple, reklam tanımlayıcınızı Google’a vermez.
+Bu cihaz anahtarı güvenli biçimde saklayamıyor.
+iPad’im
+iPhone’um
+Hiçbiri görünmüyor: PC’de görünen adresi yazın. iPhone yerel ağı sorarsa izin verin (Ayarlar → Gizlilik ve Güvenlik → Yerel Ağ).
+Tamam
+Telefonun belleği yetersiz. Diğer uygulamaları kapatıp yeniden deneyin.
+Dosya kaydedilemedi. Bu cihazda yer kalıp kalmadığına bakın.
+İndirme kesildi. Bitene kadar uygulamayı açık bırakın ve yeniden deneyin.
+iPhone anahtarı açmıyor
+Bu telefonun “{0}” adlı PC’ye girdiği anahtar kayıtlı, ancak iPhone onu şu anda açmıyor. Kilidini açıp yeniden deneyin.
+Bu adres geçerli değil.
+PC’me gönder
+Nidus PC’nizi bu Wi-Fi ağında arar ve yalnızca onunla konuşur.
+Yalnızca siz seçtiğinizde fotoğraf çekip PC’nize göndermek için.
+Yalnızca siz seçtiğinizde sesli video kaydedip PC’nize göndermek için.

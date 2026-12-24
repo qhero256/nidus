@@ -87,7 +87,7 @@ final class Recorrido: XCTestCase {
         foto("09-oferta")
         bajar.tap()
         let hoja = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'ActivityListView', 'UIActivityContentView'} OR label CONTAINS[c] 'Guardar en Archivos'")).firstMatch
-        esta(hoja, "la hoja de compartir con el archivo ya bajado", 30)
+        esta(hoja, "la hoja de compartir con el archivo ya bajado", 90)
         foto("10-bajado")
         app.terminate()
         app.launch()

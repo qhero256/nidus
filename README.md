@@ -26,7 +26,9 @@ Made by **Qhero** · [qhero.net](https://qhero.net) · [Legal notice](LEGAL.md)
 ---
 
 > [!NOTE]
-> The Nidus window is **in Spanish only** for now. The installers, this page and the guides are in English and Spanish.
+> 🌍 Nidus speaks **14 languages**: English, Spanish, Portuguese, French, Italian, Turkish, Greek, Arabic, Persian, Hindi, Indonesian, Filipino,
+> Japanese and Chinese. It uses the one your computer uses; you can pick another in **Settings → Language**. The legal texts, the installers, this
+> page and the guides are in English and Spanish. Something sounds wrong in your language? [Tell us](https://qhero.net/contactanos/).
 
 ## 🤔 What is Nidus?
 
@@ -93,16 +95,16 @@ from [python.org](https://www.python.org/downloads/macos/) (the one that comes w
 
 ## 🖱️ How to use it
 
-**1. Connect your cloud.** Open **Nubes** (clouds), choose yours and sign in on its own page.
+**1. Connect your cloud.** Open **Clouds**, choose yours and sign in on its own page.
 
 <img src="docs/img/nubes.png" width="860" alt="The clouds screen, with the space left in each one">
 
-**2. Choose what to protect.** In **Inicio** (home), press **+ Proteger discos, carpetas o archivos**. Nidus tells you how much it is
+**2. Choose what to protect.** In **Home**, press **+ Protect drives, folders or files**. Nidus tells you how much it is
 going to upload and whether it fits before it starts.
 
-**3. Forget about it.** Nidus starts with your PC (you can turn that off in **Ajustes**, settings) and stays as an icon next to the clock.
+**3. Forget about it.** Nidus starts with your PC (you can turn that off in **Settings**) and stays as an icon next to the clock.
 
-**Need a file back?** Open **Recuperar** (recover): find a file, an older version or something you deleted, or bring everything back to a new PC.
+**Need a file back?** Open **Restore**: find a file, an older version or something you deleted, or bring everything back to a new PC.
 
 ### 📤 Send files from PC to PC
 
@@ -177,7 +179,8 @@ An honest list, so you know what to expect.
 
 **⚠️ It can, with limits:**
 
-- **Your cloud fills up.** Nidus never deletes anything there, so old versions pile up. Delete them yourself when you want the space back.
+- **Your cloud fills up.** Nidus never deletes anything there, so old versions pile up. If it gets full,
+  the copy pauses, tells you and waits: you can buy more space, add another cloud (nothing is uploaded again) or delete old versions.
 - **Files are not encrypted in your cloud** unless you use an *encrypted cloud*. Choose it at the start: changing later means uploading again.
 - **Remote desktop** on Linux needs an X11 session (not Wayland). On Windows it cannot control the administrator permission windows.
 - **From outside your home,** the phone needs a VPN. Sending files and chatting between PCs does work over the internet.
@@ -213,7 +216,7 @@ Nidus helps you, you can support it with a donation (the ❤️ button).
 <summary><b>Will it slow down my PC?</b></summary>
 
 It is built not to: it runs with low priority and only copies what changed. The first copy is the long one, because it uploads everything. You can
-pause it at any time or limit its speed in **Ajustes**.
+pause it at any time or limit its speed in **Settings**.
 </details>
 
 <details>
@@ -226,7 +229,7 @@ Nothing is lost. When you turn it on, Nidus looks for what changed and carries o
 <summary><b>How do I recover everything on a new PC?</b></summary>
 
 Install Nidus on the new PC, connect the same cloud and press **Traer mis archivos de la nube** (bring my files from the cloud) in
-**Inicio**. When it finishes, the live copy carries on from there, without uploading everything again.
+**Home**. When it finishes, the live copy carries on from there, without uploading everything again.
 </details>
 
 <details>
@@ -239,7 +242,7 @@ No. Windows shows that warning for any program without a paid signature. The cod
 <details>
 <summary><b>Something does not work. What do I do?</b></summary>
 
-Open **Actividad** (activity) in Nidus: it says what failed. Then open an *Issue* on this page with that text, your system and what you were doing.
+Open **Activity** in Nidus: it says what failed. Then open an *Issue* on this page with that text, your system and what you were doing.
 Remove first any name or folder you do not want to make public.
 </details>
 

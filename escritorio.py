@@ -21,6 +21,7 @@ import threading
 import time
 
 import canal
+import idiomas
 import sistema
 
 WIN, MAC = sys.platform == "win32", sys.platform == "darwin"
@@ -809,7 +810,8 @@ class Escritorio:
                 self.entrando.discard(c)
         try:
             c.enviar({"t": "listo", "control": s.controla, "pantallas": s.pantallas, "sistema": sys.platform})
-            sistema.notificar("Escritorio remoto", f"{nombre} está {'manejando' if s.controla else 'viendo'} este PC. Puedes cortarlo en Nidus.")
+            sistema.notificar("Escritorio remoto", f"{nombre} está manejando este PC. Puedes cortarlo en Nidus." if s.controla else
+                              f"{nombre} está viendo este PC. Puedes cortarlo en Nidus.")
             s.atender()
         finally:
             with self.lock:
@@ -833,7 +835,8 @@ class Escritorio:
             self.pendiente = p
         try:
             c.enviar({"t": "espera"})
-            sistema.notificar("Escritorio remoto", f"{nombre} quiere {'manejar' if control else 'ver'} este PC. Ábrelo en Nidus para decidir.")
+            sistema.notificar("Escritorio remoto", f"{nombre} quiere manejar este PC. Ábrelo en Nidus para decidir." if control else
+                              f"{nombre} quiere ver este PC. Ábrelo en Nidus para decidir.")
             self.avisar()
             while not p["listo"].wait(0.5) and time.time() < p["hasta"]:
                 if not c.abierto:
@@ -929,11 +932,11 @@ class Escritorio:
                         d = {"t": "aviso", "s": "Copiado: ya puedes pegarlo aquí."}
                     except OSError as e:
                         d = {"t": "aviso", "s": str(e)}
-                v.meter(d)
+                v.meter(idiomas.salida(d) if d is not None else d)
                 if isinstance(d, dict) and d.get("error"):
                     break
         except (OSError, ValueError) as e:
-            v.meter({"error": str(e) if isinstance(e, ValueError) else "Se cortó la conexión."})
+            v.meter({"error": idiomas.t(str(e) if isinstance(e, ValueError) else "Se cortó la conexión.")})
         finally:
             if v.c:
                 v.c.cerrar()

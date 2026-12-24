@@ -26,7 +26,9 @@ Hecho por **Qhero** · [qhero.net](https://qhero.net) · [Aviso legal](LEGAL.es.
 ---
 
 > [!NOTE]
-> La ventana de Nidus está **solo en español** por ahora. Los instaladores, esta página y las guías están en español y en inglés.
+> 🌍 Nidus habla **14 idiomas**: español, inglés, portugués, francés, italiano, turco, griego, árabe, persa, hindi, indonesio, filipino,
+> japonés y chino. Usa el de tu PC; puedes elegir otro en **Ajustes → Idioma**. Los textos legales, los instaladores, esta
+> página y las guías están en español y en inglés. ¿Algo suena mal en tu idioma? [Cuéntanoslo](https://qhero.net/contactanos/).
 
 ## 🤔 ¿Qué es Nidus?
 
@@ -177,7 +179,8 @@ Una lista sincera, para que sepas qué esperar.
 
 **⚠️ Puede, con límites:**
 
-- **Tu nube se va llenando.** Nidus nunca borra nada en ella, así que las versiones antiguas se acumulan. Bórralas tú cuando quieras espacio.
+- **Tu nube se va llenando.** Nidus nunca borra nada en ella, así que las versiones antiguas se acumulan. Si se llena,
+  la copia se pausa, te avisa y espera: puedes comprar más espacio, añadir otra nube (sin volver a subir nada) o borrar versiones antiguas.
 - **En tu nube los archivos no van cifrados,** salvo que uses una *nube cifrada*. Elígela al principio: cambiar después obliga a subir todo otra vez.
 - **El escritorio remoto** en Linux necesita una sesión X11 (no Wayland). En Windows no puede manejar las ventanas de permiso de administrador.
 - **Desde fuera de casa,** el móvil necesita una VPN. Enviar archivos y chatear entre dos PC sí funciona por internet.

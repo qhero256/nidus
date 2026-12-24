@@ -18,6 +18,7 @@ from pathlib import Path
 
 import bluetooth
 import canal
+import idiomas
 import sistema
 from localsend import dejar, guardar_flujo, limpio, partes_seguras
 
@@ -205,8 +206,8 @@ class Chat:
                 return c
             except StopIteration:
                 raise error or canal.ErrorCanal(
-                    "Ahora no hay forma de llegar a esa persona: no está en tu red" +
-                    ("." if self.conecta.listo() else " y «Por internet» está apagado (Enviar y recibir).")) from None
+                    "Ahora no hay forma de llegar a esa persona: no está en tu red." if self.conecta.listo() else
+                    "Ahora no hay forma de llegar a esa persona: no está en tu red y «Por internet» está apagado (Enviar y recibir).") from None
             except canal.ErrorCanal as e:
                 error = e
             except (OSError, ValueError, LookupError):
@@ -350,7 +351,7 @@ class Chat:
         c.enviar({"t": "ok", "id": mid})   # solo después de guardarlo
         self.escribe.pop(clave, None)
         if nuevo and conocido and not (self.mirando[0] == clave and ahora - self.mirando[1] < 5):
-            sistema.notificar(f"{self.nombre(p)}", texto[:200] if tipo == "texto" else f"Te ofrece un archivo: {texto[:120]}")
+            sistema.notificar(self.nombre(p), texto[:200] if tipo == "texto" else idiomas.t(f"Te ofrece un archivo: {texto[:120]}"), ajeno=True)
 
     def _al_ok(self, c, p, d):
         # «borra»: contesta a un borrado. Sin mirarlo, el «recibido» del mensaje daría por hecho un borrado que aún no ha salido
@@ -445,7 +446,7 @@ class Chat:
         with self.lock:
             self.bajadas.pop(k, None)
             self.rev += 1
-        sistema.notificar("Nidus · recibido", f"{destino.name} de {self.nombre(p)}")
+        sistema.notificar("Nidus · recibido", f"Un archivo de {self.nombre(p)}: {destino.name}")
 
     def _fin_bajada(self, k, error, borrar=False, b=None):
         """Con `b`, solo si sigue siendo esa bajada: pudo pararse y volver a pedirse."""

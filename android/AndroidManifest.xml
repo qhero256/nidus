@@ -27,7 +27,8 @@
         android:networkSecurityConfig="@xml/red"
         android:usesCleartextTraffic="false"
         android:enableOnBackInvokedCallback="false"
-        android:supportsRtl="false">
+        android:localeConfig="@xml/idiomas"
+        android:supportsRtl="true">
         <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
 
         <activity
@@ -35,7 +36,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -50,7 +51,7 @@
 
         <activity
             android:name=".Compartir"
-            android:label="Enviar a mi PC"
+            android:label="@string/enviar"
             android:exported="true"
             android:excludeFromRecents="true"
             android:taskAffinity=""

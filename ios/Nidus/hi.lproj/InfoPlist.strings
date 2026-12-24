@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "Nidus इस Wi-Fi में आपका PC खोजता है और सिर्फ़ उसी से बात करता है।";
+"NSCameraUsageDescription" = "फ़ोटो खींचकर आपके PC को भेजने के लिए, सिर्फ़ तब जब आप खुद चुनें।";
+"NSMicrophoneUsageDescription" = "आवाज़ के साथ वीडियो रिकॉर्ड करके आपके PC को भेजने के लिए, सिर्फ़ तब जब आप खुद चुनें।";

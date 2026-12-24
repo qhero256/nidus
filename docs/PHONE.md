@@ -5,21 +5,22 @@
 Your phone uses the Nidus on your PC: chat, sending files, your cloud, remote desktop and settings. Everything goes straight between the two,
 encrypted and with no server in between. The PC has to be on, with Nidus open, and both on the same Wi-Fi (or on your VPN).
 
-The app and the page are in Spanish; the names in bold are the ones you will see on the screen.
+The app uses your phone's language and the pages use the one chosen on the PC (**Settings → Language**). The names in bold are the ones you will
+see in English.
 
 ## Link a phone
 
-1. On the PC, open Nidus → **Tu móvil** (your phone), turn on access and press **Vincular un móvil** (link a phone).
+1. On the PC, open Nidus → **Your phone**, turn on access and press **Link a phone**.
 2. Point the phone's camera at the QR code and open the address.
 3. The browser warns you that the connection is not private. That is normal, because your own PC makes the certificate: **Advanced → Proceed** (on
    iPhone, **Show Details → visit this website**).
-4. **Android:** download the app, open it and press **Vincular**. The first time, Android asks for permission to install apps from that source.
-   **iPhone:** press **Vincular** and, if you want an icon, **Share → Add to Home Screen**.
+4. **Android:** download the app, open it and press **Link**. The first time, Android asks for permission to install apps from that source.
+   **iPhone:** press **Link** and, if you want an icon, **Share → Add to Home Screen**.
 
 The code works for one phone only and expires after 10 minutes. Do it on your home Wi-Fi, not on a public one: in that first step the browser
 cannot check that the PC is yours. The Android app does check it, when linking and on every connection.
 
-To remove a phone: **Tu móvil → ✕** on the PC, or **Ajustes → Desvincular** on the phone. If you lose it, remove it from the PC: it stops working
+To remove a phone: **Your phone → ✕** on the PC, or **Settings → Unlink** on the phone. If you lose it, remove it from the PC: it stops working
 at once. A phone that is not used for 90 days is removed by itself.
 
 ## What the Android app does and the browser does not
@@ -29,15 +30,15 @@ at once. A phone that is not used for 90 days is removed by itself.
 - It tells you about messages, transfers and backup problems. It looks every 15 minutes or more, as Android decides, and only on Wi-Fi.
 - It finds the PC by itself if its address changes.
 
-You need Android 10 or newer. When there is a new version, the app says so in **Ajustes**: download it, tap the notification, open the «Nidus»
+You need Android 10 or newer. When there is a new version, the app says so in **Settings**: download it, tap the notification, open the «Nidus»
 folder and then «Nidus.apk». It installs on top and nothing is lost.
 
 ## The store apps (coming soon)
 
 - They do the same and they also use the Nidus on your PC. In exchange for being on Google Play and the App Store, they show **a few ads** (Google
-  AdMob): a strip at the top of Inicio, Recuperar, Actividad and Ajustes and, once in a while, a full-screen one when you go back to Inicio. Never in
+  AdMob): a strip at the top of Home, Restore, Activity and Settings and, once in a while, a full-screen one when you go back to Home. Never in
   the chat, in remote desktop or during a transfer.
-- Where the law requires it, they ask you first. You can change it in **Ajustes → Privacidad de los anuncios**. Google does not get your files, your messages or your keys.
+- Where the law requires it, they ask you first. You can change it in **Settings → Ad privacy**. Google does not get your files, your messages or your keys.
 - The iPhone app has no «Share» and does not notify you while it is closed.
 - The Android app that your PC gives you has **no ads** and nothing from Google.
 
@@ -52,7 +53,7 @@ folder and then «Nidus.apk». It installs on top and nothing is lost.
 - It does not copy your camera by itself: you upload photos by choosing them or with «Share».
 - It does not download whole folders from the cloud, only files.
 - It does not work away from home without a VPN. The chat between two PCs with Nidus does work over the internet.
-- The app does not read the QR code itself: use the phone's camera, or **Buscar** (search) and type the code.
+- The app does not read the QR code itself: use the phone's camera, or let the app look for your PC and type the code.
 - It is not on Google Play or the App Store yet. Until then, your own PC gives you the Android app when
   you link it, and on iPhone you use the web page, without notifications or «Share».
 

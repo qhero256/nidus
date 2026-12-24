@@ -1,5 +1,7 @@
 package net.qhero.nidus;
 
+import static net.qhero.nidus.Textos.t;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -71,6 +73,7 @@ public final class Principal extends Activity {
     // ---------- vida
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Textos.poner(this);
         datos = new Datos(this);
         raiz = new FrameLayout(this);
         FrameLayout franja = new FrameLayout(this);
@@ -167,12 +170,12 @@ public final class Principal extends Activity {
         if (u == null || !u.isHierarchical() || !"nidus".equals(u.getScheme()) || u.getQueryParameter("d") == null) return false;
         String d = Red.direccion(u.getQueryParameter("d")), c = u.getQueryParameter("c") == null ? "" : Red.limpio(u.getQueryParameter("c"), 20);
         if (!datos.vinculado()) {
-            if (!antiguo()) pantallaVincular(d, c, "Comprueba que el código es el que se ve ahora en tu PC y pulsa «Vincular».");
+            if (!antiguo()) pantallaVincular(d, c, t("Comprueba que el código es el que se ve ahora en tu PC y pulsa «Vincular»."));
             return true;
         }
-        new AlertDialog.Builder(this).setTitle("¿Vincular con otro PC?").setMessage("Este móvil ya está vinculado con «" + datos.pc() + "». Solo puede estarlo con uno.")
-            .setPositiveButton("Cambiar", (x, y) -> pantallaVincular(d, c, "Comprueba que el código es el que se ve ahora en tu PC y pulsa «Vincular»."))
-            .setNegativeButton("Dejarlo como está", null).show();
+        new AlertDialog.Builder(this).setTitle(t("¿Vincular con otro PC?")).setMessage(t("Este móvil ya está vinculado con «{0}». Solo puede estarlo con uno.", datos.pc()))
+            .setPositiveButton(t("Cambiar"), (x, y) -> pantallaVincular(d, c, t("Comprueba que el código es el que se ve ahora en tu PC y pulsa «Vincular».")))
+            .setNegativeButton(t("Dejarlo como está"), null).show();
         return false;
     }
 
@@ -193,9 +196,9 @@ public final class Principal extends Activity {
         }
         if (v >= WEBVIEW_MINIMO) return false;
         String paquete = p == null ? "com.google.android.webview" : p.packageName;
-        LinearLayout l = pantalla("Falta una actualización", "Este teléfono tiene un navegador interno demasiado antiguo para Nidus. Actualiza «Android System WebView» (o Chrome) en Play Store y vuelve.");
-        l.addView(boton("Abrir Play Store", true, () -> fuera(Uri.parse("https://play.google.com/store/apps/details?id=" + paquete))));
-        l.addView(boton("Ya está", false, this::recreate));
+        LinearLayout l = pantalla(t("Falta una actualización"), t("Este teléfono tiene un navegador interno demasiado antiguo para Nidus. Actualiza «Android System WebView» (o Chrome) en Play Store y vuelve."));
+        l.addView(boton(t("Abrir Play Store"), true, () -> fuera(Uri.parse("https://play.google.com/store/apps/details?id=" + paquete))));
+        l.addView(boton(t("Ya está"), false, this::recreate));
         return true;
     }
 
@@ -335,8 +338,8 @@ public final class Principal extends Activity {
                 return true;
             }
             fallo = true;
-            LinearLayout l = pantalla("La ventana se cierra sola", "Al teléfono le falta memoria o su navegador interno falla. Cierra otras apps, actualiza «Android System WebView» (o Chrome) en Play Store y prueba otra vez.");
-            l.addView(boton("Probar otra vez", true, Principal.this::abrir));
+            LinearLayout l = pantalla(t("La ventana se cierra sola"), t("Al teléfono le falta memoria o su navegador interno falla. Cierra otras apps, actualiza «Android System WebView» (o Chrome) en Play Store y prueba otra vez."));
+            l.addView(boton(t("Probar otra vez"), true, Principal.this::abrir));
             return true;
         }
     }
@@ -416,20 +419,20 @@ public final class Principal extends Activity {
         Avisos.parar(this);
         CookieManager.getInstance().removeAllCookies(null);
         quitarWeb();
-        pantallaVincular(datos.direccion(), "", "Este móvil ya no está vinculado con «" + datos.pc() + "».");
+        pantallaVincular(datos.direccion(), "", t("Este móvil ya no está vinculado con «{0}».", datos.pc()));
     }
 
     private void sinPc() {
         if (web == null || fallo) return;
         fallo = true;
         quitarWeb();
-        LinearLayout l = pantalla("No llego a tu PC", "Mira que «" + datos.pc() + "» esté encendido, con Nidus abierto, y que los dos estéis en la misma wifi (o en tu VPN).");
-        TextView nota = texto("Buscándolo en la red…", 15);
-        Button b = boton("Probar otra vez", true, this::abrir);
+        LinearLayout l = pantalla(t("No llego a tu PC"), t("Mira que «{0}» esté encendido, con Nidus abierto, y que los dos estéis en la misma wifi (o en tu VPN).", datos.pc()));
+        TextView nota = texto(t("Buscándolo en la red…"), 15);
+        Button b = boton(t("Probar otra vez"), true, this::abrir);
         b.setEnabled(false);
         l.addView(nota);
         l.addView(b);
-        l.addView(boton("Vincular con otro PC", false, () -> pantallaVincular("", "", null)));
+        l.addView(boton(t("Vincular con otro PC"), false, () -> pantallaVincular("", "", null)));
         buscarTuPc(b, nota);
     }
 
@@ -442,7 +445,7 @@ public final class Principal extends Activity {
                 abrir();
                 return;
             }
-            nota.setText("No aparece en esta red. Sigo buscando…");
+            nota.setText(t("No aparece en esta red. Sigo buscando…"));
             b.setEnabled(true);
             reloj.postDelayed(() -> buscarTuPc(b, nota), 5000);
         });
@@ -452,9 +455,9 @@ public final class Principal extends Activity {
     private void sinLlave() {
         fallo = true;
         quitarWeb();
-        LinearLayout l = pantalla("El teléfono no abre la llave", "La llave con la que este móvil entra en «" + datos.pc() + "» está guardada, pero el teléfono no la abre ahora. Prueba otra vez o reinícialo. Si sigue igual, vincúlalo de nuevo.");
-        l.addView(boton("Probar otra vez", true, this::abrir));
-        l.addView(boton("Vincular de nuevo", false, () -> pantallaVincular(datos.direccion(), "", null)));
+        LinearLayout l = pantalla(t("El teléfono no abre la llave"), t("La llave con la que este móvil entra en «{0}» está guardada, pero el teléfono no la abre ahora. Prueba otra vez o reinícialo. Si sigue igual, vincúlalo de nuevo.", datos.pc()));
+        l.addView(boton(t("Probar otra vez"), true, this::abrir));
+        l.addView(boton(t("Vincular de nuevo"), false, () -> pantallaVincular(datos.direccion(), "", null)));
     }
 
     // ---------- vincular
@@ -462,44 +465,44 @@ public final class Principal extends Activity {
         String nombre = escrito == null ? Red.limpio(datos.nombre(), 40) : texto(2);
         quitarWeb();
         fallo = false;
-        LinearLayout l = pantalla("Vincula este móvil", aviso != null ? aviso
-            : "En el PC, abre Nidus y entra en «Tu móvil». Pulsa «Vincular un móvil» y escribe aquí lo que sale. Los dos tenéis que estar en la misma wifi.");
-        EditText d = campo(l, "Dirección del PC", "192.168.1.20:8767", direccion, InputType.TYPE_TEXT_VARIATION_URI);
+        LinearLayout l = pantalla(t("Vincula este móvil"), aviso != null ? aviso
+            : t("En el PC, abre Nidus y entra en «Tu móvil». Pulsa «Vincular un móvil» y escribe aquí lo que sale. Los dos tenéis que estar en la misma wifi."));
+        EditText d = campo(l, t("Dirección del PC"), "192.168.1.20:8767", direccion, InputType.TYPE_TEXT_VARIATION_URI);
         LinearLayout hallados = new LinearLayout(this);
         hallados.setOrientation(LinearLayout.VERTICAL);
         l.addView(hallados);
-        EditText c = campo(l, "Código", "abcd-efgh-jkmn", codigo, InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-        EditText n = campo(l, "Nombre de este móvil", "Mi Android", nombre, InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        EditText c = campo(l, t("Código"), "abcd-efgh-jkmn", codigo, InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+        EditText n = campo(l, t("Nombre de este móvil"), t("Mi Android"), nombre, InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         escrito = new EditText[]{d, c, n};
         TextView error = texto("", 15);
         error.setTextColor(0xffd1435b);
         error.setVisibility(View.GONE);
         error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        Button b = boton("Vincular", true, null);
+        Button b = boton(t("Vincular"), true, null);
         b.setOnClickListener(v -> {
             String donde = Red.direccion(d.getText().toString()), clave = c.getText().toString(), suyo = Red.limpio(n.getText().toString(), 40);
             error.setVisibility(View.GONE);
             if (donde.isEmpty()) {
-                decir(error, "Escribe la dirección que se ve en el PC, por ejemplo 192.168.1.20:8767.");
+                decir(error, t("Escribe la dirección que se ve en el PC, por ejemplo 192.168.1.20:8767."));
                 return;
             }
             if (ocupado) return;
             ocupado = true;
             b.setEnabled(false);
-            b.setText("Vinculando…");
+            b.setText(t("Vinculando…"));
             fondo(() -> {
                 try {
-                    Red.vincular(datos, donde, clave, suyo.isEmpty() ? "Mi Android" : suyo);
+                    Red.vincular(datos, donde, clave, suyo.isEmpty() ? t("Mi Android") : suyo);
                     return "";
                 } catch (Red.Fallo e) {
                     return e.getMessage();
                 } catch (IOException e) {
-                    return "No llego a ese PC. Mira la dirección, que Nidus esté abierto y que los dos estéis en la misma wifi. En Windows, además, que el cortafuegos deje pasar a Nidus.";
+                    return t("No llego a ese PC. Mira la dirección, que Nidus esté abierto y que los dos estéis en la misma wifi. En Windows, además, que el cortafuegos deje pasar a Nidus.");
                 }
             }, r -> {
                 ocupado = false;
                 b.setEnabled(true);
-                b.setText("Vincular");
+                b.setText(t("Vincular"));
                 if (b.getParent() != raizActual()) return;
                 if (r.isEmpty()) {
                     CookieManager.getInstance().removeAllCookies(x -> abrir());
@@ -511,9 +514,9 @@ public final class Principal extends Activity {
         });
         l.addView(b);
         l.addView(error);
-        if (datos.vinculado()) l.addView(boton("Volver a «" + datos.pc() + "»", false, this::abrir));
-        l.addView(boton("Reportar un error", false, () -> fuera(Uri.parse("https://qhero.net/contactanos/"))));
-        TextView pie = texto("Hazlo en la wifi de tu casa o en una de confianza. © 2026 Qhero · qhero.net", 13);
+        if (datos.vinculado()) l.addView(boton(t("Volver a «{0}»", datos.pc()), false, this::abrir));
+        l.addView(boton(t("Reportar un error"), false, () -> fuera(Uri.parse("https://qhero.net/contactanos/"))));
+        TextView pie = texto(t("Hazlo en la wifi de tu casa o en una de confianza.") + " © 2026 Qhero · qhero.net", 13);
         pie.setAlpha(.7f);
         l.addView(pie);
         if (direccion.isEmpty()) buscarPcs(l, d, hallados);
@@ -521,15 +524,15 @@ public final class Principal extends Activity {
 
     private void buscarPcs(LinearLayout l, EditText d, LinearLayout hallados) {
         hallados.removeAllViews();
-        hallados.addView(texto("Buscando tu PC en esta wifi…", 14));
+        hallados.addView(texto(t("Buscando tu PC en esta wifi…"), 14));
         fondo(() -> Red.buscar(datos.direccion(), null, 2500), r -> {
             if (l != raizActual()) return;
             hallados.removeAllViews();
             for (Red.Pc x : r)
                 hallados.addView(boton((x.nombre.isEmpty() ? "PC" : x.nombre) + " · " + x.direccion, false, () -> d.setText(x.direccion)));
             if (r.size() == 1 && d.length() == 0) d.setText(r.get(0).direccion);
-            if (r.isEmpty()) hallados.addView(texto("No aparece ninguno: escribe la dirección que se ve en el PC.", 14));
-            hallados.addView(boton("Buscar otra vez", false, () -> buscarPcs(l, d, hallados)));
+            if (r.isEmpty()) hallados.addView(texto(t("No aparece ninguno: escribe la dirección que se ve en el PC."), 14));
+            hallados.addView(boton(t("Buscar otra vez"), false, () -> buscarPcs(l, d, hallados)));
         });
     }
 

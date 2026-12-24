@@ -1,0 +1,94 @@
+Nidus ya no está vinculado con tu PC
+Abre la app para vincularlo otra vez.
+Tienes 1 mensaje sin leer
+Tienes {0} mensajes sin leer
+Tu PC te ha enviado algo
+Tu PC te ha enviado {0} cosas
+Alguien quiere enviarte archivos
+{0} equipos quieren enviarte archivos
+La copia de tu PC necesita que la mires
+Mensajes y novedades de tu PC
+Primero vincula este móvil con tu PC.
+Nidus no puede enviar eso.
+1 archivo
+Son los primeros de {0}: comparte el resto después.
+«{0}»
+Es muy largo: solo se envía el principio ({0} caracteres de {1}). Para mandarlo entero, compártelo como archivo.
+¿Enviar a «{0}»?
+Enviando a tu PC…
+La otra app no ha dejado leer eso. Guárdalo en el teléfono y compártelo desde ahí.
+tu PC
+Este teléfono no ha podido abrir la llave guardada. Prueba otra vez o reinícialo.
+Comprueba que el código es el que se ve ahora en tu PC y pulsa «Vincular».
+¿Vincular con otro PC?
+Este móvil ya está vinculado con «{0}». Solo puede estarlo con uno.
+Dejarlo como está
+Falta una actualización
+Este teléfono tiene un navegador interno demasiado antiguo para Nidus. Actualiza «Android System WebView» (o Chrome) en Play Store y vuelve.
+Abrir Play Store
+Ya está
+La ventana se cierra sola
+Al teléfono le falta memoria o su navegador interno falla. Cierra otras apps, actualiza «Android System WebView» (o Chrome) en Play Store y prueba otra vez.
+Probar otra vez
+Este móvil ya no está vinculado con «{0}».
+No llego a tu PC
+Mira que «{0}» esté encendido, con Nidus abierto, y que los dos estéis en la misma wifi (o en tu VPN).
+Buscándolo en la red…
+Vincular con otro PC
+No aparece en esta red. Sigo buscando…
+El teléfono no abre la llave
+La llave con la que este móvil entra en «{0}» está guardada, pero el teléfono no la abre ahora. Prueba otra vez o reinícialo. Si sigue igual, vincúlalo de nuevo.
+Vincular de nuevo
+En el PC, abre Nidus y entra en «Tu móvil». Pulsa «Vincular un móvil» y escribe aquí lo que sale. Los dos tenéis que estar en la misma wifi.
+Dirección del PC
+Mi Android
+Escribe la dirección que se ve en el PC, por ejemplo 192.168.1.20:8767.
+Vinculando…
+No llego a ese PC. Mira la dirección, que Nidus esté abierto y que los dos estéis en la misma wifi. En Windows, además, que el cortafuegos deje pasar a Nidus.
+Volver a «{0}»
+Hazlo en la wifi de tu casa o en una de confianza.
+Buscando tu PC en esta wifi…
+No aparece ninguno: escribe la dirección que se ve en el PC.
+Buscar otra vez
+La clave de ese equipo no es la de tu PC.
+Este móvil no está vinculado.
+Tu PC no ha aceptado la petición ({0}).
+El código tiene 12 letras y números. Lo ves en el PC, en «Tu móvil».
+Ese equipo no ha demostrado ser tu PC. No sigas en esta red.
+Tu PC ha respondido algo que no entiendo. Actualiza Nidus en el PC.
+Este teléfono no puede guardar la llave de forma segura.
+Enviando {0}
+Archivos que se envían o se reciben
+No se ha podido descargar
+«{0}»: {1}
+El texto
+No se ha podido enviar todo a tu PC
+Enviado a tu PC
+{0} archivos enviados a tu PC
+Android no deja leer ese archivo.
+Se cortó la conexión con tu PC. Mira que esté encendido y en la misma wifi.
+Ese archivo ya no está esperando. Pídelo otra vez.
+Android no deja guardar en Descargas.
+Android ha parado la descarga.
+Descargando {0}
+Guardado en Descargas/Nidus
+La otra app no lo deja leer.
+Android ha parado el envío.
+No se pudo abrir. Prueba otra vez con internet.
+En tu país no hace falta elegir. En los ajustes de Android, «Google → Anuncios», puedes borrar tu identificador de publicidad.
+En tu país no hace falta elegir. Esta app no pide permiso para seguirte: Apple no le da a Google tu identificador de publicidad.
+Este aparato no puede guardar la llave de forma segura.
+Mi iPad
+Mi iPhone
+No aparece ninguno: escribe la dirección que se ve en el PC. Si iPhone pregunta por la red local, di que sí (Ajustes → Privacidad → Red local).
+Vale
+Al teléfono le falta memoria. Cierra otras apps y prueba otra vez.
+No se pudo guardar el archivo. Mira si queda espacio en este aparato.
+Se cortó la descarga. Deja la app abierta hasta que termine y prueba otra vez.
+El iPhone no abre la llave
+La llave con la que este móvil entra en «{0}» está guardada, pero el iPhone no la abre ahora. Desbloquéalo y prueba otra vez.
+Esa dirección no es válida.
+Enviar a mi PC
+Nidus busca tu PC en esta wifi y habla solo con él.
+Para hacer una foto y enviársela a tu PC, solo cuando tú lo eliges.
+Para grabar un vídeo con sonido y enviárselo a tu PC, solo cuando tú lo eliges.
