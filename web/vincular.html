@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e9f6e">
+<title>Nidus · vincular este móvil</title>
+<link rel="icon" href="icono.svg">
+<link rel="apple-touch-icon" href="icono-movil.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="vincular">
+<main>
+  <img src="icono.svg" alt="">
+  <h1>Vincula este móvil</h1>
+  <p class="suave" id="v-intro">En el PC, abre Nidus y entra en <b>Tu móvil</b>. Pulsa «Vincular un móvil» y escribe aquí el código que sale.</p>
+  <form id="v-forma" class="tarjeta">
+    <label class="campo">Código<input id="v-codigo" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" placeholder="abcd-efgh-jkmn" required></label>
+    <label class="campo">Nombre de este móvil<input id="v-nombre" maxlength="40" autocomplete="off" required></label>
+    <button class="boton primario">Vincular</button>
+    <p id="v-error" class="nota" role="alert" hidden></p>
+  </form>
+  <div id="v-app" class="tarjeta" hidden>
+    <h3>Mejor con la app</h3>
+    <p class="suave">Avisa de los mensajes, encuentra tu PC aunque cambie de dirección y comprueba sola que nadie se ha puesto en medio.</p>
+    <div class="fila-botones"><a class="boton primario" href="/nidus.apk">Descargar la app</a><a class="boton" id="v-abrir">Ya la tengo: abrirla</a></div>
+  </div>
+  <p id="v-iphone" class="suave" hidden>Después, en Safari, pulsa <b>Compartir → Añadir a pantalla de inicio</b> para tener Nidus junto a tus apps.</p>
+  <p class="suave chica">Hazlo solo en la wifi de tu casa o en una de confianza. © 2026 Qhero · qhero.net</p>
+</main>
+<script src="vincular.js"></script>
+</body>
+</html>

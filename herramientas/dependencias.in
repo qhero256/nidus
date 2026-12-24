@@ -1,0 +1,5 @@
+# Dependencias opcionales de Nidus. De aqui sale requirements.txt, con versiones exactas y sus sumas:
+#   python3 herramientas/actualizar_repos.py --dependencias
+pystray    # icono en la bandeja del sistema
+Pillow     # dibuja ese icono; tambien captura la pantalla (escritorio remoto)
+watchdog   # copia en vivo (sin ella, revision cada hora)
