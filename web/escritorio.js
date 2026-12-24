@@ -23,7 +23,7 @@ function pintarEscritorio() {
   pon($('#esc-entrar'), `${suyo}<div class="titulo-lista"><h3>Entrar en otro PC</h3><button class="boton chico" data-accion="esc-otro">+ Otro PC</button></div>
     <p class="suave">Tiene que tener Nidus abierto y el escritorio remoto encendido. Necesitas la clave que se ve allí.</p>
     ${gente.length ? `<div class="lista">${gente.map(p => `<div class="item clic" data-accion="esc-conectar" data-c="${p.clave}">${cara(p)}<div class="nombre">${esc(p.nombre)}<small>${p.en_linea ? 'Conectado ' + (VIAS[p.via] || '') : 'Pulsa para buscarlo'}</small></div>${ico('pc')}</div>`).join('')}</div>`
-      : `<div class="vacio">${ico('pc')}<p>Añade primero el otro PC: elígelo si está en tu red o con su número de Nidus.</p></div>`}`);
+      : `<div class="vacio">${ico('pc')}<p>Añade primero el otro PC: elígelo si está en tu red o con su usuario de Nidus.</p></div>`}`);
   pon($('#esc-dejar'), `<h3>Dejar entrar en este PC</h3>${e.impide ? `<p class="nota">${esc(e.impide)}</p>` : `
     ${x('activo', 'Escritorio remoto encendido', 'Apagado, nadie puede ni intentarlo.')}
     ${!e.activo ? '' : `<div class="esc-clave">${e.fija ? `<small class="suave">Se entra con</small><b class="propia">tu clave propia</b>` : `<small class="suave">Clave para entrar (cambia tras cada visita)</small><b class="seleccionable">${esc(e.clave)}</b>`}

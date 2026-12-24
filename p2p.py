@@ -112,6 +112,10 @@ class Conecta:
         return directorio.numero(self.clave, self.sal)
 
     @property
+    def usuario(self):
+        return directorio.usuario(self.cfg.get("nombre_publico"), self.numero)
+
+    @property
     def clave_ficha(self):
         return directorio.publica(directorio.semilla_propia(self.semilla))
 
@@ -315,10 +319,13 @@ class Conecta:
         k, sal = self.clave.hex(), self.sal.hex()
         ok = directorio.publicar_semilla(directorio.semilla_propia(self.semilla),
                                          {"v": "2", "t": self.ticket, "k": k, "s": sal, "n": self.numero})
-        entradas = {"numero": "n:" + self.numero}
-        if self.cfg.get("nombre_publico"):
-            entradas["nombre"] = "a:" + self.cfg["nombre_publico"]
-        bloqueado = {}
+        entradas, bloqueado, nombre = {"numero": "n:" + self.numero}, {}, self.cfg.get("nombre_publico")
+        if nombre and self.cfg.get("nombre_ajeno") and self._de_otro(nombre):
+            bloqueado["nombre"] = True          # ya era de otra persona cuando se eligió: no se le quita
+        elif nombre:
+            entradas["nombre"] = "a:" + nombre
+            if self.cfg.pop("nombre_ajeno", False):
+                self.guardar()
         puntero = {"v": "2", "q": self.clave_ficha.hex(), "k": k, "s": sal}
         for tipo, entrada in entradas.items():
             directorio.publicar(entrada, puntero)
@@ -333,7 +340,7 @@ class Conecta:
         self.guardar()
         self.bloqueado.pop("numero", None)
         threading.Thread(target=self._publicar, daemon=True).start()
-        return self.numero
+        return self.usuario
 
     def _publicar_bucle(self):
         while True:
@@ -347,20 +354,27 @@ class Conecta:
             time.sleep(20)
 
     def nombre_publico(self, nombre):
-        """Tu nombre en el directorio (p. ej. «leo»). Si otra persona lo usa, no se pisa."""
-        if not (nombre or "").strip():
-            self.cfg["nombre_publico"] = ""
+        """El nombre de tu usuario (p. ej. «leo»). Puede repetirse, porque lo que identifica es el código de detrás. Si otra persona lo
+        tiene ya a secas en el directorio, no se le quita: a ti se te encuentra con el usuario completo."""
+        nombre = (nombre or "").strip().removeprefix("@")
+        if not nombre:
+            self.cfg.update(nombre_publico="", nombre_ajeno=False)
+            self.bloqueado.pop("nombre", None)
             self.guardar()
-            return
+            return {"usuario": self.usuario, "ocupado": False}
         n = directorio.normalizar_nombre(nombre)
         if not n:
             raise ValueError("Usa de 3 a 40 letras, números, puntos o guiones (sin espacios ni tildes).")
-        previo = directorio.resolver("a:" + n)
-        if previo and previo[0].get("k") != self.clave.hex() and previo[1] < directorio.CADUCA:
-            raise ValueError(f"El nombre «{n}» ya lo usa otra persona. Prueba con otro.")
-        self.cfg["nombre_publico"] = n
+        ocupado = self._de_otro(n)
+        self.cfg.update(nombre_publico=n, nombre_ajeno=ocupado)
+        self.bloqueado["nombre"] = ocupado
         self.guardar()
         threading.Thread(target=self._publicar, daemon=True).start()
+        return {"usuario": self.usuario, "ocupado": ocupado}
+
+    def _de_otro(self, nombre):
+        previo = directorio.resolver("a:" + nombre)
+        return bool(previo and previo[0].get("k") != self.clave.hex() and previo[1] < directorio.CADUCA)
 
     def _ficha(self, q):
         """La ficha que solo su dueño puede escribir (no se puede bloquear): su código actual, clave y número."""
@@ -379,8 +393,8 @@ class Conecta:
         return {"codigo": f["t"], "clave": k.hex(), "numero": directorio.numero(k, sal), "ficha": q.hex()}
 
     def resolver(self, entrada):
-        """Enlace de contacto, número, nombre o código → {codigo, clave, numero, ficha}, comprobado. Con un nombre va además
-        «nombre»: que la ficha sea buena no dice que sea de quien buscas, porque los nombres los ocupa cualquiera."""
+        """Usuario (@leo#código), enlace de contacto, número, nombre o código → {codigo, clave, numero, ficha}, comprobado. Con un nombre a
+        secas va además «nombre»: que la ficha sea buena no dice que sea de quien buscas, porque los nombres los ocupa cualquiera."""
         entrada = (entrada or "").strip()
         if entrada.startswith(ENLACE_CONTACTO):
             try:
@@ -391,11 +405,12 @@ class Conecta:
         limpio = entrada.replace(" ", "")
         if valido(limpio) and len(limpio) > 40:
             return {"codigo": limpio, "clave": "", "numero": "", "ficha": ""}
-        num = directorio.normalizar_numero(entrada)
-        nombre = None if num else directorio.normalizar_nombre(entrada)
+        usuario = directorio.leer_usuario(entrada)
+        num = usuario[1] if usuario else directorio.normalizar_numero(entrada)
+        nombre = None if num else directorio.normalizar_nombre(entrada.removeprefix("@"))
         if not num and not nombre:
-            raise ValueError("Escribe un número de 12 cifras, un nombre, un enlace de contacto o un código de Nidus.")
-        que = "número" if num else "nombre"
+            raise ValueError("Escribe su usuario completo (@nombre#código), su número de 12 cifras o su enlace de contacto.")
+        que = "usuario" if usuario else "número" if num else "nombre"
         pide = "Pídele su enlace de contacto: ese no se puede bloquear."
         r = directorio.resolver("n:" + num if num else "a:" + nombre)
         if not r:
@@ -416,7 +431,7 @@ class Conecta:
         except (KeyError, ValueError):
             raise ValueError(f"Ese {que} está bloqueado o dañado en el directorio. {pide}") from None
         if directorio.numero(k, sal) != num and num:
-            raise ValueError(f"Ese número no coincide con su dueño: está bloqueado o falsificado. {pide}")
+            raise ValueError(f"Ese {que} no coincide con su dueño: está bloqueado o falsificado. {pide}")
         info = self._ficha(q)
         if info["clave"] != k.hex():
             raise ValueError(f"Ese {que} no coincide con su ficha: está bloqueado o falsificado. {pide}")
@@ -446,10 +461,11 @@ class Conecta:
         info = self.resolver(entrada)
         if info["codigo"] == self.ticket or info["clave"] == self.clave.hex():
             raise ValueError("Ese eres tú.")
-        if info.get("nombre"):      # no se guarda nada hasta que el dueño confirme el número con esa persona
-            return {"confirmar": info["nombre"], "numero": info["numero"],
+        if info.get("nombre"):      # no se guarda nada hasta que el dueño confirme con esa persona su usuario completo
+            return {"confirmar": info["nombre"], "usuario": directorio.usuario(info["nombre"], info["numero"]),
                     "entrada": ENLACE_CONTACTO + directorio.z32(bytes.fromhex(info["ficha"])) if info["ficha"] else info["numero"]}
-        c = {"nombre": (nombre or "").strip()[:40], "codigo": info["codigo"], "numero": info["numero"],
+        escrito = (directorio.leer_usuario(entrada) or [""])[0]
+        c = {"nombre": ((nombre or "").strip() or escrito)[:40], "codigo": info["codigo"], "numero": info["numero"],
              "clave": info["clave"], "ficha": info.get("ficha", ""), "huella": "", "verificado": False}
         try:   # si está conectado ahora, se comprueba ya su identidad (y su ficha la dice él mismo)
             c["clave"], c["numero"], alias, ficha = self.verificar(c["codigo"], info["clave"] or None)
@@ -468,7 +484,8 @@ class Conecta:
         self.guardar()
         if c["verificado"]:
             threading.Thread(target=self._completar, args=(c,), daemon=True).start()
-        return {"numero": c["numero"], "verificado": c["verificado"], "nombre": c["nombre"]}
+        return {"codigo": c["codigo"], "usuario": directorio.usuario("", c["numero"]) if c["numero"] else "", "verificado": c["verificado"],
+                "nombre": c["nombre"]}
 
     def destino(self, codigo):
         """Misma red → directo por la red local (más rápido). Si no → por internet. Siempre cifrado, y solo si demuestra que
@@ -629,7 +646,7 @@ class Conecta:
         self._caducar()
         return {
             "activo": bool(self.cfg.get("activo")), "estado": self.estado, "error": self.error, "codigo": self.ticket,
-            "numero": self.numero if self.cfg.get("secreto") else "", "nombre_publico": self.cfg.get("nombre_publico", ""),
+            "numero": self.numero if self.cfg.get("secreto") else "", "usuario": self.usuario if self.cfg.get("secreto") else "", "nombre_publico": self.cfg.get("nombre_publico", ""),
             "enlace_contacto": self.enlace_contacto if self.cfg.get("secreto") else "", "bloqueado": dict(self.bloqueado),
             "publicado": self.publicado, "contactos": self.cfg["contactos"],
             "compartidos": [{"token": t, "nombre": c["nombre"], "ruta": c["ruta"], "existe": os.path.isfile(c["ruta"]),

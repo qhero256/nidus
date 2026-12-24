@@ -76,6 +76,8 @@ Nidus opens when it finishes. 🎉 From then on, find it in your applications me
 | 🪟 **Windows** | [**⬇ Nidus-Windows.zip**](https://github.com/qhero256/nidus/releases/latest/download/Nidus-Windows.zip) | Right-click → **Extract All** | `Nidus.bat` |
 | 🐧 **Linux** | [**⬇ Nidus-Linux.zip**](https://github.com/qhero256/nidus/releases/latest/download/Nidus-Linux.zip) | Right-click → **Extract here** | `Nidus.sh` (choose **Run**) |
 | 🍎 **macOS** | [**⬇ Nidus-Mac.zip**](https://github.com/qhero256/nidus/releases/latest/download/Nidus-Mac.zip) | Double-click it | `Nidus.command` |
+| 🤖 **Android** | 🔜 **Coming soon** to Google Play | | |
+| 📱 **iPhone and iPad** | 🔜 **Coming soon** to the App Store | | |
 
 Put the folder wherever you like, even on a USB stick, and keep it: Nidus lives there.
 
@@ -107,16 +109,16 @@ going to upload and whether it fits before it starts.
 <img src="docs/img/enviar.png" width="860" alt="The send screen, with the computers found on the network">
 
 - **In the same house or office:** Nidus finds the other computers by itself. It also works with the [LocalSend](https://localsend.org) app.
-- **Over the internet:** give the other person your 12-digit Nidus number or your link. The files travel encrypted, straight between the two PCs.
+- **Over the internet:** give the other person your full username, something like `@ana#ybndrfg8`, or your link. The files travel encrypted, straight between the two PCs.
 - Files from the internet never arrive without your permission: Nidus always asks first.
 
 ### 💬 And also
 
 | | What | How it works |
 |---|---|---|
-| 💬 | **Chat** | Private messages and files between two PCs with Nidus, over your network, the internet or Bluetooth, with no company in the middle |
+| 💬 | **Chat** | Messages and files between two PCs with Nidus, over your network, the internet or Bluetooth, encrypted end to end. No sign-up: you get a username like `@ana#ybndrfg8`, and nobody else can have its code |
 | 🖥️ | **Remote desktop** | See and control another PC of yours. It is off until you turn it on, and it asks for a key and permission |
-| 📱 | **Your phone** | An Android app, and a web page for iPhone. See the [phone guide](docs/PHONE.md) |
+| 📱 | **Your phone** | The Android and iPhone apps are **coming soon** to the stores. Until then, link your phone with a QR code: see the [phone guide](docs/PHONE.md) |
 
 ## ❌ Remove Nidus completely
 
@@ -171,7 +173,7 @@ An honest list, so you know what to expect.
   more through [rclone](https://rclone.org).
 - Join several clouds into one big one, or add an encrypted cloud where not even the provider can read your files.
 - Keep going when a file is damaged, in use or locked: it copies the rest and tells you which one failed.
-- Pause by itself when a disk is unplugged, without touching your cloud, and continue when it comes back.
+- Pause by itself when a disk is unplugged or the internet goes down, tell you, leave your cloud untouched, and continue when it comes back.
 
 **⚠️ It can, with limits:**
 

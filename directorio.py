@@ -171,6 +171,28 @@ def normalizar_nombre(texto):
     return n if re.fullmatch(r"[a-z0-9][a-z0-9._-]{2,39}", n) else None
 
 
+def usuario(nombre, num):
+    """«@leo#ybndrfg8»: el nombre que elige cada uno y su número de siempre, escrito en 8 letras. Lo que identifica es el código: sale de la
+    clave del equipo, así que nadie puede quedarse con el de otro. El nombre solo ayuda a reconocerlo."""
+    n = int(num.replace("-", ""))
+    return (f"@{nombre}" if nombre else "") + "#" + "".join(_Z32[(n >> 5 * i) & 31] for i in range(7, -1, -1))
+
+
+def leer_usuario(texto):
+    """«@leo#ybndrfg8» → («leo», «4829-1350-7716»). None si no tiene esa forma; ValueError si el código no puede ser de nadie."""
+    nombre, almohadilla, codigo = (texto or "").strip().lower().partition("#")
+    if not almohadilla:
+        return None
+    nombre = nombre.strip().removeprefix("@").strip()
+    codigo = re.sub(r"[\s-]", "", codigo).translate(str.maketrans("0l2v", "o1zu"))   # las que se confunden al leerlo o dictarlo
+    if len(codigo) != 8 or any(c not in _Z32 for c in codigo) or (nombre and not normalizar_nombre(nombre)):
+        raise ValueError("Ese usuario está mal escrito. Es así: @nombre#código, con 8 letras o números en el código.")
+    n = functools.reduce(lambda a, c: a * 32 + _Z32.index(c), codigo, 0)
+    if n >= 10 ** 12:
+        raise ValueError("El código de ese usuario está mal escrito: revísalo con esa persona.")
+    return normalizar_nombre(nombre) or "", normalizar_numero(f"{n:012d}")
+
+
 def semilla_entrada(clave):
     """Clave de directorio pública (cualquiera puede calcularla): «n:4829-1350-7716» o «a:leo»."""
     return hashlib.sha256(b"nidus-directorio-v1\x00" + clave.encode()).digest()

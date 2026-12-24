@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import bluetooth
 import canal
 import chat
+import directorio
 import escritorio
 import sistema
 from localsend import leer_cuerpo, vaciar
@@ -102,7 +103,7 @@ class App:
             d = d if d and d["protocolo"] == "https" else None      # sin su certificado no se puede saber si es él
             out.append({"id": "c:" + c["codigo"], "nombre": c["nombre"], "via": "red" if d else "internet",
                         "tipo": d["tipo"] if d else "desktop", "contacto": True, "codigo": c["codigo"],
-                        "numero": c.get("numero", ""), "verificado": c.get("verificado", False)})
+                        "usuario": directorio.usuario("", c["numero"]) if c.get("numero") else "", "verificado": c.get("verificado", False)})
         out += [{"id": "r:" + d["huella"], "nombre": d["alias"], "via": "red", "tipo": d["tipo"], "modelo": d["modelo"],
                  "contacto": False, "cifrado": d["protocolo"] == "https"} for d in cerca.values()]
         return out
@@ -240,7 +241,7 @@ RUTAS = {
     ("POST", "conecta/contacto"): lambda a, q, b: a.conecta.contacto(b.get("nombre"), b.get("entrada") or b.get("codigo"),
                                                                       bool(b.get("quitar"))),
     ("POST", "conecta/nombre"): lambda a, q, b: a.conecta.nombre_publico(b.get("nombre", "")),
-    ("POST", "conecta/numero-nuevo"): lambda a, q, b: {"numero": a.conecta.cambiar_numero()},
+    ("POST", "conecta/numero-nuevo"): lambda a, q, b: {"usuario": a.conecta.cambiar_numero()},
     ("POST", "conecta/compartir"): lambda a, q, b: {"token": a.conecta.compartir(b["ruta"])},
     ("POST", "conecta/dejar"): lambda a, q, b: a.conecta.dejar_de_compartir(b["token"]),
     ("POST", "conecta/descargar"): lambda a, q, b: {"id": a.conecta.descargar_enlace(b["enlace"])},

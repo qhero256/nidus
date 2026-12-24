@@ -57,6 +57,11 @@ function pintarChat() {
   pintarInsigniaChat();
   const s = CH.st, p = personaChat();
   $('#chat').classList.toggle('con-persona', !!p);
+  const co = E.conecta;
+  $('#ch-yo').hidden = !!s.roto || !s.activo;
+  pon($('#ch-yo'), !co.activo ? `<small>Para que te escriban desde fuera de tu red, enciende «Por internet»${ES_MOVIL ? ' en el PC' : ''}.</small><button class="boton chico solo-pc" data-accion="conecta-si">Encender</button>`
+    : co.usuario ? `<div class="nombre"><small>Tu usuario</small><b class="usuario seleccionable">${esc(co.usuario)}</b></div><button class="boton chico icono solo-pc" data-accion="mi-usuario" title="Cambiar tu nombre">${ico('lapiz')}</button><button class="boton chico icono" data-accion="copiar" data-t="${esc(co.usuario)}" title="Copiar tu usuario">${ico('copiar')}</button>`
+    : '<small>Preparando tu usuario…</small>');
   pon($('#ch-lista'), s.roto ? `<div class="vacio">${ico('mensaje')}<p>${esc(s.roto)}</p></div>` : !s.activo ? `<div class="vacio">${ico('mensaje')}<p>El chat está apagado.${ES_MOVIL ? ' Enciéndelo en el PC.' : ''}</p><button class="boton primario solo-pc" data-accion="ch-encender">Encender</button></div>`
     : s.personas.length ? s.personas.map(x => `<div class="contacto ${x.clave === CH.clave ? 'elegido' : ''}" data-accion="ch-abrir" data-c="${x.clave}">${cara(x)}
       <div class="nombre"><b>${esc(x.nombre)}${x.comprobada ? ico('escudo') : ''}</b><small>${x.escribiendo ? '<em>escribiendo…</em>' : x.estado === 'solicitud' ? '<em>Quiere hablar contigo</em>' : x.estado === 'bloqueado' ? 'Bloqueado'
@@ -160,25 +165,33 @@ async function mandarArchivos(lista) {   // soltados, pegados o desde el móvil:
 async function nuevoChat(escritorio) {      // con «escritorio», lo mismo para añadir el PC en el que se quiere entrar
   const filas = (t, l) => l.length ? `<h3 style="margin-top:14px">${t}</h3><div class="lista">${l.join('')}</div>` : '';
   const fila = (id, ic, n, d) => `<div class="item clic" data-m="ir" data-d="${esc(id)}">${ico(ic)}<div class="nombre">${esc(n)}<small>${esc(d)}</small></div></div>`;
-  const m = modal('<div data-r="c"></div><div class="pie"><button class="boton" data-m="contacto">+ Contacto por número</button><button class="boton" data-m="cerrar">Cerrar</button></div>');
+  const m = modal(`<h2>${escritorio ? 'Añadir otro PC' : 'Nuevo chat'}</h2><p class="suave">${escritorio ? 'Elige el PC en el que quieres entrar. Tiene que tener Nidus abierto y el escritorio remoto encendido.' : 'La otra persona necesita Nidus abierto. Con quien no está ahora, el mensaje espera y sale solo.'}</p>
+    <div data-r="u"></div><div data-r="c"></div><div class="pie"><button class="boton" data-m="cerrar">Cerrar</button></div>`);
   let bt = [];
   const pinta = () => {
     const red = E.destinos.filter(d => d.id.startsWith('r:') && d.modelo === 'Nidus'), con = E.destinos.filter(d => d.contacto);
-    pon($('[data-r=c]', m), `<h2>${escritorio ? 'Añadir otro PC' : 'Nuevo chat'}</h2><p class="suave">${escritorio ? 'Elige el PC en el que quieres entrar. Tiene que tener Nidus abierto y el escritorio remoto encendido.' : 'La otra persona necesita Nidus abierto. Con quien no está ahora, el mensaje espera y sale solo.'}</p>
-      ${filas('En tu red', red.map(d => fila(d.id, 'red', d.nombre, 'Equipo con Nidus')))}${filas('Tus contactos', con.map(d => fila(d.id, 'mundo', d.nombre, d.numero || 'Por internet')))}
+    pon($('[data-r=u]', m), E.conecta.activo ? `<label class="campo">${escritorio ? 'El usuario de ese PC' : 'Escribe su usuario'}<div class="fila"><input id="ch-usuario" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Por ejemplo: ${EJEMPLO_USUARIO}"><button class="boton primario" data-m="usuario">${escritorio ? 'Añadir' : 'Hablar'}</button></div></label>`
+      : `<div class="nota fila"><span style="flex:1">Para encontrar a alguien por su usuario, enciende «Por internet»${ES_MOVIL ? ' en el PC' : ''}.</span><button class="boton chico solo-pc" data-accion="conecta-si">Encender</button></div>`);
+    pon($('[data-r=c]', m), `${filas('En tu red', red.map(d => fila(d.id, 'red', d.nombre, 'Equipo con Nidus')))}${filas('Tus contactos', con.map(d => fila(d.id, 'mundo', d.nombre, d.usuario || 'Por internet')))}
       ${filas('Por Bluetooth', bt.map(b => fila('b:' + b.mac, 'bluetooth', b.nombre, 'Emparejado con este equipo')))}
-      ${red.length || con.length || bt.length ? '' : `<div class="vacio">Todavía no veo a nadie. Abre Nidus en el otro equipo de tu red${E.conecta.activo ? '' : ', enciende «Por internet» en «Enviar y recibir»' + (ES_MOVIL ? ' del PC' : '')} o añade un contacto con su número.</div>`}`);
+      ${red.length || con.length || bt.length ? '' : `<div class="vacio">Todavía no veo a nadie. Abre Nidus en el otro equipo de tu red${E.conecta.activo ? ' o escribe su usuario' : ''}.</div>`}`);
   };
-  pinta(); api('enviar/buscar', {}).catch(() => {});
+  pinta(); api('enviar/buscar', {}).catch(() => {}); conIntro(m, () => $('[data-m=usuario]', m).click());
   if (CH.st.ajustes.bluetooth) api('chat/bluetooth').then(r => { bt = r.equipos; pinta(); }).catch(() => {});
   const t = setInterval(pinta, 1500); m.addEventListener('cerrado', () => clearInterval(t));
   m.addEventListener('click', async e => {
     const b = e.target.closest('[data-m]'); if (!b) return;
     if (b.dataset.m === 'cerrar') return m.cerrar();
-    if (b.dataset.m === 'contacto') { m.cerrar(); return nuevoContacto(); }
-    b.style.opacity = .5;
-    try { const r = await api('chat/iniciar', { destino: b.dataset.d }); if (escritorio) await refrescar(); m.cerrar(); escritorio ? entrarEn(r.clave) : abrirConversacion(r.clave); }
-    catch (er) { b.style.opacity = 1; aviso(er.message, 'error'); }
+    b.style.opacity = .5; b.disabled = true;
+    try {
+      let destino = b.dataset.d;
+      if (b.dataset.m === 'usuario') {
+        const k = await altaContacto($('#ch-usuario', m).value);
+        if (!k) { b.style.opacity = 1; b.disabled = false; return; }
+        destino = 'c:' + k.codigo;
+      }
+      const r = await api('chat/iniciar', { destino }); if (escritorio) await refrescar(); m.cerrar(); escritorio ? entrarEn(r.clave) : abrirConversacion(r.clave);
+    } catch (er) { b.style.opacity = 1; b.disabled = false; aviso(er.message, 'error'); }
   });
 }
 

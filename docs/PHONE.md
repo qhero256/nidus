@@ -44,7 +44,8 @@ folder and then «Nidus.apk». It installs on top and nothing is lost.
 - It does not download whole folders from the cloud, only files.
 - It does not work away from home without a VPN. The chat between two PCs with Nidus does work over the internet.
 - The app does not read the QR code itself: use the phone's camera, or **Buscar** (search) and type the code.
-- There is no iPhone app: Apple requires a Mac and a paid account to make one. The web page takes its place, without notifications or «Share».
+- It is not in the stores yet: the Google Play and App Store pages are **coming soon**. Until then, your own PC gives you the Android app when
+  you link it, and on iPhone you use the web page, without notifications or «Share».
 
 ## What has been tested (2026-12-22)
 

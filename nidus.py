@@ -299,7 +299,7 @@ def texto_estado(e):
         return f"Subiendo… {int(100 * p['bytes'] / max(p['total'], 1))} %"
     textos = {"al_dia": f"Todo protegido · {hace(max((t['ultimo_ok'] for t in e['trabajos']), default=0))}",
               "pendiente": "Cambios detectados", "revisando": "Comprobando la copia…", "subiendo": "Subiendo cambios…",
-              "preparando": "Preparando…", "reconectar": "Hay que reconectar una nube", "sin_conexion": "Sin conexión, reintentando",
+              "preparando": "Preparando…", "reconectar": "Hay que reconectar una nube", "sin_conexion": "Sin internet: copia en pausa",
               "desconectado": "Disco desconectado", "problemas": "Algunos archivos necesitan atención", "error": "Necesita tu atención"}
     return textos.get(g, g)
 

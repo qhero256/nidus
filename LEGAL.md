@@ -58,7 +58,7 @@ them: anyone who can open your files on that PC can read them. rclone keeps the 
 - On your local network, Nidus announces the name of this PC so that others can find it. Between two Nidus, everything travels encrypted: files, chat
   and remote desktop. The only things that travel unencrypted are files you send to another application that does not use encryption (Nidus marks it
   «Sin cifrar») and files you share over FTP: do that only on networks you trust.
-- If you turn on «Por internet» (over the internet), your Nidus number, your name (if you set one) and your connection code are published in a public
+- If you turn on «Por internet» (over the internet), your Nidus username (the code and, if you choose one, the name) and your connection code are published in a public
   directory, and other people can look them up. Files, messages and the desktop are encrypted all the way to the other computer. When there is no
   direct path, the data goes, encrypted, through third-party relay servers, which cannot read it.
 - The person you connect with can see the internet address (IP) of your connection.

@@ -14,6 +14,7 @@ import http.server
 import io
 import json
 import os
+import re
 import secrets
 import shutil
 import signal
@@ -398,6 +399,22 @@ class Directorio(unittest.TestCase):
         self.assertEqual(directorio.normalizar_nombre("Leo-Perez"), "leo-perez")
         self.assertRegex(directorio.numero(b"\x01" * 32), r"^\d{4}-\d{4}-\d{4}$")
 
+    def test_usuario(self):
+        """@nombre#código: el código es el número de siempre en 8 letras, así que vale lo mismo y sigue sin poder falsificarse."""
+        for num in ("0000-0000-0000", "4829-1350-7716", "9999-9999-9999", directorio.numero(b"\x01" * 32)):
+            u = directorio.usuario("leo", num)
+            self.assertRegex(u, r"^@leo#[a-z0-9]{8}$")
+            self.assertEqual(directorio.leer_usuario(u), ("leo", num))
+        cod = directorio.usuario("", "4829-1350-7716")
+        self.assertRegex(cod, r"^#[a-z0-9]{8}$")
+        for igual in (cod, " @Leo " + cod.upper(), "leo" + cod[:5] + "-" + cod[5:], "@leo # " + cod[1:5] + " " + cod[5:]):
+            self.assertEqual(directorio.leer_usuario(igual)[1], "4829-1350-7716", igual)
+        self.assertEqual(directorio.leer_usuario("ana#0yyyyyyl"), directorio.leer_usuario("ana#oyyyyyy1"))     # las que se confunden al dictarlas
+        for sin in ("leo", "@leo", "4829-1350-7716", "", None):
+            self.assertIsNone(directorio.leer_usuario(sin))
+        for mal in ("leo#", "leo#yyyyyyy", "leo#yyyyyyyyy", "leo#99999999", "leo#yyyy/yyy", "<b>#yyyyyyyy", "../x#yyyyyyyy", "leo#yyyy#yyy", "leo#ñyyyyyyy"):
+            self.assertRaisesRegex(ValueError, "mal escrito", directorio.leer_usuario, mal)
+
     def test_firmar_no_delata_la_clave_por_el_tiempo(self):
         cuantas = set()
         directorio._dobles(directorio._B)
@@ -486,18 +503,61 @@ class Identidad(unittest.TestCase):
         self._directorio({"v": "2", "q": a.clave_ficha.hex(), "k": a.clave.hex(), "s": a.sal.hex()},
                          {"v": "2", "t": codigo, "k": a.clave.hex(), "s": a.sal.hex()})
         r = self.yo.contacto("", a.numero)
-        self.assertEqual((r["numero"], r["verificado"], r["nombre"]), (a.numero, True, "Ana"))
+        self.assertEqual((r["usuario"], r["codigo"], r["verificado"], r["nombre"]), (directorio.usuario("", a.numero), codigo, True, "Ana"))
         self.assertEqual(self.yo.cfg["contactos"][0]["ficha"], a.clave_ficha.hex())
         self.assertEqual(self.yo.resolver("ana-pc")["clave"], a.clave.hex())             # por nombre
         self.yo.cfg["contactos"] = []
         r = self.yo.contacto("Mi Ana", "ana-pc")            # los nombres los ocupa cualquiera: primero se confirma el número
-        self.assertEqual(r, {"confirmar": "ana-pc", "numero": a.numero, "entrada": a.enlace_contacto})
+        self.assertEqual(r, {"confirmar": "ana-pc", "usuario": directorio.usuario("ana-pc", a.numero), "entrada": a.enlace_contacto})
+        self.assertEqual(self.yo.contacto("Mi Ana", "@ana-pc"), r)                       # con la @ delante, lo mismo
         self.assertEqual(self.yo.cfg["contactos"], [])
-        self.assertEqual(self.yo.contacto("Mi Ana", r["entrada"])["numero"], a.numero)
+        self.yo.contacto("Mi Ana", r["entrada"])
+        self.assertEqual(self.yo.cfg["contactos"][0]["numero"], a.numero)
         self.assertEqual([c["nombre"] for c in self.yo.cfg["contactos"]], ["Mi Ana"])
         self.assertEqual(self.yo.resolver(a.enlace_contacto)["codigo"], codigo)          # por enlace (no se bloquea)
         with self.assertRaisesRegex(ValueError, "falsificado"):
             self.yo.resolver("1111-2222-3333")                                            # el atajo apunta a otra clave
+
+    def test_alta_por_usuario(self):
+        """Con el usuario completo no hay nada que confirmar: el código es de su clave. Con otra clave detrás, no se acepta."""
+        a, codigo = self.ana, ticket_de(self.ana.clave)
+        a.cfg["nombre_publico"] = "ana"
+        self._directorio({"v": "2", "q": a.clave_ficha.hex(), "k": a.clave.hex(), "s": a.sal.hex()},
+                         {"v": "2", "t": codigo, "k": a.clave.hex(), "s": a.sal.hex()})
+        pedidas, resolver = [], directorio.resolver
+        with mock.patch.object(directorio, "resolver", side_effect=lambda e: pedidas.append(e) or resolver(e)):
+            r = self.yo.contacto("", a.usuario)
+        self.assertEqual(pedidas, ["n:" + a.numero])                                     # nunca se busca por el nombre, que es de cualquiera
+        self.assertEqual((r["nombre"], r["verificado"]), ("ana", True))
+        self.assertEqual(self.yo.contacto("Mi Ana", a.usuario.upper())["nombre"], "Mi Ana")
+        self.assertEqual(len(self.yo.cfg["contactos"]), 1)
+        self.assertEqual(self.yo.contacto("", a.usuario.replace("@ana", ""))["nombre"], "Ana")     # solo el código: el nombre lo dice su equipo
+        otro = directorio.usuario("ana", "1111-2222-3333")
+        with self.assertRaisesRegex(ValueError, "usuario no coincide.*falsificado"):
+            self.yo.contacto("", otro)
+        with self.assertRaisesRegex(ValueError, "mal escrito"):
+            self.yo.contacto("", "@ana#corto")
+        self.assertRaisesRegex(ValueError, "eres tú", a.contacto, "", a.usuario)
+
+    def test_un_nombre_repetido_no_se_quita_a_su_dueno(self):
+        a, publicadas = self.ana, []
+        a.ticket = ticket_de(a.clave)
+        ajena = {"v": "2", "k": self.yo.clave.hex()}
+        with mock.patch.multiple(directorio, publicar=lambda e, p: publicadas.append(e), publicar_semilla=lambda *x: True, comprobar=lambda *x: "propia",
+                                 resolver=lambda e: (ajena, 10)), mock.patch.object(threading.Thread, "start"):
+            r = a.nombre_publico(" @Leo ")
+            self.assertEqual(r, {"usuario": directorio.usuario("leo", a.numero), "ocupado": True})
+            a._publicar()
+            self.assertEqual((publicadas, a.bloqueado["nombre"]), (["n:" + a.numero], True))
+            publicadas.clear()
+            with mock.patch.object(directorio, "resolver", lambda e: (ajena, directorio.CADUCA + 1)):      # su dueño lo dejó: ya se puede usar
+                a._publicar()
+            self.assertEqual((publicadas, a.bloqueado["nombre"]), (["n:" + a.numero, "a:leo"], False))
+            self.assertFalse(a.cfg.get("nombre_ajeno"))
+            self.assertEqual(a.nombre_publico("")["usuario"], directorio.usuario("", a.numero))
+            for malo in ("leo pérez", "a", "<b>", "leo#yyyyyyyy", "x" * 41):
+                self.assertRaises(ValueError, a.nombre_publico, malo)
+        self.assertEqual(a.estado_ui()["usuario"], a.usuario)
 
     def test_un_numero_no_se_imita_repartiendo_los_datos_de_otra_forma(self):
         """clave + sal de Ana metidas enteras en la sal, con la clave vacía: daban su mismo número y apuntaban a otro equipo."""
@@ -1671,6 +1731,169 @@ class CopiaVigilada(unittest.TestCase):
         self.assertEqual((self.t.reintento, self.t.fallos, self.m.nubes_estado), (0.0, 0, {"x": "reconectar"}))
 
 
+class SinInternet(unittest.TestCase):
+    """P21: se dice una sola cosa de la copia en vivo; sin internet se avisa, se pausa y se sigue sola al volver."""
+
+    def setUp(self):
+        CopiaVigilada.setUp(self)
+        self.t.vivo, self.t.estado, self.m.rc.estado, self.ahora = True, "al_dia", "listo", time.time()
+        self.t.c.update(ultima_revision=1.0, al_dia_hasta=1.0)
+        self.hay = False
+        for objeto, nombre, valor in ((self.m, "_llega", lambda _t: self.hay), (motor.time, "time", lambda: self.ahora)):
+            p = mock.patch.object(objeto, nombre, valor)
+            p.start()
+            self.addCleanup(p.stop)
+        p = mock.patch.object(sistema, "notificar")
+        self.avisos = p.start()
+        self.addCleanup(p.stop)
+
+    def mirar(self, veces=1, cada=10):
+        for _ in range(veces):
+            self.ahora += cada
+            self.m._mirar_red()
+
+    def test_una_sola_cosa_de_la_copia_en_vivo(self):
+        t, ver = self.t, lambda: self.m.estado()["trabajos"][0]
+        self.assertEqual(ver()["viva"], ("activa", "Copia en vivo activa"))
+        with mock.patch.object(motor, "cupo_ampliable", return_value=True):
+            self.assertFalse(ver()["ampliar"], "ya está activa: no se pide activarla")
+            t.vivo, t.limite, t.nota = False, True, "Linux no deja"
+            self.assertEqual((ver()["viva"][0], ver()["ampliar"]), ("no", True))
+            t.vivo = True                                       # el cupo se llenó después
+            self.assertEqual((ver()["viva"][0], ver()["ampliar"]), ("parcial", True))
+        with mock.patch.object(motor, "cupo_ampliable", return_value=False):
+            self.assertFalse(ver()["ampliar"], "el límite ya está al máximo: el botón no serviría")
+        t.limite = False
+        self.m.cfg["pausa_hasta"] = self.m.pausa_hasta = self.ahora + 60
+        self.assertEqual(ver()["viva"][0], "pausa")
+        self.m.cfg["pausa_hasta"] = self.m.pausa_hasta = 0
+        t.estado = "desconectado"
+        self.assertEqual(ver()["viva"], ("", ""))
+
+    def test_mientras_se_activa_no_se_pide_activarla(self):
+        """La marca de «falta ampliar» seguía puesta hasta acabar de registrar las carpetas, y salían las dos frases a la vez."""
+        t, visto = self.t, []
+        t.vivo, t.limite, t.nota = False, True, "Linux no deja vigilar tantas carpetas"
+
+        class Lento:
+            def schedule(self, *_a, **_k): pass
+
+            def start(_):
+                e = self.m.estado()["trabajos"][0]
+                visto.append((e["viva"][0], e["ampliar"], e["nota"]))
+
+            def stop(self): pass
+
+            def join(self, *_a): pass
+        with mock.patch("watchdog.observers.Observer", Lento), mock.patch.object(motor, "cupo_ampliable", return_value=True):
+            self.m._vigilar(t)
+        self.assertEqual(visto, [("activando", False, "")])
+        self.assertEqual(self.m.estado()["trabajos"][0]["viva"][0], "activa")
+
+    def test_parada_se_avisa_una_vez_y_vuelve_como_estaba(self):
+        t = self.t
+        t.fijar("problemas", "dos archivos")
+        self.mirar(cada=60)
+        self.assertEqual(t.estado, "problemas", "un fallo suelto no es un corte")
+        self.mirar(3)
+        self.assertEqual((t.estado, t.detalle), ("sin_conexion", motor.SIN_RED))
+        self.assertEqual(self.m.estado()["trabajos"][0]["viva"][0], "pausa")
+        self.mirar(20)
+        self.avisos.assert_called_once()
+        self.hay = True
+        self.mirar()
+        self.assertEqual((t.estado, t.detalle, t.reintento, t.cortar), ("problemas", "dos archivos", 0.0, False))
+        self.assertIn("ha vuelto internet", self.avisos.call_args.args[0])
+        self.hay = False                                        # una conexión que va y viene no llena de avisos
+        self.mirar(1, 60)
+        self.mirar(3)
+        self.assertEqual((t.estado, self.avisos.call_count), ("sin_conexion", 2))
+
+    def test_lo_que_cambia_sin_internet_se_sube_al_volver(self):
+        t = self.t
+        self.mirar(1, 60)
+        self.mirar(3)
+        t.evento("modified", t.local("A/f"), "", False)
+        self.assertFalse(t.listo_para_lote(self.ahora + 100), "sin internet no se insiste")
+        self.hay = True
+        self.mirar()
+        self.assertEqual(t.estado, "pendiente")
+        self.assertTrue(t.listo_para_lote(self.ahora + 100))
+
+    def test_con_la_copia_en_marcha_se_corta_y_se_retoma(self):
+        """rclone puede tardar horas en rendirse, archivo a archivo."""
+        t, grupo = self.t, "r-a"
+        self.m.rc.llamar = lambda *_a, **_k: {"bytes": 5}
+
+        def subiendo(*_):
+            self.mirar()                                        # avanza: no se mira nada
+            self.assertFalse(self.m._sin_red(grupo))
+            self.mirar(3)
+            self.assertTrue(self.m._sin_red(grupo))
+            self.assertFalse(self.m._sin_red("r-otro"))
+            self.assertFalse(self.m._sin_red("restaurar-a"))
+            raise motor.Cancelado("cortado")
+        with mock.patch.object(self.m, "_sincronizar", subiendo), mock.patch.object(self.m, "_olvidar_reparadas"):
+            self.m._revisar(t)
+        self.assertEqual((t.estado, t.forzar, t.revisando), ("sin_conexion", True, False))
+        self.assertLess(self.ahora, t.reintento)
+        self.hay = True
+        self.mirar()
+        self.assertEqual((t.estado, t.reintento, t.cortar), ("preparando", 0.0, False))
+        self.assertTrue(t.forzar, "la revisión cortada se retoma")
+
+    def test_si_vuelve_mientras_se_corta_no_queda_en_pausa(self):
+        self.t.forzar = True
+        self.m._parado(self.t)
+        self.assertEqual(self.t.estado, "preparando")
+        self.t.cortar = True
+        self.m._parado(self.t)
+        self.assertEqual(self.t.estado, "sin_conexion")
+
+    def test_si_rclone_avanza_manda_rclone(self):
+        """La comprobación puede no valer en un PC (un cortafuegos, por ejemplo): nunca frena una copia que funciona."""
+        t, hecho = self.t, iter(range(1, 999))
+        t.ocupado, t.estado, t.sin_red = True, "subiendo", self.ahora
+        self.m.rc.llamar = lambda *_a, **_k: {"checks": next(hecho)}
+        self.mirar(5)
+        self.assertLess(self.m.sonda, self.ahora)
+        self.mirar(1)
+        self.assertGreater(self.m.sonda, self.ahora, "se deja de usar una hora, no para siempre")
+        self.assertEqual((t.estado, t.cortar, t.sin_red), ("subiendo", False, 0.0))
+        # unos pocos bytes que rclone ya tenía en la memoria no bastan para eso
+        self.m.sonda, t.sin_sonda = 0.0, 0
+        self.m.rc.llamar = lambda *_a, **_k: {"checks": 5000}
+        self.mirar(4)
+        self.assertEqual((self.m.sonda, t.estado, t.cortar), (0.0, "sin_conexion", True))
+
+
+class InternetHastaLaNube(unittest.TestCase):
+    def test_solo_se_comprueban_las_nubes_conocidas(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = motor.Motor(datos=d)
+            conf = {"g": {"type": "drive"}, "c": {"type": "crypt", "remote": "g:x"}, "o": {"type": "onedrive"},
+                    "u": {"type": "union", "upstreams": "c: o:y"}, "s": {"type": "sftp", "host": "equipo.lan"}}
+            m.rc.llamar = lambda *_a, **_k: conf
+            self.assertEqual(m._servidores("c"), ["www.googleapis.com"])
+            self.assertEqual(m._servidores("u"), ["graph.microsoft.com", "www.googleapis.com"])
+            self.assertEqual(m._servidores("s"), [])
+            t = lambda n: types.SimpleNamespace(c={"nube": n})  # noqa: E731
+            with mock.patch.object(sistema, "se_llega", return_value=False) as llega, mock.patch.object(sistema, "con_proxy", return_value=False) as proxy:
+                self.assertIs(m._llega(t("g")), False)
+                self.assertIsNone(m._llega(t("s")), "no la conocemos: lo dirá rclone")
+                proxy.return_value = True
+                self.assertIsNone(m._llega(t("g")), "con un proxy, una conexión directa no dice nada")
+                llega.assert_called_once_with(["www.googleapis.com"])
+
+    def test_se_llega(self):
+        s = socket.create_server(("127.0.0.1", 0))
+        self.addCleanup(s.close)
+        real = socket.create_connection
+        with mock.patch.object(socket, "create_connection", lambda d, e: real(("127.0.0.1", s.getsockname()[1] if d == ("bien", 443) else 1), e)):
+            self.assertTrue(sistema.se_llega(["mal", "bien"]))
+            self.assertFalse(sistema.se_llega(["mal"]))
+
+
 class InicioAutomatico(unittest.TestCase):
     @unittest.skipIf(sistema.WIN, "en Windows va en el registro del sistema")
     def test_si_la_carpeta_se_movio_se_renueva(self):
@@ -1954,6 +2177,47 @@ class IntegracionRclone(unittest.TestCase):
             m.detener()
             motor.ESPERA_CALMA, motor.ESPERA_MAX = viejo
             shutil.rmtree(base)
+
+
+@unittest.skipUnless(shutil.which("rclone"), "necesita rclone")
+class CorteDeInternet(unittest.TestCase):
+    """P21, con rclone de verdad: se corta una subida a medias y, al volver internet, llega todo sin que nadie toque nada."""
+
+    def test_se_pausa_y_sigue_sola(self):
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        datos, origen, nube = base / "datos", base / "origen", base / "nube"
+        for d in (datos, origen, nube):
+            d.mkdir()
+        (datos / "rclone.conf").write_text(f"[prueba]\ntype = alias\nremote = {nube}\n")
+        for i in range(40):
+            (origen / f"{i}.bin").write_bytes(secrets.token_bytes(200_000))
+        m, hay = motor.Motor(datos=datos), [True]
+        self.addCleanup(m.detener)
+        with mock.patch.object(m, "_llega", lambda _t: hay[0]), mock.patch.object(sistema, "notificar") as avisos:
+            m.iniciar(espera_arranque=0)
+            self.assertTrue(esperar(lambda: m.rc.estado == "listo", 90), m.rc.detalle)
+            m.rc.llamar("core/bwlimit", rate="700k")
+            t = m.trabajo(m.crear_trabajo(str(origen), "prueba", "PC/Datos", "PC/Respaldo")["id"])
+            llegados = lambda: len(list(nube.rglob("*.bin")))  # noqa: E731
+            self.assertTrue(esperar(lambda: t.revisando and llegados() > 1, 30), t.detalle)
+            hay[0] = False
+            with mock.patch.object(m, "_avance", return_value=0):   # sin internet de verdad, rclone no avanza
+                m._mirar_red()
+                t.sin_red = time.time() - 30
+                m._mirar_red()
+                self.assertEqual(t.estado, "sin_conexion")
+                self.assertTrue(esperar(lambda: not t.revisando, 15), "la subida se corta de verdad")
+            quedan = llegados()
+            self.assertLess(quedan, 40)
+            time.sleep(2)
+            self.assertEqual((llegados(), t.estado), (quedan, "sin_conexion"))
+            m.rc.llamar("core/bwlimit", rate="off")
+            hay[0] = True
+            m._mirar_red()
+            self.assertTrue(esperar(lambda: t.estado == "al_dia" and t.c.get("ultima_revision"), 40), f"{t.estado} {t.detalle}")
+            self.assertEqual(llegados(), 40)
+            self.assertEqual([c.args[0] for c in avisos.call_args_list if "internet" in c.args[0]], ["Nidus · sin internet", "Nidus · ha vuelto internet"])
 
 
 @unittest.skipUnless(shutil.which("rclone"), "necesita rclone")
@@ -2465,7 +2729,7 @@ class VentanaConNombresLargos(unittest.TestCase):
     def test_nada_se_sale_de_su_sitio(self):
         largo, ahora = "video_de_las_vacaciones_" * 5, time.time()
         trabajo = {"id": "t", "progreso": None, "solo": [], "origen": "/media/" + largo, "nube": "mia", "espejo": "Mi PC/Datos PC/" + largo, "historial": "Mi PC/Respaldo PC", "detalle": "No se pudo: " + largo,
-                   "problemas": 1, "vivo": True, "ultimo_ok": ahora, "ultima_revision": ahora, "nota": "", "limite": 0, "dispositivo": None, "excluir": [], "estado": "error"}
+                   "problemas": 1, "vivo": True, "ultimo_ok": ahora, "ultima_revision": ahora, "nota": "", "viva": ["activa", "Copia en vivo activa"], "ampliar": False, "dispositivo": None, "excluir": [], "estado": "error"}
 
         def estado(ruta):
             try:
@@ -2493,7 +2757,7 @@ class VentanaConNombresLargos(unittest.TestCase):
 
     def test_menu_motor_carpetas_y_respuestas_tardias(self):
         trabajo = {"id": "t", "progreso": None, "solo": [], "origen": "/media/x", "nube": "mia", "espejo": "a", "historial": "b", "detalle": "", "problemas": 0, "vivo": True,
-                   "ultimo_ok": 1, "ultima_revision": 1, "nota": "", "limite": 0, "dispositivo": None, "excluir": [], "estado": "al_dia"}
+                   "ultimo_ok": 1, "ultima_revision": 1, "nota": "", "viva": ["activa", "Copia en vivo activa"], "ampliar": False, "dispositivo": None, "excluir": [], "estado": "al_dia"}
 
         def estado(ruta):
             with contextlib.suppress(Exception):       # la página ya se cerró
@@ -2510,6 +2774,11 @@ class VentanaConNombresLargos(unittest.TestCase):
             for _ in range(12):
                 pag.keyboard.press("Tab")
             self.assertEqual(pag.locator(".menu").count(), 0)
+            # la copia en vivo se dice una sola vez, y activarla solo se ofrece cuando sirve de algo
+            for viva, ampliar, botones in (("activa", False, 0), ("activando", False, 0), ("no", True, 1), ("parcial", True, 1)):
+                trabajo.update(viva=[viva, "Así va la copia en vivo"], ampliar=ampliar, nota="Linux no deja más" if ampliar else "")
+                pag.wait_for_selector(f"#trabajos .v-{viva}")
+                self.assertEqual((pag.locator("#trabajos [data-accion=ampliar]").count(), pag.locator("#trabajos .viva").count()), (botones, 1), viva)
             # el botón que vuelve a preparar el motor
             with mock.patch.object(self.m, "reintentar_motor") as otra:
                 pag.click("[data-accion=motor-reintentar]")
@@ -2911,8 +3180,32 @@ class InstalarYQuitar(unittest.TestCase):
                 self.assertIn(o, t)
 
 
-@unittest.skipIf(RAPIDO or not shutil.which("rclone") or sistema.WIN or getattr(os, "geteuid", lambda: 1)() == 0,
-                 "integración desactivada, sin rclone, en Windows (chmod no quita el permiso de lectura) o como root")
+class Menu(unittest.TestCase):
+    """P19: de más a menos uso, y el mismo orden en los dos sitios que lo dicen."""
+
+    def test_mismo_orden(self):
+        html, js = ((Path(sistema.__file__).resolve().parent / "web" / f).read_text("utf-8") for f in ("index.html", "app.js"))
+        nav = re.findall(r'data-sec="(\w+)"', html[html.index('<nav id="nav">'):html.index("</nav>")])
+        self.assertEqual(nav, re.findall(r"'(\w+)'", re.search(r"const SECCIONES = \[(.*?)\]", js).group(1)))
+        self.assertEqual(nav[:4], ["inicio", "enviar", "chat", "recuperar"])
+        self.assertEqual(sorted(nav), sorted(re.findall(r'<section id="(\w+)"', html)))
+
+
+class TiendasDeApps(unittest.TestCase):
+    def test_sin_enlace_dicen_muy_pronto_en_todas_partes(self):
+        """El dueño dará los enlaces de Android y iPhone más adelante: hasta entonces, «Muy pronto» en la ventana y en los README."""
+        raiz = Path(sistema.__file__).resolve().parent
+        js = (raiz / "web" / "app.js").read_text(encoding="utf-8")
+        tiendas = dict(re.findall(r"(android|iphone): '([^']*)'", re.search(r"const TIENDAS = \{(.*?)\};", js)[1]))
+        self.assertEqual(set(tiendas), {"android", "iphone"})
+        for nombre, pronto in (("README.es.md", "Muy pronto"), ("README.md", "Coming soon")):
+            texto = (raiz / nombre).read_text(encoding="utf-8")
+            for sistema_, fila in (("android", "| 🤖 **Android** |"), ("iphone", "| 📱 **iPhone")):
+                linea = next(l for l in texto.splitlines() if l.startswith(fila))
+                self.assertIn(tiendas[sistema_] or pronto, linea, nombre)
+                self.assertEqual(pronto in linea, not tiendas[sistema_], nombre)
+
+
 class AppAndroid(unittest.TestCase):
     def test_el_apk_es_el_de_estas_fuentes(self):
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
@@ -2929,6 +3222,8 @@ class AppAndroid(unittest.TestCase):
         self.assertEqual([f for f in apk.ANDROID.rglob("*") if f.suffix in (".p12", ".jks", ".keystore", ".clave")], [])
 
 
+@unittest.skipIf(RAPIDO or not shutil.which("rclone") or sistema.WIN or getattr(os, "geteuid", lambda: 1)() == 0,
+                 "integración desactivada, sin rclone, en Windows (chmod no quita el permiso de lectura) o como root")
 class IntegracionProblemas(unittest.TestCase):
     def test_seleccion_problemas_y_analisis(self):
         base = Path(tempfile.mkdtemp())

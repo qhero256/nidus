@@ -42,7 +42,8 @@ carpeta «Nidus» y abre «Nidus.apk». Se instala encima, sin perder nada.
 - No baja carpetas enteras de la nube, solo archivos.
 - No funciona fuera de casa sin una VPN. El chat, en cambio, sí llega por internet entre dos PC con Nidus.
 - La app no lee el QR por dentro: se usa la cámara del teléfono, o «Buscar» y escribir el código.
-- No hay app de iPhone: Apple exige un Mac y una cuenta de pago para hacerla. En su lugar está la página, sin avisos ni «Compartir».
+- En las tiendas todavía no está: las fichas de Google Play y App Store llegan **muy pronto**. Mientras tanto, la app de Android te la da tu
+  propio PC al vincular, y en iPhone se usa la página, sin avisos ni «Compartir».
 
 ## Qué está probado (2026-12-22)
 

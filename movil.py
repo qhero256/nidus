@@ -431,7 +431,7 @@ class Movil:
         return {**{k: e[k] for k in ("general", "trabajos", "pausa_hasta", "problemas", "nubes_estado", "velocidad", "equipo", "tareas", "enviar", "version", "chat")},
                 "motor": {k: e["motor"][k] for k in ("estado", "detalle", "version")}, "donacion": {"toca": False}, "ftp": {"activo": False},
                 "autoarranque": False, "analisis": {}, "oauth": {},
-                "conecta": {"activo": e["conecta"]["activo"], "estado": e["conecta"]["estado"], "contactos": [], "compartidos": [], "descargas": [], "bloqueado": {}},
+                "conecta": {"activo": e["conecta"]["activo"], "estado": e["conecta"]["estado"], "usuario": e["conecta"]["usuario"], "contactos": [], "compartidos": [], "descargas": [], "bloqueado": {}},
                 "destinos": [{"id": PC, "nombre": self.app.ls.cfg["alias"] or "Tu PC", "via": "red", "tipo": "desktop", "contacto": False}]
                 + [{k: v for k, v in d.items() if k != "codigo"} for d in e["destinos"]],
                 "escritorio": {"impide": esc["impide"], "activo": esc["activo"], "fija": esc["fija"], "sesion": esc["sesion"], "pendiente": None, "accesos": []},

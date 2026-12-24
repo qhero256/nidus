@@ -74,6 +74,7 @@ const IC = {
   buscar: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>', teclado: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
   ampliar: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
   bluetooth: '<path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/>',
+  lapiz: '<path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
   copiar: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   abrir: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>', x: '<path d="M18 6L6 18M6 6l12 12"/>',
   mensaje: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -190,11 +191,11 @@ let E = null, fallos = 0, destinoSel = ES_MOVIL ? 'pc' : '', NUBES = [], AJ = nu
 const ESTADOS = {
   al_dia: ['ok', 'check', 'Al día'], pendiente: ['activo', 'subir', 'Cambios detectados'], subiendo: ['activo', 'subir', 'Subiendo'],
   revisando: ['activo', 'refrescar', 'Comprobando'], preparando: ['activo', 'refrescar', 'Preparando'], pausado: ['pausa', 'pausa', 'En pausa'],
-  problemas: ['aviso', 'alerta', 'Con avisos'], sin_conexion: ['aviso', 'sinred', 'Sin conexión'], desconectado: ['aviso', 'disco', 'Disco desconectado'],
+  problemas: ['aviso', 'alerta', 'Con avisos'], sin_conexion: ['aviso', 'sinred', 'Sin internet'], desconectado: ['aviso', 'disco', 'Disco desconectado'],
   error: ['error', 'alerta', 'Error'], reconectar: ['error', 'nube', 'Reconectar'], sin_trabajos: ['pausa', 'nube', 'Sin copias'],
 };
 const meta = e => ESTADOS[e] || ['activo', 'refrescar', e];
-const SECCIONES = ['inicio', 'nubes', 'recuperar', 'enviar', 'chat', 'escritorio', 'movil', 'actividad', 'ajustes', 'ayuda'].filter(s => !ES_MOVIL || !/nubes|movil/.test(s));
+const SECCIONES = ['inicio', 'enviar', 'chat', 'recuperar', 'movil', 'escritorio', 'nubes', 'actividad', 'ajustes', 'ayuda'].filter(s => !ES_MOVIL || !/nubes|movil/.test(s));
 const CARGAR = { ayuda: () => { if (E) $('#mi-carpeta').dataset.r = E.carpeta; }, chat: () => refrescarChat(), escritorio: () => E && pintarEscritorio(), movil: () => E && pintarMovil(), nubes: () => cargarNubes(), recuperar: () => cargarRecuperar(), ajustes: () => cargarAjustes(), enviar: () => api('enviar/buscar', {}).catch(() => {}) };
 const seccion = () => SECCIONES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
 
@@ -267,7 +268,7 @@ function pintarHero() {
     acc = nubeMal ? `<button class="boton" data-accion="reconectar" data-nube="${esc(nubeMal)}">Reconectar «${esc(nubeMal)}»</button>` : '';
     acc += '<button class="boton primario" data-accion="proteger">Proteger ahora</button>';
     if (nubeMal) sub += ` Antes, vuelve a conectar «${esc(nubeMal)}»: su sesión caducó.`;
-  } else if (g === 'al_dia') { tit = 'Todo está protegido'; sub = `Última comprobación ${hace(ult)} · ${ts.length} ${ts.length === 1 ? 'copia' : 'copias'} en vivo`; }
+  } else if (g === 'al_dia') { tit = 'Todo está protegido'; sub = `Última comprobación ${hace(ult)} · ${ts.length} ${ts.length === 1 ? 'copia' : 'copias'}${ts.every(t => t.viva && t.viva[0] === 'activa') ? ' en vivo' : ''}`; }
   else if (g === 'pausado') {
     tit = 'Copia en pausa';
     sub = E.pausa_hasta > 1e15 ? 'Hasta que la reanudes. Los cambios se subirán al reanudar.' : `Se reanuda sola ${enCuanto(E.pausa_hasta)}.`;
@@ -275,7 +276,7 @@ function pintarHero() {
   } else if (g === 'reconectar') {
     tit = `Vuelve a conectar «${esc(nubeMal || 'tu nube')}»`; sub = 'La sesión con la nube caducó. Tus cambios esperan a salvo en el PC.';
     if (nubeMal) acc = `<button class="boton primario" data-accion="reconectar" data-nube="${esc(nubeMal)}">Reconectar</button>`;
-  } else if (g === 'sin_conexion') { tit = 'Sin conexión con la nube'; sub = 'Los cambios se subirán solos en cuanto vuelva internet.'; }
+  } else if (g === 'sin_conexion') { tit = 'Sin internet: copia en pausa'; sub = 'No tienes que hacer nada: en cuanto vuelva, Nidus sigue solo. Tus cambios quedan apuntados.'; }
   else if (g === 'desconectado') { tit = 'No encuentro un disco'; sub = 'Mientras tanto no se toca nada en la nube. Intento montarlo solo y, en cuanto vuelva, busco lo que haya cambiado y sigo.'; }
   else if (g === 'problemas') { tit = 'Casi todo protegido'; sub = 'Algunos archivos no se pudieron copiar. Mira abajo qué les pasa y cómo copiarlos.'; }
   else if (g === 'error') {
@@ -283,7 +284,7 @@ function pintarHero() {
     tit = 'Algo necesita tu atención'; sub = esc(mo || !t ? E.motor.detalle : t.detalle);
     if (mo && !ES_MOVIL) acc = '<button class="boton primario" data-accion="motor-reintentar">Reintentar ahora</button>';
   }
-  else if (g === 'preparando') { tit = 'Preparando Nidus…'; sub = esc(E.motor.detalle || 'Un momento.'); }
+  else if (g === 'preparando') { tit = 'Preparando Nidus…'; sub = esc(E.motor.detalle || (ts.find(t => t.detalle) || {}).detalle || 'Un momento.'); }
   else if (activo) {
     const p = activo.progreso;
     tit = activo.estado === 'revisando' && !activo.ultima_revision ? 'Primera copia: comparando y subiendo lo que falta…' : activo.estado === 'revisando' ? 'Comprobando tu copia…' : 'Subiendo tus cambios…';
@@ -301,11 +302,12 @@ function pintarTrabajos() {
     const icono = t.solo.length && t.solo.every(s => /\.[^.]+$/.test(s)) ? 'archivo' : (/Datos PC$/.test(t.espejo) && !t.solo.length) || /^[A-Za-z]:\\?$/.test(t.origen) ? 'disco' : 'carpeta';
     const prog = p && /subiendo|revisando/.test(t.estado) ? `<div class="barra ${x == null ? 'indef' : ''}"><i style="width:${x ?? 0}%"></i></div>
       <div class="cifras"><span>${p.total ? `${tam(p.bytes)} / ${tam(p.total)}` : `${cifra(p.comprobados)} comparados`}</span>${p.velocidad ? `<span>${tam(p.velocidad)}/s</span>` : ''}${p.eta ? `<span>quedan ${dur(p.eta)}</span>` : ''}${p.archivos.length ? `<span>${esc(nombreDe(p.archivos[0]))}</span>` : ''}</div>` : '';
-    const detalle = t.detalle || (t.problemas ? `${t.problemas} archivo(s) necesitan atención (abajo)` : t.vivo ? `Copia en vivo · comprobada ${hace(t.ultimo_ok)}` : `Revisión periódica · comprobada ${hace(t.ultimo_ok)}`);
+    const detalle = t.detalle || (t.problemas ? `${t.problemas} archivo(s) necesitan atención (abajo)` : `Comprobada ${hace(t.ultimo_ok)}`);
+    const [viva, frase] = t.viva || ['', ''];   // el único sitio donde se dice cómo va la copia en vivo
     return `<div class="tarjeta trabajo"><div class="t-ico tono-${tono}">${ico(icono)}</div><div class="t-info">
       <div class="t-titulo">${esc(tituloTrabajo(t))}<span class="pill tono-${tono}">${etiqueta}</span></div>
       <div class="t-ruta">${esc(t.origen)}${t.solo.length ? ` · ${t.solo.length} elemento${t.solo.length > 1 ? 's' : ''}` : ''}</div><div class="t-destino">${ico('nube')}${esc(t.nube)} › ${esc(t.espejo)}</div>${prog}
-      <div class="t-detalle">${esc(detalle)}</div>${t.nota ? `<div class="nota">${esc(t.nota)}${t.limite ? ` <a data-accion="ampliar">Activar la copia en vivo (pide tu contraseña)</a>` : ''}</div>` : ''}</div>
+      <div class="t-detalle">${esc(detalle)}</div>${viva ? `<div class="viva v-${viva}">${esc(frase)}</div>` : ''}${t.nota ? `<div class="nota">${esc(t.nota)}${t.ampliar && !ES_MOVIL ? ` <a data-accion="ampliar">${viva === 'no' ? 'Activar la copia en vivo' : 'Vigilar todas las carpetas'} (pide tu contraseña)</a>` : ''}</div>` : ''}</div>
       <div class="t-acciones">${t.estado === 'reconectar' ? `<button class="boton chico primario" data-accion="reconectar" data-nube="${esc(t.nube)}">Reconectar</button>` : ''}
       ${t.estado === 'desconectado' && t.dispositivo && t.dispositivo.uuid ? `<button class="boton chico primario" data-accion="montar" data-id="${t.id}">${ico('disco')}Montar el disco</button>` : ''}
       <button class="boton icono" title="Opciones" data-accion="menu-trabajo" data-id="${t.id}">${ico('mas')}</button></div></div>`;
@@ -831,8 +833,8 @@ function pintarEnviar() {
   if (destinoSel && !E.destinos.some(d => d.id === destinoSel)) destinoSel = '';
   pon($('#destinos'), E.destinos.length ? `<div class="destinos">${E.destinos.map(d => `<div class="destino ${d.id === destinoSel ? 'elegido' : ''}" data-accion="destino" data-id="${esc(d.id)}">
       ${d.contacto ? `<span class="x" data-accion="quitar-contacto" data-c="${esc(d.codigo)}" title="Quitar contacto">×</span>` : ''}${ico(d.tipo === 'mobile' ? 'movil' : 'pc')}
-      <b>${esc(d.nombre)}</b>${d.numero ? `<small class="suave" style="display:block;font-size:11.5px">${esc(d.numero)}</small>` : ''}<span class="pill ${d.via === 'red' ? 'tono-ok' : 'tono-activo'}">${d.via === 'red' ? 'Misma red' : 'Internet'}</span>${d.cifrado === false ? ' <span class="pill tono-aviso" title="Ese equipo no usa HTTPS: lo que le envíes puede leerlo otra persona de tu red. Actualiza su Nidus o activa el cifrado en su LocalSend.">Sin cifrar</span>' : ''}</div>`).join('')}</div>`
-    : `<div class="vacio" style="padding:18px">Buscando equipos… Abre Nidus o LocalSend en el otro equipo, o añade un contacto con su número.</div>`);
+      <b>${esc(d.nombre)}</b>${d.usuario ? `<small class="suave" style="display:block;font-size:11.5px">${esc(d.usuario)}</small>` : ''}<span class="pill ${d.via === 'red' ? 'tono-ok' : 'tono-activo'}">${d.via === 'red' ? 'Misma red' : 'Internet'}</span>${d.cifrado === false ? ' <span class="pill tono-aviso" title="Ese equipo no usa HTTPS: lo que le envíes puede leerlo otra persona de tu red. Actualiza su Nidus o activa el cifrado en su LocalSend.">Sin cifrar</span>' : ''}</div>`).join('')}</div>`
+    : `<div class="vacio" style="padding:18px">Buscando equipos… Abre Nidus o LocalSend en el otro equipo, o añade un contacto con su usuario.</div>`);
   pon($('#recibidos'), en.recibidos.length ? `<div class="lista">${en.recibidos.slice(0, 12).map(r => r.texto != null
     ? `<div class="item">${ico('mensaje')}<div class="nombre seleccionable" style="white-space:normal">${esc(r.texto)}<small>${esc(r.de)}${r.contacto ? ' (tu contacto)' : ''} · ${hace(r.hora)}</small></div><button class="boton chico" data-accion="copiar" data-t="${esc(r.texto)}">${ico('copiar')}</button></div>`
     : `<div class="item">${ico('archivo')}<div class="nombre">${esc(r.nombre)}<small>${esc(r.de)} · ${tam(r.tam)} · ${hace(r.hora)}</small></div>${ES_MOVIL ? `<button class="boton chico" data-accion="mov-recibido" data-r="${esc(r.ruta)}">${ico('bajar')}Bajar</button>` : `<button class="boton chico" data-accion="abrir" data-r="${esc(r.ruta)}">Abrir</button>`}</div>`).join('')}</div>`
@@ -852,14 +854,13 @@ function pintarEnviar() {
     <div class="ajuste"><div>${ico('mundo')} Por internet (Nidus Conecta)<small>Directo de PC a PC, cifrado de extremo a extremo.</small></div>
       <label class="interruptor"><input type="checkbox" data-accion="conecta" ${co.activo ? 'checked' : ''}><span></span></label></div>
     ${co.activo ? `<div style="padding:4px 0 8px">
-      ${co.numero ? `<small class="suave">Tu número de Nidus (dáselo a quien quiera enviarte algo):</small>
-        <div class="fila" style="margin:4px 0"><b style="font-size:22px;letter-spacing:.04em" class="seleccionable">${esc(co.numero)}</b><button class="boton chico" data-accion="copiar" data-t="${esc(co.numero)}">${ico('copiar')}Copiar</button></div>
+      ${co.usuario ? `<small class="suave">Tu usuario (dáselo completo a quien quiera escribirte o enviarte algo):</small>
+        <b class="usuario seleccionable">${esc(co.usuario)}</b><div class="fila" style="margin:4px 0 8px"><button class="boton chico" data-accion="mi-usuario">${co.nombre_publico ? 'Cambiar' : 'Elegir nombre'}</button><button class="boton chico primario" data-accion="copiar" data-t="${esc(co.usuario)}">${ico('copiar')}Copiar</button></div>
         <small class="suave">${co.codigo ? (co.publicado.ok ? 'Publicado en el directorio: te pueden encontrar.' : 'Publicando en el directorio…') : est}</small>
-        ${co.bloqueado && co.bloqueado.numero ? `<p class="nota">Alguien ha ocupado tu número en el directorio. No puede hacerse pasar por ti y tus contactos actuales no se ven afectados. <a data-accion="numero-nuevo">Darme un número nuevo</a></p>` : ''}
+        ${co.bloqueado && co.bloqueado.numero ? `<p class="nota">Alguien ha ocupado tu código en el directorio. No puede hacerse pasar por ti y tus contactos actuales no se ven afectados. <a data-accion="numero-nuevo">Darme un código nuevo</a></p>` : ''}
         ${co.enlace_contacto ? `<div class="fila" style="margin-top:8px"><small class="suave" style="flex:1">Tu <b>enlace de contacto</b>: funciona siempre, nadie puede bloquearlo.</small><button class="boton chico" data-accion="copiar" data-t="${esc(co.enlace_contacto)}">${ico('enlace')}Copiar enlace</button></div>` : ''}` : `<p class="${co.estado === 'error' ? 'nota' : 'suave'}">${esc(est)}</p>`}
-      <label class="campo" style="margin-top:10px">Tu nombre propio (opcional, p. ej. «leo»)<div class="fila"><input id="nombre-publico" value="${esc(co.nombre_publico)}" placeholder="sin espacios ni tildes"><button class="boton chico" data-accion="guardar-nombre">Guardar</button></div></label>
-      ${co.bloqueado && co.bloqueado.nombre ? '<p class="nota">Ese nombre lo ocupa otra persona en el directorio: elige otro.</p>' : ''}
-      ${co.codigo ? `<details><summary class="suave" style="font-weight:500">Código completo (avanzado)</summary><div class="codigo">${esc(co.codigo)}</div>
+      ${co.bloqueado && co.bloqueado.nombre ? `<p class="nota">Otra persona usa también el nombre «${esc(co.nombre_publico)}». No pasa nada: da siempre tu usuario completo, con su código.</p>` : ''}
+      ${co.codigo ? `<details><summary class="suave" style="font-weight:500">Número y código largo (avanzado)</summary><p class="suave">Tu número, para quien tenga un Nidus anterior: <b class="seleccionable">${esc(co.numero)}</b></p><div class="codigo">${esc(co.codigo)}</div>
         <button class="boton chico" style="margin-top:6px" data-accion="copiar" data-t="${esc(co.codigo)}">${ico('copiar')}Copiar código</button></details>` : ''}
       ${co.estado === 'error' && co.numero ? `<p class="nota">${esc(co.error)}</p>` : ''}</div>` : ''}
     <div class="ajuste"><div>Carpeta de recibidos<small class="seleccionable">${esc(en.carpeta)}</small></div><div><button class="boton chico" data-accion="carpeta-recibidos">Cambiar</button> <button class="boton chico" data-accion="abrir" data-r="${esc(en.carpeta)}">Abrir</button></div></div>
@@ -956,9 +957,32 @@ async function alPC(lista, url, bien) {
   if (malos.length) aviso(malos.slice(0, 3).join('\n') + (malos.length > 3 ? `\n…y ${malos.length - 3} más` : ''), 'error');
 }
 
+const EJEMPLO_USUARIO = '@ana#ybndrfg8';
+/* Usuario, número o enlace → contacto guardado. null si resulta que no es esa persona. */
+async function altaContacto(entrada, nombre = '') {
+  const r = await api('conecta/contacto', { nombre, entrada: entrada.trim() });
+  if (!r.confirmar) return r;       // un nombre a secas lo puede ocupar cualquiera; el código, no
+  if (!await confirmar(`¿Es ${r.usuario}?`, `Has escrito solo el nombre, y los nombres los puede usar cualquiera. Ahora mismo «${esc(r.confirmar)}» es <b>${esc(r.usuario)}</b>: pregúntale a esa persona si ese es su usuario completo.`, 'Sí, es su usuario')) return null;
+  return api('conecta/contacto', { nombre: nombre || r.confirmar, entrada: r.entrada });
+}
+
+function miUsuario() {
+  const m = modal(`<h2>Tu usuario</h2><p class="suave">Elige un nombre corto: letras, números, puntos o guiones. Detrás va siempre un código que sale de la clave de tu PC: por eso nadie puede hacerse pasar por ti, aunque use tu mismo nombre.</p>
+    <label class="campo">Nombre<input id="mi-nombre" maxlength="41" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(E.conecta.nombre_publico)}" placeholder="Por ejemplo: ana"></label>
+    <div class="pie"><button class="boton" data-m="cerrar">Cancelar</button><button class="boton primario" data-m="ok">Guardar</button></div>`);
+  $('#mi-nombre', m).focus(); conIntro(m, () => $('[data-m=ok]', m).click());
+  m.addEventListener('click', async e => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    if (b.dataset.m === 'cerrar') return m.cerrar();
+    b.disabled = true;
+    try { const r = await api('conecta/nombre', { nombre: $('#mi-nombre', m).value }); m.cerrar(); await refrescar(); if (enChat()) pintarChat(); aviso(`Ahora eres ${r.usuario}`, 'ok'); }
+    catch (er) { b.disabled = false; aviso(er.message, 'error'); }
+  });
+}
+
 function nuevoContacto() {
-  const m = modal(`<h2>Añadir contacto</h2><p class="suave">Escribe su <b>número de Nidus</b> (12 cifras), su <b>nombre propio</b> o pega su <b>enlace de contacto</b>. Nidus lo encuentra esté donde esté y comprueba que de verdad es su equipo.</p>
-    <label class="campo">Número, nombre o enlace<input id="k-entrada" placeholder="Por ejemplo: 4829-1350-7716"></label>
+  const m = modal(`<h2>Añadir contacto</h2><p class="suave">Escribe su <b>usuario completo</b> o pega su <b>enlace de contacto</b>. Nidus lo encuentra esté donde esté y comprueba que de verdad es su equipo.</p>
+    <label class="campo">Usuario, número o enlace<input id="k-entrada" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Por ejemplo: ${EJEMPLO_USUARIO}"></label>
     <label class="campo">Cómo quieres llamarle (opcional)<input id="k-nombre" placeholder="Por ejemplo: Ana"></label>
     <div class="pie"><button class="boton" data-m="cerrar">Cancelar</button><button class="boton primario" data-m="ok">Añadir</button></div>`);
   m.addEventListener('click', async e => {
@@ -966,14 +990,10 @@ function nuevoContacto() {
     if (b.dataset.m === 'cerrar') return m.cerrar();
     b.disabled = true; b.textContent = 'Buscando…';
     try {
-      const nombre = $('#k-nombre', m).value;
-      let r = await api('conecta/contacto', { nombre, entrada: $('#k-entrada', m).value.trim() });
-      if (r.confirmar) {      // los nombres los puede ocupar cualquiera; el número, no
-        if (!await confirmar(`¿Es el número ${r.numero}?`, `El nombre «${esc(r.confirmar)}» lo tiene ahora el Nidus con número ${esc(r.numero)}. Los nombres los puede ocupar cualquiera: pregúntale a esa persona si ese es su número antes de añadirla.`, 'Sí, es su número')) { b.disabled = false; b.textContent = 'Añadir'; return; }
-        r = await api('conecta/contacto', { nombre: nombre || r.confirmar, entrada: r.entrada });
-      }
+      const r = await altaContacto($('#k-entrada', m).value, $('#k-nombre', m).value);
+      if (!r) { b.disabled = false; b.textContent = 'Añadir'; return; }
       m.cerrar(); refrescar();
-      aviso(`${r.nombre}${r.numero ? ' (' + r.numero + ')' : ''} añadido · ${r.verificado ? 'identidad comprobada' : 'se comprobará cuando esté conectado'}`, 'ok');
+      aviso(`${r.nombre} añadido · ${r.verificado ? 'identidad comprobada' : 'se comprobará cuando esté conectado'}`, 'ok');
     } catch (er) { b.disabled = false; b.textContent = 'Añadir'; aviso(er.message, 'error'); }
   });
 }
@@ -1060,6 +1080,9 @@ function pintarAjustes() {
 }
 
 /* ---------- «Tu móvil», en el PC */
+/* Las fichas de las tiendas: el único sitio donde se ponen. Vacías, dicen «Muy pronto» (una prueba exige que los README digan lo mismo). */
+const TIENDAS = { android: '', iphone: '' };
+const tienda = (nombre, url) => `<span class="junto"><b>${nombre}</b> ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Descargar</a>` : '<span class="pill tono-aviso">Muy pronto</span>'}</span>`;
 function pintarMovil() {
   if (ES_MOVIL || seccion() !== 'movil') return;
   const m = E.movil, c = m.codigo;
@@ -1074,7 +1097,8 @@ function pintarMovil() {
       <p class="suave">Sin cámara: escribe <b class="seleccionable">https://${esc(c.direccion)}</b> en el navegador y este código:</p>
       <div class="esc-clave"><b class="seleccionable">${esc(c.texto)}</b><small class="suave">Vale para un solo móvil, hasta las ${reloj(c.hasta)}</small></div>
       <div class="fila-botones"><button class="boton" data-accion="mov-codigo">Otro código</button><button class="boton" data-accion="mov-olvidar">Cancelar</button></div>
-      <p class="nota">Hazlo en la wifi de tu casa, no en una pública. No le enseñes este código a nadie.</p>`}`);
+      <p class="nota">Hazlo en la wifi de tu casa, no en una pública. No le enseñes este código a nadie.</p>`}
+    <p class="suave" id="mov-tiendas">En las tiendas de apps: ${tienda('Android', TIENDAS.android)} · ${tienda('iPhone', TIENDAS.iphone)}</p>`);
   pon($('#mov-lista'), `<h3>Móviles vinculados</h3>${m.moviles.length ? `<div class="lista">${m.moviles.map(x => `<div class="item">${ico('movil')}<div class="nombre"><b>${esc(x.nombre)}</b>
       <small>${x.tipo === 'app' ? 'App de Android' : 'Navegador'} · ${x.dentro ? '<span class="pill tono-ok">Conectado</span>' : 'visto ' + hace(x.visto)}</small>${x.esperan ? `<small>${x.esperan} envío${x.esperan > 1 ? 's' : ''} por recoger</small>` : ''}</div>
       <button class="boton chico" data-accion="mov-enviar" data-id="${x.id}">Enviarle…</button><button class="boton chico icono peligro" title="Quitar este móvil" data-accion="mov-quitar" data-id="${x.id}">${ico('x')}</button></div>`).join('')}</div>
@@ -1130,7 +1154,7 @@ const A = {
   reconectar: b => reconectar(b.dataset.nube),
   'menu-trabajo': b => menuTrabajo(b),
   montar: b => { aviso('Montando… si el sistema lo pide, escribe tu contraseña.'); api('trabajo/montar', { id: b.dataset.id }).then(() => aviso('Disco montado: sigo en unos segundos', 'ok')).catch(e => aviso(e.message, 'error')); },
-  ampliar: () => { aviso('Introduce tu contraseña en la ventana del sistema…'); api('vigilancia/ampliar', {}).then(() => aviso('Listo: copia en vivo activada', 'ok')).catch(e => aviso(e.message, 'error')); },
+  ampliar: () => { aviso('Introduce tu contraseña en la ventana del sistema…'); api('vigilancia/ampliar', {}).then(() => aviso('Hecho: la copia en vivo se está activando sola', 'ok')).catch(e => aviso(e.message, 'error')); },
   'reintentar-todos': () => api('problema/reintentar', {}).then(() => aviso('Reintentando…')),
   reintentar: b => api('problema/reintentar', { ruta: b.dataset.r }).then(() => aviso('Reintentando…')),
   rescatar: async b => {
@@ -1190,7 +1214,7 @@ const A = {
   contacto: () => nuevoContacto(),
   destino: b => { destinoSel = b.dataset.id; $('#destinos')._h = null; pintarEnviar(); },
   'quitar-contacto': async b => {
-    if (await confirmar('Quitar contacto', 'Podrás volver a añadirlo con su número.', 'Quitar', true))
+    if (await confirmar('Quitar contacto', 'Podrás volver a añadirlo con su usuario.', 'Quitar', true))
       api('conecta/contacto', { entrada: b.dataset.c, quitar: true }).then(refrescar);
   },
   'elegir-archivos': () => $('#archivos').click(),
@@ -1204,13 +1228,14 @@ const A = {
   responder: b => api('enviar/responder', { sesion: b.dataset.s, aceptar: b.dataset.si === '1' }).then(refrescar).catch(e => aviso(e.message, 'error')),
   'guardar-alias': () => api('recibir/ajustes', { alias: $('#alias').value }).then(() => aviso('Guardado', 'ok')),
   'numero-nuevo': async () => {
-    if (await confirmar('Número nuevo', 'Tendrás un número nuevo al instante. Tus contactos actuales te siguen encontrando; a los nuevos dales el número nuevo o tu enlace de contacto.', 'Darme un número nuevo'))
-      api('conecta/numero-nuevo', {}).then(r => { aviso('Tu número nuevo: ' + r.numero, 'ok'); refrescar(); }).catch(e => aviso(e.message, 'error'));
+    if (await confirmar('Código nuevo', 'Tu usuario tendrá otro código al instante. Tus contactos actuales te siguen encontrando; a los nuevos dales el usuario nuevo o tu enlace de contacto.', 'Darme un código nuevo'))
+      api('conecta/numero-nuevo', {}).then(r => { aviso('Tu usuario nuevo: ' + r.usuario, 'ok'); refrescar(); }).catch(e => aviso(e.message, 'error'));
   },
-  'guardar-nombre': () => api('conecta/nombre', { nombre: $('#nombre-publico').value }).then(() => { aviso('Nombre guardado y publicado', 'ok'); refrescar(); }).catch(e => aviso(e.message, 'error')),
+  'mi-usuario': () => miUsuario(),
   'carpeta-recibidos': async () => { const c = await explorarModal({ titulo: 'Carpeta para lo que recibas' }); if (c) api('recibir/ajustes', { carpeta: c }).then(refrescar); },
   auto: b => api('recibir/ajustes', { auto: b.checked }).then(refrescar),
   conecta: b => api('conecta/activar', { activar: b.checked }).then(refrescar),
+  'conecta-si': () => api('conecta/activar', { activar: true }).then(refrescar).then(() => enChat() && pintarChat()).catch(e => aviso(e.message, 'error')),
   copiar: b => copiar(b.dataset.t),
   abrir: b => api('abrir', { ruta: b.dataset.r }).catch(e => aviso(e.message, 'error')),
   'compartir-archivo': async () => {

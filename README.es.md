@@ -75,6 +75,8 @@ Al terminar, Nidus se abre. 🎉 Desde entonces lo tienes en el menú de aplicac
 | 🪟 **Windows** | [**⬇ Nidus-Windows.zip**](https://github.com/qhero256/nidus/releases/latest/download/Nidus-Windows.zip) | Clic derecho → **Extraer todo** | `Nidus.bat` |
 | 🐧 **Linux** | [**⬇ Nidus-Linux.zip**](https://github.com/qhero256/nidus/releases/latest/download/Nidus-Linux.zip) | Clic derecho → **Extraer aquí** | `Nidus.sh` (elige **Ejecutar**) |
 | 🍎 **macOS** | [**⬇ Nidus-Mac.zip**](https://github.com/qhero256/nidus/releases/latest/download/Nidus-Mac.zip) | Doble clic | `Nidus.command` |
+| 🤖 **Android** | 🔜 **Muy pronto** en Google Play | | |
+| 📱 **iPhone y iPad** | 🔜 **Muy pronto** en App Store | | |
 
 Pon la carpeta donde quieras, incluso en un pendrive, y no la borres: Nidus vive ahí.
 
@@ -106,16 +108,16 @@ subir y si cabe.
 <img src="docs/img/enviar.png" width="860" alt="La pantalla de enviar, con los equipos encontrados en la red">
 
 - **En la misma casa u oficina:** Nidus encuentra solo a los demás equipos. También funciona con la app [LocalSend](https://localsend.org).
-- **Por internet:** dale a la otra persona tu número de Nidus, de 12 cifras, o tu enlace. Los archivos van cifrados y directos entre los dos PC.
+- **Por internet:** dale a la otra persona tu usuario completo, algo como `@ana#ybndrfg8`, o tu enlace. Los archivos van cifrados y directos entre los dos PC.
 - Lo que llega por internet nunca entra sin tu permiso: Nidus siempre pregunta antes.
 
 ### 💬 Y además
 
 | | Qué | Cómo funciona |
 |---|---|---|
-| 💬 | **Chat** | Mensajes y archivos privados entre dos PC con Nidus, por tu red, por internet o por Bluetooth, sin ninguna empresa en medio |
+| 💬 | **Chat** | Mensajes y archivos entre dos PC con Nidus, por tu red, por internet o por Bluetooth, cifrados de extremo a extremo. Sin registrarte: tienes un usuario como `@ana#ybndrfg8`, y nadie más puede tener su código |
 | 🖥️ | **Escritorio remoto** | Ver y manejar otro PC tuyo. Está apagado hasta que lo enciendes, y pide clave y permiso |
-| 📱 | **Tu móvil** | Una app para Android y una página web para iPhone. Mira la [guía del móvil](docs/MOVIL.md) |
+| 📱 | **Tu móvil** | Las apps de Android y iPhone llegan **muy pronto** a las tiendas. Mientras tanto, vincula tu teléfono con un código QR: mira la [guía del móvil](docs/MOVIL.md) |
 
 ## ❌ Quitar Nidus del todo
 
@@ -171,7 +173,7 @@ Una lista sincera, para que sepas qué esperar.
   de servicios más con [rclone](https://rclone.org).
 - Unir varias nubes en una grande, o añadir una nube cifrada en la que ni el proveedor puede leer tus archivos.
 - Seguir aunque un archivo esté dañado, en uso o bloqueado: copia el resto y te dice cuál falló.
-- Pausarse solo si se desconecta un disco, sin tocar tu nube, y seguir cuando vuelve.
+- Pausarse solo si se desconecta un disco o se va internet, avisarte sin tocar tu nube, y seguir cuando vuelve.
 
 **⚠️ Puede, con límites:**
 

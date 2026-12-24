@@ -66,6 +66,11 @@ REINTENTOS = 5          # reintentos automáticos de un archivo con problemas (c
 RESCATE_TROZO, RESCATE_FINO = 1024 * 1024, 64 * 1024
 RESCATE_MAX_MALO = 64 * 1024 * 1024   # si hay más ilegible que esto, el rescate se detiene (no castigar el disco)
 NO_PISAR = {"UpdateOlder": True}   # al restaurar, si tu archivo es más reciente, se conserva el tuyo
+CUPO = 1048576          # carpetas que Nidus pide a Linux poder vigilar a la vez
+SIN_RED = "Sin internet: la copia está en pausa. Nidus lo mira cada pocos segundos y sigue solo en cuanto vuelva."
+# Dónde contesta cada nube. Solo se abre y se cierra la conexión, sin enviar nada, para saber si hay internet.
+SERVIDORES = {"drive": "www.googleapis.com", "onedrive": "graph.microsoft.com", "dropbox": "api.dropboxapi.com",
+              "mega": "g.api.mega.co.nz", "pcloud": "api.pcloud.com", "box": "api.box.com"}
 GRAVEDAD = ["al_dia", "pausado", "pendiente", "revisando", "subiendo", "preparando", "problemas",
             "sin_conexion", "desconectado", "error", "reconectar"]
 
@@ -581,6 +586,15 @@ def desbordes(avisar):
     Inotify._parse_event_buffer = staticmethod(con_aviso)
 
 
+def cupo_ampliable():
+    """¿Serviría de algo pedir a Linux que deje vigilar más carpetas?"""
+    try:
+        with open("/proc/sys/fs/inotify/max_user_watches", encoding="ascii") as f:
+            return int(f.read()) < CUPO and bool(shutil.which("pkexec"))
+    except (OSError, ValueError):
+        return False
+
+
 def cupo_lleno(carpeta):
     """¿Deja Linux vigilar una carpeta más?"""
     if sistema.SO != "Linux":
@@ -757,6 +771,10 @@ class Trabajo:
         self.arrancando = False      # buscando cambios tras arrancar o reconectar el disco
         self.montaje_intento = self.ultimo_escaneo = self.al_dia_pendiente = self.al_dia_guardado = 0.0
         self.excl = lambda rel: False
+        self.sin_red = self.red_vista = 0.0   # desde cuándo no se llega a su nube y cuándo se miró
+        self.avance, self.sin_sonda = 0, 0   # lo que rclone llevaba hecho la última vez, y cuántas veces avanzó «sin internet»
+        self.cortar = False          # sin internet: que rclone suelte lo que está haciendo
+        self.previo = None           # cómo estaba antes de quedarse sin internet
 
     def _vaciar(self):
         self.sucias, self.arboles, self.borradas, self.movidas = set(), set(), set(), []
@@ -915,7 +933,7 @@ CARPETA_CIFRADA = "Nidus cifrado"
 def partes_de(remoto):
     """Las nubes en las que se apoya una combinada o una cifrada."""
     if remoto.get("type") == "union":
-        return [u.rstrip(":") for u in remoto.get("upstreams", "").split()]
+        return [u.split(":")[0] for u in remoto.get("upstreams", "").split()]
     return [remoto.get("remote", "").split(":")[0]] if remoto.get("type") == "crypt" else None
 
 
@@ -950,6 +968,8 @@ class Motor:
         self._intento_rc = 0.0
         self._reparado = self._discos = self._cupo = 0.0
         self._hilos = {}
+        self.sonda = 0.0             # desde cuándo vale la comprobación de internet: si rclone avanza sin ella, se deja una hora
+        self.red_avisada, self._aviso_red = False, 0.0
 
     # ---------- configuración
     def _defecto(self):
@@ -1035,6 +1055,7 @@ class Motor:
             self._preparar(t)
         threading.Thread(target=self._bucle_vivo, daemon=True, name="vivo").start()
         threading.Thread(target=self._bucle_revision, daemon=True, name="revision").start()
+        threading.Thread(target=self._bucle_red, daemon=True, name="red").start()
 
     def _flags(self):
         v = VELOCIDADES.get(self.cfg["velocidad"], VELOCIDADES["equilibrada"])
@@ -1079,7 +1100,109 @@ class Motor:
         for t in self.trabajos:
             t.reintento = 0.0
             if not self.pausado() and t.estado == "pausado":
-                t.fijar("pendiente" if t.pendientes() else "preparando" if t.forzar or not t.c.get("ultima_revision") else "al_dia")
+                self._retomar(t)
+
+    def _retomar(self, t, detalle=""):
+        t.fijar("pendiente" if t.pendientes() else "preparando" if t.forzar or not t.c.get("ultima_revision") else "al_dia", detalle)
+
+    def _parado(self, t):
+        """Se cortó lo que estaba haciendo: porque no hay internet o por una pausa."""
+        if self.pausado():
+            t.fijar("pausado", "En pausa")
+        elif t.cortar:
+            t.fijar("sin_conexion", SIN_RED)
+        else:   # internet volvió mientras se cortaba
+            self._retomar(t)
+
+    # ---------- internet: se va y vuelve
+    def _servidores(self, nube):
+        """Los servidores de una nube (o de las que hay debajo, si es combinada o cifrada). Vacío: no la conocemos."""
+        try:
+            conf = self.rc.llamar("config/dump", timeout=5)
+        except RcError:
+            return []
+        vistas, quedan = set(), [nube]
+        while quedan:
+            n = quedan.pop()
+            if n not in vistas:
+                vistas.add(n)
+                quedan += partes_de(conf.get(n) or {}) or []
+        return sorted({SERVIDORES[x] for n in vistas if (x := (conf.get(n) or {}).get("type")) in SERVIDORES})
+
+    def _llega(self, t):
+        """¿Hay internet hasta la nube de este respaldo? None: no se sabe (otra clase de nube, o un proxy) y lo dirá rclone."""
+        servidores = self._servidores(t.c["nube"]) if time.time() >= self.sonda and not sistema.con_proxy() else []
+        return sistema.se_llega(servidores) if servidores else None
+
+    def _avance(self, t):
+        total = 0
+        for g, va in (("r-", t.revisando), ("v-", t.ocupado)):
+            if va:
+                try:
+                    s = self.rc.llamar("core/stats", group=g + t.c["id"], timeout=3)
+                except RcError:
+                    continue
+                total += sum(int(s.get(k) or 0) for k in ("bytes", "checks", "transfers"))
+        return total
+
+    def _bucle_red(self):
+        while not self.parar_ev.wait(10):
+            self._protegido(self._mirar_red)
+
+    def _mirar_red(self):
+        """Sin internet, rclone puede tardar horas en rendirse, archivo a archivo: se corta enseguida y se sigue en cuanto vuelve.
+        Mientras la copia avanza no hace falta mirar nada; parada, se mira una vez por minuto."""
+        if self.pausado() or self.rc.estado != "listo":
+            return
+        ahora = time.time()
+        for t in list(self.trabajos):
+            if (not t.c.get("activo", True) or t.arrancando
+                    or t.estado not in ("al_dia", "pendiente", "subiendo", "revisando", "problemas", "sin_conexion")):
+                continue
+            parado = t.estado == "sin_conexion"
+            if t.ocupado or t.revisando:
+                antes, t.avance = t.avance, self._avance(t)
+                if t.avance > antes:
+                    if t.sin_red and self._llega(t) is False:   # lo que rclone ya tenía en la memoria, o la comprobación no vale aquí
+                        t.sin_sonda += 1
+                        if t.sin_sonda >= 6:
+                            self.sonda, t.sin_red = ahora + 3600, 0.0
+                    else:
+                        t.sin_red = 0.0
+                    continue
+                t.sin_sonda = 0
+            elif not parado and not t.sin_red and ahora - t.red_vista < 60:
+                continue
+            t.red_vista, llega = ahora, self._llega(t)
+            if llega is False:
+                t.sin_red = t.sin_red or ahora
+                if parado or ahora - t.sin_red >= 20:
+                    self._se_fue_internet(t)
+            elif t.sin_red:
+                t.sin_red = 0.0
+                if parado:
+                    self._volvio_internet(t)
+
+    def _se_fue_internet(self, t):
+        if t.estado != "sin_conexion":
+            t.previo = None if t.ocupado or t.revisando else (t.estado, t.detalle)
+            t.reintento = time.time() + 900   # aun así, rclone lo intenta de vez en cuando: él tiene la última palabra
+        t.cortar = t.ocupado or t.revisando
+        t.fijar("sin_conexion", SIN_RED)
+        if not self.red_avisada and time.time() - self._aviso_red > 600:   # una conexión que va y viene no llena de avisos
+            self.red_avisada, self._aviso_red = True, time.time()
+            sistema.notificar("Nidus · sin internet", "La copia está en pausa. Seguirá sola en cuanto vuelva internet.")
+
+    def _volvio_internet(self, t):
+        t.cortar, t.reintento = False, 0.0
+        if t.previo and not t.pendientes() and not t.forzar:
+            t.fijar(*t.previo)
+        else:
+            self._retomar(t, "Ha vuelto internet: sigo con la copia…")
+        t.previo = None
+        if self.red_avisada and all(x.estado != "sin_conexion" for x in self.trabajos):
+            self.red_avisada = False
+            sistema.notificar("Nidus · ha vuelto internet", "La copia sigue por donde iba.")
 
     def velocidad(self, nombre):
         if nombre not in VELOCIDADES:
@@ -1342,7 +1465,7 @@ class Motor:
         if not os.path.isdir(t.base_local):
             t.vivo, t.nota = False, ""
             return
-        t.vigilando_desde, t.nota = time.time(), "Preparando la copia en vivo (registrando carpetas)…"
+        t.vigilando_desde, t.limite, t.nota = time.time(), False, ""   # lo cuenta copia_viva
 
         class Manejador(FileSystemEventHandler):
             def on_any_event(self, e):
@@ -1396,7 +1519,7 @@ class Motor:
         """Linux: sube el límite de carpetas vigiladas (pide la contraseña con la ventana del sistema)."""
         if sistema.SO != "Linux" or not shutil.which("pkexec"):
             raise ValueError("Solo hace falta (y solo se puede) en Linux.")
-        orden = ("echo fs.inotify.max_user_watches=1048576 > /etc/sysctl.d/90-nidus.conf && "
+        orden = (f"echo fs.inotify.max_user_watches={CUPO} > /etc/sysctl.d/90-nidus.conf && "
                  "sysctl -q -p /etc/sysctl.d/90-nidus.conf")
         try:
             if subprocess.run(["pkexec", "sh", "-c", orden], timeout=600).returncode != 0:
@@ -1423,7 +1546,7 @@ class Motor:
 
     def correr(self, cmd, grupo, cancelar=None, **p):
         """Lanza una operación asíncrona en rclone y espera; se cancela si se pausa Nidus."""
-        cancelar = cancelar or (lambda: self.pausado() or self._quitado(grupo))
+        cancelar = cancelar or (lambda: self.pausado() or self._quitado(grupo) or self._sin_red(grupo))
         jid = self.rc.llamar(cmd, _async=True, _group=grupo, **p)["jobid"]
         espera, tope = 0.1, 0.5 if cmd.startswith("operations/") else 1.5
         while True:
@@ -1448,6 +1571,9 @@ class Motor:
     def _quitado(self, grupo):
         """¿Es de un respaldo que ya no está (grupos «r-», «v-» y «p-» más su id)? Seguiría subiendo sin que nadie lo viera."""
         return grupo[:2] in ("r-", "v-", "p-") and all(t.c["id"] != grupo[2:] for t in list(self.trabajos))
+
+    def _sin_red(self, grupo):
+        return grupo[:2] in ("r-", "v-") and any(t.cortar for t in list(self.trabajos) if t.c["id"] == grupo[2:])
 
     def _reiniciar_stats(self, grupo):
         try:
@@ -1751,7 +1877,7 @@ class Motor:
         }
         espera = {"reconectar": 900, "sin_conexion": 60, "motor": 5, "lectura": 600, "ritmo": 600, "llena": 1800,
                   "error": 120}[clase]
-        t.reintento = time.time() + min(espera * t.fallos, 3600)
+        t.reintento = time.time() + min(espera * t.fallos, 900 if clase == "sin_conexion" else 3600)
         t.fijar({"motor": "preparando", "lectura": "problemas", "ritmo": "problemas", "llena": "error"}.get(clase, clase), textos[clase])
         if clase == "reconectar":
             self.nubes_estado[t.c["nube"]] = "reconectar"
@@ -1770,7 +1896,13 @@ class Motor:
             self.avisados.add(clave)
             sistema.notificar(titulo, msg)
 
+    def _empezar(self, t):
+        t.cortar, t.sin_red = False, 0.0
+        if not (t.ocupado or t.revisando):
+            t.avance = 0
+
     def _lote(self, t):
+        self._empezar(t)
         t.ocupado = True   # antes de tomar los cambios: si ahora empieza una revisión, sabrá que esto iba a la vez
         lote, ops, fallidas, error, grupo = t.tomar(), None, [], None, "v-" + t.c["id"]
         try:
@@ -1813,7 +1945,7 @@ class Motor:
         except Exception as e:   # lo que quedó sin hacer vuelve a la cola: los cambios no se pierden
             t.devolver(lote if ops is None else lote_de(fallidas + ops))
             if isinstance(e, Cancelado):
-                t.fijar("pausado", "En pausa")
+                self._parado(t)
             elif isinstance(e, RcError):
                 self._fallo(t, e)
             else:   # inesperado: lo apunta _protegido
@@ -1825,6 +1957,7 @@ class Motor:
         if not self._origen_ok(t):
             return
         esp, hist = self._remotos(t)
+        self._empezar(t)
         with t.lock:
             t.forzar, t.revisando = False, True
             t.tocadas = [t.ultimo_lote] if t.ocupado and t.ultimo_lote else []
@@ -1843,7 +1976,7 @@ class Motor:
             self._recoger_problemas(t, grupo)
             terminado = self._sigue_ahi(t, antes)
         except Cancelado:
-            t.fijar("pausado", "En pausa")
+            self._parado(t)
         except RcError as e:
             clase = clasificar(str(e))
             if clase == "lectura":
@@ -2680,6 +2813,20 @@ class Motor:
                 "error": self.ftp_error}
 
     # ---------- estado para la ventana y la bandeja
+    def copia_viva(self, t, estado):
+        """Lo que se dice de la copia en vivo de un respaldo: está activa, activándose, en pausa o no. Nunca dos cosas a la vez."""
+        if estado == "desconectado":
+            return "", ""
+        if t.vigilando_desde or (t.arrancando and not t.vivo):
+            return "activando", "Activando la copia en vivo: Nidus está registrando tus carpetas. Puede tardar unos minutos."
+        if not t.vivo:
+            return "no", "Copia en vivo sin activar"
+        if estado in ("pausado", "sin_conexion"):
+            return "pausa", "Copia en vivo en pausa: Nidus apunta los cambios y los sube al seguir"
+        if t.limite:
+            return "parcial", "Copia en vivo activa, menos en las carpetas nuevas"
+        return "activa", "Copia en vivo activa"
+
     def estado(self):
         problemas = list(self.problemas.values())   # copia: otros hilos los cambian mientras tanto
         trabajos = []
@@ -2697,7 +2844,7 @@ class Motor:
                 except RcError:
                     pass
             trabajos.append({**t.c, "estado": estado, "detalle": t.detalle, "ultimo_ok": t.ultimo_ok, "vivo": t.vivo,
-                             "limite": t.limite, "nota": t.nota, "pendientes": t.pendientes(), "progreso": prog,
+                             "viva": self.copia_viva(t, estado), "ampliar": t.limite and cupo_ampliable(), "nota": t.nota, "pendientes": t.pendientes(), "progreso": prog,
                              "problemas": con_problemas})
         peor = max((x["estado"] for x in trabajos), key=GRAVEDAD.index, default="sin_trabajos")
         if self.rc.estado in ("descargando", "iniciando", "error"):

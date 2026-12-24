@@ -32,7 +32,7 @@ Esto es lo que se guarda en tu PC, en la carpeta «datos»: tus ajustes, tus con
 Y esto es lo que sale de tu PC:
 - Tus copias van a la nube que tú conectas. Nidus no las cifra antes de subirlas, salvo que uses una «Nube cifrada»: se guardan según las condiciones y la privacidad de ese servicio.
 - En tu red local, Nidus anuncia el nombre de este PC para que otros equipos lo encuentren. Entre dos Nidus, todo viaja cifrado: los archivos, el chat y el escritorio remoto. Solo van sin cifrar los archivos que envíes a otra aplicación que no use cifrado (Nidus la marca «Sin cifrar») y los que compartas por FTP: hazlo solo en redes de confianza.
-- Si activas «Por internet», tu número de Nidus, tu nombre (si pones uno) y tu código de conexión se publican en un directorio público, y otras personas pueden consultarlo. Los archivos, los mensajes y el escritorio van cifrados hasta el otro equipo. Si no hay camino directo, los datos pasan cifrados por servidores de paso de terceros, que no pueden leerlos.
+- Si activas «Por internet», tu usuario de Nidus (el código y, si lo eliges, el nombre) y tu código de conexión se publican en un directorio público, y otras personas pueden consultarlo. Los archivos, los mensajes y el escritorio van cifrados hasta el otro equipo. Si no hay camino directo, los datos pasan cifrados por servidores de paso de terceros, que no pueden leerlos.
 - La persona con la que te conectas puede ver la dirección de internet (IP) de tu conexión.
 - Para funcionar, Nidus descarga programas de rclone.org, github.com, pypi.org y, en Windows, python.org. Esos sitios ven tu dirección IP, como en cualquier descarga.
 

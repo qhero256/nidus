@@ -193,6 +193,22 @@ def abrir_local(req, timeout):
     return _sin_proxy().open(req, timeout=timeout)
 
 
+def se_llega(servidores, espera=5):
+    """¿Contesta alguno? Se abre la conexión y se cierra, sin enviar nada."""
+    for s in servidores:
+        try:
+            socket.create_connection((s, 443), espera).close()
+            return True
+        except OSError:
+            pass
+    return False
+
+
+def con_proxy():
+    import urllib.request
+    return bool({"https", "http", "all"} & set(urllib.request.getproxies()))
+
+
 def abrir_url(req, timeout):
     """Peticiones a internet. El Python de python.org para Mac viene sin certificados raíz: se usan los del sistema."""
     import urllib.request
